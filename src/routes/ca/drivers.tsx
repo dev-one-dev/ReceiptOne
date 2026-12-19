@@ -24,7 +24,7 @@ export const Route = createFileRoute("/ca/drivers")({
       path: "/ca/drivers",
       title: "Mileage Tracker for Uber, Lyft and Delivery Drivers in Canada | ReceiptOne",
       description:
-        "GPS mileage tracking for Canadian rideshare and delivery drivers. Log business kilometres automatically, keep fuel and maintenance receipts, and export a CRA-ready report. 7-day free trial.",
+        "Automatic GPS mileage tracking for Canadian rideshare and delivery drivers. Keep fuel receipts and export a CRA-ready report. 7-day free trial.",
     });
     return {
       meta: seo.meta,

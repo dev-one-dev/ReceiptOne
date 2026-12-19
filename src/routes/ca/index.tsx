@@ -34,7 +34,7 @@ export const Route = createFileRoute("/ca/")({
   head: () => {
     const seo = pageSEO({
       path: "/ca",
-      title: "CRA-Ready Receipt & Mileage Tracker for Canadians | ReceiptOne",
+      title: "CRA-Ready Receipt & Mileage Tracker, Canada | ReceiptOne",
       description: `Snap receipts, track mileage and GST/HST, and export CRA-ready reports for your T2125. Built for Canadian freelancers. ${priceSummary("ca")}`,
       ogTitle: "ReceiptOne Canada | Receipt, Expense & Mileage Tracker",
       ogDescription:
