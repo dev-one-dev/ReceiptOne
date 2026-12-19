@@ -99,6 +99,10 @@ export function StoreBadge({
         >
           {microLabel}
         </span>
+        {/* Word break for the accessible text ("Download on the App Store"),
+            so it matches the aria-label; the flex column renders nothing for it.
+            None after the French elision ("dans l'App Store"). */}
+        {microLabel.endsWith("'") ? null : " "}
         <span className="text-label font-semibold">{name}</span>
       </span>
     </a>
