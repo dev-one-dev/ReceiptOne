@@ -1,5 +1,5 @@
 import beaverHeroVideo from "@/assets/figma/hero-beaver-hq.mp4";
-import beaverHeroPoster from "@/assets/figma/hero-beaver-poster.png";
+import beaverHeroPoster from "@/assets/figma/hero-beaver-poster.webp";
 import eagleHeroVideo from "@/assets/figma/hero-eagle-hq.mp4";
 import eagleHeroPoster from "@/assets/figma/hero-eagle-poster.png";
 import { HeroCtaRow } from "@/components/site/HeroCtaRow";
