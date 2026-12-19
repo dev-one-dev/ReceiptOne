@@ -442,6 +442,8 @@ function LogoMark() {
       src={logoMark}
       alt="ReceiptOne logo"
       aria-hidden
+      width={40}
+      height={40}
       className="block size-8 shrink-0 sm:size-10"
     />
   );
@@ -456,6 +458,8 @@ function LogoWordmark({ compact = false }: { compact?: boolean }) {
     <img
       src={logoWordmark}
       alt="ReceiptOne"
+      width={120}
+      height={24}
       className={`${compact ? "hidden min-[360px]:block" : "block"} h-[18px] w-auto max-w-[min(140px,38vw)] shrink object-left object-contain sm:h-6 sm:max-w-none`}
     />
   );

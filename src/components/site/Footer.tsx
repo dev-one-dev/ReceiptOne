@@ -170,11 +170,20 @@ export function Footer({ region = "ca", now }: FooterProps) {
               className="flex items-center gap-2.5 focus-visible:outline-none"
               aria-label={t.backToTop}
             >
-              <img src={logoMark} alt="ReceiptOne logo" aria-hidden className="size-8 shrink-0" />
+              <img
+                src={logoMark}
+                alt="ReceiptOne logo"
+                aria-hidden
+                width={40}
+                height={40}
+                className="size-8 shrink-0"
+              />
               <img
                 src={logoWordmark}
                 alt="ReceiptOne"
-                className="h-5 shrink-0 brightness-0 invert"
+                width={120}
+                height={24}
+                className="h-5 w-auto shrink-0 brightness-0 invert"
               />
             </button>
 

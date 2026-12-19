@@ -201,8 +201,12 @@ export function Pricing({ region = "ca" }: { region?: Region }) {
               aria-hidden
               loading="lazy"
               decoding="async"
+              // Plan art is 912x840 (US monthly 520x479, same ratio); h-auto
+              // keeps the CSS width in charge, as before.
+              width={912}
+              height={840}
               className={cn(
-                "pointer-events-none absolute top-6 -right-3 z-0 w-[5.5rem] select-none object-contain transition-opacity duration-300 sm:top-auto sm:bottom-0 sm:-right-40 sm:w-[30rem]",
+                "pointer-events-none absolute top-6 -right-3 z-0 h-auto w-[5.5rem] select-none object-contain transition-opacity duration-300 sm:top-auto sm:bottom-0 sm:-right-40 sm:w-[30rem]",
                 plan.id === selectedId ? "opacity-100" : "opacity-0",
               )}
             />

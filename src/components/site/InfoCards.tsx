@@ -1,8 +1,8 @@
-import abScreenReceipts from "@/assets/figma/feat-receipts.png";
-import abScreenMileage from "@/assets/figma/feat-mileage.png";
-import icPhoneReports from "@/assets/figma/feat-reports.png";
-import icPhoneExport from "@/assets/figma/feat-export.png";
-import icPhoneHomeOffice from "@/assets/figma/feat-home-office.png";
+import abScreenReceipts from "@/assets/figma/feat-receipts.webp";
+import abScreenMileage from "@/assets/figma/feat-mileage.webp";
+import icPhoneReports from "@/assets/figma/feat-reports.webp";
+import icPhoneExport from "@/assets/figma/feat-export.webp";
+import icPhoneHomeOffice from "@/assets/figma/feat-home-office.webp";
 import usExport from "@/assets/figma/mileage-auto/US/Animation.png";
 import usMileage from "@/assets/figma/mileage-auto/US/Animation1.png";
 import usHomeOffice from "@/assets/figma/mileage-auto/US/Animation2.png";
@@ -189,6 +189,10 @@ export function FeatureCard({
             <img
               src={f.img}
               alt={f.alt}
+              // Every feature image is square (CA webp at 600px = 2x the 300px
+              // max display; US PNGs at 1344px), so these reserve the box.
+              width={600}
+              height={600}
               className="relative h-auto w-[260px] rounded-[2rem] shadow-[0_24px_64px_rgba(0,0,0,0.5)] sm:w-[300px]"
               loading="lazy"
               draggable={false}

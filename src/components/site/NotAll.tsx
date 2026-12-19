@@ -168,6 +168,9 @@ export function NotAll({ region = "ca" }: { region?: "ca" | "us" }) {
                   <img
                     src={f.img}
                     alt={f.alt}
+                    // Intrinsic size: CA beavers are 1024x535, US art 912x840.
+                    width={region === "us" ? 912 : 1024}
+                    height={region === "us" ? 840 : 535}
                     className="h-full w-auto max-w-full object-contain object-bottom transition-transform duration-300 group-hover:scale-[1.04]"
                     loading="lazy"
                     draggable={false}
