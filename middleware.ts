@@ -110,15 +110,16 @@ export default function middleware(request: Request) {
   // (and the hreflang x-default); US visitors go to /us, and Canadian
   // visitors whose browser prefers French go to /fr. Country alone never
   // picks French: a Canadian with an English (or any non-French) browser
-  // still lands on /ca. Permanent, so "/" consolidates onto the regional
-  // pages rather than being indexed; Vary tells caches the answer depends on
-  // both headers.
+  // still lands on /ca. Temporary (302), because the target depends on the
+  // visitor: a permanent redirect would let caches and crawlers pin one
+  // region's answer onto "/". Vary tells caches the answer depends on both
+  // headers.
   const country = request.headers.get("x-vercel-ip-country");
   const prefersFrench =
     country === "CA" && preferredLanguage(request.headers.get("accept-language")) === "fr";
   url.pathname = country === "US" ? "/us" : prefersFrench ? "/fr" : "/ca";
   return new Response(null, {
-    status: 301,
+    status: 302,
     headers: { Location: url.toString(), Vary: "Accept-Language, X-Vercel-IP-Country" },
   });
 }

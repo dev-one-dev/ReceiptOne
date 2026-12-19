@@ -1,0 +1,55 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { loadTs } from "../scripts/lib/load-ts.mjs";
+
+/**
+ * middleware.ts status codes: the geo redirect on the bare "/" is temporary
+ * (302, it depends on the visitor), every other redirect stays permanent (301).
+ */
+
+const { middleware, appUrl } = (await loadTs(`
+  import middleware from "./middleware";
+  export { appUrl } from "@/lib/external";
+  export { middleware };
+`)) as { middleware: (r: Request) => Response; appUrl: (p: string) => string };
+
+const ORIGIN = "https://receipt-one.com";
+const VARY = "Accept-Language, X-Vercel-IP-Country";
+
+function root(headers: Record<string, string>) {
+  return middleware(new Request(`${ORIGIN}/`, { headers }));
+}
+
+test("middleware: / is a 302 geo redirect, Location and Vary unchanged", () => {
+  const cases: [Record<string, string>, string][] = [
+    [{ "x-vercel-ip-country": "US" }, "/us"],
+    [{ "x-vercel-ip-country": "CA", "accept-language": "fr-CA,fr;q=0.9,en;q=0.8" }, "/fr"],
+    [{ "x-vercel-ip-country": "CA", "accept-language": "en-CA,fr;q=0.9" }, "/ca"],
+    [{ "x-vercel-ip-country": "FR", "accept-language": "fr" }, "/ca"],
+    [{}, "/ca"],
+  ];
+  for (const [headers, path] of cases) {
+    const res = root(headers);
+    assert.equal(res.status, 302, JSON.stringify(headers));
+    assert.equal(res.headers.get("location"), `${ORIGIN}${path}`, JSON.stringify(headers));
+    assert.equal(res.headers.get("vary"), VARY);
+  }
+});
+
+test("middleware: the other redirects stay 301", () => {
+  const cases: [string, string][] = [
+    ["/login?ref=abc", appUrl("/login") + "?ref=abc"],
+    ["/signup", appUrl("/signup")],
+    ["/helpdesk", appUrl("/support")],
+    ["/helpdesk/tickets/1", appUrl("/support")],
+    ["/articles/how-long-keep-receipts-canada", `${ORIGIN}/articles/cra-receipt-rules-canada`],
+  ];
+  for (const [path, location] of cases) {
+    const res = middleware(new Request(`${ORIGIN}${path}`));
+    assert.equal(res.status, 301, path);
+    assert.equal(res.headers.get("location"), location, path);
+  }
+  for (const path of ["/dashboard", "/dashboard/reports"]) {
+    assert.equal(middleware(new Request(`${ORIGIN}${path}`)).status, 301, path);
+  }
+});
