@@ -47,6 +47,10 @@ import { loadArticleRenderer, pageText, type Rendered } from "./lib/render-artic
  * retaken after the 2026-11-17 price change (371e168): rendering it at 371e168^
  * and at HEAD differs only in ReceiptOne's comparison-table prices
  * (CA$4.99/wk -> CA$3.99/wk, CA$129.99/yr -> CA$99.99/yr); head unchanged.
+ * Also on 2026-12-18 the text hash of quickbooks-vs-receiptone-canada was
+ * retaken for the same price change, verified the same way: only ReceiptOne's
+ * prices in its comparison table differ (CA$4.99/wk -> CA$3.99/wk,
+ * CA$129.99/yr -> CA$99.99/yr); head unchanged.
  */
 
 type Block =
