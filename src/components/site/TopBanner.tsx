@@ -6,6 +6,31 @@ import { HeroCtaRow } from "@/components/site/HeroCtaRow";
 import { useLang } from "@/lib/use-lang";
 import { AnnouncementPill } from "@/components/site/AnnouncementPill";
 import type { Announcement } from "@/lib/roadmap";
+import { useEffect, useState } from "react";
+
+// Intrinsic sizes of the poster PNGs, so the poster reserves its box before
+// it loads. The videos share each poster's aspect ratio.
+const POSTER_SIZE = {
+  ca: { width: 1200, height: 626 },
+  us: { width: 1200, height: 672 },
+} as const;
+
+const MASCOT_FILTER = { filter: "brightness(1.15) contrast(1.08)" };
+
+/** True once the window `load` event has fired (immediately if it already has). */
+function useWindowLoaded(): boolean {
+  const [loaded, setLoaded] = useState(false);
+  useEffect(() => {
+    if (document.readyState === "complete") {
+      setLoaded(true);
+      return;
+    }
+    const onLoad = () => setLoaded(true);
+    window.addEventListener("load", onLoad, { once: true });
+    return () => window.removeEventListener("load", onLoad);
+  }, []);
+  return loaded;
+}
 
 export function TopBanner({
   region = "ca",
@@ -18,6 +43,15 @@ export function TopBanner({
   const heroVideo = region === "us" ? eagleHeroVideo : beaverHeroVideo;
   const heroPoster = region === "us" ? eagleHeroPoster : beaverHeroPoster;
   const fr = useLang() === "fr" && region === "ca";
+  const poster = POSTER_SIZE[region];
+  const mascotLabel =
+    region === "us"
+      ? "Eagle mascot wearing a USA cap, reading a receipt"
+      : fr
+        ? "Mascotte castor portant une casquette canadienne et lisant un reçu"
+        : "Beaver mascot wearing a Canadian cap, reading a receipt";
+  const videoReady = useWindowLoaded();
+  const [videoPlaying, setVideoPlaying] = useState(false);
   return (
     <section
       data-cta-location="hero"
@@ -107,26 +141,39 @@ export function TopBanner({
               className="pointer-events-none absolute bottom-[3%] left-1/2 h-10 w-4/5 -translate-x-1/2 rounded-pill bg-ink-10 blur-3xl"
               aria-hidden
             />
-            {/* Mascot — dominates right side */}
-            <video
-              style={{ filter: "brightness(1.15) contrast(1.08)" }}
-              className="pointer-events-none relative w-[190%] max-w-none object-contain mix-blend-multiply"
-              autoPlay
-              loop
-              muted
-              playsInline
-              preload="metadata"
-              poster={heroPoster}
-              aria-label={
-                region === "us"
-                  ? "Eagle mascot wearing a USA cap, reading a receipt"
-                  : fr
-                    ? "Mascotte castor portant une casquette canadienne et lisant un reçu"
-                    : "Beaver mascot wearing a Canadian cap, reading a receipt"
-              }
-            >
-              <source src={heroVideo} type="video/mp4" />
-            </video>
+            {/* Mascot — dominates right side. The poster <img> is the first
+                paint and the LCP element, and it keeps the box in flow. The
+                video mounts only after window load, laid exactly over it,
+                and the two swap opacity on the first played frame. Both use
+                multiply, so they are never visible at the same time. */}
+            <img
+              src={heroPoster}
+              width={poster.width}
+              height={poster.height}
+              fetchPriority="high"
+              decoding="async"
+              alt={mascotLabel}
+              style={MASCOT_FILTER}
+              className={`pointer-events-none relative h-auto w-[190%] max-w-none object-contain mix-blend-multiply ${
+                videoPlaying ? "opacity-0" : ""
+              }`}
+            />
+            {videoReady && (
+              <video
+                style={MASCOT_FILTER}
+                className={`pointer-events-none absolute left-1/2 top-1/2 h-auto w-[190%] max-w-none -translate-x-1/2 -translate-y-1/2 object-contain mix-blend-multiply ${
+                  videoPlaying ? "" : "opacity-0"
+                }`}
+                autoPlay
+                loop
+                muted
+                playsInline
+                aria-hidden
+                onPlaying={() => setVideoPlaying(true)}
+              >
+                <source src={heroVideo} type="video/mp4" />
+              </video>
+            )}
           </div>
         </div>
       </div>
