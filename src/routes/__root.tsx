@@ -4,7 +4,6 @@ import { Outlet, useLocation, createRootRoute, HeadContent, Scripts } from "@tan
 import appCss from "../styles.css?url";
 import { organizationJsonLd, websiteJsonLd } from "@/lib/seo";
 import { Toaster } from "@/components/ui/sonner";
-import { AuthProvider } from "@/integrations/firebase/auth-context";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { NotFoundBeaver } from "@/components/site/NotFoundBeaver";
@@ -105,12 +104,15 @@ function RootComponent() {
     captureAttribution();
   }, []);
 
+  // No AuthProvider here: nothing on the marketing site reads auth state, and
+  // mounting it loaded Firebase Auth + App Check + reCAPTCHA on every page.
+  // The contact form loads Firebase itself, on first use.
   return (
-    <AuthProvider>
+    <>
       {/* First in DOM order so keyboard users reach it before the page. */}
       <CookieConsent />
       <Outlet />
       <Toaster />
-    </AuthProvider>
+    </>
   );
 }

@@ -1,11 +1,33 @@
 import { useState } from "react";
-import { CONTACT_LIMITS, submitContactRequest } from "@/integrations/firebase/support";
+import { CONTACT_LIMITS } from "@/integrations/firebase/contact-limits";
 import { contactErrorMessage, isValidContactEmail } from "@/lib/contact-form";
 import { toast } from "sonner";
 import { useLang } from "@/lib/use-lang";
 import type { Lang } from "@/lib/locales";
 
 type Region = "ca" | "us";
+
+// Firebase (app, App Check + reCAPTCHA, functions) is loaded only once the
+// visitor starts using the form, so no page pays for it on first load. The
+// first focus or tap warms it up, giving App Check time to fetch its token
+// before submit; submit awaits the same promise. A failed load is forgotten
+// so the next attempt retries.
+type SupportModule = typeof import("@/integrations/firebase/support");
+let supportModule: Promise<SupportModule> | null = null;
+
+function loadSupport(): Promise<SupportModule> {
+  supportModule ??= import("@/integrations/firebase/support").catch((err: unknown) => {
+    supportModule = null;
+    throw err;
+  });
+  return supportModule;
+}
+
+function preloadSupport() {
+  loadSupport().catch(() => {
+    // Surfaced on submit instead.
+  });
+}
 
 // Sent as the request's `locale` so support can see which storefront and
 // language the visitor wrote from: en-CA, en-US, or fr-CA on /fr/contact.
@@ -93,6 +115,7 @@ export function ContactForm({ region }: { region: Region }) {
       // Callable in the portal's Firebase project; the App Check token is
       // attached automatically (see integrations/firebase/client.ts). The
       // function creates a `supportRequests` doc the portal's Support screens read.
+      const { submitContactRequest } = await loadSupport();
       await submitContactRequest({
         name: n.slice(0, CONTACT_LIMITS.name),
         email: em.slice(0, CONTACT_LIMITS.email),
@@ -127,6 +150,8 @@ export function ContactForm({ region }: { region: Region }) {
   return (
     <form
       onSubmit={handleSubmit}
+      onFocus={preloadSupport}
+      onPointerDown={preloadSupport}
       className="space-y-4 rounded-card border border-hairline bg-white p-6 shadow-[0_2px_12px_rgba(0,0,0,0.06)] sm:p-8"
     >
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">

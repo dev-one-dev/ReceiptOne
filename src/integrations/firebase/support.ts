@@ -23,14 +23,7 @@ export interface ContactRequestResult {
   id: string;
 }
 
-// Same caps as functions/src/support/validateContact.ts.
-export const CONTACT_LIMITS = {
-  name: 120,
-  email: 254,
-  subject: 200,
-  message: 5000,
-  userAgent: 512,
-} as const;
+export { CONTACT_LIMITS } from "@/integrations/firebase/contact-limits";
 
 const submitContactRequestCallable = httpsCallable<ContactRequestPayload, ContactRequestResult>(
   functions,
