@@ -139,12 +139,12 @@ export const MILEAGE_TEMPLATE_SEO: Record<Lang, { title: string; description: st
   en: {
     title: "Free CRA Mileage Log Template (Excel and PDF) | ReceiptOne",
     description:
-      "Download a free mileage logbook for Canada in Excel or as a printable PDF. It has the trip details the CRA lists, odometer readings and a business-use percentage that adds itself up.",
+      "Free mileage logbook for Canada in Excel or printable PDF, with the trip details the CRA lists, odometer readings and an automatic business-use percentage.",
   },
   fr: {
-    title: "Modèle gratuit de registre de kilométrage pour l'ARC (Excel et PDF) | ReceiptOne",
+    title: "Registre de kilométrage gratuit pour l'ARC | ReceiptOne",
     description:
-      "Registre de kilométrage gratuit en Excel ou en PDF à imprimer : les renseignements que l'ARC demande pour chaque déplacement, les relevés d'odomètre et le pourcentage d'utilisation pour l'entreprise.",
+      "Registre de kilométrage gratuit en Excel ou en PDF : les renseignements que l'ARC demande par déplacement, l'odomètre et l'utilisation pour l'entreprise.",
   },
 };
 

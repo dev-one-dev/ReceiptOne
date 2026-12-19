@@ -83,10 +83,7 @@ test("B.C. PST guide: CA-only GST / HST article dated 2026-11-16, year only in t
     a.displayTitle,
     "BC PST for the Self-Employed: When to Register and What to Charge",
   );
-  assert.equal(
-    a.title,
-    "BC PST for the Self-Employed: When to Register and What to Charge (2026 Guide)",
-  );
+  assert.equal(a.title, "BC PST for the Self-Employed: Register & Charge (2026 Guide)");
 });
 
 test("B.C. PST guide: 1,400-2,000 words", () => {

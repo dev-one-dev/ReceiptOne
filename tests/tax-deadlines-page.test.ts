@@ -214,7 +214,7 @@ test("tax-deadlines page: canonical, hreflang pair, title, description and OG", 
   }
   assert.equal(
     pages.en.head.meta.find((m) => "title" in m)?.title,
-    "Self-Employed Tax Deadlines in Canada: CRA and GST/HST Due Dates | ReceiptOne",
+    "Self-Employed Tax Deadlines in Canada: CRA & GST/HST Dates",
   );
   assert.equal(
     pages.en.head.meta.find((m) => m.name === "description")?.content,

@@ -117,9 +117,9 @@ export const FR_FAQ_HEADING = "Foire aux questions";
 
 /** Copy for /fr/articles. */
 export const FR_ARTICLES_INDEX = {
-  title: "Guides fiscaux pour les travailleurs autonomes au Canada | ReceiptOne",
+  title: "Guides fiscaux pour travailleurs autonomes au Canada",
   description:
-    "Règles de l'ARC sur les reçus, formulaire T2125 et déductions : des guides gratuits, en français, pour les travailleurs autonomes, les pigistes et les entrepreneurs du Canada.",
+    "Règles de l'ARC sur les reçus, formulaire T2125 et déductions : des guides gratuits en français pour les travailleurs autonomes et pigistes du Canada.",
   eyebrow: "Base de connaissances",
   heading: "Guides fiscaux pour les travailleurs autonomes au Canada",
   subheading:
@@ -150,7 +150,7 @@ export const FR_ARTICLES: FrArticle[] = [
     title: "Formulaire T2125 expliqué : guide ligne par ligne (2026)",
     displayTitle: "Formulaire T2125 expliqué : guide ligne par ligne",
     excerpt:
-      "Un guide ligne par ligne du formulaire T2125 de l'ARC pour 2026 : revenus, coût des marchandises vendues, chaque ligne de dépenses, frais d'utilisation de la résidence, DPA et tableaux des véhicules.",
+      "Le formulaire T2125 de l'ARC ligne par ligne pour 2026 : revenus, coût des marchandises vendues, dépenses, frais de résidence, DPA et véhicules.",
     category: "Notions fiscales de base",
     publishedAt: "2026-11-16",
     updatedAt: "2026-11-16",
@@ -421,10 +421,10 @@ export const FR_ARTICLES: FrArticle[] = [
   /* ------------------------------------------------------------------ */
   fr({
     enSlug: "self-employed-tax-deductions-canada",
-    title: "Déductions fiscales des travailleurs autonomes au Canada (guide 2026)",
+    title: "Déductions fiscales des travailleurs autonomes (guide 2026)",
     displayTitle: "Déductions fiscales des travailleurs autonomes au Canada",
     excerpt:
-      "Ce qu'un propriétaire unique peut déduire en 2026 : les critères du caractère raisonnable et de la partie entreprise, les lignes de dépenses du T2125, la limite de 50 % pour les repas et les remboursements des clients.",
+      "Ce qu'un propriétaire unique peut déduire en 2026 : caractère raisonnable, partie entreprise, lignes du T2125, repas limités à 50 % et remboursements.",
     category: "Déductions fiscales",
     publishedAt: "2026-11-16",
     updatedAt: "2026-11-16",
@@ -778,10 +778,10 @@ export const FR_ARTICLES: FrArticle[] = [
   /* ------------------------------------------------------------------ */
   fr({
     enSlug: "cra-receipt-rules-canada",
-    title: "Règles de l'ARC sur les reçus : quoi conserver et pendant combien de temps (2026)",
+    title: "Règles de l'ARC sur les reçus : conservation et durée (2026)",
     displayTitle: "Règles de l'ARC sur les reçus : quoi conserver et pendant combien de temps",
     excerpt:
-      "Ce que l'ARC exige sur un reçu d'entreprise en 2026, quand une copie numérisée peut remplacer le papier, la règle des six ans et les seuils de 100 $ et de 500 $ des CTI de TPS/TVH.",
+      "Ce que l'ARC exige sur un reçu d'entreprise en 2026, quand une copie numérisée suffit, la règle des six ans et les seuils de 100 $ et 500 $ des CTI.",
     category: "Conformité fiscale",
     publishedAt: "2026-11-16",
     updatedAt: "2026-11-16",
@@ -1008,10 +1008,10 @@ export const FR_ARTICLES: FrArticle[] = [
   /* ------------------------------------------------------------------ */
   fr({
     enSlug: "track-gst-hst-business-expenses",
-    title: "TPS/TVH pour les travailleurs autonomes au Canada (guide 2026)",
+    title: "TPS/TVH pour travailleurs autonomes au Canada (guide 2026)",
     displayTitle: "TPS/TVH pour les travailleurs autonomes au Canada",
     excerpt:
-      "Quand s'inscrire à la TPS/TVH, quel taux exiger, les crédits de taxe sur les intrants et les seuils des reçus, la TVP et la TVQ, la méthode rapide et les dates limites de 2026.",
+      "Quand s'inscrire à la TPS/TVH, quel taux exiger, les CTI et les seuils des reçus, la TVP et la TVQ, la méthode rapide et les dates limites de 2026.",
     category: "TPS/TVH",
     publishedAt: "2026-11-16",
     updatedAt: "2026-11-16",
@@ -1346,10 +1346,10 @@ export const FR_ARTICLES: FrArticle[] = [
   /* ------------------------------------------------------------------ */
   fr({
     enSlug: "mileage-deduction-canada-freelancers",
-    title: "Déductions pour frais de véhicule et kilométrage au Canada (guide 2026)",
+    title: "Déduction des frais de véhicule et kilométrage (guide 2026)",
     displayTitle: "Déductions pour frais de véhicule et kilométrage au Canada",
     excerpt:
-      "Comment les travailleurs autonomes du Canada déduisent leurs frais de véhicule pour 2026 : le registre de l'ARC, le tableau A, les plafonds d'intérêts et de location, les catégories de DPA 10 et 10.1, et l'utilisation pour l'entreprise.",
+      "Déduire vos frais de véhicule en 2026 : registre de l'ARC, tableau A, plafonds d'intérêts et de location, DPA 10 et 10.1 et utilisation pour l'entreprise.",
     category: "Kilométrage et automobile",
     publishedAt: "2026-11-16",
     updatedAt: "2026-11-16",
@@ -1705,12 +1705,11 @@ export const FR_ARTICLES: FrArticle[] = [
   /* ------------------------------------------------------------------ */
   fr({
     enSlug: "sales-tax-by-province-self-employed-canada",
-    title:
-      "TPS, TVH, TVP et TVQ : les taxes de vente par province pour les travailleurs autonomes (guide 2026)",
+    title: "TPS, TVH, TVP et TVQ par province (guide 2026)",
     displayTitle:
       "TPS, TVH, TVP et TVQ : les taxes de vente par province pour les travailleurs autonomes",
     excerpt:
-      "Les taux de TPS, de TVH et de taxe de vente provinciale dans les 13 provinces et territoires, quand un travailleur autonome doit s'inscrire, quelles taxes provinciales vous pouvez récupérer et quel taux exiger aux clients d'ailleurs.",
+      "Taux de TPS, de TVH et de taxe de vente provinciale dans les 13 provinces et territoires : inscription, taxes récupérables et taux à exiger hors province.",
     category: "TPS/TVH",
     publishedAt: "2026-11-16",
     updatedAt: "2026-11-16",

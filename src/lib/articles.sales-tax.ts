@@ -95,10 +95,10 @@ const article = (slug: string) => `/articles/${slug}`;
 export const SALES_TAX_ARTICLES: Article[] = [
   {
     slug: "sales-tax-by-province-self-employed-canada",
-    title: "GST, HST, PST and QST: Sales Tax by Province for the Self-Employed (2026 Guide)",
+    title: "Sales Tax by Province for the Self-Employed (2026 Guide)",
     displayTitle: "GST, HST, PST and QST: Sales Tax by Province for the Self-Employed",
     excerpt:
-      "The GST, HST and provincial sales tax rates in all 13 provinces and territories, when a self-employed person has to register, which provincial taxes you can recover and which rate to charge clients elsewhere.",
+      "GST, HST and provincial sales tax rates in all 13 provinces and territories, when to register, which taxes you can recover and what rate to charge clients.",
     category: "GST / HST",
     publishedAt: "2026-11-16",
     updatedAt: "2026-11-16",

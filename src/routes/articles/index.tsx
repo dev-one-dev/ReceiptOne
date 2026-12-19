@@ -17,7 +17,7 @@ export const Route = (createFileRoute as any)("/articles/")({
   head: () => {
     const seo = pageSEO({
       path: "/articles",
-      title: "Tax Guides for Self-Employed Canadians | ReceiptOne Knowledge Base",
+      title: "Tax Guides for Self-Employed Canadians | ReceiptOne",
       description:
         "CRA receipt rules, GST/HST tracking, mileage deductions, and more. Free tax guides for Canadian freelancers, contractors and the self-employed.",
       ogTitle: "Canadian Freelancer Tax Guides | ReceiptOne",

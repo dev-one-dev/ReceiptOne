@@ -85,10 +85,7 @@ test("sales tax guide: CA-only GST / HST article dated 2026-11-16, year only in 
     a.displayTitle,
     "GST, HST, PST and QST: Sales Tax by Province for the Self-Employed",
   );
-  assert.equal(
-    a.title,
-    "GST, HST, PST and QST: Sales Tax by Province for the Self-Employed (2026 Guide)",
-  );
+  assert.equal(a.title, "Sales Tax by Province for the Self-Employed (2026 Guide)");
 });
 
 test("sales tax guide: 1,400-2,000 words of prose (the rates table not counted)", () => {

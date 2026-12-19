@@ -75,10 +75,7 @@ test("driver guide: CA-only Mileage & Auto article dated 2026-11-16, year only i
   assert.ok(!mod.US_ARTICLES.some((u) => u.slug === SLUG), "not a US article");
   assert.ok(page.matched, "renders");
   assert.equal(a.displayTitle, "Tax Deductions for Rideshare and Delivery Drivers in Canada");
-  assert.match(
-    a.title,
-    /^Tax Deductions for Rideshare and Delivery Drivers in Canada \(2026 Guide\)$/,
-  );
+  assert.match(a.title, /^Tax Deductions for Rideshare & Delivery Drivers \(2026 Guide\)$/);
 });
 
 test("driver guide: 1,400-2,000 words", () => {

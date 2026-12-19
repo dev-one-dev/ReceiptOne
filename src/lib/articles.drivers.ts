@@ -78,10 +78,10 @@ const article = (slug: string) => `/articles/${slug}`;
 export const DRIVER_ARTICLES: Article[] = [
   {
     slug: "tax-deductions-rideshare-delivery-drivers-canada",
-    title: "Tax Deductions for Rideshare and Delivery Drivers in Canada (2026 Guide)",
+    title: "Tax Deductions for Rideshare & Delivery Drivers (2026 Guide)",
     displayTitle: "Tax Deductions for Rideshare and Delivery Drivers in Canada",
     excerpt:
-      "What Canadian rideshare and delivery drivers report on Form T2125, the GST/HST rule that applies from your first fare, the driving costs you can deduct and the records to keep.",
+      "What Canadian rideshare and delivery drivers report on Form T2125, the GST/HST rule from your first fare, deductible driving costs and records to keep.",
     category: "Mileage & Auto",
     publishedAt: "2026-11-16",
     updatedAt: "2026-11-16",

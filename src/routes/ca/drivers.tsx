@@ -22,7 +22,7 @@ export const Route = createFileRoute("/ca/drivers")({
   head: () => {
     const seo = pageSEO({
       path: "/ca/drivers",
-      title: "Mileage Tracker for Uber, Lyft and Delivery Drivers in Canada | ReceiptOne",
+      title: "Mileage Tracker for Uber, Lyft & Delivery Drivers in Canada",
       description:
         "Automatic GPS mileage tracking for Canadian rideshare and delivery drivers. Keep fuel receipts and export a CRA-ready report. 7-day free trial.",
     });

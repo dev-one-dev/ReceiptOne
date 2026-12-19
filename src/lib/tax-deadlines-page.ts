@@ -23,15 +23,14 @@ export const TAX_DEADLINES_PATH: Record<Lang, "/ca/tax-deadlines" | "/fr/echeanc
 
 export const TAX_DEADLINES_SEO: Record<Lang, { title: string; description: string }> = {
   en: {
-    title: "Self-Employed Tax Deadlines in Canada: CRA and GST/HST Due Dates | ReceiptOne",
+    title: "Self-Employed Tax Deadlines in Canada: CRA & GST/HST Dates",
     description:
       "Every CRA deadline for self-employed Canadians in one place: instalments, the April 30 balance, the June 15 return and GST/HST due dates. Updated automatically.",
   },
   fr: {
-    title:
-      "Échéances fiscales des travailleurs autonomes au Canada : dates limites de l'ARC et de la TPS/TVH | ReceiptOne",
+    title: "Échéances fiscales des travailleurs autonomes au Canada",
     description:
-      "Toutes les échéances de l'ARC pour les travailleurs autonomes au même endroit : acomptes provisionnels, solde du 30 avril, déclaration du 15 juin et dates limites de la TPS/TVH. Mis à jour automatiquement.",
+      "Toutes les échéances de l'ARC pour les travailleurs autonomes : acomptes provisionnels, solde du 30 avril, déclaration du 15 juin et TPS/TVH.",
   },
 };
 

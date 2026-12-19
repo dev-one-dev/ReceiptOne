@@ -37,7 +37,7 @@ export const Route = createFileRoute("/fr/")({
   head: () => {
     const seo = pageSEO({
       path: "/fr",
-      title: "Suivi des reçus et du kilométrage prêt pour l'ARC | ReceiptOne",
+      title: "Suivi des reçus et du kilométrage pour l'ARC | ReceiptOne",
       description: `Vos reçus, votre kilométrage et la TPS/TVH en rapports prêts pour l'ARC (T2125). Pour les travailleurs autonomes. ${formatPrice(getPlan("ca", "month"))}/mois, ${TRIAL_DAYS} jours gratuits.`,
       ogTitle: "ReceiptOne Canada | Suivi des reçus, des dépenses et du kilométrage",
       ogDescription:

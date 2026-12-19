@@ -79,7 +79,7 @@ export const BOOKKEEPING_ARTICLES: Article[] = [
   /* ─────────────────────────────── 1 ─────────────────────────────── */
   {
     slug: "bookkeeping-self-employed-canada",
-    title: "Bookkeeping for Self-Employed Canadians: A Plain-English Guide",
+    title: "Bookkeeping for Self-Employed Canadians: Plain-English Guide",
     excerpt:
       "What bookkeeping means for a Canadian sole proprietor: what to record, how long to keep it, a simple habit-based system, and how it feeds Form T2125.",
     category: "Bookkeeping",
@@ -344,7 +344,7 @@ export const BOOKKEEPING_ARTICLES: Article[] = [
   /* ─────────────────────────────── 2 ─────────────────────────────── */
   {
     slug: "daily-receipt-routine",
-    title: "The 5-Minute Daily Receipt Routine for Self-Employed Canadians",
+    title: "5-Minute Daily Receipt Routine for Self-Employed Canadians",
     excerpt:
       "A five-minute end-of-day receipt habit: capture paper receipts, forward e-mail ones, note the business purpose, check the category, and why same-day matters.",
     category: "Bookkeeping",
@@ -869,7 +869,7 @@ export const BOOKKEEPING_ARTICLES: Article[] = [
   /* ─────────────────────────────── 4 ─────────────────────────────── */
   {
     slug: "separate-business-personal-finances-canada",
-    title: "How to Separate Business and Personal Finances as a Sole Proprietor",
+    title: "Separate Business and Personal Finances as a Sole Proprietor",
     excerpt:
       "Why a sole proprietor should separate business and personal money, how to set it up, how to split a vehicle, phone or home office, and how to pay yourself.",
     category: "Bookkeeping",

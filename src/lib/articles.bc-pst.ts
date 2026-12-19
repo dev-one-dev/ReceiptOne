@@ -86,10 +86,10 @@ const article = (slug: string) => `/articles/${slug}`;
 export const BC_PST_ARTICLES: Article[] = [
   {
     slug: "bc-pst-self-employed",
-    title: "BC PST for the Self-Employed: When to Register and What to Charge (2026 Guide)",
+    title: "BC PST for the Self-Employed: Register & Charge (2026 Guide)",
     displayTitle: "BC PST for the Self-Employed: When to Register and What to Charge",
     excerpt:
-      "When a B.C. freelancer, contractor or driver has to register for PST, the small seller test, which services are taxable, PST on your own business purchases, and filing through eTaxBC.",
+      "When a B.C. freelancer, contractor or driver must register for PST, the small seller test, taxable services, PST on business purchases and eTaxBC filing.",
     category: "GST / HST",
     publishedAt: "2026-11-16",
     updatedAt: "2026-11-16",
