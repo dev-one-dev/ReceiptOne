@@ -218,7 +218,7 @@ export function Header() {
         hash={location.hash || undefined}
         hrefLang="en-CA"
         lang="en"
-        aria-label="English"
+        aria-label="EN, English"
         aria-current={lang === "en" ? "true" : undefined}
         className={langLinkClass(lang === "en")}
       >
@@ -229,7 +229,7 @@ export function Header() {
         hash={location.hash || undefined}
         hrefLang="fr-CA"
         lang="fr"
-        aria-label="Français"
+        aria-label="FR, Français"
         aria-current={lang === "fr" ? "true" : undefined}
         className={langLinkClass(lang === "fr")}
       >

@@ -24,8 +24,8 @@ const FILL_STYLES: Record<StorePlatform, Record<StoreBadgeVariant, string>> = {
 };
 
 const MICRO_LABEL_STYLES: Record<StorePlatform, Record<StoreBadgeVariant, string>> = {
-  apple: { light: "text-paper-60", dark: "text-paper-40" },
-  google: { light: "text-ink-60", dark: "text-paper-40" },
+  apple: { light: "text-paper-60", dark: "text-paper-60" },
+  google: { light: "text-ink-60", dark: "text-paper-60" },
 };
 
 /**
@@ -61,13 +61,14 @@ export function StoreBadge({
       ? "DISPONIBLE SUR"
       : "GET IT ON";
   const name = isApple ? "App Store" : "Google Play";
+  // Starts with the visible badge text (WCAG 2.5.3), then names the app.
   const ariaLabel = isApple
     ? fr
-      ? "Télécharger ReceiptOne dans l'App Store"
-      : "Download ReceiptOne on the App Store"
+      ? "Télécharger dans l'App Store : ReceiptOne"
+      : "Download on the App Store: ReceiptOne"
     : fr
-      ? "Obtenir ReceiptOne sur Google Play"
-      : "Get ReceiptOne on Google Play";
+      ? "Disponible sur Google Play : ReceiptOne"
+      : "Get it on Google Play: ReceiptOne";
   const transitionClass = variant === "dark" ? "transition-colors" : "transition-opacity";
 
   return (

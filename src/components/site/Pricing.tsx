@@ -1,4 +1,4 @@
-import { useLayoutEffect, useState } from "react";
+import { useId, useLayoutEffect, useState } from "react";
 import * as TabsPrimitive from "@radix-ui/react-tabs";
 import caWeeklyImg from "@/assets/figma/mileage-auto/Graphic-Small.webp";
 import caMonthlyImg from "@/assets/figma/mileage-auto/Graphic-Small2.webp";
@@ -114,6 +114,9 @@ export function Pricing({ region = "ca" }: { region?: Region }) {
   const planImages = region === "us" ? US_PLAN_IMAGES : CA_PLAN_IMAGES;
 
   const [selectedId, setSelectedId] = useState<string>("month");
+  // The triggers control the plan card below; Radix would point them at
+  // Tabs.Content panels, which this section does not render.
+  const tabsId = useId();
   const selectedPlan = plans.find((p) => p.id === selectedId) ?? plans[0];
   const monthly = plans.find((p) => p.id === "month")!;
   const yearly = plans.find((p) => p.id === "year")!;
@@ -157,6 +160,8 @@ export function Pricing({ region = "ca" }: { region?: Region }) {
                 <TabsPrimitive.Trigger
                   key={plan.id}
                   value={plan.id}
+                  id={`${tabsId}-tab-${plan.id}`}
+                  aria-controls={`${tabsId}-panel`}
                   className={cn(
                     "block rounded-pill px-5 py-2.5 font-sans text-sm font-semibold outline-none transition-colors sm:px-6",
                     isActive ? "bg-ink text-paper" : "text-ink-60 hover:text-ink",
@@ -181,7 +186,12 @@ export function Pricing({ region = "ca" }: { region?: Region }) {
         </TabsPrimitive.Root>
 
         {/* Card */}
-        <div className="relative mx-auto mt-8 w-full max-w-xl overflow-hidden rounded-card border border-hairline bg-white p-7 shadow-[0_2px_12px_rgba(0,0,0,0.06)] sm:p-9">
+        <div
+          id={`${tabsId}-panel`}
+          role="tabpanel"
+          aria-labelledby={`${tabsId}-tab-${selectedId}`}
+          className="relative mx-auto mt-8 w-full max-w-xl overflow-hidden rounded-card border border-hairline bg-white p-7 shadow-[0_2px_12px_rgba(0,0,0,0.06)] sm:p-9"
+        >
           {/*
            * Peek-a-boo asset — z-0, sits behind the z-10 content layer.
            * From sm: anchored to bottom-right; overflow-hidden on the card

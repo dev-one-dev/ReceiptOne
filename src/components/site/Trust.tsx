@@ -128,7 +128,7 @@ export function Trust({ region = "ca" }: { region?: Region }) {
         <div className="mx-auto mb-14 max-w-2xl text-center">
           <p className="eyebrow">{fr ? "Sécurité et conformité" : "Security & compliance"}</p>
           <h2 className="mt-3 text-paper">{heading}</h2>
-          <p className="mt-4 text-body text-paper-40 sm:text-lead">
+          <p className="mt-4 text-body text-paper-60 sm:text-lead">
             {region === "us"
               ? "AES-256 encryption, IRS-ready records, and cloud backup that keeps your receipts until you delete them — built to protect your data and your deductions."
               : fr
@@ -149,7 +149,7 @@ export function Trust({ region = "ca" }: { region?: Region }) {
               </div>
               <div>
                 <h3 className="text-lead tracking-body text-paper">{item.title}</h3>
-                <p className="mt-1.5 text-sm text-paper-40">{item.desc}</p>
+                <p className="mt-1.5 text-sm text-paper-60">{item.desc}</p>
               </div>
             </div>
           ))}

@@ -309,7 +309,7 @@ export function Footer({ region = "ca", now }: FooterProps) {
 
         {/* Bottom bar */}
         <div className="mt-4 flex flex-col items-center justify-between gap-2 border-t border-hairline-void pt-4 sm:flex-row">
-          <p className="font-sans text-sm text-paper-40">
+          <p className="font-sans text-sm text-paper-60">
             &copy; {new Date().getFullYear()} ReceiptOne. {t.rights}
           </p>
           <div className="flex items-center gap-4">
@@ -318,7 +318,7 @@ export function Footer({ region = "ca", now }: FooterProps) {
                 key={label}
                 to={href}
                 hrefLang={en ? "en" : undefined}
-                className="font-sans text-sm text-paper-40 transition-colors hover:text-paper-80"
+                className="font-sans text-sm text-paper-60 transition-colors hover:text-paper-80"
               >
                 {label}
                 {en && EN_ONLY}

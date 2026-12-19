@@ -101,7 +101,7 @@ export function TaxDeadlines({
           href={t.url}
           target="_blank"
           rel="noopener"
-          className="mt-2 inline-block font-sans text-sm text-paper-40 underline underline-offset-4 transition-colors hover:text-paper"
+          className="mt-2 inline-block font-sans text-sm text-paper-60 underline underline-offset-4 transition-colors hover:text-paper"
         >
           {t.source}
           canada.ca
@@ -137,7 +137,7 @@ export function TaxDeadlines({
       {!onDeadlinesPage && (
         <a
           href={t.allHref}
-          className="inline-block justify-self-start font-sans text-sm text-paper-40 underline underline-offset-4 transition-colors hover:text-paper lg:col-span-3 lg:col-start-2"
+          className="inline-block justify-self-start font-sans text-sm text-paper-60 underline underline-offset-4 transition-colors hover:text-paper lg:col-span-3 lg:col-start-2"
         >
           {t.all}
         </a>
