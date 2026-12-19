@@ -1,4 +1,5 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowRight } from "lucide-react";
 import { getRoadmap, ROADMAP_STALE_TIME_MS } from "@/lib/roadmap.functions";
 import { getServerNow } from "@/lib/server-time.functions";
 import { announcementFor, roadmapCacheControl } from "@/lib/roadmap";
@@ -79,8 +80,67 @@ function CanadaPage() {
       <Testimonials />
       <Trust region="ca" />
       <Pricing region="ca" />
+      <CanadaGuides />
       <Faq />
       <Footer now={now} />
     </main>
+  );
+}
+
+/** Key Canadian guides, linked from the home page just above the FAQ. */
+const CA_ARTICLE_GUIDES = [
+  {
+    slug: "receipt-scanner-apps-canada-comparison",
+    label: "Best receipt scanner apps in Canada, prices compared",
+  },
+  {
+    slug: "quickbooks-vs-receiptone-canada",
+    label: "QuickBooks vs ReceiptOne for Canadian freelancers",
+  },
+  { slug: "t2125-form-guide-canada", label: "Form T2125 explained, line by line" },
+  {
+    slug: "mileage-tracking-apps-canada",
+    label: "Best mileage tracking apps for Canadian freelancers",
+  },
+] as const;
+
+const guideCardClass =
+  "group flex h-full items-center justify-between gap-3 rounded-card border border-hairline bg-white p-3 text-body text-ink shadow-[0_2px_12px_rgba(0,0,0,0.06)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_12px_40px_rgba(0,0,0,0.10)]";
+
+function GuideArrow() {
+  return (
+    <ArrowRight
+      className="size-4 shrink-0 transition-transform duration-200 group-hover:translate-x-1"
+      aria-hidden
+    />
+  );
+}
+
+function CanadaGuides() {
+  return (
+    <section className="w-full px-4 pt-4 pb-4 sm:px-6 sm:pt-6 sm:pb-6 lg:px-8">
+      <div className="mx-auto w-full max-w-[1200px]">
+        <div className="mx-auto mb-4 max-w-2xl text-center">
+          <p className="eyebrow">Guides</p>
+          <h2 className="mt-1 text-ink">Guides for self-employed Canadians</h2>
+        </div>
+        <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {CA_ARTICLE_GUIDES.map((guide) => (
+            <li key={guide.slug}>
+              <Link to="/articles/$slug" params={{ slug: guide.slug }} className={guideCardClass}>
+                {guide.label}
+                <GuideArrow />
+              </Link>
+            </li>
+          ))}
+          <li>
+            <Link to="/ca/mileage-log-template" className={guideCardClass}>
+              Free CRA mileage log template
+              <GuideArrow />
+            </Link>
+          </li>
+        </ul>
+      </div>
+    </section>
   );
 }
