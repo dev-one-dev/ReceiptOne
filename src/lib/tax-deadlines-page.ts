@@ -199,8 +199,7 @@ export function taxDeadlinesCopy(lang: Lang, today: string): PageCopy {
       sourcesLabel: "Sources (canada.ca) :",
       newTab: "(s'ouvre dans un nouvel onglet)",
       breadcrumb: [
-        { name: "Accueil", path: "/" },
-        { name: "Canada (français)", path: "/fr" },
+        { name: "Accueil", path: "/fr" },
         { name: "Échéances fiscales", path: "/fr/echeances-fiscales" },
       ],
     };
@@ -305,8 +304,7 @@ export function taxDeadlinesCopy(lang: Lang, today: string): PageCopy {
     sourcesLabel: "Sources (canada.ca):",
     newTab: "(opens in a new tab)",
     breadcrumb: [
-      { name: "Home", path: "/" },
-      { name: "Canada", path: "/ca" },
+      { name: "Home", path: "/ca" },
       { name: "Tax deadlines", path: "/ca/tax-deadlines" },
     ],
   };

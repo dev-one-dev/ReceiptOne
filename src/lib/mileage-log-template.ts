@@ -321,8 +321,7 @@ const EN: MileageTemplateCopy = {
   sourcesLabel: "Sources (canada.ca):",
   newTab: "(opens in a new tab)",
   breadcrumb: [
-    { name: "Home", path: "/" },
-    { name: "Canada", path: "/ca" },
+    { name: "Home", path: "/ca" },
     { name: "Mileage log template", path: "/ca/mileage-log-template" },
   ],
 };
@@ -450,8 +449,7 @@ const FR: MileageTemplateCopy = {
   sourcesLabel: "Sources (canada.ca) :",
   newTab: "(s'ouvre dans un nouvel onglet)",
   breadcrumb: [
-    { name: "Accueil", path: "/" },
-    { name: "Canada (français)", path: "/fr" },
+    { name: "Accueil", path: "/fr" },
     { name: "Modèle de registre de kilométrage", path: "/fr/modele-registre-kilometrage" },
   ],
 };

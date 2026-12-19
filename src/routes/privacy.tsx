@@ -138,7 +138,7 @@ export const Route = createFileRoute("/privacy")({
           type: "application/ld+json",
           children: JSON.stringify(
             breadcrumbJsonLd([
-              { name: "Home", path: "/" },
+              { name: "Home", path: "/ca" },
               { name: "Privacy Policy", path: "/privacy" },
             ]),
           ),

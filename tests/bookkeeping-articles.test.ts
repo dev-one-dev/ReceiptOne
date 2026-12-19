@@ -51,6 +51,9 @@ import { loadArticleRenderer, pageText, type Rendered } from "./lib/render-artic
  * retaken for the same price change, verified the same way: only ReceiptOne's
  * prices in its comparison table differ (CA$4.99/wk -> CA$3.99/wk,
  * CA$129.99/yr -> CA$99.99/yr); head unchanged.
+ * Later on 2026-12-18 all 15 head hashes were retaken when the BreadcrumbList
+ * "Home" item moved from / to /ca. Verified by reverting that one crumb, which
+ * restores every old head hash; text hashes unchanged.
  */
 
 type Block =

@@ -33,7 +33,7 @@ export const Route = createFileRoute("/roadmap")({
           type: "application/ld+json",
           children: JSON.stringify(
             breadcrumbJsonLd([
-              { name: "Home", path: "/" },
+              { name: "Home", path: "/ca" },
               { name: "Roadmap & changelog", path: "/roadmap" },
             ]),
           ),

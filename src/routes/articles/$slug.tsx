@@ -56,7 +56,7 @@ export const Route = (createFileRoute as any)("/articles/$slug")({
     });
 
     const breadcrumb = breadcrumbJsonLd([
-      { name: "Home", path: "/" },
+      { name: "Home", path: "/ca" },
       { name: "Articles", path: "/articles" },
       { name: article.title, path: `/articles/${article.slug}` },
     ]);

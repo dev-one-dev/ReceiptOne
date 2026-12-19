@@ -186,7 +186,7 @@ test("tax-deadlines page: FAQPage JSON-LD parses and matches the visible FAQ exa
     );
     assert.ok(!p.head.scripts.some((s) => s.children.includes('"Event"')), "no Event schema");
     const crumbs = jsonLd(p.head, "BreadcrumbList");
-    assert.ok(crumbs && crumbs.itemListElement.length === 3);
+    assert.ok(crumbs && crumbs.itemListElement.length === 2);
   }
 });
 

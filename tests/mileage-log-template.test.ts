@@ -294,7 +294,7 @@ test("mileage template page: FAQPage JSON-LD matches the visible FAQ exactly", (
       assert.ok(q.name.endsWith("?"), q.name);
       assert.ok(visible.includes(q.acceptedAnswer.text), `${lang}: answer visible: ${q.name}`);
     }
-    assert.equal(jsonLd(p.head, "BreadcrumbList")?.itemListElement.length, 3);
+    assert.equal(jsonLd(p.head, "BreadcrumbList")?.itemListElement.length, 2);
   }
 });
 

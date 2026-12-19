@@ -54,12 +54,7 @@ export const Route = createFileRoute("/fr/")({
         },
         {
           type: "application/ld+json",
-          children: JSON.stringify(
-            breadcrumbJsonLd([
-              { name: "Accueil", path: "/" },
-              { name: "Canada (français)", path: "/fr" },
-            ]),
-          ),
+          children: JSON.stringify(breadcrumbJsonLd([{ name: "Accueil", path: "/fr" }])),
         },
         {
           type: "application/ld+json",
