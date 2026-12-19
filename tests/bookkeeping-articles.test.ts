@@ -43,6 +43,10 @@ import { loadArticleRenderer, pageText, type Rendered } from "./lib/render-artic
  * and its updatedAt moved to 2026-11-16 so its sitemap lastmod follows; both
  * hashes retaken. Verified by reverting those two changes, which restores
  * both old hashes exactly.
+ * On 2026-12-18 the text hash of receipt-scanner-apps-canada-comparison was
+ * retaken after the 2026-11-17 price change (371e168): rendering it at 371e168^
+ * and at HEAD differs only in ReceiptOne's comparison-table prices
+ * (CA$4.99/wk -> CA$3.99/wk, CA$129.99/yr -> CA$99.99/yr); head unchanged.
  */
 
 type Block =
