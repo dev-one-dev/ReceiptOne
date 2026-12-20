@@ -46,10 +46,10 @@ const article = (slug: string) => `/articles/${slug}`;
 export const PHONE_INTERNET_ARTICLES: Article[] = [
   {
     slug: "phone-internet-deduction-self-employed-canada",
-    title: "Phone & Internet Deduction Self-Employed Canada (2026 Guide)",
+    title: "Deduct Phone & Internet When Self-Employed in Canada (2026)",
     displayTitle: "Phone and Internet Deductions for the Self-Employed in Canada",
     excerpt:
-      "Phone and internet deduction for self-employed Canada: claim the business share on T2125, buy the phone through CCA, and claim ITCs if GST/HST registered.",
+      "Self-employed in Canada? Claim the business share of your phone and internet on T2125, buy the phone through CCA, and claim ITCs if GST/HST registered.",
     category: "Tax Deductions",
     publishedAt: "2026-12-19",
     updatedAt: "2026-12-19",

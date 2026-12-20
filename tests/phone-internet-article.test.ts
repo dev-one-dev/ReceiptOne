@@ -78,11 +78,14 @@ test("phone guide: CA-only Tax Deductions article dated 2026-12-19, year only in
   assert.equal(a.updatedAt, "2026-12-19");
   assert.ok(!mod.US_ARTICLES.some((u) => u.slug === SLUG), "not a US article");
   assert.ok(page.matched, "renders");
-  assert.equal(a.title, "Phone & Internet Deduction Self-Employed Canada (2026 Guide)");
+  assert.equal(a.title, "Deduct Phone & Internet When Self-Employed in Canada (2026)");
   assert.ok(a.title.length <= 60, `title ${a.title.length}`);
   assert.equal(a.displayTitle, "Phone and Internet Deductions for the Self-Employed in Canada");
   assert.ok(a.excerpt.length >= 120 && a.excerpt.length <= 155, `excerpt ${a.excerpt.length}`);
-  assert.match(a.excerpt, /^Phone and internet deduction for self-employed Canada/);
+  assert.equal(
+    a.excerpt,
+    "Self-employed in Canada? Claim the business share of your phone and internet on T2125, buy the phone through CCA, and claim ITCs if GST/HST registered.",
+  );
 });
 
 test("phone guide: 40-60 word quick answer with the keyword, question H2s, keyword alt", () => {
