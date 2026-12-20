@@ -62,6 +62,11 @@ import { loadArticleRenderer, pageText, type Rendered } from "./lib/render-artic
  * CTA strip's "Learn more" link became "See how ReceiptOne works" (generic
  * anchor text, flagged by claude-seo page_checks). Verified by reverting that
  * one label, which restores every old hash; heads unchanged.
+ * Later on 2026-12-19 the text hashes of self-employed-tax-deductions-canada
+ * and home-office-deduction-canadian-freelancers were retaken when each gained
+ * one link to the phone and internet guide
+ * (tests/phone-internet-article.test.ts): verified by removing both links,
+ * which restores the old hashes; heads unchanged.
  */
 
 type Block =

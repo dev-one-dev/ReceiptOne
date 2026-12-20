@@ -9,6 +9,7 @@ import { DRIVER_ARTICLES } from "@/lib/articles.drivers";
 import { SALES_TAX_ARTICLES } from "@/lib/articles.sales-tax";
 import { BC_PST_ARTICLES } from "@/lib/articles.bc-pst";
 import { MILEAGE_RATE_ARTICLES } from "@/lib/articles.mileage-rate";
+import { PHONE_INTERNET_ARTICLES } from "@/lib/articles.phone-internet";
 
 /** "CA$4.99/wk, CA$9.99/mo or CA$129.99/yr" -- ReceiptOne's Canadian prices, read from src/lib/pricing.ts. */
 const caPrice = (id: "week" | "month" | "year") => `CA$${getPlan("ca", id).price}`;
@@ -2396,6 +2397,10 @@ export const ARTICLES: Article[] = [
       {
         type: "p",
         text: "Hypothetical example: a designer's phone plan costs $900 for the year. Three representative monthly bills show that about two thirds of the use is for clients, so the designer claims $600 on line 9220 and keeps the bills that support the split. The vehicle and home office calculations have their own guides: see our mileage deduction guide and our home office deduction guide.",
+        link: {
+          label: "Read our guide to the phone and internet deduction.",
+          href: "/articles/phone-internet-deduction-self-employed-canada",
+        },
       },
       {
         type: "h2",
@@ -2751,6 +2756,10 @@ export const ARTICLES: Article[] = [
       {
         type: "p",
         text: "Phone and internet are not part of this calculation. Claim them at their own business share, as our self-employed deductions guide explains, and do not put them through the area calculation as well.",
+        link: {
+          label: "Read our guide to deducting phone and internet costs.",
+          href: "/articles/phone-internet-deduction-self-employed-canada",
+        },
       },
       {
         type: "h2",
@@ -4042,6 +4051,8 @@ export const ARTICLES: Article[] = [
   ...BC_PST_ARTICLES,
   /* CRA per-kilometre rate and the self-employed, 2026-12-19: src/lib/articles.mileage-rate.ts */
   ...MILEAGE_RATE_ARTICLES,
+  /* Phone and internet deductions for the self-employed, 2026-12-19: src/lib/articles.phone-internet.ts */
+  ...PHONE_INTERNET_ARTICLES,
 ];
 
 /* ----------------------------- Helpers ------------------------------------ */

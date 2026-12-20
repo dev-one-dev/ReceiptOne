@@ -40,6 +40,7 @@ export const ARTICLE_PARTS: ArticlePart[] = [
       "t2125-form-guide-canada",
       "self-employed-tax-deductions-canada",
       "home-office-deduction-canadian-freelancers",
+      "phone-internet-deduction-self-employed-canada",
       "track-gst-hst-business-expenses",
       "sales-tax-by-province-self-employed-canada",
       "bc-pst-self-employed",

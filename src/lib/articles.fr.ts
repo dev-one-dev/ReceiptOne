@@ -502,6 +502,10 @@ export const FR_ARTICLES: FrArticle[] = [
       {
         type: "p",
         text: "Exemple fictif : le forfait téléphonique d'une graphiste coûte 900 $ pour l'année. Trois factures mensuelles représentatives montrent qu'environ les deux tiers de l'utilisation sont liés aux clients; elle déduit donc 600 $ à la ligne 9220 et conserve les factures qui appuient cette répartition. Les calculs pour le véhicule et le bureau à domicile ont leurs propres guides : consultez notre guide sur la déduction pour frais de kilométrage et notre guide sur la déduction pour bureau à domicile.",
+        link: enOnly(
+          "Lisez notre guide sur la déduction des frais de téléphone et d'Internet",
+          "/articles/phone-internet-deduction-self-employed-canada",
+        ),
       },
       { type: "h2", text: "Où inscrire les dépenses sur le formulaire T2125" },
       {

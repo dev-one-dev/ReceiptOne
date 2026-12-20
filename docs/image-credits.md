@@ -39,6 +39,7 @@ so each hero is the 1280 px download cropped to 16:9, never enlarged (until
 | sales-tax-by-province-self-employed-canada | `public/articles/sales-tax-by-province-self-employed-canada.webp` (+ `-card.webp`, `-og.jpg`) | https://pixabay.com/photos/accounting-finances-coins-343067/ | 343067 | wilkernet | 2026-11-16 |
 | bc-pst-self-employed | `public/articles/bc-pst-self-employed.webp` (+ `-card.webp`, `-og.jpg`) | https://pixabay.com/photos/vancouver-canada-skyline-sky-107348/ | 107348 | 12019 | 2026-11-16 |
 | cra-mileage-rate-canada | `public/articles/cra-mileage-rate-canada.webp` (+ `-card.webp`, `-og.jpg`) | https://pixabay.com/photos/mileage-car-speed-dashboard-1384002/ | 1384002 | keem1201 | 2026-12-19 |
+| phone-internet-deduction-self-employed-canada | `public/articles/phone-internet-deduction-self-employed-canada.webp` (+ `-card.webp`, `-og.jpg`) | https://pixabay.com/photos/company-data-table-wlan-internet-3376859/ | 3376859 | USA-Reiseblogger | 2026-12-19 |
 
 ## Hub link cards (/articles)
 
