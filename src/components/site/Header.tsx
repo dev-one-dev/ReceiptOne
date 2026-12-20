@@ -144,7 +144,8 @@ export function Header() {
           setMobileNavOpen(false);
         }}
         className="flex items-center gap-1.5 rounded-card px-1 py-1 font-display text-body font-semibold text-ink"
-        aria-label={t.changeRegion}
+        // Label in name: the accessible name starts with the visible "CA" / "US".
+        aria-label={`${current === "ca" ? "CA" : "US"}, ${t.changeRegion}`}
         aria-haspopup="menu"
         aria-expanded={open}
       >
