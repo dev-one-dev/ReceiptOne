@@ -81,10 +81,48 @@ test("mileage rate guide: CA-only Mileage & Auto article dated 2026-12-19, year 
   assert.equal(a.updatedAt, "2026-12-19");
   assert.ok(!mod.US_ARTICLES.some((u) => u.slug === SLUG), "not a US article");
   assert.ok(page.matched, "renders");
-  assert.equal(a.title, "CRA Mileage Rate (2027): Why Self-Employed Don't Use It");
+  assert.equal(a.title, "CRA Mileage Rate 2027: Per Km Rates and the Self-Employed");
   assert.ok(a.title.length <= 60, `title ${a.title.length} chars`);
   assert.ok(a.excerpt.length >= 120 && a.excerpt.length <= 155, `excerpt ${a.excerpt.length}`);
-  assert.doesNotMatch(a.displayTitle ?? "", /\d{4}/);
+});
+
+test("mileage rate guide: primary keyword in title, H1, description, quick answer and alt; question H2s", () => {
+  const KW = /CRA mileage rate 2027/i;
+  assert.match(a.title, /^CRA Mileage Rate 2027/);
+  assert.match(a.displayTitle ?? "", KW);
+  const h1 = /<h1[^>]*>([\s\S]*?)<\/h1>/.exec(page.html)?.[1] ?? "";
+  assert.match(unescape(pageText(h1)), KW);
+  assert.equal(page.html.match(/<h1[\s>]/g)?.length, 1, "one H1");
+  assert.match(a.excerpt, KW);
+  assert.match(a.excerpt, /73¢/, "description carries the rate figure");
+  const qa = a.quickAnswer ?? "";
+  const words = qa.split(/\s+/).filter(Boolean).length;
+  assert.ok(words >= 40 && words <= 60, `quick answer ${words} words`);
+  assert.match(qa, /CRA mileage rate (for )?2027/i);
+  for (const fig of ["73¢", "67¢", "77¢", "71¢"]) assert.ok(qa.includes(fig), fig);
+  assert.match(a.image.alt, /CRA mileage rate/);
+  const h2s = a.body.filter((b) => b.type === "h2").map((b) => b.text ?? "");
+  assert.deepEqual(h2s, [
+    "What Is the CRA Mileage Rate for 2027?",
+    "Who Uses the CRA Per Km Rate?",
+    "Can Self-Employed People Use the CRA Per Km Rate?",
+    "What Can You Deduct Instead? A Worked Example",
+    "What Logbook Does the CRA Expect?",
+    "Frequently Asked Questions",
+  ]);
+  // The rates render as an HTML table: provinces vs territories, first 5,000 km vs after.
+  const table = /<table[\s\S]*?<\/table>/.exec(html)?.[0] ?? "";
+  for (const cell of [
+    "First 5,000 km",
+    "Each additional km",
+    "Provinces",
+    "Territories",
+    "73¢",
+    "67¢",
+    "77¢",
+    "71¢",
+  ])
+    assert.ok(unescape(table).includes(cell), cell);
 });
 
 test("mileage rate guide: UPDATE WHEN 2027 RATES ARE PUBLISHED (quotes the 2026 rates and says so)", () => {
@@ -93,12 +131,15 @@ test("mileage rate guide: UPDATE WHEN 2027 RATES ARE PUBLISHED (quotes the 2026 
     /67¢/,
     /77¢/,
     /71¢/,
-    /neither the Department of Finance nor the CRA had published the rates for 2027/,
+    /neither the Department of Finance nor the CRA had published the automobile allowance rates for 2027/,
     /The figures below are the 2026 rates, announced by Finance on January 14, 2026/,
     /5,000 × \$0\.73 \+ 5,000 × \$0\.67 = \$7,000/,
   ])
     assert.match(text, re, String(re));
-  assert.match(a.quickAnswer ?? "", /the 2027 rates had not been published/);
+  assert.match(
+    a.quickAnswer ?? "",
+    /The CRA mileage rate for 2027 had not been published as of December 19, 2026/,
+  );
   const sources = a.body.find((b) => b.type === "sources") as Extract<Block, { type: "sources" }>;
   assert.match(sources.checked, /the rates above are the 2026 rates/);
   assert.ok(
@@ -165,12 +206,13 @@ test("mileage rate guide: 4-6 FAQ items, FAQPage JSON-LD matches the visible tex
   for (const { q, a: answer } of faq) assert.ok(text.includes(`${q} ${answer}`), q);
 });
 
-test("mileage rate guide: links the mileage pillar, the log template and the drivers guide; all resolve", () => {
+test("mileage rate guide: links the mileage pillar, the log template, the T2125 guide and the drivers guide; all resolve", () => {
   const hrefs = [...html.matchAll(/<a\s[^>]*href="(\/[^"]*)"/g)].map((m) => m[1]);
   for (const href of hrefs) assert.ok(routeExists(href), `${href} is a live route`);
   for (const want of [
     "/articles/mileage-deduction-canada-freelancers",
     "/ca/mileage-log-template",
+    "/articles/t2125-form-guide-canada",
     "/articles/tax-deductions-rideshare-delivery-drivers-canada",
   ])
     assert.ok(hrefs.includes(want), `links ${want}`);

@@ -173,7 +173,6 @@ export function Footer({ region = "ca", now }: FooterProps) {
               <img
                 src={logoMark}
                 alt="ReceiptOne logo"
-                aria-hidden
                 width={40}
                 height={40}
                 className="size-8 shrink-0"

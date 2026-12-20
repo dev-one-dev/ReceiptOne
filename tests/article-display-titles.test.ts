@@ -27,6 +27,16 @@ const YEAR = /\b(19|20)\d{2}\b/;
 const CA = mod.getArticlesByRegion(mod.ARTICLES, "ca");
 const US = mod.US_ARTICLES;
 const shown = mod.articleDisplayTitle;
+/** One exception (2026-12-19 SEO pass): the CRA mileage rate guide's display
+ * title carries its primary keyword "CRA mileage rate 2027", year included, so
+ * its H1, cards, sidebar entry and breadcrumb show the year. */
+const YEAR_IN_H1 = new Set(["cra-mileage-rate-canada"]);
+const EXEMPT = new Set(
+  [...mod.ARTICLES, ...mod.US_ARTICLES].filter((a) => YEAR_IN_H1.has(a.slug)).map(shown),
+);
+const noYear = (t: string, msg: string) => {
+  if (![...EXEMPT].some((e) => t.includes(e))) assert.doesNotMatch(t, YEAR, msg);
+};
 const text = (html: string) => pageText(html);
 
 /** Text of every element of `tag` whose class attribute includes `cls`. */
@@ -56,7 +66,7 @@ function seoOf(head: Head) {
 test("display titles: explicit, year-free, and only set where they differ", () => {
   const all = [...CA, ...US];
   for (const a of all) {
-    assert.doesNotMatch(shown(a), YEAR, `${a.slug}: "${shown(a)}"`);
+    if (!YEAR_IN_H1.has(a.slug)) assert.doesNotMatch(shown(a), YEAR, `${a.slug}: "${shown(a)}"`);
     if (a.displayTitle !== undefined)
       assert.notEqual(a.displayTitle, a.title, `${a.slug}: displayTitle repeats title`);
   }
@@ -80,14 +90,14 @@ for (const [region, list, route, base] of [
     assert.ok(page.matched, `${base} renders`);
     const cards = cardTitles(page.html);
     for (const a of list) assert.ok(cards.includes(shown(a)), `${base}: card for ${a.slug}`);
-    for (const t of cards) assert.doesNotMatch(t, YEAR, `${base} card: "${t}"`);
+    for (const t of cards) noYear(t, `${base} card: "${t}"`);
     if (region === "CA") {
       const at = page.html.indexOf('aria-label="Contents"');
       assert.ok(at > 0, "contents sidebar renders");
       const nav = page.html.slice(at, page.html.indexOf("</nav>", at));
       const links = tagTexts(nav, "a").filter(Boolean);
       for (const a of list) assert.ok(links.includes(shown(a)), `sidebar: ${a.slug}`);
-      for (const t of links) assert.doesNotMatch(t, YEAR, `sidebar: "${t}"`);
+      for (const t of links) noYear(t, `sidebar: "${t}"`);
     }
   });
 
@@ -99,9 +109,8 @@ for (const [region, list, route, base] of [
       const h1 = tagTexts(page.html, "h1");
       assert.deepEqual(h1, [shown(a)], `${path} H1`);
       for (const crumb of tagTexts(page.html, "nav", 'aria-label="breadcrumb"'))
-        assert.doesNotMatch(crumb, YEAR, `${path} breadcrumb: "${crumb}"`);
-      for (const t of cardTitles(page.html))
-        assert.doesNotMatch(t, YEAR, `${path} related card: "${t}"`);
+        noYear(crumb, `${path} breadcrumb: "${crumb}"`);
+      for (const t of cardTitles(page.html)) noYear(t, `${path} related card: "${t}"`);
       assert.deepEqual(seoOf(page.head), SEO[path], `${path} SEO title`);
     }
     // The fixture covers exactly the articles rendered in this region.

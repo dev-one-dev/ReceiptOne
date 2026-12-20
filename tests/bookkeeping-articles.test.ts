@@ -58,6 +58,10 @@ import { loadArticleRenderer, pageText, type Rendered } from "./lib/render-artic
  * retaken when its per-kilometre allowance paragraph gained one link to the
  * CRA mileage rate guide (tests/mileage-rate-article.test.ts): verified by
  * removing that link, which restores the old hash; head unchanged.
+ * Later on 2026-12-19 all 15 text hashes were retaken when the CA article
+ * CTA strip's "Learn more" link became "See how ReceiptOne works" (generic
+ * anchor text, flagged by claude-seo page_checks). Verified by reverting that
+ * one label, which restores every old hash; heads unchanged.
  */
 
 type Block =

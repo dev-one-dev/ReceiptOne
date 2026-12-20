@@ -432,16 +432,16 @@ function MenuCloseIcon() {
 /* ---------- Inline SVGs (no external assets needed) ---------- */
 
 /**
- * Bing counts alt="" as a missing alt, so the mark carries text. It stays
- * aria-hidden: the home link's aria-label names it (and still does below
- * 360px, where the wordmark is hidden and the mark stands alone).
+ * Bing counts alt="" as a missing alt, so the mark carries text. It is not
+ * aria-hidden (an image inside a link needs a name of its own for accessibility
+ * checkers), and the home link's aria-label still sets the link's name, also
+ * below 360px, where the wordmark is hidden and the mark stands alone.
  */
 function LogoMark() {
   return (
     <img
       src={logoMark}
       alt="ReceiptOne logo"
-      aria-hidden
       width={40}
       height={40}
       className="block size-8 shrink-0 sm:size-10"

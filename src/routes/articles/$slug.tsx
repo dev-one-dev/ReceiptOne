@@ -371,7 +371,7 @@ function CtaBanner() {
             to={"/ca" as any}
             className="inline-flex items-center gap-2 rounded-pill border border-hairline-void px-6 py-3 font-sans text-sm font-semibold text-paper transition-all duration-200 hover:border-paper-40 hover:bg-paper-05"
           >
-            Learn more
+            See how ReceiptOne works
           </Link>
         </div>
       </div>
