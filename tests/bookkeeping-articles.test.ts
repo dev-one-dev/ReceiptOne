@@ -71,6 +71,10 @@ import { loadArticleRenderer, pageText, type Rendered } from "./lib/render-artic
  * when its CCA paragraph gained one link to the capital cost allowance guide
  * (tests/cca-article.test.ts): verified by removing that link, which restores
  * the old hash; head unchanged.
+ * On 2026-12-20 the text hashes of self-employed-tax-deductions-canada and
+ * t2125-form-guide-canada were retaken when each gained one link to the meals
+ * and entertainment 50% rule guide (tests/meals-article.test.ts): verified by
+ * removing both links, which restores both old hashes; heads unchanged.
  */
 
 type Block =

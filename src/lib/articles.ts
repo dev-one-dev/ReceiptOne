@@ -11,6 +11,7 @@ import { BC_PST_ARTICLES } from "@/lib/articles.bc-pst";
 import { MILEAGE_RATE_ARTICLES } from "@/lib/articles.mileage-rate";
 import { PHONE_INTERNET_ARTICLES } from "@/lib/articles.phone-internet";
 import { CCA_ARTICLES } from "@/lib/articles.cca";
+import { MEALS_ARTICLES } from "@/lib/articles.meals";
 
 /** "CA$4.99/wk, CA$9.99/mo or CA$129.99/yr" -- ReceiptOne's Canadian prices, read from src/lib/pricing.ts. */
 const caPrice = (id: "week" | "month" | "year") => `CA$${getPlan("ca", id).price}`;
@@ -2476,6 +2477,10 @@ export const ARTICLES: Article[] = [
       {
         type: "p",
         text: "Long-haul truck drivers have their own rate: food and beverages consumed during an eligible travel period are deductible at 80%.",
+        link: {
+          label: "Read our full guide to the 50% rule for meals and entertainment.",
+          href: "/articles/meals-entertainment-50-percent-rule-canada",
+        },
       },
       {
         type: "p",
@@ -2994,6 +2999,10 @@ export const ARTICLES: Article[] = [
       {
         type: "p",
         text: "Line 8523 – Meals and entertainment: you can claim at most 50% of the lesser of the amount you spent and a reasonable amount, and you enter only that allowable part. The limit does not apply to meals you bill to a client and show on the invoice, or to up to six all-employee events a year. Long-haul truck drivers can deduct 80% of food and drink during eligible travel.",
+        link: {
+          label: "See how the 50% meals and entertainment limit works, with a worked example.",
+          href: "/articles/meals-entertainment-50-percent-rule-canada",
+        },
       },
       {
         type: "callout",
@@ -4077,6 +4086,8 @@ export const ARTICLES: Article[] = [
   ...PHONE_INTERNET_ARTICLES,
   /* Capital cost allowance for the self-employed, 2026-12-19: src/lib/articles.cca.ts */
   ...CCA_ARTICLES,
+  /* The 50% limit on meals and entertainment, 2026-12-20: src/lib/articles.meals.ts */
+  ...MEALS_ARTICLES,
 ];
 
 /* ----------------------------- Helpers ------------------------------------ */

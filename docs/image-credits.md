@@ -46,6 +46,7 @@ Run it after adding a hero; it skips copies that are already up to date.
 | cra-mileage-rate-canada | `public/articles/cra-mileage-rate-canada.webp` (+ `-card.webp`, `-og.jpg`) | https://pixabay.com/photos/mileage-car-speed-dashboard-1384002/ | 1384002 | keem1201 | 2026-12-19 |
 | phone-internet-deduction-self-employed-canada | `public/articles/phone-internet-deduction-self-employed-canada.webp` (+ `-card.webp`, `-og.jpg`) | https://pixabay.com/photos/company-data-table-wlan-internet-3376859/ | 3376859 | USA-Reiseblogger | 2026-12-19 |
 | capital-cost-allowance-self-employed-canada | `public/articles/capital-cost-allowance-self-employed-canada.webp` (+ `-card.webp`, `-og.jpg`) | https://pixabay.com/photos/tools-construct-craft-repair-864983/ | 864983 | picjumbo_com | 2026-12-19 |
+| meals-entertainment-50-percent-rule-canada | `public/articles/meals-entertainment-50-percent-rule-canada.webp` (+ `-card.webp`, `-og.jpg`) | https://pixabay.com/photos/wine-restaurant-drink-food-red-3219850/ | 3219850 | Engin_Akyurt | 2026-12-20 |
 
 ## Hub link cards (/articles)
 

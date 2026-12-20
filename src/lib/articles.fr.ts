@@ -232,6 +232,10 @@ export const FR_ARTICLES: FrArticle[] = [
       {
         type: "p",
         text: "Ligne 8523 – Repas et frais de représentation : vous pouvez déduire au plus 50 % du moindre du montant dépensé et d'un montant raisonnable, et vous n'inscrivez que cette partie admissible. La limite ne s'applique pas aux repas que vous facturez à un client et qui figurent sur la facture, ni à un maximum de six événements par année auxquels tous les employés sont invités. Les conducteurs de grand routier peuvent déduire 80 % des aliments et des boissons consommés pendant un déplacement admissible.",
+        link: enOnly(
+          "Voyez comment fonctionne la limite de 50 % pour les repas et les frais de représentation, avec un exemple chiffré",
+          "/articles/meals-entertainment-50-percent-rule-canada",
+        ),
       },
       {
         type: "callout",
@@ -629,6 +633,10 @@ export const FR_ARTICLES: FrArticle[] = [
       {
         type: "p",
         text: "Les conducteurs de grand routier ont leur propre taux : les aliments et les boissons consommés pendant une période de déplacement admissible sont déductibles à 80 %.",
+        link: enOnly(
+          "Lisez notre guide complet sur la règle de 50 % pour les repas et les frais de représentation",
+          "/articles/meals-entertainment-50-percent-rule-canada",
+        ),
       },
       {
         type: "p",

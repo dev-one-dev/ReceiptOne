@@ -42,6 +42,7 @@ export const ARTICLE_PARTS: ArticlePart[] = [
       "home-office-deduction-canadian-freelancers",
       "phone-internet-deduction-self-employed-canada",
       "capital-cost-allowance-self-employed-canada",
+      "meals-entertainment-50-percent-rule-canada",
       "track-gst-hst-business-expenses",
       "sales-tax-by-province-self-employed-canada",
       "bc-pst-self-employed",

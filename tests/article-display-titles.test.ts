@@ -80,7 +80,8 @@ test("display titles: explicit, year-free, and only set where they differ", () =
   // 17 since 2026-12-19: the CRA mileage rate guide (CA), "(2027)" in its SEO title.
   // 18 since later on 2026-12-19: the phone and internet guide (CA), "(2026)".
   // 19 since later on 2026-12-19: the capital cost allowance guide (CA), "(2026)".
-  assert.equal(all.filter((a) => YEAR.test(a.title)).length, 19);
+  // 20 since 2026-12-20: the meals and entertainment 50% rule guide (CA), "(2026)".
+  assert.equal(all.filter((a) => YEAR.test(a.title)).length, 20);
 });
 
 for (const [region, list, route, base] of [
