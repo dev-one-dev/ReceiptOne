@@ -54,6 +54,10 @@ import { loadArticleRenderer, pageText, type Rendered } from "./lib/render-artic
  * Later on 2026-12-18 all 15 head hashes were retaken when the BreadcrumbList
  * "Home" item moved from / to /ca. Verified by reverting that one crumb, which
  * restores every old head hash; text hashes unchanged.
+ * On 2026-12-19 the text hash of mileage-deduction-canada-freelancers was
+ * retaken when its per-kilometre allowance paragraph gained one link to the
+ * CRA mileage rate guide (tests/mileage-rate-article.test.ts): verified by
+ * removing that link, which restores the old hash; head unchanged.
  */
 
 type Block =

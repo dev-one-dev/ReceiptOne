@@ -92,6 +92,7 @@ export const ARTICLE_PARTS: ArticlePart[] = [
       "mileage-deduction-canada-freelancers",
       "mileage-tracking-apps-canada",
       "tax-deductions-rideshare-delivery-drivers-canada",
+      "cra-mileage-rate-canada",
     ],
     links: [
       {

@@ -1,0 +1,303 @@
+/**
+ * The CRA per-kilometre (automobile allowance) rate and why the self-employed
+ * generally do not use it (CA only): one guide in the Mileage & Auto category,
+ * added 2026-12-19. Appended to ARTICLES in src/lib/articles.ts. Every rule and
+ * number below was read on the canada.ca pages listed in its sources block on
+ * December 19, 2026. The worked example is hypothetical and labelled that way.
+ *
+ * RATE YEAR: the SEO title says (2027), but on 2026-12-19 neither the
+ * Department of Finance nor the CRA had published the 2027 automobile
+ * allowance rates, so the article quotes the 2026 rates and says so.
+ * TODO(2027 rates): when Finance announces the 2027 limits (usually in
+ * December or January), update ALLOWANCE_RATES below, the text that names
+ * "2026", the worked example, the sources and the CHECKED line, then update
+ * the "UPDATE WHEN 2027 RATES ARE PUBLISHED" test in
+ * tests/mileage-rate-article.test.ts.
+ */
+import type { Article } from "@/lib/articles";
+
+/** The year of the rates quoted below. 2026 until the 2027 rates are published. */
+export const ALLOWANCE_RATE_YEAR = 2026;
+
+/** Reasonable per-kilometre allowance rates for ALLOWANCE_RATE_YEAR (Income Tax
+ * Regulations s. 7306), from the CRA allowances page and the Finance release of
+ * January 14, 2026. */
+export const ALLOWANCE_RATES = {
+  provinces: { first5000: "73¢", after: "67¢" },
+  territories: { first5000: "77¢", after: "71¢" },
+} as const;
+
+const CRA = "https://www.canada.ca/en/revenue-agency";
+const SOLE = `${CRA}/services/tax/businesses/topics/sole-proprietorships-partnerships`;
+const T2125 = `${SOLE}/report-business-income-expenses/completing-form-t2125`;
+
+const SRC = {
+  finance: {
+    label:
+      "Department of Finance: Government Announces the 2026 Automobile Deduction Limits and Expense Benefit Rates for Businesses (January 14, 2026)",
+    href: "https://www.canada.ca/en/department-finance/news/2026/01/government-announces-the-2026-automobile-deduction-limits-and-expense-benefit-rates-for-businesses.html",
+  },
+  allowances: {
+    label: "Automobile and motor vehicle allowances (reasonable per-kilometre rates)",
+    href: `${CRA}/services/tax/businesses/topics/payroll/benefits-allowances/automobile/automobile-motor-vehicle-allowances.html`,
+  },
+  line22900: {
+    label: "Line 22900 – Other employment expenses",
+    href: `${CRA}/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-22900-other-employment-expenses.html`,
+  },
+  t4002Expenses: {
+    label: "T4002, Chapter 3 – Expenses (line 9281)",
+    href: `${CRA}/services/forms-publications/publications/t4002/t4002-5.html`,
+  },
+  vehicleExpenses: {
+    label: "Motor vehicle expenses (not including CCA)",
+    href: `${T2125}/motor-vehicle-expenses-including.html`,
+  },
+  calculating: {
+    label: "Calculating motor vehicle expenses",
+    href: `${T2125}/calculating-motor-vehicle-expenses.html`,
+  },
+  records: {
+    label: "Motor vehicle records",
+    href: `${SOLE}/business-expenses/motor-vehicle-expenses/motor-vehicle-records.html`,
+  },
+};
+
+const CHECKED =
+  "All read on canada.ca on December 19, 2026. The 2027 automobile allowance rates had not been published that day, so the rates above are the 2026 rates. This is general information, not tax advice.";
+
+const article = (slug: string) => `/articles/${slug}`;
+const P = ALLOWANCE_RATES.provinces;
+const T = ALLOWANCE_RATES.territories;
+
+export const MILEAGE_RATE_ARTICLES: Article[] = [
+  {
+    slug: "cra-mileage-rate-canada",
+    title: "CRA Mileage Rate (2027): Why Self-Employed Don't Use It",
+    displayTitle: "The CRA Mileage Rate and Why the Self-Employed Don't Use It",
+    excerpt:
+      "The CRA per-kilometre rate caps tax-free allowances employers pay employees. Why self-employed Canadians claim actual vehicle costs on T2125 instead.",
+    category: "Mileage & Auto",
+    publishedAt: "2026-12-19",
+    updatedAt: "2026-12-19",
+    image: {
+      path: "/articles/cra-mileage-rate-canada.webp",
+      width: 1280,
+      height: 720,
+      alt: "Car instrument cluster with a km/h speedometer, a tachometer and an orange odometer display",
+    },
+    tags: [
+      "mileage rate",
+      "per-kilometre rate",
+      "automobile allowance",
+      "vehicle expenses",
+      "logbook",
+      "T2125",
+      "CRA",
+      "self-employed",
+    ],
+    clusterName: "Mileage & Vehicle Deductions",
+    relatedSlugs: [
+      "mileage-deduction-canada-freelancers",
+      "tax-deductions-rideshare-delivery-drivers-canada",
+      "mileage-tracking-apps-canada",
+    ],
+    quickAnswer: `The CRA mileage rate is the per-kilometre rate an employer can pay an employee tax-free for driving their own vehicle for work. For ${ALLOWANCE_RATE_YEAR} it is ${P.first5000} for the first 5,000 km and ${P.after} after that in the provinces, and ${T.first5000} and ${T.after} in the territories; the 2027 rates had not been published when this was written. If you are self-employed, you do not claim this rate. You deduct the business share of your actual vehicle costs on Form T2125, based on a kilometre logbook.`,
+    receiptOneHelps: {
+      items: [
+        "Turn on trip tracking and the app records your trips by GPS in the background; tag each one business or personal, and log personal trips too so your totals are complete.",
+        "Photograph gas, insurance and repair receipts when you pay, upload an image or PDF, or forward an e-mail receipt to your own ReceiptOne address.",
+        "Your T2125 report fills in the kilometres for Chart A: business kilometres, total kilometres and business-use percentage.",
+      ],
+      link: { label: "See how ReceiptOne works.", href: "/ca" },
+    },
+    body: [
+      {
+        type: "p",
+        text: "Search for the CRA mileage rate and you will find a per-kilometre figure that changes every January. It is a real number with a real use, but that use is narrower than many people assume. It sets how much an employer can pay an employee, tax-free, for each kilometre the employee drives their own car for work.",
+      },
+      {
+        type: "p",
+        text: "If you are a sole proprietor, a freelancer or a contractor, the rate is not how you claim your car. This guide explains what the rate is, the current figures, what the self-employed claim instead, and the logbook that supports it. Every rule and figure comes from canada.ca, and the pages are listed at the end.",
+      },
+      {
+        type: "h2",
+        text: "What the CRA Per-Kilometre Rate Is",
+      },
+      {
+        type: "p",
+        text: "The CRA defines an allowance as any payment that employees receive from an employer for using their own vehicle for work, on top of their salary or wages, without having to account for its use.",
+      },
+      {
+        type: "p",
+        text: "Such an allowance may not be taxable for the employee. The CRA's payroll page sets three conditions, and all must be met: the allowance is based only on business kilometres driven in the course of employment duties, the per-kilometre rate is reasonable, and the employer did not also reimburse the employee for expenses related to the same use of the vehicle. Reimbursing supplementary business insurance does not count against that last condition.",
+      },
+      {
+        type: "p",
+        text: "What counts as reasonable? The CRA generally considers an allowance reasonable when it is based on the per-kilometre rates prescribed in section 7306 of the Income Tax Regulations. Those prescribed rates are what people mean by the CRA mileage rate. The Department of Finance describes them as the limit on the deduction of tax-exempt allowances paid by employers to employees who use their personal vehicle for business purposes.",
+      },
+      {
+        type: "h2",
+        text: "The Rates: 2026 Figures, 2027 Not Yet Published",
+      },
+      {
+        type: "p",
+        text: "As of December 19, 2026, neither the Department of Finance nor the CRA had published the rates for 2027. The figures below are the 2026 rates, announced by Finance on January 14, 2026 and listed on the CRA's allowances page. We will update this guide when the 2027 rates are announced.",
+      },
+      {
+        type: "table",
+        caption: "Reasonable per-kilometre allowance rates, 2026 (2025 for comparison)",
+        headers: ["Where", "First 5,000 km", "Each additional km", "2025 rates"],
+        rows: [
+          ["Provinces", P.first5000, P.after, "72¢ and 66¢"],
+          ["Yukon, Northwest Territories, Nunavut", T.first5000, T.after, "76¢ and 70¢"],
+        ],
+      },
+      {
+        type: "p",
+        text: "The territories get 4 cents more per kilometre at both tiers. Each 2026 figure is one cent higher than in 2025. The higher rate covers the first 5,000 kilometres driven, and the lower rate applies to each additional kilometre.",
+      },
+      {
+        type: "p",
+        text: "Two other numbers from the same Finance release are easy to confuse with the allowance rate. The operating expense benefit rate, 34 cents per kilometre for 2026 (31 cents for employees whose main job is selling or leasing automobiles), is used to work out an employee's taxable benefit when the employer pays the operating costs of a car it provides. It is not an allowance rate. The release also sets the vehicle limits that do apply to the self-employed: a $39,000 capital cost ceiling for Class 10.1 passenger vehicles acquired on or after January 1, 2026, $1,100 a month for deductible leasing costs and $350 a month for interest on new car loans.",
+      },
+      {
+        type: "h3",
+        text: "When an allowance becomes taxable",
+      },
+      {
+        type: "p",
+        text: "The CRA lists situations where an allowance is taxable and must be included in the employee's income: a per-kilometre rate that is too high or too low to be reasonable, a flat-rate allowance not based on the number of kilometres driven, or a flat rate combined with a reasonable per-kilometre rate for the same use of the vehicle. A flat monthly car allowance cannot be averaged out at year end to turn it into a per-kilometre one.",
+      },
+      {
+        type: "p",
+        text: "For the employee, the trade-off matters. The CRA's line 22900 page says a salaried employee can deduct motor vehicle expenses only if, among other conditions, the contract of employment required them to pay their own vehicle costs and they did not receive a non-taxable allowance for motor vehicle expenses. The employer must also complete Form T2200. A tax-free allowance and an employee's own vehicle deduction do not go together.",
+      },
+      {
+        type: "h2",
+        text: "Why the Self-Employed Don't Use the Rate",
+      },
+      {
+        type: "p",
+        text: "The prescribed rate is built around an employer paying an employee. A sole proprietor has no employer to pay them an allowance, so there is nothing for the rate to cap. The CRA's pages for sole proprietors set out a different method, and none of them gives a per-kilometre rate.",
+      },
+      {
+        type: "p",
+        text: "Guide T4002 says you can deduct expenses you incur to run a motor vehicle you use to earn business income, on line 9281 of Form T2125. If you use the vehicle for both business and personal driving, you claim part of the total operating expenses, and you fill in Chart A on the form to work out how much. The deductible expenses listed are:",
+      },
+      {
+        type: "ul",
+        items: [
+          "licence and registration fees",
+          "fuel and oil costs",
+          "electricity costs for zero-emission vehicles",
+          "insurance",
+          "interest on money borrowed to buy a motor vehicle",
+          "maintenance and repairs",
+          "leasing costs",
+        ],
+      },
+      {
+        type: "p",
+        text: "The business part is your business kilometres divided by your total kilometres, multiplied by those expenses. The CRA's T2125 page adds that you can deduct the full amount of parking fees related to your business activities and of supplementary business insurance, rather than only the business share. The vehicle itself is not an expense: you claim capital cost allowance on line 9936, at the same business-use share.",
+        link: {
+          label: "Read our full guide to mileage and vehicle deductions.",
+          href: article("mileage-deduction-canada-freelancers"),
+        },
+      },
+      {
+        type: "p",
+        text: "If you have incorporated and your corporation employs you, the position is different: the corporation is your employer, and the allowance rules above are the ones to look at. Ask your accountant how they apply to you.",
+      },
+      {
+        type: "h2",
+        text: "Worked Example with Round Numbers",
+      },
+      {
+        type: "p",
+        text: "Hypothetical example: a self-employed consultant in Ontario drives 25,000 km in 2026. Her logbook shows 10,000 km for business, so her business use is 10,000 ÷ 25,000 = 40%. Her vehicle costs for the year:",
+      },
+      {
+        type: "ul",
+        items: [
+          "Fuel: $2,800",
+          "Insurance: $2,000",
+          "Maintenance and repairs: $1,000",
+          "Licence and registration: $200",
+          "Total: $6,000 × 40% = $2,400 on line 9281",
+          "Business parking: $300, deducted in full, bringing the claim to $2,700",
+        ],
+      },
+      {
+        type: "p",
+        text: "Capital cost allowance on the car would be calculated separately and also reduced to 40%. For comparison only, an employee driving the same 10,000 business kilometres could receive at most 5,000 × $0.73 + 5,000 × $0.67 = $7,000 as a tax-free allowance at the 2026 provincial rates. That figure is not available to her as a deduction. It shows why the two numbers should not be mixed: one is a payment from an employer, the other is the business share of what the car cost her.",
+      },
+      {
+        type: "h2",
+        text: "The Logbook the CRA Expects",
+      },
+      {
+        type: "p",
+        text: "Your business-use percentage is only as good as the record behind it. The CRA says the best evidence is an accurate logbook of business travel kept for the entire year. For each business trip, it asks you to record the date, the destination, the purpose and the number of kilometres driven. Record each vehicle's odometer reading at the start and end of your fiscal period, which gives you total kilometres.",
+      },
+      {
+        type: "p",
+        text: "After one full year of logging, which sets a base year, you can keep a logbook for a three-month sample period in later years. The sample stands in for the year only if the result is within 10% of the base year. The base-year logbook must be kept for six years from the end of the last tax year it is used for.",
+        link: {
+          label: "Download a free CRA mileage log template.",
+          href: "/ca/mileage-log-template",
+        },
+      },
+      {
+        type: "p",
+        text: "Drive for a rideshare or delivery app? The same vehicle rules apply, with a few extra points on GST/HST and platform fees.",
+        link: {
+          label: "Read our guide to tax deductions for rideshare and delivery drivers.",
+          href: article("tax-deductions-rideshare-delivery-drivers-canada"),
+        },
+      },
+      {
+        type: "h2",
+        text: "Frequently Asked Questions",
+      },
+      {
+        type: "faq",
+        q: "What is the CRA mileage rate for 2027?",
+        a: "It had not been published as of December 19, 2026. The 2026 rates are 73 cents per kilometre for the first 5,000 km and 67 cents after that in the provinces, and 77 and 71 cents in Yukon, the Northwest Territories and Nunavut.",
+      },
+      {
+        type: "faq",
+        q: "Can I claim the CRA per-kilometre rate on my T2125?",
+        a: "No. The rate sets the limit on tax-free allowances that employers pay employees. On Form T2125 you claim the business share of your actual vehicle costs through Chart A and line 9281, plus capital cost allowance on line 9936.",
+      },
+      {
+        type: "faq",
+        q: "Is the 34-cent rate the same thing as the mileage rate?",
+        a: "No. The 34 cents per kilometre for 2026 is the operating expense benefit rate, used to value an employee's taxable benefit when the employer pays the running costs of a car it provides. The allowance rate is what an employer can pay per business kilometre for an employee's own car.",
+      },
+      {
+        type: "faq",
+        q: "Is a flat monthly car allowance from my employer taxable?",
+        a: "Generally yes. The CRA says a flat-rate allowance that is not based on the number of kilometres driven is taxable and must be included in income, and it cannot be averaged at year end to make it a per-kilometre allowance.",
+      },
+      {
+        type: "faq",
+        q: "What do I need to record in my logbook?",
+        a: "For each business trip: the date, destination, purpose and kilometres driven. Also record the odometer reading at the start and end of your fiscal period. One full-year logbook sets a base year, and after that a three-month sample can be enough if it stays within 10% of the base year.",
+      },
+      {
+        type: "sources",
+        links: [
+          SRC.finance,
+          SRC.allowances,
+          SRC.line22900,
+          SRC.t4002Expenses,
+          SRC.vehicleExpenses,
+          SRC.calculating,
+          SRC.records,
+        ],
+        checked: CHECKED,
+      },
+    ],
+  },
+];

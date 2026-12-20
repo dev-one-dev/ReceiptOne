@@ -224,6 +224,10 @@ export const DRIVER_ARTICLES: Article[] = [
       {
         type: "p",
         text: "Hypothetical example: you drive 30,000 km in the year, 18,000 of them for the platforms. Business use is 60%, so $9,000 of running costs becomes a $5,400 deduction, before capital cost allowance.",
+        link: {
+          label: "Why you don't claim the CRA per-kilometre rate instead.",
+          href: article("cra-mileage-rate-canada"),
+        },
       },
       {
         type: "p",

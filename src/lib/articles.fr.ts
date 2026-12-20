@@ -1412,6 +1412,10 @@ export const FR_ARTICLES: FrArticle[] = [
       {
         type: "p",
         text: "L'allocation par kilomètre est une règle d'emploi : un employeur verse à un employé un montant fixe par kilomètre parcouru pour affaires, exonéré d'impôt s'il est fondé uniquement sur les kilomètres parcourus pour affaires et que le taux est raisonnable. Si votre propre société vous en verse une, c'est cette méthode qui s'applique. Un propriétaire unique qui produit un formulaire T2125 ne peut pas la choisir.",
+        link: enOnly(
+          "Lisez notre guide sur le taux par kilomètre de l'ARC et qui l'utilise",
+          "/articles/cra-mileage-rate-canada",
+        ),
       },
       { type: "h2", text: "Quels frais de véhicule sont déductibles" },
       {

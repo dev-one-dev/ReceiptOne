@@ -8,6 +8,7 @@ import { BOOKKEEPING_ARTICLES } from "@/lib/articles.bookkeeping";
 import { DRIVER_ARTICLES } from "@/lib/articles.drivers";
 import { SALES_TAX_ARTICLES } from "@/lib/articles.sales-tax";
 import { BC_PST_ARTICLES } from "@/lib/articles.bc-pst";
+import { MILEAGE_RATE_ARTICLES } from "@/lib/articles.mileage-rate";
 
 /** "CA$4.99/wk, CA$9.99/mo or CA$129.99/yr" -- ReceiptOne's Canadian prices, read from src/lib/pricing.ts. */
 const caPrice = (id: "week" | "month" | "year") => `CA$${getPlan("ca", id).price}`;
@@ -1396,6 +1397,10 @@ export const ARTICLES: Article[] = [
       {
         type: "p",
         text: "The per-kilometre allowance is an employment rule: an employer pays an employee a set amount per business kilometre, tax-free if it is based only on business kilometres and the rate is reasonable. If your own corporation pays you one, this is the method that applies. A sole proprietor filing a T2125 cannot choose it.",
+        link: {
+          label: "Read our guide to the CRA mileage rate and who uses it.",
+          href: "/articles/cra-mileage-rate-canada",
+        },
       },
       {
         type: "h2",
@@ -4035,6 +4040,8 @@ export const ARTICLES: Article[] = [
   ...SALES_TAX_ARTICLES,
   /* B.C. PST for the self-employed, 2026-11-16: src/lib/articles.bc-pst.ts */
   ...BC_PST_ARTICLES,
+  /* CRA per-kilometre rate and the self-employed, 2026-12-19: src/lib/articles.mileage-rate.ts */
+  ...MILEAGE_RATE_ARTICLES,
 ];
 
 /* ----------------------------- Helpers ------------------------------------ */
