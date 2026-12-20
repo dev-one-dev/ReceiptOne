@@ -137,6 +137,10 @@ export const PHONE_INTERNET_ARTICLES: Article[] = [
       {
         type: "p",
         text: "Not as an expense. T4002 says that if you buy a computer, cellular telephone, fax machine or other such equipment, you cannot deduct the cost. You can deduct the portion of capital cost allowance (CCA), and of interest on money borrowed to buy it, that reasonably relates to earning your business income.",
+        link: {
+          label: "Read our guide to capital cost allowance for the self-employed.",
+          href: article("capital-cost-allowance-self-employed-canada"),
+        },
       },
       {
         type: "p",

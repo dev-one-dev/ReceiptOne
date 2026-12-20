@@ -10,6 +10,7 @@ import { SALES_TAX_ARTICLES } from "@/lib/articles.sales-tax";
 import { BC_PST_ARTICLES } from "@/lib/articles.bc-pst";
 import { MILEAGE_RATE_ARTICLES } from "@/lib/articles.mileage-rate";
 import { PHONE_INTERNET_ARTICLES } from "@/lib/articles.phone-internet";
+import { CCA_ARTICLES } from "@/lib/articles.cca";
 
 /** "CA$4.99/wk, CA$9.99/mo or CA$129.99/yr" -- ReceiptOne's Canadian prices, read from src/lib/pricing.ts. */
 const caPrice = (id: "week" | "month" | "year") => `CA$${getPlan("ca", id).price}`;
@@ -3077,6 +3078,10 @@ export const ARTICLES: Article[] = [
       {
         type: "p",
         text: "Use Area B for equipment (including vehicles) and Area C for buildings you bought or improved in the year. Their totals feed column 3 of Area A, where you calculate CCA by class. Areas D and E record disposals and Area F records land, which gets no CCA. Fill in the areas even if you don't claim CCA.",
+        link: {
+          label: "Read our guide to capital cost allowance for the self-employed.",
+          href: "/articles/capital-cost-allowance-self-employed-canada",
+        },
       },
       {
         type: "ul",
@@ -4053,6 +4058,8 @@ export const ARTICLES: Article[] = [
   ...MILEAGE_RATE_ARTICLES,
   /* Phone and internet deductions for the self-employed, 2026-12-19: src/lib/articles.phone-internet.ts */
   ...PHONE_INTERNET_ARTICLES,
+  /* Capital cost allowance for the self-employed, 2026-12-19: src/lib/articles.cca.ts */
+  ...CCA_ARTICLES,
 ];
 
 /* ----------------------------- Helpers ------------------------------------ */

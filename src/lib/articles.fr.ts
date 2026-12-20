@@ -326,6 +326,10 @@ export const FR_ARTICLES: FrArticle[] = [
       {
         type: "p",
         text: "Utilisez la section B pour l'équipement (y compris les véhicules) et la section C pour les bâtiments que vous avez achetés ou améliorés pendant l'année. Leurs totaux alimentent la colonne 3 de la section A, où vous calculez la DPA par catégorie. Les sections D et E servent aux dispositions, et la section F, au terrain, qui ne donne droit à aucune DPA. Remplissez les sections même si vous ne demandez pas de DPA.",
+        link: enOnly(
+          "Lisez notre guide sur la déduction pour amortissement des travailleurs autonomes",
+          "/articles/capital-cost-allowance-self-employed-canada",
+        ),
       },
       {
         type: "ul",

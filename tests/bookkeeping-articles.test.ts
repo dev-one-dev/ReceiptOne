@@ -67,6 +67,10 @@ import { loadArticleRenderer, pageText, type Rendered } from "./lib/render-artic
  * one link to the phone and internet guide
  * (tests/phone-internet-article.test.ts): verified by removing both links,
  * which restores the old hashes; heads unchanged.
+ * Later on 2026-12-19 the text hash of t2125-form-guide-canada was retaken
+ * when its CCA paragraph gained one link to the capital cost allowance guide
+ * (tests/cca-article.test.ts): verified by removing that link, which restores
+ * the old hash; head unchanged.
  */
 
 type Block =
