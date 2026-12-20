@@ -313,7 +313,8 @@ test("fr articles: canonical self-references and hreflang en-CA <-> fr-CA is rec
     assert.deepEqual(alternates(fr), expected, `${a.slug} alternates`);
     assert.deepEqual(alternates(enPage.head), expected, `${a.enSlug} alternates`);
     assert.ok(fr.meta.some((m) => m.property === "og:locale" && m.content === "fr_CA"));
-    assert.equal(jsonLd(fr, "Article")?.inLanguage, "fr-CA");
+    for (const type of ["Article", "FAQPage", "BreadcrumbList"])
+      assert.equal(jsonLd(fr, type)?.inLanguage, "fr-CA", `${a.slug} ${type} inLanguage`);
     assert.equal(jsonLd(fr, "Article")?.mainEntityOfPage["@id"], `${ORIGIN}/fr/articles/${a.slug}`);
   }
   assert.equal(canonical(frIndex.head), `${ORIGIN}/fr/articles`);

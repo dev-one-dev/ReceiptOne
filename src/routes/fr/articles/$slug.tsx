@@ -75,13 +75,21 @@ export const Route = (createFileRoute as any)("/fr/articles/$slug")({
       ],
       links: seo.links,
       scripts: [
-        { type: "application/ld+json", children: JSON.stringify(breadcrumb) },
+        {
+          type: "application/ld+json",
+          children: JSON.stringify({ ...breadcrumb, inLanguage: "fr-CA" }),
+        },
         {
           type: "application/ld+json",
           children: JSON.stringify({ ...articleJsonLd(article, path), inLanguage: "fr-CA" }),
         },
         ...(faq.length > 0
-          ? [{ type: "application/ld+json", children: JSON.stringify(faqJsonLd(faq)) }]
+          ? [
+              {
+                type: "application/ld+json",
+                children: JSON.stringify({ ...faqJsonLd(faq), inLanguage: "fr-CA" }),
+              },
+            ]
           : []),
       ],
     };
