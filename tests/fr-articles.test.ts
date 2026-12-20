@@ -148,7 +148,19 @@ const EXPECTED_SLUGS: Record<string, string> = {
   "mileage-deduction-canada-freelancers": "deduction-frais-vehicule-kilometrage",
   "sales-tax-by-province-self-employed-canada":
     "taxes-de-vente-par-province-travailleurs-autonomes",
+  "cra-mileage-rate-canada": "taux-kilometrique-arc",
+  "phone-internet-deduction-self-employed-canada":
+    "deduction-cellulaire-internet-travailleur-autonome",
+  "capital-cost-allowance-self-employed-canada":
+    "deduction-pour-amortissement-travailleur-autonome",
 };
+/** Translations added after the first six, with the date they were published. */
+const ADDED_2026_12_19 = new Set([
+  "cra-mileage-rate-canada",
+  "phone-internet-deduction-self-employed-canada",
+  "capital-cost-allowance-self-employed-canada",
+]);
+const frDate = (enSlug: string) => (ADDED_2026_12_19.has(enSlug) ? "2026-12-19" : "2026-11-16");
 /** French pages that translate an English, non-article page (internal links must use them). */
 const FR_TWINS: Record<string, string> = {
   "/ca": "/fr",
@@ -213,7 +225,7 @@ const enIndex = await mod.render("/articles/", "/articles", {});
 
 test("fr articles: slugs are the natural French ones and each declares its English counterpart", () => {
   assert.deepEqual(mod.FRENCH_ARTICLE_SLUGS, EXPECTED_SLUGS);
-  assert.equal(mod.FR_ARTICLES.length, 6);
+  assert.equal(mod.FR_ARTICLES.length, 9);
   for (const a of mod.FR_ARTICLES) {
     assert.equal(EXPECTED_SLUGS[a.enSlug], a.slug, a.slug);
     assert.ok(en(a.enSlug), `English counterpart exists: ${a.enSlug}`);
@@ -262,14 +274,17 @@ test("fr articles: index and articles lay out with French category labels and no
   assert.deepEqual(categories, [
     "Conformité fiscale",
     "Déductions fiscales",
+    "Déductions fiscales",
+    "Déductions fiscales",
+    "Kilométrage et automobile",
     "Kilométrage et automobile",
     "Notions fiscales de base",
     "TPS/TVH",
     "TPS/TVH",
   ]);
-  // The index shows all six, one card each.
+  // The index shows all nine, one card each.
   const cards = frIndex.html.match(/href="\/fr\/articles\/[^"]+"/g) ?? [];
-  assert.equal(new Set(cards).size, 6);
+  assert.equal(new Set(cards).size, 9);
   for (const c of categories) assert.ok(text(frIndex.html).includes(c));
   assert.ok(!frIndex.html.includes("data-part"), "no parts sidebar on /fr/articles");
 });
@@ -518,12 +533,15 @@ test("fr articles: reuse the English image files with a French alt", () => {
 test("fr articles: displayTitle has no year; the SEO title carries it like the English one", () => {
   for (const a of mod.FR_ARTICLES) {
     const e = en(a.enSlug);
-    assert.ok(a.displayTitle && !/\b20\d\d\b/.test(a.displayTitle), `${a.slug} displayTitle`);
+    // The mileage-rate guide keeps its year in the H1, like its English twin.
+    const yearInDisplay = /\b20\d\d\b/.test(e.displayTitle ?? "");
+    assert.ok(a.displayTitle, `${a.slug} displayTitle`);
+    assert.equal(/\b20\d\d\b/.test(a.displayTitle), yearInDisplay, `${a.slug} displayTitle year`);
     assert.equal(/\(2026\)/.test(a.title), /\(2026\)/.test(e.title), `${a.slug} year in title`);
     const title = pages.get(a.slug)!.head.meta.find((m) => "title" in m)!.title;
     assert.equal(title, a.title);
-    assert.equal(a.publishedAt, "2026-11-16");
-    assert.equal(a.updatedAt, "2026-11-16");
+    assert.equal(a.publishedAt, frDate(a.enSlug));
+    assert.equal(a.updatedAt, frDate(a.enSlug));
   }
 });
 
@@ -632,11 +650,11 @@ test("fr articles: sitemap lists the French pages with today's lastmod and their
   const sitemap = readFileSync("public/sitemap.xml", "utf8");
   const entry = (path: string) =>
     sitemap.split("\n").find((l) => l.includes(`<loc>${ORIGIN}${path}</loc>`)) ?? "";
-  assert.ok(entry("/fr/articles").includes("<lastmod>2026-11-16</lastmod>"));
+  assert.ok(entry("/fr/articles").includes("<lastmod>2026-12-19</lastmod>"));
   for (const a of mod.FR_ARTICLES) {
     const fr = entry(`/fr/articles/${a.slug}`);
     const enLine = entry(`/articles/${a.enSlug}`);
-    assert.ok(fr.includes("<lastmod>2026-11-16</lastmod>"), `${a.slug} lastmod`);
+    assert.ok(fr.includes(`<lastmod>${frDate(a.enSlug)}</lastmod>`), `${a.slug} lastmod`);
     for (const line of [fr, enLine]) {
       assert.ok(line.includes(`hreflang="en-CA" href="${ORIGIN}/articles/${a.enSlug}"`));
       assert.ok(line.includes(`hreflang="fr-CA" href="${ORIGIN}/fr/articles/${a.slug}"`));

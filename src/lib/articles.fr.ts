@@ -131,6 +131,8 @@ const T4002_FR = `${CANADA_FR}/formulaires-publications/publications/t4002`;
 const RECORDS_FR = `${CANADA_FR}/impot/entreprises/sujets/tenue-registres-comptables`;
 const DISCLAIMER =
   "Ces renseignements sont d'ordre général et ne constituent pas des conseils fiscaux.";
+const FIN_AUTO_2026_FR =
+  "https://www.canada.ca/fr/ministere-finances/nouvelles/2026/01/le-gouvernement-annonce-les-plafonds-de-deduction-des-frais-dautomobile-et-les-taux-des-avantages-relatifs-a-lutilisation-dune-automobile-pour-les-.html";
 const GST_FR = `${CANADA_FR}/impot/entreprises/sujets/tps-tvh-entreprises`;
 const SOLE_PROP_FR = `${CANADA_FR}/impot/entreprises/sujets/entreprise-individuelle-societe-personnes`;
 const VEHICLE_FR = `${SOLE_PROP_FR}/depenses-entreprise/depenses-relatives-vehicules-a-moteur`;
@@ -326,10 +328,11 @@ export const FR_ARTICLES: FrArticle[] = [
       {
         type: "p",
         text: "Utilisez la section B pour l'équipement (y compris les véhicules) et la section C pour les bâtiments que vous avez achetés ou améliorés pendant l'année. Leurs totaux alimentent la colonne 3 de la section A, où vous calculez la DPA par catégorie. Les sections D et E servent aux dispositions, et la section F, au terrain, qui ne donne droit à aucune DPA. Remplissez les sections même si vous ne demandez pas de DPA.",
-        link: enOnly(
-          "Lisez notre guide sur la déduction pour amortissement des travailleurs autonomes",
-          "/articles/capital-cost-allowance-self-employed-canada",
-        ),
+        link: {
+          label:
+            "Lisez notre guide sur la déduction pour amortissement des travailleurs autonomes.",
+          href: frArticle("capital-cost-allowance-self-employed-canada"),
+        },
       },
       {
         type: "ul",
@@ -506,10 +509,10 @@ export const FR_ARTICLES: FrArticle[] = [
       {
         type: "p",
         text: "Exemple fictif : le forfait téléphonique d'une graphiste coûte 900 $ pour l'année. Trois factures mensuelles représentatives montrent qu'environ les deux tiers de l'utilisation sont liés aux clients; elle déduit donc 600 $ à la ligne 9220 et conserve les factures qui appuient cette répartition. Les calculs pour le véhicule et le bureau à domicile ont leurs propres guides : consultez notre guide sur la déduction pour frais de kilométrage et notre guide sur la déduction pour bureau à domicile.",
-        link: enOnly(
-          "Lisez notre guide sur la déduction des frais de téléphone et d'Internet",
-          "/articles/phone-internet-deduction-self-employed-canada",
-        ),
+        link: {
+          label: "Lisez notre guide sur la déduction des frais de cellulaire et d'Internet.",
+          href: frArticle("phone-internet-deduction-self-employed-canada"),
+        },
       },
       { type: "h2", text: "Où inscrire les dépenses sur le formulaire T2125" },
       {
@@ -777,6 +780,540 @@ export const FR_ARTICLES: FrArticle[] = [
           },
         ],
         checked: `Pages françaises de canada.ca et du Site Web de la législation (Justice) consultées le 16 novembre 2026. Le guide T4002 le plus récent est l'édition 2025. ${DISCLAIMER}`,
+      },
+    ],
+  }),
+
+  /* ------------------------------------------------------------------ */
+  /* phone-internet-deduction-self-employed-canada                       */
+  /* ------------------------------------------------------------------ */
+  fr({
+    enSlug: "phone-internet-deduction-self-employed-canada",
+    title: "Travailleur autonome : déduire cellulaire et Internet (2026)",
+    displayTitle: "Déductions pour le cellulaire et Internet du travailleur autonome au Canada",
+    excerpt:
+      "Déduction cellulaire et Internet du travailleur autonome : la part d'entreprise sur le T2125, le téléphone par la DPA et les CTI si vous êtes inscrit.",
+    category: "Déductions fiscales",
+    publishedAt: "2026-12-19",
+    updatedAt: "2026-12-19",
+    image: {
+      path: "/articles/phone-internet-deduction-self-employed-canada.webp",
+      width: 1280,
+      height: 720,
+      alt: "Routeur Internet à domicile avec ses voyants allumés sur un bureau en bois, un coût visé par la déduction cellulaire et Internet",
+    },
+    tags: [
+      "déduction cellulaire et Internet",
+      "téléphone cellulaire",
+      "dépense Internet",
+      "ligne 9220",
+      "DPA",
+      "TPS/TVH",
+      "T2125",
+      "ARC",
+      "travailleur autonome",
+    ],
+    relatedSlugs: [
+      "deductions-travailleurs-autonomes-canada",
+      "guide-formulaire-t2125",
+      "tps-tvh-travailleurs-autonomes",
+    ],
+    quickAnswer:
+      "Oui. La déduction pour le cellulaire et Internet du travailleur autonome vise la part d'entreprise du temps d'antenne et de l'Internet à domicile, inscrite sur le formulaire T2125, plus le plein taux de base d'une ligne réservée à l'entreprise. Un téléphone acheté se déduit par la déduction pour amortissement. Conservez les factures qui appuient votre pourcentage.",
+    receiptOneHelps: {
+      items: [
+        "Transférez les factures que votre fournisseur de téléphonie et d'Internet vous envoie par courriel à votre propre adresse ReceiptOne, ou photographiez une facture papier, pour que chaque mois soit au dossier.",
+        "Votre rapport T2125 regroupe vos dépenses par ligne du T2125 pour vous ou votre comptable.",
+        "Si vous êtes inscrit à la TPS/TVH, la feuille de travail de déclaration de TPS/TVH remplit vos crédits de taxe sur les intrants à partir de vos reçus; vous entrez vos ventes et la taxe perçue. Elle ne produit rien auprès de l'ARC.",
+      ],
+      link: { label: "Découvrez comment fonctionne ReceiptOne.", href: "/fr" },
+    },
+    body: [
+      {
+        type: "p",
+        text: "Le téléphone et la connexion Internet font partie des rares coûts que presque tous les pigistes partagent entre le travail et la maison. La déduction pour le cellulaire et Internet du travailleur autonome au Canada repose sur une idée du guide T4002 : comme vous ne pouvez pas déduire vos dépenses personnelles, inscrivez seulement la partie d'entreprise d'une dépense sur le formulaire T2125.",
+      },
+      {
+        type: "p",
+        text: "Si vous voulez déduire un cellulaire dans votre déclaration de revenus comme propriétaire unique, ce guide explique ce que vous pouvez déduire, comment appuyer votre pourcentage, quoi faire lorsque vous achetez le téléphone, où inscrire les montants sur le T2125, le lien avec les frais de bureau à domicile et les crédits de taxe sur les intrants (CTI) de TPS/TVH. Chaque règle provient de canada.ca, et les pages sont énumérées à la fin.",
+      },
+      {
+        type: "h2",
+        text: "Puis-je déduire mon cellulaire et Internet si je suis travailleur autonome?",
+      },
+      {
+        type: "p",
+        text: "Oui, la partie d'entreprise. Le T4002 indique que vous pouvez déduire les dépenses de téléphone et de services publics engagées pour gagner un revenu, ainsi que le pourcentage des dépenses engagées pour le temps d'antenne d'un téléphone cellulaire que vous utilisez pour gagner un revenu d'entreprise. En pratique, il s'agit de la part de votre forfait mensuel qui sert aux appels, aux textos et aux données d'affaires.",
+      },
+      {
+        type: "p",
+        text: "Pour une ligne résidentielle, les règles sont plus strictes. Le T4002 dit de ne pas déduire le taux mensuel de base de votre téléphone résidentiel, mais vous pouvez déduire les appels interurbains que vous y faites pour votre entreprise. Si vous avez un téléphone distinct pour vos appels d'entreprise seulement, vous pouvez déduire son taux mensuel de base en entier. Une deuxième ligne ou un deuxième téléphone réservé au travail est donc la demande la plus simple.",
+      },
+      {
+        type: "p",
+        text: "L'Internet à domicile n'est pas nommé dans le T4002. La même règle de la partie d'entreprise s'applique : déduisez la part que vous utilisez pour gagner un revenu et laissez de côté la part personnelle. Si vous louez un téléphone cellulaire au lieu de l'acheter, le T4002 vous permet de déduire la partie des frais de location qui peut raisonnablement être attribuée à votre revenu d'entreprise.",
+        link: {
+          label: "Voyez les autres dépenses que vous pouvez déduire comme propriétaire unique.",
+          href: frArticle("self-employed-tax-deductions-canada"),
+        },
+      },
+      {
+        type: "h2",
+        text: "Comment calculer l'utilisation de mon cellulaire pour l'entreprise?",
+      },
+      {
+        type: "p",
+        text: "L'ARC ne fixe pas de méthode précise pour les travailleurs autonomes. Le T4002 demande le pourcentage du temps d'antenne qui peut raisonnablement être attribué au revenu gagné : la méthode vous appartient, pourvu qu'elle soit raisonnable et que vous puissiez montrer comment vous êtes arrivé au résultat. Pour la TPS/TVH, l'ARC indique que la méthode utilisée pour établir le pourcentage doit être juste et raisonnable, et appliquée de façon constante pendant toute l'année.",
+      },
+      {
+        type: "p",
+        text: "Une approche pratique consiste à choisir une période de facturation représentative, par exemple un à trois mois ordinaires, et à parcourir la facture détaillée. Comptez les appels, les textos et les données d'affaires, divisez par le total et appliquez ce pourcentage à l'année. Recommencez si votre travail change. Pour Internet, une base raisonnable peut être le nombre d'heures où la connexion sert à votre entreprise ou la part des données que votre travail utilise; là encore, l'ARC n'en impose aucune.",
+      },
+      {
+        type: "p",
+        text: "Conservez ce qui appuie le chiffre : les factures, la période échantillonnée et vos notes ou vos relevés d'appels et de données. L'ARC s'attend à ce que les employés qui déduisent des frais de téléphone puissent montrer les minutes ou les données utilisées pour le travail, une norme raisonnable à respecter aussi comme travailleur autonome. Les registres et les pièces justificatives doivent généralement être conservés pendant six ans à partir de la fin de la dernière année d'imposition à laquelle ils se rapportent.",
+      },
+      {
+        type: "h2",
+        text: "Puis-je déduire le coût d'un nouveau téléphone?",
+      },
+      {
+        type: "p",
+        text: "Pas comme dépense. Le T4002 indique que vous ne pouvez pas déduire le coût d'achat initial d'un ordinateur, d'un téléphone cellulaire, d'un télécopieur ou d'un autre matériel semblable. Vous pouvez déduire la partie de la déduction pour amortissement (DPA), et de l'intérêt sur l'argent emprunté pour l'acheter, qui peut être attribuée à votre revenu d'entreprise.",
+        link: {
+          label:
+            "Lisez notre guide sur la déduction pour amortissement des travailleurs autonomes.",
+          href: frArticle("capital-cost-allowance-self-employed-canada"),
+        },
+      },
+      {
+        type: "p",
+        text: "Le chapitre 4 du T4002 place le matériel de communication électronique, comme l'équipement téléphonique électronique, dans la catégorie 8, à un taux de DPA de 20 %. La catégorie 12, la catégorie à 100 % des petits outils de moins de 500 $, exclut expressément les dispositifs de communication électronique : un téléphone peu coûteux ne se déduit donc pas en une seule année de cette façon. L'année de l'achat, vous pouvez habituellement demander la DPA seulement sur la moitié des acquisitions nettes d'une catégorie, sauf si un incitatif accéléré s'applique, et vous n'incluez que la partie d'entreprise.",
+        link: {
+          label: "Voyez comment la DPA fonctionne sur le formulaire T2125, ligne par ligne.",
+          href: frArticle("t2125-form-guide-canada"),
+        },
+      },
+      {
+        type: "h2",
+        text: "Où inscrire une dépense Internet sur le T2125?",
+      },
+      {
+        type: "p",
+        text: "Le T4002 place les frais de téléphone à la ligne 9220, Services publics, qui couvre le téléphone et les services publics comme le gaz, l'huile de chauffage, l'électricité, l'eau et la câblodistribution utilisés pour gagner un revenu, ainsi que le temps d'antenne d'un cellulaire. Le T4002 ne nomme pas de ligne pour Internet, et la ligne 9220 en est la description la plus proche. Les frais de location d'un téléphone sont décrits à la ligne 9270, Autres dépenses. La DPA sur un téléphone acheté va à la ligne 9936.",
+      },
+      {
+        type: "p",
+        text: "Quelle que soit la ligne, inscrivez seulement la partie d'entreprise et, si vous êtes inscrit à la TPS/TVH, inscrivez-la après déduction du crédit de taxe sur les intrants que vous demandez pour la même taxe.",
+      },
+      {
+        type: "h2",
+        text: "Internet fait-il partie des frais de bureau à domicile?",
+      },
+      {
+        type: "p",
+        text: "Pour un travailleur autonome, la liste de l'ARC pour la ligne 9945, Frais d'utilisation de la résidence aux fins de l'entreprise, comprend le chauffage, l'assurance habitation, l'électricité, les produits de nettoyage, les impôts fonciers, les intérêts hypothécaires et la DPA. Elle ne mentionne ni Internet ni le téléphone. Le T4002 précise aussi que les dépenses demandées à la ligne 9945 ne peuvent pas être demandées ailleurs sur le formulaire.",
+      },
+      {
+        type: "p",
+        text: "Déduisez donc votre Internet et votre téléphone une seule fois, selon leur propre part d'entreprise, sans les faire passer aussi dans le calcul de la superficie de l'espace de travail. Si vos frais de bureau à domicile sont limités parce que l'espace n'est pas admissible ou que votre entreprise n'a pas de revenu pour les absorber, cela ne change rien à la façon de déduire le téléphone et Internet.",
+        link: enOnly(
+          "Lisez notre guide sur la déduction pour bureau à domicile",
+          "/articles/home-office-deduction-canadian-freelancers",
+        ),
+      },
+      {
+        type: "h2",
+        text: "Puis-je demander des CTI de TPS/TVH sur mes factures de cellulaire et d'Internet?",
+      },
+      {
+        type: "p",
+        text: "Si vous êtes inscrit à la TPS/TVH, oui, pour la part d'entreprise. Pour les dépenses d'exploitation, le tableau de l'ARC accorde un CTI complet lorsque 90 % ou plus de l'utilisation se fait dans le cadre de vos activités commerciales, un crédit égal au pourcentage d'utilisation entre 10 % et 90 %, et aucun CTI lorsque l'utilisation est de 10 % ou moins.",
+      },
+      {
+        type: "p",
+        text: "Un téléphone que vous achetez est un bien meuble d'immobilisation, qui suit un autre tableau. Pour les particuliers, une utilisation commerciale de plus de 50 % donne droit à un CTI complet, et une utilisation de 50 % ou moins n'y donne pas droit. Lorsque vous demandez un CTI, le T4002 indique de réduire la dépense d'entreprise inscrite sur le T2125 du montant du crédit.",
+        link: {
+          label: "Lisez notre guide sur le suivi de la TPS/TVH sur les dépenses.",
+          href: frArticle("track-gst-hst-business-expenses"),
+        },
+      },
+      {
+        type: "h2",
+        text: "Combien puis-je déduire? Un exemple chiffré",
+      },
+      {
+        type: "p",
+        text: "Exemple fictif : une teneuse de livres autonome qui n'est pas inscrite à la TPS/TVH paie 80 $ par mois pour un forfait de cellulaire et 70 $ par mois pour Internet à domicile. Trois mois de facturation ordinaires montrent que 60 % de l'utilisation du téléphone et 40 % de l'utilisation d'Internet servent aux clients.",
+      },
+      {
+        type: "ul",
+        items: [
+          "Forfait de cellulaire : 960 $ par année × 60 % = 576 $",
+          "Internet à domicile : 840 $ par année × 40 % = 336 $",
+          "Total à la ligne 9220 : 912 $",
+          "Téléphone acheté 1 000 $ : aucune dépense; DPA dans la catégorie 8, partie d'entreprise seulement, à la ligne 9936",
+        ],
+      },
+      {
+        type: "p",
+        text: "Si la même teneuse de livres était inscrite et avait payé 100 $ de TPS/TVH sur les factures de téléphone de l'année, une utilisation de 60 % se situerait dans la tranche de 10 % à 90 % : le CTI serait de 60 $, et la dépense de téléphone sur le T2125 serait réduite de ces 60 $.",
+      },
+      {
+        type: "h2",
+        text: "Et si je suis employé, pas travailleur autonome?",
+      },
+      {
+        type: "p",
+        text: "Les employés suivent d'autres règles, à la ligne 22900. Un employé salarié ou à commission ne peut déduire un forfait de base de téléphone cellulaire que si le coût est raisonnable, qu'il est raisonnablement réparti entre l'emploi et l'usage personnel et qu'il peut montrer les minutes ou les données utilisées pour le travail; les frais de branchement et de licence ne sont pas déductibles. De nombreuses demandes à la ligne 22900 exigent aussi une copie du formulaire T2200 rempli par l'employeur. Le formulaire T2200 ne s'applique pas aux travailleurs autonomes.",
+      },
+      { type: "h2", text: FR_FAQ_HEADING },
+      {
+        type: "faq",
+        q: "Puis-je déduire mon cellulaire si je suis travailleur autonome au Canada?",
+        a: "Vous pouvez déduire le pourcentage du temps d'antenne de votre cellulaire que vous utilisez pour gagner un revenu d'entreprise, à la ligne 9220 du formulaire T2125. Un téléphone ou une ligne distincte réservée à l'entreprise peut être déduit en entier. Le téléphone lui-même se déduit par la déduction pour amortissement.",
+      },
+      {
+        type: "faq",
+        q: "Puis-je déduire mon Internet à domicile comme dépense d'entreprise?",
+        a: "Oui, la part d'entreprise. Le T4002 ne nomme pas de ligne pour Internet; la ligne 9220, Services publics, en est la description la plus proche. Inscrivez seulement la partie que vous utilisez pour gagner un revenu et conservez les factures qui l'appuient.",
+      },
+      {
+        type: "faq",
+        q: "Puis-je déduire un nouveau téléphone en entier l'année de l'achat?",
+        a: "Non. Le T4002 indique que vous ne pouvez pas déduire le coût d'achat d'un téléphone cellulaire. Vous demandez plutôt la déduction pour amortissement, et la règle des outils de moins de 500 $ de la catégorie 12 exclut les dispositifs de communication électronique.",
+      },
+      {
+        type: "faq",
+        q: "Quelle preuve l'ARC attend-elle pour mon pourcentage d'utilisation pour l'entreprise?",
+        a: "L'ARC ne fixe pas de méthode précise pour les travailleurs autonomes, mais le pourcentage doit être raisonnable et justifiable. Conservez vos factures, la période de facturation utilisée pour le calculer et vos relevés d'appels ou de données, pendant six ans.",
+      },
+      {
+        type: "faq",
+        q: "Puis-je inclure Internet dans mes frais de bureau à domicile et à la ligne 9220?",
+        a: "Non. La liste de l'ARC pour l'utilisation de la résidence ne comprend ni Internet ni le téléphone, et les montants demandés à la ligne 9945 ne peuvent pas être demandés ailleurs sur le formulaire. Déduisez chaque coût une seule fois.",
+      },
+      {
+        type: "sources",
+        links: [
+          { label: "T4002, chapitre 3 – Dépenses", href: `${T4002_FR}/t4002-5.html` },
+          {
+            label: "T4002, chapitre 4 – Déduction pour amortissement",
+            href: `${T4002_FR}/t4002-6.html`,
+          },
+          {
+            label:
+              "Frais d'utilisation de la résidence aux fins de l'entreprise (formulaire T2125)",
+            href: `${SOLE_PROP_FR}/declarer-vos-revenus-depenses-entreprise/comment-remplir-formulaire-t2125/frais-utilisation-residence-fins-entreprise.html`,
+          },
+          {
+            label:
+              "Calculer les crédits de taxe sur les intrants : pourcentage d'admissibilité aux CTI",
+            href: `${GST_FR}/calculer-preparer-declarer/credits-taxe-intrants/calculer-pourcentage-admissibilite.html`,
+          },
+          {
+            label:
+              "Calculer les crédits de taxe sur les intrants : pourcentage d'utilisation dans le cadre d'activités commerciales",
+            href: `${GST_FR}/calculer-preparer-declarer/credits-taxe-intrants/calculer-pourcentage-utilisation-cadre-activites-commerciales.html`,
+          },
+          {
+            label: "Ligne 22900 – Autres dépenses d'emploi",
+            href: `${CANADA_FR}/impot/particuliers/sujets/tout-votre-declaration-revenus/declaration-revenus/remplir-declaration-revenus/deductions-credits-depenses/ligne-22900-autres-depenses-emploi.html`,
+          },
+          {
+            label: "Où conserver vos registres et pendant combien de temps",
+            href: `${RECORDS_FR}/conserver-vos-registres-pendant-combien-temps-comment-obtenir-permission-detruire-avant-fin-delai-conservation.html`,
+          },
+        ],
+        checked: `Pages françaises de canada.ca consultées le 19 décembre 2026. Le guide T4002 le plus récent est l'édition 2025. ${DISCLAIMER}`,
+      },
+    ],
+  }),
+
+  /* ------------------------------------------------------------------ */
+  /* capital-cost-allowance-self-employed-canada                         */
+  /* ------------------------------------------------------------------ */
+  fr({
+    enSlug: "capital-cost-allowance-self-employed-canada",
+    title: "Déduction pour amortissement du travailleur autonome (2026)",
+    displayTitle: "Déduction pour amortissement du travailleur autonome au Canada",
+    excerpt:
+      "Déduction pour amortissement du travailleur autonome : catégories et taux de DPA pour l'ordinateur, le cellulaire et l'auto, demi-année et ligne 9936.",
+    category: "Déductions fiscales",
+    publishedAt: "2026-12-19",
+    updatedAt: "2026-12-19",
+    image: {
+      path: "/articles/capital-cost-allowance-self-employed-canada.webp",
+      width: 1280,
+      height: 720,
+      alt: "Marteau, pinces, tournevis et perceuse sans fil sur une table en bois, des outils visés par la déduction pour amortissement",
+    },
+    tags: [
+      "déduction pour amortissement",
+      "DPA",
+      "DPA catégorie 50 ordinateur",
+      "catégorie 8",
+      "catégorie 10.1",
+      "règle de la demi-année",
+      "ligne 9936",
+      "T2125",
+      "travailleur autonome",
+    ],
+    relatedSlugs: [
+      "guide-formulaire-t2125",
+      "deductions-travailleurs-autonomes-canada",
+      "deduction-frais-vehicule-kilometrage",
+    ],
+    quickAnswer:
+      "La déduction pour amortissement (DPA) du travailleur autonome au Canada permet de déduire un bien qui dure plus d'un an, comme un ordinateur portable, un téléphone, un véhicule ou des outils. Chaque année, vous déduisez un pourcentage fixe selon la catégorie du bien, sur le formulaire T2125, à la ligne 9936. Seule la part d'entreprise compte.",
+    receiptOneHelps: {
+      items: [
+        "Photographiez le reçu, ou transférez le reçu envoyé par courriel à votre propre adresse ReceiptOne, lorsque vous achetez un ordinateur portable, un téléphone, des outils ou un véhicule, pour que le coût et la date soient au dossier lorsque vous remplissez la section B.",
+        "Votre rapport T2125 regroupe vos dépenses par ligne du T2125 pour vous ou votre comptable.",
+        "Si vous êtes inscrit à la TPS/TVH, la feuille de travail de déclaration de TPS/TVH remplit vos crédits de taxe sur les intrants à partir de vos reçus; vous entrez vos ventes et la taxe perçue. Elle ne produit rien auprès de l'ARC.",
+      ],
+      link: { label: "Découvrez comment fonctionne ReceiptOne.", href: "/fr" },
+    },
+    body: [
+      {
+        type: "p",
+        text: "Un nouvel ordinateur portable, un téléphone, un véhicule ou un jeu d'outils est souvent la plus grosse dépense d'un pigiste dans une année, et c'est aussi l'une des rares qu'il ne peut pas simplement déduire. La déduction pour amortissement (DPA) est le système de l'ARC qui répartit le coût de ce genre de matériel sur les années où vous l'utilisez.",
+      },
+      {
+        type: "p",
+        text: "Ce guide présente les règles de la déduction pour amortissement du travailleur autonome au Canada : les catégories et les taux, la règle de la demi-année, les radiations plus rapides pour les achats de 2026, l'utilisation pour l'entreprise, l'endroit où inscrire la DPA sur le formulaire T2125 et la vente d'un bien. Chaque taux et chaque règle proviennent de canada.ca; les pages sont énumérées à la fin.",
+      },
+      {
+        type: "h2",
+        text: "Puis-je déduire un ordinateur portable en une seule année comme travailleur autonome?",
+      },
+      {
+        type: "p",
+        text: "Habituellement pas comme dépense. Le guide T4002 explique qu'un bâtiment, du mobilier ou du matériel que vous achetez pour votre entreprise est un bien amortissable et que, comme ces biens peuvent se détériorer ou devenir désuets au fil des ans, vous en déduisez le coût sur plusieurs années. Cette déduction est la déduction pour amortissement. Un ordinateur portable, un téléphone, un véhicule et des outils de 500 $ ou plus en relèvent tous.",
+      },
+      {
+        type: "p",
+        text: "Chaque bien est inclus dans une catégorie à taux fixe, et chaque année vous pouvez déduire jusqu'à ce taux sur le solde restant de la catégorie, appelé fraction non amortie du coût en capital (FNACC).",
+        link: {
+          label: "Voyez les autres dépenses que vous pouvez déduire comme propriétaire unique.",
+          href: frArticle("self-employed-tax-deductions-canada"),
+        },
+      },
+      {
+        type: "h2",
+        text: "Dans quelle catégorie de DPA va mon matériel?",
+      },
+      {
+        type: "p",
+        text: "Le T4002 énumère les catégories et les taux. Voici celles qu'un pigiste ou un propriétaire unique utilisera le plus probablement :",
+      },
+      {
+        type: "table",
+        caption:
+          "Catégories de DPA courantes pour les travailleurs autonomes (guide T4002, édition 2025; plafond de 2026 pour les véhicules selon le ministère des Finances)",
+        headers: ["Catégorie", "Taux", "Ce qu'elle comprend"],
+        rows: [
+          [
+            "Catégorie 50",
+            "55 %",
+            "Ordinateurs : matériel électronique universel de traitement de l'information et logiciels d'exploitation pour ce matériel, acquis après le 18 mars 2007",
+          ],
+          [
+            "Catégorie 8",
+            "20 %",
+            "Mobilier, appareils ménagers, outils de 500 $ ou plus, photocopieurs et matériel de communication électronique comme l'équipement téléphonique électronique",
+          ],
+          [
+            "Catégorie 10",
+            "30 %",
+            "Véhicules à moteur, et voitures de tourisme qui ne remplissent pas les conditions de la catégorie 10.1",
+          ],
+          [
+            "Catégorie 10.1",
+            "30 %",
+            "Voitures de tourisme qui coûtent plus que le plafond : 39 000 $ avant taxes si elles sont acquises en 2026, 38 000 $ si elles sont acquises en 2025",
+          ],
+          [
+            "Catégorie 12",
+            "100 %",
+            "Outils, instruments médicaux ou dentaires et ustensiles de cuisine de moins de 500 $, et logiciels autres que les logiciels de systèmes",
+          ],
+          [
+            "Catégorie 54",
+            "30 %",
+            "Véhicules zéro émission qui seraient autrement inclus dans la catégorie 10 ou 10.1, avec un plafond du coût en capital de 61 000 $ plus les taxes de vente par voiture de tourisme",
+          ],
+        ],
+      },
+      {
+        type: "p",
+        text: "Deux détails surprennent souvent. Les dispositifs de communication électronique et le matériel électronique de traitement des données sont expressément exclus de la catégorie 12 : un téléphone de 300 $ n'obtient donc pas le taux de 100 %; il va dans la catégorie 8, et un ordinateur va dans la catégorie 50, quel que soit son coût. De plus, le T4002 indique d'inscrire chaque voiture de la catégorie 10.1 séparément, plutôt que de la regrouper avec d'autres véhicules.",
+      },
+      {
+        type: "h2",
+        text: "Comment fonctionne la règle de la demi-année pour la DPA?",
+      },
+      {
+        type: "p",
+        text: "L'année où vous acquérez un bien amortissable, le T4002 indique que vous pouvez habituellement demander la DPA seulement sur la moitié des acquisitions nettes de la catégorie. C'est la règle de la demi-année. Un ajout de 1 000 $ à la catégorie 8 compte pour 500 $ la première année : la déduction normale de la première année est donc de 100 $ plutôt que de 200 $. Le solde complet restant est ensuite disponible à partir de la deuxième année.",
+      },
+      {
+        type: "p",
+        text: "Certains biens ne sont pas soumis à cette règle. Le T4002 nomme la plupart des biens de la catégorie 12, comme les petits outils, que vous pouvez déduire en entier dans l'année de l'achat. Les biens admissibles à l'incitatif à l'investissement accéléré, présenté ci-dessous, échappent aussi à la règle de la demi-année.",
+      },
+      {
+        type: "h2",
+        text: "Existe-t-il des radiations plus rapides pour le matériel acheté en 2026?",
+      },
+      {
+        type: "p",
+        text: "Oui, plusieurs, mais elles ne sont pas toutes en vigueur, et canada.ca précise lesquelles. L'incitatif à l'investissement accéléré accorde une déduction bonifiée pour la première année aux biens admissibles acquis après le 20 novembre 2018 et prêts à être mis en service avant 2028. Pendant son élimination progressive de 2024 à 2027, un bien qui serait normalement soumis à la règle de la demi-année obtient deux fois la déduction normale de la première année, et la règle de la demi-année reste suspendue.",
+      },
+      {
+        type: "p",
+        text: "Pour les ordinateurs, l'ARC indique que, selon les modifications proposées, les nouveaux ajouts de biens de la catégorie 50 acquis après le 15 avril 2024 et prêts à être mis en service avant 2027 sont admissibles à une déduction bonifiée pour la première année de 100 %. Par ailleurs, le document d'information de septembre 2026 du ministère des Finances sur la Mégadéduction à la productivité propose la passation en charges immédiate permanente pour la plupart des biens amortissables acquis à compter du 15 septembre 2026, à l'exception notamment de certains véhicules des catégories 10 et 10.1, avec des règles qui empêchent les particuliers de l'utiliser pour créer ou augmenter une perte.",
+      },
+      {
+        type: "p",
+        text: "L'ancienne mesure de passation en charges immédiate, qui permettait aux personnes admissibles de déduire jusqu'à 1,5 million $ par année, ne s'applique pas à un achat de 2026 : le T4002 indique que le bien doit être prêt à être mis en service avant 2025. Comme les nouvelles mesures sont des propositions, consultez l'édition 2026 du T4002 avant de produire votre déclaration, et conservez la date d'achat, puisque plusieurs de ces règles en dépendent.",
+      },
+      {
+        type: "h2",
+        text: "Comment demander la DPA sur un véhicule?",
+      },
+      {
+        type: "p",
+        text: "Une voiture que vous utilisez pour l'entreprise va dans la catégorie 10 ou la catégorie 10.1. Le ministère des Finances a fait passer le plafond de la catégorie 10.1 de 38 000 $ à 39 000 $, avant taxes, pour les véhicules (neufs et d'occasion) acquis le 1er janvier 2026 ou après. Une voiture de tourisme qui coûte plus cher va dans la catégorie 10.1, et son coût en capital est plafonné à ce montant plus la TPS/TVH ou la TVP sur ce montant. Le plafond de la catégorie 54 pour les voitures de tourisme zéro émission reste à 61 000 $ avant taxes pour 2026.",
+      },
+      {
+        type: "p",
+        text: "Pour la catégorie 54, l'ARC indique que la DPA bonifiée pour la première année est rétablie pour les véhicules zéro émission acquis après 2024, à 100 % pour les véhicules acquis et prêts à être mis en service à partir du 1er janvier 2025 et avant 2030; le T4002 présente cette mesure comme une modification proposée. Quelle que soit la catégorie, vous ne déduisez que la part d'entreprise. L'exemple du T4002 multiplie la DPA de l'année par les kilomètres parcourus pour l'entreprise divisés par le total des kilomètres : un registre de kilométrage appuie donc à la fois les frais de véhicule et la DPA.",
+        link: {
+          label: "Lisez notre guide sur la déduction des frais de véhicule et du kilométrage.",
+          href: frArticle("mileage-deduction-canada-freelancers"),
+        },
+      },
+      {
+        type: "h2",
+        text: "Et si j'utilise aussi le matériel à des fins personnelles?",
+      },
+      {
+        type: "p",
+        text: "Déduisez seulement la partie d'entreprise. Le T4002 décrit deux façons de l'indiquer. Selon la méthode régulière, lorsque votre utilisation à des fins commerciales demeure la même d'une année à l'autre, vous inscrivez le coût total à la section B, la partie personnelle à la colonne 4 et la partie d'entreprise à la colonne 5, et vous reportez seulement la partie d'entreprise à la section A. Selon la méthode administrative, lorsque votre utilisation à des fins commerciales varie d'une année à l'autre, vous inscrivez le coût total et calculez la partie d'entreprise déductible lorsque vous demandez la DPA à la ligne 9936.",
+      },
+      {
+        type: "p",
+        text: "Le téléphone fonctionne de la même façon. Son temps d'antenne mensuel est une dépense, mais l'appareil lui-même est un bien de la catégorie 8 : sa part d'entreprise passe donc par la DPA plutôt que par la ligne 9220.",
+        link: {
+          label: "Lisez notre guide sur la déduction des frais de cellulaire et d'Internet.",
+          href: frArticle("phone-internet-deduction-self-employed-canada"),
+        },
+      },
+      {
+        type: "h2",
+        text: "Où inscrire la DPA sur le formulaire T2125?",
+      },
+      {
+        type: "p",
+        text: "Le matériel que vous avez acheté ou amélioré dans l'année va à la section B, dont le T4002 indique d'inscrire le total à la ligne 9925. Le matériel vendu va à la section D, dont le total va à la ligne 9926. Ces totaux alimentent la section A, où le T4002 indique de calculer votre DPA de l'année courante ainsi que toute récupération de l'amortissement et toute perte finale, en incluant seulement la partie d'entreprise.",
+      },
+      {
+        type: "p",
+        text: "Le T4002 indique ensuite d'additionner les montants de la colonne 21 et d'inscrire le résultat à la ligne 9936, Déduction pour amortissement (DPA). Si une partie de votre DPA vise un espace de travail à domicile, cette partie passe plutôt à la partie 7, et la ligne 9936 reçoit le reste.",
+        link: {
+          label: "Voyez comment la section A et la ligne 9936 s'intègrent au formulaire T2125.",
+          href: frArticle("t2125-form-guide-canada"),
+        },
+      },
+      {
+        type: "h2",
+        text: "Dois-je demander la DPA chaque année?",
+      },
+      {
+        type: "p",
+        text: "Non. Le T4002 indique que vous n'êtes pas tenu de déduire le montant maximal de la DPA dans une année donnée et que vous pouvez déduire n'importe quel montant, de zéro jusqu'au maximum permis. Ce que vous ne déduisez pas reste dans le solde de la catégorie pour les années suivantes. Si vous n'avez pas d'impôt sur le revenu à payer pour l'année, le T4002 précise que vous n'avez pas à demander la DPA.",
+      },
+      {
+        type: "h2",
+        text: "Que se passe-t-il quand je vends un bien ou que j'en dispose?",
+      },
+      {
+        type: "p",
+        text: "Lorsque vous vendez un bien, le T4002 vous demande de soustraire de la catégorie le moindre de votre produit de disposition (moins les dépenses connexes) et du coût en capital du bien. Si le solde de la catégorie devient négatif, le T4002 parle d'une récupération de la DPA, qui va à la ligne 8230 comme revenu. S'il ne reste aucun bien dans la catégorie à la fin de l'exercice, mais qu'il reste un montant non déduit, il s'agit d'une perte finale, déduite à la ligne 9270. Les règles concernant la récupération de la DPA et la perte finale ne s'appliquent pas aux voitures de tourisme de la catégorie 10.1.",
+      },
+      {
+        type: "h2",
+        text: "Combien de DPA puis-je demander pour un ordinateur portable? Un exemple chiffré",
+      },
+      {
+        type: "p",
+        text: "Exemple fictif : une designer autonome qui n'est pas inscrite à la TPS/TVH achète un ordinateur portable de 2 000 $ en juin 2026 et commence à l'utiliser tout de suite. Environ 80 % de son utilisation sert aux clients : la partie d'entreprise est donc de 1 600 $. L'ordinateur va dans la catégorie 50, au taux de 55 %.",
+      },
+      {
+        type: "ul",
+        items: [
+          "Règle de la demi-année seulement : 1 600 $ × 50 % × 55 % = 440 $ en 2026",
+          "Incitatif à l'investissement accéléré, élimination progressive de 2024 à 2027 : deux fois la déduction normale de la première année, soit 880 $ en 2026, puis 55 % des 720 $ restants = 396 $ en 2027",
+          "Si la déduction proposée de 100 % pour la première année de la catégorie 50 entre en vigueur : jusqu'à 1 600 $ en 2026",
+          "Dans tous les cas, la designer inscrit la partie d'entreprise à la section B et la déduction à la ligne 9936",
+        ],
+      },
+      { type: "h2", text: FR_FAQ_HEADING },
+      {
+        type: "faq",
+        q: "Puis-je déduire un ordinateur portable en entier l'année de l'achat si je suis travailleur autonome?",
+        a: "Selon les règles habituelles, non. Un ordinateur est un bien de la catégorie 50 à 55 %, déduit par la déduction pour amortissement à la ligne 9936. L'ARC décrit une déduction proposée de 100 % pour la première année pour les biens de la catégorie 50 acquis après le 15 avril 2024 et prêts à être mis en service avant 2027 : consultez donc l'édition 2026 du T4002 avant de produire votre déclaration.",
+      },
+      {
+        type: "faq",
+        q: "Dans quelle catégorie de DPA va un téléphone cellulaire?",
+        a: "La catégorie 8, à 20 %. Le T4002 inclut le matériel de communication électronique, comme l'équipement téléphonique électronique, dans la catégorie 8, et la règle des outils de moins de 500 $ de la catégorie 12 exclut expressément les dispositifs de communication électronique.",
+      },
+      {
+        type: "faq",
+        q: "Qu'est-ce que la règle de la demi-année pour la DPA?",
+        a: "L'année où vous acquérez un bien amortissable, vous pouvez habituellement demander la DPA seulement sur la moitié des acquisitions nettes de la catégorie. La plupart des petits outils de la catégorie 12 en sont exemptés, et la règle est suspendue pour les biens admissibles à l'incitatif à l'investissement accéléré.",
+      },
+      {
+        type: "faq",
+        q: "Dois-je demander la déduction pour amortissement chaque année?",
+        a: "Non. Vous pouvez déduire n'importe quel montant, de zéro jusqu'au maximum permis pour l'année. Le montant que vous ne déduisez pas reste dans le solde de la catégorie et peut être déduit les années suivantes.",
+      },
+      {
+        type: "faq",
+        q: "Quel est le plafond de la catégorie 10.1 pour un véhicule acheté en 2026?",
+        a: "39 000 $ avant taxes pour les voitures de tourisme acquises le 1er janvier 2026 ou après, contre 38 000 $ auparavant. Le plafond des voitures de tourisme zéro émission de la catégorie 54 reste à 61 000 $ avant taxes.",
+      },
+      {
+        type: "sources",
+        links: [
+          {
+            label: "T4002, chapitre 4 – Déduction pour amortissement",
+            href: `${T4002_FR}/t4002-6.html`,
+          },
+          {
+            label: "T4002 – Taux de la déduction pour amortissement (DPA)",
+            href: `${T4002_FR}/t4002-10.html`,
+          },
+          {
+            label: "Catégories de biens amortissables",
+            href: `${SOLE_PROP_FR}/declarer-vos-revenus-depenses-entreprise/reclamer-deduction-amortissement/categories-biens-amortissables.html`,
+          },
+          {
+            label: "Incitatif à l'investissement accéléré",
+            href: `${SOLE_PROP_FR}/declarer-vos-revenus-depenses-entreprise/reclamer-deduction-amortissement/incitatif-investissement-accelere.html`,
+          },
+          {
+            label: "Plafonds de 2026 pour les automobiles (ministère des Finances)",
+            href: FIN_AUTO_2026_FR,
+          },
+          {
+            label:
+              "Document d'information : Mégadéduction à la productivité (ministère des Finances)",
+            href: "https://www.canada.ca/fr/ministere-finances/nouvelles/2026/09/le-gouvernement-du-canada-presente-la-nouvelle-megadeduction-a-la-productivite-pour-consolider-la-position-du-canada-comme-pays-le-plus-concurrenti.html",
+          },
+        ],
+        checked: `Pages françaises de canada.ca consultées le 19 décembre 2026. Le guide T4002 le plus récent est l'édition 2025; consultez l'édition 2026 lorsqu'elle sera publiée. ${DISCLAIMER}`,
       },
     ],
   }),
@@ -1420,10 +1957,10 @@ export const FR_ARTICLES: FrArticle[] = [
       {
         type: "p",
         text: "L'allocation par kilomètre est une règle d'emploi : un employeur verse à un employé un montant fixe par kilomètre parcouru pour affaires, exonéré d'impôt s'il est fondé uniquement sur les kilomètres parcourus pour affaires et que le taux est raisonnable. Si votre propre société vous en verse une, c'est cette méthode qui s'applique. Un propriétaire unique qui produit un formulaire T2125 ne peut pas la choisir.",
-        link: enOnly(
-          "Lisez notre guide sur le taux par kilomètre de l'ARC et qui l'utilise",
-          "/articles/cra-mileage-rate-canada",
-        ),
+        link: {
+          label: "Lisez notre guide sur le taux kilométrique de l'ARC et qui l'utilise.",
+          href: frArticle("cra-mileage-rate-canada"),
+        },
       },
       { type: "h2", text: "Quels frais de véhicule sont déductibles" },
       {
@@ -1708,6 +2245,263 @@ export const FR_ARTICLES: FrArticle[] = [
           },
         ],
         checked: `Pages françaises de canada.ca consultées le 16 novembre 2026. Le guide T4002 et le formulaire T2125 les plus récents sont les éditions 2025. ${DISCLAIMER}`,
+      },
+    ],
+  }),
+
+  /* ------------------------------------------------------------------ */
+  /* cra-mileage-rate-canada                                             */
+  /* ------------------------------------------------------------------ */
+  fr({
+    enSlug: "cra-mileage-rate-canada",
+    title: "Taux kilométrique ARC 2027 et travailleurs autonomes",
+    // Like its English twin, the one French display title with a year: the H1
+    // carries the primary keyword "taux kilométrique ARC 2027".
+    displayTitle: "Taux kilométrique ARC 2027 : ce que c'est et qui peut l'utiliser",
+    excerpt:
+      "Taux kilométrique ARC 2027 : pas encore publié. En 2026, 73 cents par km pour les 5 000 premiers km, puis 67 cents. Ce que déduit le travailleur autonome.",
+    category: "Kilométrage et automobile",
+    publishedAt: "2026-12-19",
+    updatedAt: "2026-12-19",
+    image: {
+      path: "/articles/cra-mileage-rate-canada.webp",
+      width: 1280,
+      height: 720,
+      alt: "Tableau de bord d'une voiture avec un indicateur de vitesse en km/h et le compteur des kilomètres visés par le taux de l'ARC",
+    },
+    tags: [
+      "taux kilométrique ARC",
+      "taux par kilomètre ARC",
+      "allocation pour automobile",
+      "frais de véhicule",
+      "registre de kilométrage",
+      "T2125",
+      "ARC",
+      "travailleur autonome",
+    ],
+    relatedSlugs: [
+      "deduction-frais-vehicule-kilometrage",
+      "guide-formulaire-t2125",
+      "deductions-travailleurs-autonomes-canada",
+    ],
+    quickAnswer:
+      "Le taux kilométrique ARC 2027 n'était pas encore publié au 19 décembre 2026. En 2026, il est de 73 cents par kilomètre pour les 5 000 premiers kilomètres, puis de 67 cents (77 et 71 cents dans les territoires). Il plafonne les allocations non imposables versées par un employeur; le travailleur autonome déduit plutôt ses frais réels de véhicule.",
+    receiptOneHelps: {
+      items: [
+        "Activez le suivi des trajets et l'application enregistre vos trajets par GPS, en arrière-plan; indiquez si chacun est professionnel ou personnel, et inscrivez aussi vos trajets personnels pour que vos totaux soient complets.",
+        "Photographiez vos reçus d'essence, d'assurance et de réparation au moment de payer, téléversez une image ou un PDF, ou transférez un reçu envoyé par courriel à votre propre adresse ReceiptOne.",
+        "Votre rapport T2125 remplit les kilomètres du tableau A : kilomètres parcourus pour l'entreprise, total des kilomètres et pourcentage d'utilisation pour l'entreprise.",
+      ],
+      link: { label: "Découvrez comment fonctionne ReceiptOne.", href: "/fr" },
+    },
+    body: [
+      {
+        type: "p",
+        text: "Le taux kilométrique de l'ARC, aussi appelé taux par kilomètre, change chaque mois de janvier. Il fixe le montant qu'un employeur peut verser à un employé, sans impôt, pour chaque kilomètre que l'employé parcourt avec sa propre voiture pour le travail. Cet usage est plus restreint qu'on le croit souvent.",
+      },
+      {
+        type: "p",
+        text: "Si vous êtes propriétaire unique, pigiste ou entrepreneur, ce taux n'est pas la façon de déduire votre voiture. Ce guide donne les chiffres actuels et explique qui utilise le taux, ce que les travailleurs autonomes déduisent à la place et le registre qui appuie cette déduction. Chaque règle et chaque chiffre proviennent de canada.ca; les pages sont énumérées à la fin.",
+      },
+      {
+        type: "h2",
+        text: "Quel est le taux kilométrique de l'ARC pour 2027?",
+      },
+      {
+        type: "p",
+        text: "Au 19 décembre 2026, ni le ministère des Finances ni l'ARC n'avaient publié les taux des allocations pour automobile de 2027. Les chiffres ci-dessous sont les taux de 2026, annoncés par le ministère des Finances le 14 janvier 2026 et indiqués sur la page de l'ARC sur les allocations. Nous mettrons ce guide à jour lorsque les taux de 2027 seront annoncés.",
+      },
+      {
+        type: "table",
+        caption: "Taux des allocations par kilomètre de l'ARC, 2026 (2027 pas encore publié)",
+        headers: ["Lieu", "5 000 premiers km", "Chaque km supplémentaire"],
+        rows: [
+          ["Provinces", "73 cents", "67 cents"],
+          ["Territoires (Yukon, Territoires du Nord-Ouest, Nunavut)", "77 cents", "71 cents"],
+        ],
+      },
+      {
+        type: "p",
+        text: "Les territoires obtiennent 4 cents de plus par kilomètre aux deux paliers. Chaque montant de 2026 dépasse d'un cent celui de 2025, quand les taux étaient de 72 cents et 66 cents dans les provinces et de 76 cents et 70 cents dans les territoires. Le taux plus élevé couvre les 5 000 premiers kilomètres parcourus, et le taux plus bas s'applique à chaque kilomètre supplémentaire.",
+      },
+      {
+        type: "p",
+        text: "Deux autres chiffres du même communiqué du ministère des Finances se confondent facilement avec le taux des allocations. Le taux des avantages relatifs aux frais de fonctionnement, 34 cents par kilomètre pour 2026 (31 cents pour les employés dont l'emploi principal consiste à vendre ou à louer des automobiles), sert à calculer l'avantage imposable d'un employé lorsque l'employeur paie les frais de fonctionnement d'une voiture qu'il fournit. Ce n'est pas un taux d'allocation. Le communiqué fixe aussi les plafonds qui s'appliquent bel et bien aux travailleurs autonomes : un plafond du coût en capital de 39 000 $ pour les voitures de tourisme de la catégorie 10.1 acquises le 1er janvier 2026 ou après, 1 100 $ par mois pour les frais de location déductibles et 350 $ par mois pour les intérêts sur les nouveaux prêts automobiles.",
+      },
+      {
+        type: "h2",
+        text: "Qui utilise le taux par kilomètre de l'ARC?",
+      },
+      {
+        type: "p",
+        text: "L'ARC définit une allocation comme tout paiement qu'un employé reçoit de son employeur pour l'utilisation de son propre véhicule pour le travail, en plus de son salaire, sans avoir à rendre compte de son utilisation.",
+      },
+      {
+        type: "p",
+        text: "Une telle allocation peut ne pas être imposable pour l'employé. La page de l'ARC sur la paie fixe trois conditions, qui doivent toutes être remplies : l'allocation est fondée uniquement sur les kilomètres parcourus pour affaires dans l'exercice des fonctions, le taux par kilomètre est raisonnable, et l'employeur n'a pas aussi remboursé l'employé pour des dépenses liées à la même utilisation du véhicule. Le remboursement d'une assurance commerciale supplémentaire ne compte pas pour cette dernière condition.",
+      },
+      {
+        type: "p",
+        text: "Qu'est-ce qu'un taux raisonnable? En règle générale, l'ARC considère comme raisonnable une allocation fondée sur les taux par kilomètre prescrits à l'article 7306 du Règlement de l'impôt sur le revenu. Ces taux prescrits sont ce qu'on appelle le taux kilométrique de l'ARC. Le ministère des Finances les décrit comme le plafond de la déduction des allocations exonérées d'impôt que les employeurs versent aux employés qui utilisent leur véhicule personnel à des fins professionnelles.",
+      },
+      {
+        type: "h3",
+        text: "Quand une allocation pour automobile est-elle imposable?",
+      },
+      {
+        type: "p",
+        text: "L'ARC énumère les cas où une allocation est imposable et doit être incluse dans le revenu de l'employé : un taux par kilomètre trop élevé ou trop bas pour être raisonnable, une allocation forfaitaire qui n'est pas fondée sur le nombre de kilomètres parcourus, ou un taux forfaitaire combiné à un taux par kilomètre raisonnable pour la même utilisation du véhicule. Une allocation mensuelle forfaitaire ne peut pas être répartie en fin d'année pour devenir une allocation par kilomètre.",
+      },
+      {
+        type: "p",
+        text: "Pour l'employé, ce choix a des conséquences. La page de l'ARC sur la ligne 22900 indique qu'un employé salarié ne peut déduire des dépenses relatives à un véhicule à moteur que si, entre autres conditions, son contrat d'emploi l'obligeait à payer ses propres frais de véhicule et qu'il n'a pas reçu d'allocation non imposable pour ces frais. L'employeur doit aussi remplir le formulaire T2200. Une allocation non imposable et la déduction des frais de véhicule par l'employé ne vont pas ensemble.",
+      },
+      {
+        type: "h2",
+        text: "Un travailleur autonome peut-il utiliser le taux par kilomètre de l'ARC?",
+      },
+      {
+        type: "p",
+        text: "En général, non. Le taux prescrit repose sur un employeur qui paie un employé. Un propriétaire unique n'a pas d'employeur pour lui verser une allocation; le taux n'a donc rien à plafonner. Les pages de l'ARC pour les propriétaires uniques prévoient une autre méthode, et aucune ne donne de taux par kilomètre : il n'existe donc pas de taux kilométrique de l'ARC que le travailleur autonome puisse déduire.",
+      },
+      {
+        type: "p",
+        text: "Le guide T4002 indique que vous pouvez déduire les dépenses que vous engagez pour faire fonctionner un véhicule à moteur que vous utilisez pour gagner un revenu d'entreprise, à la ligne 9281 du formulaire T2125. Si vous utilisez le véhicule à des fins commerciales et personnelles, vous déduisez une partie du total des frais de fonctionnement, et vous remplissez le tableau A du formulaire pour en calculer le montant. Les dépenses déductibles sont les suivantes :",
+        link: {
+          label: "Voyez comment fonctionne le formulaire T2125, ligne par ligne.",
+          href: frArticle("t2125-form-guide-canada"),
+        },
+      },
+      {
+        type: "ul",
+        items: [
+          "les droits d'immatriculation et de permis",
+          "le carburant et l'huile",
+          "l'électricité pour les véhicules zéro émission",
+          "l'assurance",
+          "les intérêts sur l'argent emprunté pour acheter un véhicule à moteur",
+          "l'entretien et les réparations",
+          "les frais de location",
+        ],
+      },
+      {
+        type: "p",
+        text: "La partie d'entreprise correspond aux kilomètres parcourus pour l'entreprise divisés par le total des kilomètres, multipliés par ces dépenses. La page de l'ARC sur le T2125 ajoute que vous pouvez déduire la totalité des frais de stationnement liés à vos activités d'entreprise et de l'assurance commerciale supplémentaire, plutôt que seulement la part d'entreprise. Le véhicule lui-même n'est pas une dépense : vous demandez la déduction pour amortissement à la ligne 9936, selon la même part d'utilisation pour l'entreprise.",
+        link: {
+          label:
+            "Lisez notre guide complet sur la déduction des frais de véhicule et du kilométrage.",
+          href: frArticle("mileage-deduction-canada-freelancers"),
+        },
+      },
+      {
+        type: "p",
+        text: "Si vous êtes constitué en société et que votre société vous emploie, la situation est différente : la société est votre employeur, et ce sont les règles sur les allocations ci-dessus qui s'appliquent. Demandez à votre comptable comment elles s'appliquent à vous.",
+      },
+      {
+        type: "h2",
+        text: "Que pouvez-vous déduire à la place? Un exemple chiffré",
+      },
+      {
+        type: "p",
+        text: "Exemple fictif : une consultante autonome en Ontario parcourt 25 000 km en 2026. Son registre indique 10 000 km pour l'entreprise; son utilisation pour l'entreprise est donc de 10 000 ÷ 25 000 = 40 %. Ses frais de véhicule pour l'année :",
+      },
+      {
+        type: "ul",
+        items: [
+          "Carburant : 2 800 $",
+          "Assurance : 2 000 $",
+          "Entretien et réparations : 1 000 $",
+          "Immatriculation et permis : 200 $",
+          "Total : 6 000 $ × 40 % = 2 400 $ à la ligne 9281",
+          "Stationnement d'affaires : 300 $, déduit en entier, ce qui porte la déduction à 2 700 $",
+        ],
+      },
+      {
+        type: "p",
+        text: "La déduction pour amortissement sur la voiture se calculerait séparément et serait aussi ramenée à 40 %. À titre de comparaison seulement, un employé qui parcourt les mêmes 10 000 kilomètres d'affaires pourrait recevoir au plus 5 000 × 0,73 $ + 5 000 × 0,67 $ = 7 000 $ en allocation non imposable aux taux provinciaux de 2026. Ce montant ne lui est pas accessible comme déduction. Il montre pourquoi il ne faut pas mélanger les deux chiffres : l'un est un paiement d'un employeur, l'autre est la part d'entreprise de ce que la voiture lui a coûté.",
+      },
+      {
+        type: "h2",
+        text: "Quel registre de kilométrage l'ARC exige-t-elle?",
+      },
+      {
+        type: "p",
+        text: "Votre pourcentage d'utilisation pour l'entreprise ne vaut que par le registre qui l'appuie. L'ARC indique que la meilleure preuve est un registre précis des déplacements d'affaires tenu pendant toute l'année. Pour chaque déplacement d'affaires, elle vous demande d'inscrire la date, la destination, le but et le nombre de kilomètres parcourus. Notez le relevé du compteur kilométrique de chaque véhicule au début et à la fin de votre exercice, ce qui vous donne le total des kilomètres.",
+      },
+      {
+        type: "p",
+        text: "Après une année complète de registre, qui établit une année de base, vous pouvez tenir un registre pour une période représentative de trois mois les années suivantes. Cet échantillon ne vaut pour l'année que si le résultat se situe à moins de 10 % de l'année de base. Le registre de l'année de base doit être conservé pendant six ans après la fin de la dernière année d'imposition pour laquelle il est utilisé.",
+        link: {
+          label: "Téléchargez un modèle gratuit de registre de kilométrage de l'ARC.",
+          href: "/fr/modele-registre-kilometrage",
+        },
+      },
+      {
+        type: "p",
+        text: "Vous conduisez pour une application de covoiturage ou de livraison? Les mêmes règles s'appliquent au véhicule, avec quelques points de plus sur la TPS/TVH et les frais de plateforme.",
+        link: enOnly(
+          "Lisez notre guide sur les déductions des chauffeurs de covoiturage et de livraison",
+          "/articles/tax-deductions-rideshare-delivery-drivers-canada",
+        ),
+      },
+      { type: "h2", text: FR_FAQ_HEADING },
+      {
+        type: "faq",
+        q: "Quel est le taux kilométrique de l'ARC dans les territoires?",
+        a: "Pour 2026, il est de 77 cents par kilomètre pour les 5 000 premiers kilomètres et de 71 cents ensuite au Yukon, dans les Territoires du Nord-Ouest et au Nunavut, soit 4 cents de plus que dans les provinces. Les taux de 2027 n'avaient pas été publiés au 19 décembre 2026.",
+      },
+      {
+        type: "faq",
+        q: "Puis-je déduire le taux par kilomètre de l'ARC sur mon T2125?",
+        a: "Non. Ce taux fixe le plafond des allocations non imposables que les employeurs versent à leurs employés. Sur le formulaire T2125, vous déduisez la part d'entreprise de vos frais réels de véhicule au moyen du tableau A et de la ligne 9281, plus la déduction pour amortissement à la ligne 9936.",
+      },
+      {
+        type: "faq",
+        q: "Le taux de 34 cents est-il la même chose que le taux kilométrique?",
+        a: "Non. Les 34 cents par kilomètre pour 2026 sont le taux des avantages relatifs aux frais de fonctionnement, qui sert à évaluer l'avantage imposable d'un employé lorsque l'employeur paie les frais de fonctionnement d'une voiture qu'il fournit. Le taux d'allocation est ce qu'un employeur peut verser par kilomètre d'affaires pour la voiture personnelle d'un employé.",
+      },
+      {
+        type: "faq",
+        q: "Une allocation mensuelle forfaitaire de mon employeur est-elle imposable?",
+        a: "En général, oui. L'ARC indique qu'une allocation forfaitaire qui n'est pas fondée sur le nombre de kilomètres parcourus est imposable et doit être incluse dans le revenu, et qu'elle ne peut pas être répartie en fin d'année pour devenir une allocation par kilomètre.",
+      },
+      {
+        type: "faq",
+        q: "Que dois-je inscrire dans mon registre de kilométrage?",
+        a: "Pour chaque déplacement d'affaires : la date, la destination, le but et les kilomètres parcourus. Notez aussi le relevé du compteur kilométrique au début et à la fin de votre exercice. Un registre d'une année complète établit une année de base; ensuite, un échantillon de trois mois peut suffire s'il reste à moins de 10 % de l'année de base.",
+      },
+      {
+        type: "sources",
+        links: [
+          {
+            label:
+              "Ministère des Finances : plafonds de 2026 pour les automobiles (14 janvier 2026)",
+            href: FIN_AUTO_2026_FR,
+          },
+          {
+            label:
+              "Allocations pour l'utilisation d'un véhicule personnel (taux par kilomètre raisonnables)",
+            href: `${CANADA_FR}/impot/entreprises/sujets/retenues-paie/avantages-allocations/automobile/allocations-frais-automobile-vehicule-a-moteur.html`,
+          },
+          {
+            label: "Ligne 22900 – Autres dépenses d'emploi",
+            href: `${CANADA_FR}/impot/particuliers/sujets/tout-votre-declaration-revenus/declaration-revenus/remplir-declaration-revenus/deductions-credits-depenses/ligne-22900-autres-depenses-emploi.html`,
+          },
+          { label: "T4002, chapitre 3 – Dépenses (ligne 9281)", href: `${T4002_FR}/t4002-5.html` },
+          {
+            label: "Dépenses relatives aux véhicules à moteur (sans la DPA)",
+            href: `${SOLE_PROP_FR}/declarer-vos-revenus-depenses-entreprise/comment-remplir-formulaire-t2125/depenses-relatives-vehicules-a-moteur-sans.html`,
+          },
+          {
+            label: "Calculer vos dépenses relatives aux véhicules à moteur",
+            href: `${SOLE_PROP_FR}/declarer-vos-revenus-depenses-entreprise/comment-remplir-formulaire-t2125/calculer-vos-depenses-relatives-vehicules-a-moteur.html`,
+          },
+          {
+            label: "Registres pour les véhicules à moteur",
+            href: `${VEHICLE_FR}/registres-vehicules-a-moteur.html`,
+          },
+        ],
+        checked: `Pages françaises de canada.ca consultées le 19 décembre 2026. Les taux des allocations pour automobile de 2027 n'avaient pas été publiés ce jour-là; les taux ci-dessus sont donc ceux de 2026. ${DISCLAIMER}`,
       },
     ],
   }),

@@ -21,7 +21,13 @@ export const FRENCH_ARTICLE_SLUGS: Record<string, string> = {
   "cra-receipt-rules-canada": "regles-recus-arc",
   "track-gst-hst-business-expenses": "tps-tvh-travailleurs-autonomes",
   "mileage-deduction-canada-freelancers": "deduction-frais-vehicule-kilometrage",
-  "sales-tax-by-province-self-employed-canada": "taxes-de-vente-par-province-travailleurs-autonomes",
+  "sales-tax-by-province-self-employed-canada":
+    "taxes-de-vente-par-province-travailleurs-autonomes",
+  "cra-mileage-rate-canada": "taux-kilometrique-arc",
+  "phone-internet-deduction-self-employed-canada":
+    "deduction-cellulaire-internet-travailleur-autonome",
+  "capital-cost-allowance-self-employed-canada":
+    "deduction-pour-amortissement-travailleur-autonome",
 };
 
 /** Canadian English page -> its French (fr-CA) equivalent. */

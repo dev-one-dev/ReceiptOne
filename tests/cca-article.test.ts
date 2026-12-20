@@ -13,7 +13,7 @@ import { loadArticleRenderer, pageText, type Rendered } from "./lib/render-artic
  * primary keyword "capital cost allowance self-employed Canada" in the title,
  * quick answer and description; question H2s; a table of classes and rates.
  * Placement: /articles Part 01, one link each from the T2125 guide (and its
- * French twin, "(en anglais)") and the phone and internet guide, sitemap dated
+ * French twin, which links the French CCA guide) and the phone and internet guide, sitemap dated
  * 2026-12-19.
  */
 
@@ -279,12 +279,15 @@ test("CCA guide: sitemap lists it with lastmod 2026-12-19", () => {
   );
 });
 
-test("CCA guide: the T2125 guide's French twin links it once, marked (en anglais)", () => {
+test("CCA guide: the T2125 guide's French twin links the French CCA guide, no (en anglais)", () => {
   const src = readFileSync("src/lib/articles.fr.ts", "utf8");
-  const hits = src.split(`"${PATH}"`).length - 1;
-  assert.equal(hits, 1, "one French link");
+  assert.ok(!src.includes(`"${PATH}"`), "no English-only link left");
+  const t2125 = src.slice(
+    src.indexOf('enSlug: "t2125-form-guide-canada"'),
+    src.indexOf('enSlug: "self-employed-tax-deductions-canada"'),
+  );
   assert.match(
-    src,
-    /Lisez notre guide sur la déduction pour amortissement des travailleurs autonomes",\s*"\/articles\/capital-cost-allowance-self-employed-canada"/,
+    t2125,
+    /label:\s*"Lisez notre guide sur la déduction pour amortissement des travailleurs autonomes\.",\s*href: frArticle\("capital-cost-allowance-self-employed-canada"\)/,
   );
 });
