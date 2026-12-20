@@ -74,17 +74,17 @@ export function TopBanner({
             <h1 className="text-ink">
               {region === "us" ? (
                 <>
-                  Turn receipts into IRS-ready reports — automatically
+                  Turn receipts into IRS-ready reports, automatically
                   <span className="text-ember">.</span>
                 </>
               ) : fr ? (
                 <>
-                  Transformez vos reçus en rapports prêts pour l'ARC — automatiquement
+                  Transformez vos reçus en rapports prêts pour l'ARC, automatiquement
                   <span className="text-ember">.</span>
                 </>
               ) : (
                 <>
-                  Turn receipts into CRA-ready reports — automatically
+                  Turn receipts into CRA-ready reports, automatically
                   <span className="text-ember">.</span>
                 </>
               )}
