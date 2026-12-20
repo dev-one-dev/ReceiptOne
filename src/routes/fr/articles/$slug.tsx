@@ -14,6 +14,8 @@ import {
   articleJsonLd,
   articleOgImage,
   readingMinutes,
+  articleHeroSrcSet,
+  ARTICLE_HERO_SIZES,
 } from "@/lib/articles";
 import {
   FR_ARTICLE_BYLINE,
@@ -179,6 +181,8 @@ function FrArticlePage() {
           <div className="overflow-hidden rounded-card">
             <img
               src={article.image.path}
+              srcSet={articleHeroSrcSet(article.image)}
+              sizes={ARTICLE_HERO_SIZES}
               alt={article.image.alt}
               width={article.image.width}
               height={article.image.height}

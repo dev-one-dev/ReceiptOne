@@ -643,3 +643,19 @@ test("fr articles: sitemap lists the French pages with today's lastmod and their
     }
   }
 });
+
+test("fr articles: the hero lists its 480, 672, 960 and 1280 px files in srcset with the slot sizes", () => {
+  for (const a of mod.FR_ARTICLES) {
+    const html = pages.get(a.slug)!.html;
+    const hero = /<article[\s\S]*?(<img\s[^>]*>)/.exec(html)?.[1] ?? "";
+    const base = a.image.path.replace(/\.webp$/, "");
+    assert.match(hero, new RegExp(`\\ssrc="${a.image.path}"`), `${a.slug} src`);
+    const srcset = /\ssrcset="([^"]*)"/i.exec(hero)?.[1];
+    assert.equal(
+      srcset,
+      `${base}-480.webp 480w, ${base}-672.webp 672w, ${base}-960.webp 960w, ${a.image.path} 1280w`,
+      `${a.slug} srcset`,
+    );
+    assert.match(hero, /\ssizes="\(min-width: 1024px\) 760px, /, `${a.slug} sizes`);
+  }
+});

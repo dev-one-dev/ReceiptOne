@@ -4,6 +4,7 @@ import { existsSync, mkdirSync, readFileSync, statSync } from "node:fs";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { build, type Plugin } from "esbuild";
+import sharp from "sharp";
 
 /**
  * Article images must never come from an external host. The article photos
@@ -52,7 +53,7 @@ await build({
       import { Route as CaArticle } from "@/routes/articles/$slug";
       import { Route as UsIndex } from "@/routes/us/articles/index";
       import { Route as UsArticle } from "@/routes/us/articles/$slug";
-      export { ARTICLES } from "@/lib/articles";
+      export { ARTICLES, articleHeroSrcSet, ARTICLE_HERO_SIZES, HERO_VARIANT_WIDTHS } from "@/lib/articles";
       export { US_ARTICLES } from "@/lib/articles.us";
       export { ARTICLE_PARTS } from "@/lib/articles.parts";
 
@@ -110,6 +111,9 @@ const mod = (await import(pathToFileURL(OUT).href)) as {
   ARTICLES: ArticleLike[];
   US_ARTICLES: ArticleLike[];
   ARTICLE_PARTS: { links?: { href: string; image: { path: string; alt: string } }[] }[];
+  articleHeroSrcSet: (image: { path: string; width: number }) => string;
+  ARTICLE_HERO_SIZES: string;
+  HERO_VARIANT_WIDTHS: readonly number[];
 };
 
 const OWN_HOSTS = new Set(["receipt-one.com", "www.receipt-one.com"]);
@@ -338,4 +342,49 @@ test("article images: the /articles mileage template card shows its self-hosted 
   assert.match(tag, /loading="lazy"/);
   const alt = unescape(/\salt="([^"]*)"/.exec(tag)?.[1] ?? "");
   assert.ok(alt.length > 0 && alt === card.image.alt, "mileage template card has alt text");
+});
+
+/* Responsive heroes (2026-12-20): every hero has 480, 672 and 960 px copies
+ * beside the 1280 original (scripts/generate-hero-variants.mjs), and article
+ * pages list all four in srcset with sizes matching the 760 px slot. The 1280
+ * file stays the src, so the og image and no-srcset clients are unchanged. */
+test("article images: every hero has its 480, 672 and 960 px copies at 16:9", async () => {
+  assert.deepEqual([...mod.HERO_VARIANT_WIDTHS], [480, 672, 960]);
+  const bad: string[] = [];
+  for (const a of ALL)
+    for (const w of mod.HERO_VARIANT_WIDTHS) {
+      const file = resolve("public/articles", `${a.slug}-${w}.webp`);
+      if (!existsSync(file)) {
+        bad.push(`${a.slug}: missing -${w}.webp`);
+        continue;
+      }
+      const meta = await sharp(file).metadata();
+      if (meta.width !== w || meta.height !== Math.round((w * 9) / 16) || meta.format !== "webp")
+        bad.push(`${a.slug}-${w}: ${meta.format} ${meta.width}x${meta.height}`);
+    }
+  assert.deepEqual(bad, []);
+});
+
+test("article images: CA and US article heroes carry srcset and sizes, src stays the 1280 file", () => {
+  assert.equal(
+    mod.articleHeroSrcSet({ path: "/articles/x.webp", width: 1280 }),
+    "/articles/x-480.webp 480w, /articles/x-672.webp 672w, /articles/x-960.webp 960w, /articles/x.webp 1280w",
+  );
+  const sizes = mod.ARTICLE_HERO_SIZES;
+  for (const [path, page] of pages.filter(([p]) => /\/articles\/[a-z0-9-]+$/.test(p))) {
+    const slug = path.split("/").pop()!;
+    const hero = /<article[\s\S]*?(<img\s[^>]*>)/.exec(page.html)?.[1] ?? "";
+    assert.match(hero, new RegExp(`\\ssrc="/articles/${slug}\\.webp"`), `${path} src`);
+    const srcset = /\ssrcSet="([^"]*)"|\ssrcset="([^"]*)"/i.exec(hero);
+    assert.equal(
+      srcset?.[1] ?? srcset?.[2],
+      mod.articleHeroSrcSet({ path: `/articles/${slug}.webp`, width: 1280 }),
+      `${path} srcset`,
+    );
+    assert.ok(hero.includes(`sizes="${sizes}"`), `${path} sizes`);
+    assert.match(hero, /fetchPriority="high"|fetchpriority="high"/i, `${path} fetchpriority`);
+    assert.match(hero, /loading="eager"/, `${path} eager`);
+    assert.match(hero, /width="1280"/);
+    assert.match(hero, /height="720"/);
+  }
 });

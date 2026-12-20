@@ -20,6 +20,8 @@ import {
   type ContentBlock,
   type Article,
   articleDisplayTitle,
+  articleHeroSrcSet,
+  ARTICLE_HERO_SIZES,
 } from "@/lib/articles";
 
 export const Route = (createFileRoute as any)("/articles/$slug")({
@@ -437,6 +439,8 @@ function ArticleDetailPage() {
           <div className="overflow-hidden rounded-card">
             <img
               src={article.image.path}
+              srcSet={articleHeroSrcSet(article.image)}
+              sizes={ARTICLE_HERO_SIZES}
               alt={article.image.alt}
               width={article.image.width}
               height={article.image.height}

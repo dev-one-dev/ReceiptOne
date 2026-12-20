@@ -18,6 +18,8 @@ import {
   articleDisplayTitle,
   isArticleIndexable,
   NOINDEX_FOLLOW,
+  articleHeroSrcSet,
+  ARTICLE_HERO_SIZES,
 } from "@/lib/articles";
 import { articleHreflang, getHelpCenterArticle, getHelpCenterRelated } from "@/lib/help-center";
 import { US_ARTICLES } from "@/lib/articles.us";
@@ -229,6 +231,8 @@ function USArticleDetailPage() {
           <div className="overflow-hidden rounded-card">
             <img
               src={article.image.path}
+              srcSet={articleHeroSrcSet(article.image)}
+              sizes={ARTICLE_HERO_SIZES}
               alt={article.image.alt}
               width={article.image.width}
               height={article.image.height}

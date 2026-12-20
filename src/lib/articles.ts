@@ -49,6 +49,23 @@ export interface ArticleImage {
 export const articleCardImage = (article: Article) =>
   article.image.path.replace(/\.webp$/, "-card.webp");
 
+/** Widths of the smaller hero copies beside each 1280 hero, written by
+ * scripts/generate-hero-variants.mjs ({slug}-480.webp, -672.webp, -960.webp). */
+export const HERO_VARIANT_WIDTHS = [480, 672, 960] as const;
+
+/** srcset for an article hero: the three smaller copies plus the 1280 original. */
+export const articleHeroSrcSet = (image: Pick<ArticleImage, "path" | "width">) =>
+  [
+    ...HERO_VARIANT_WIDTHS.map((w) => `${image.path.replace(/\.webp$/, `-${w}.webp`)} ${w}w`),
+    `${image.path} ${image.width}w`,
+  ].join(", ");
+
+/** The hero's rendered width on article pages: a max-w-[760px] box with
+ * px-4 (phones), sm:px-6 and lg:px-0, so 100vw - 32px below 640px,
+ * 100vw - 48px up to 760px, 712px up to 1024px and 760px from lg up. */
+export const ARTICLE_HERO_SIZES =
+  "(min-width: 1024px) 760px, (min-width: 760px) 712px, (min-width: 640px) calc(100vw - 48px), calc(100vw - 32px)";
+
 /** Absolute URL of the 1200x630 JPEG for og:image / twitter:image. */
 export const articleOgImage = (article: Article) =>
   `${SITE_URL}${article.image.path.replace(/\.webp$/, "-og.jpg")}`;

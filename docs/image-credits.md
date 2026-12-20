@@ -11,6 +11,11 @@ the site and is kept here for the record. The API serves at most 1280 px wide,
 so each hero is the 1280 px download cropped to 16:9, never enlarged (until
 2026-11-14 the heroes were upscaled to 1600x900).
 
+Each hero also has 480, 672 and 960 px copies (`{slug}-480.webp`,
+`-672.webp`, `-960.webp`, WebP quality 75) for the article page's `srcset`,
+scaled down from the 1280 hero by `node scripts/generate-hero-variants.mjs`.
+Run it after adding a hero; it skips copies that are already up to date.
+
 ## Canada (/articles)
 
 | Article | File | Pixabay page | Image ID | Author | Downloaded |
