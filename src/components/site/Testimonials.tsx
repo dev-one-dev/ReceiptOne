@@ -74,11 +74,7 @@ export function Testimonials({ region = "ca" }: { region?: "ca" | "us" }) {
   const fr = useLang() === "fr" && region === "ca";
   const personas = region === "us" ? US_PERSONAS : fr ? FR_PERSONAS : CA_PERSONAS;
   const heading =
-    region === "us"
-      ? "Made for self-employed Americans"
-      : fr
-        ? "Conçu pour les travailleurs autonomes du Canada"
-        : "Built for self-employed Canadians";
+    region === "us" ? "Who uses ReceiptOne" : fr ? "Qui utilise ReceiptOne" : "Who uses ReceiptOne";
   return (
     <section className="w-full px-4 pt-4 pb-12 sm:px-6 sm:pt-6 sm:pb-16 lg:px-8">
       <div className="mx-auto w-full max-w-[1200px]">

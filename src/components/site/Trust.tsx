@@ -13,12 +13,12 @@ const CA_ITEMS: TrustItem[] = [
   {
     Icon: LockIcon,
     title: "Encrypted in transit (TLS) and at rest (AES-256)",
-    desc: "All receipts and financial data are encrypted on the way to our servers and while stored. Your data is yours alone.",
+    desc: "Receipts and financial data are encrypted on the way to our servers and while stored.",
   },
   {
     Icon: ShieldCheckIcon,
     title: "CRA-ready reports",
-    desc: "Expense reports formatted to meet CRA requirements. Ready for personal tax, HST returns, or a CRA audit.",
+    desc: "Reports organized for your T2125 and GST/HST return, ready to hand over if the CRA asks.",
   },
   {
     Icon: CloudIcon,
@@ -28,17 +28,17 @@ const CA_ITEMS: TrustItem[] = [
   {
     Icon: EyeOffIcon,
     title: "Privacy-first design",
-    desc: "Your financial data is never sold, shared, or used for advertising. Full stop.",
+    desc: "Your financial data is never sold or used for advertising.",
   },
   {
     Icon: FileCheckIcon,
     title: "Audit-ready documentation",
-    desc: "All supporting documents organized and timestamped. Organized and ready if the CRA ever asks.",
+    desc: "Every receipt image is kept with its date, so your records are complete if the CRA asks.",
   },
   {
     Icon: ReceiptTaxIcon,
     title: "GST / HST / PST tracking",
-    desc: "Input tax credits tracked automatically by province, so your records stay accurate and organized.",
+    desc: "GST/HST, PST and QST are recorded from each receipt, by province.",
   },
 ];
 
@@ -46,12 +46,12 @@ const FR_ITEMS: TrustItem[] = [
   {
     Icon: LockIcon,
     title: "Chiffré en transit (TLS) et au repos (AES-256)",
-    desc: "Tous les reçus et toutes les données financières sont chiffrés pendant leur envoi vers nos serveurs et pendant leur stockage. Vos données n'appartiennent qu'à vous.",
+    desc: "Les reçus et les données financières sont chiffrés pendant leur envoi vers nos serveurs et pendant leur stockage.",
   },
   {
     Icon: ShieldCheckIcon,
     title: "Rapports prêts pour l'ARC",
-    desc: "Des rapports de dépenses mis en forme selon les exigences de l'ARC. Prêts pour votre déclaration de revenus, vos déclarations de TVH ou une vérification de l'ARC.",
+    desc: "Des rapports organisés pour votre T2125 et votre déclaration de TPS/TVH, prêts à remettre si l'ARC les demande.",
   },
   {
     Icon: CloudIcon,
@@ -61,17 +61,17 @@ const FR_ITEMS: TrustItem[] = [
   {
     Icon: EyeOffIcon,
     title: "Confidentialité avant tout",
-    desc: "Vos données financières ne sont jamais vendues, partagées ni utilisées à des fins publicitaires. Point final.",
+    desc: "Vos données financières ne sont jamais vendues ni utilisées à des fins publicitaires.",
   },
   {
     Icon: FileCheckIcon,
     title: "Documentation prête en cas de vérification",
-    desc: "Toutes les pièces justificatives sont organisées et horodatées. Classées et prêtes si l'ARC vous les demande un jour.",
+    desc: "Chaque image de reçu est conservée avec sa date, pour que vos dossiers soient complets si l'ARC les demande.",
   },
   {
     Icon: ReceiptTaxIcon,
     title: "Suivi de la TPS / TVH / TVP",
-    desc: "Crédits de taxe sur les intrants suivis automatiquement par province, pour des dossiers exacts et organisés.",
+    desc: "La TPS/TVH, la TVP et la TVQ sont enregistrées à partir de chaque reçu, par province.",
   },
 ];
 
@@ -79,12 +79,12 @@ const US_ITEMS: TrustItem[] = [
   {
     Icon: LockIcon,
     title: "Encrypted in transit (TLS) and at rest (AES-256)",
-    desc: "All receipts and financial data are encrypted on the way to our servers and while stored. Your data is yours alone.",
+    desc: "Receipts and financial data are encrypted on the way to our servers and while stored.",
   },
   {
     Icon: ShieldCheckIcon,
     title: "IRS-ready reports",
-    desc: "Expense reports formatted for Schedule C, 1099 contractors, and business deductions.",
+    desc: "Reports organized for your Schedule C, ready to hand over if the IRS asks.",
   },
   {
     Icon: CloudIcon,
@@ -94,17 +94,17 @@ const US_ITEMS: TrustItem[] = [
   {
     Icon: EyeOffIcon,
     title: "Privacy-first design",
-    desc: "Your financial data is never sold, shared, or used for advertising. Full stop.",
+    desc: "Your financial data is never sold or used for advertising.",
   },
   {
     Icon: FileCheckIcon,
     title: "Audit-ready documentation",
-    desc: "All supporting documents organized and timestamped. Organized and ready if the IRS ever asks.",
+    desc: "Every receipt image is kept with its date, so your records are complete if the IRS asks.",
   },
   {
     Icon: ReceiptTaxIcon,
     title: "Sales tax tracking",
-    desc: "State and local sales tax tracked automatically, so your records stay accurate.",
+    desc: "State and local sales tax is recorded from each receipt.",
   },
 ];
 
@@ -113,10 +113,10 @@ export function Trust({ region = "ca" }: { region?: Region }) {
   const items = region === "us" ? US_ITEMS : fr ? FR_ITEMS : CA_ITEMS;
   const heading =
     region === "us"
-      ? "Built for US tax compliance"
+      ? "Your records, kept safe"
       : fr
-        ? "Conçu pour la conformité fiscale canadienne"
-        : "Built for Canadian tax compliance";
+        ? "Vos dossiers, en sécurité"
+        : "Your records, kept safe";
 
   return (
     <section
@@ -130,10 +130,10 @@ export function Trust({ region = "ca" }: { region?: Region }) {
           <h2 className="mt-3 text-paper">{heading}</h2>
           <p className="mt-4 text-body text-paper-60 sm:text-lead">
             {region === "us"
-              ? "AES-256 encryption, IRS-ready records, and cloud backup that keeps your receipts until you delete them — built to protect your data and your deductions."
+              ? "Encrypted, backed up and kept until you delete them."
               : fr
-                ? "Chiffrement AES-256, dossiers prêts pour l'ARC et sauvegarde dans le nuage qui conserve vos reçus jusqu'à ce que vous les supprimiez — conçu pour protéger vos données et vos déductions."
-                : "AES-256 encryption, CRA-ready records, and cloud backup that keeps your receipts until you delete them — built to protect your data and your deductions."}
+                ? "Chiffrés, sauvegardés et conservés jusqu'à ce que vous les supprimiez."
+                : "Encrypted, backed up and kept until you delete them."}
           </p>
         </div>
 

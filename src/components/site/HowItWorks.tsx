@@ -14,13 +14,13 @@ const CA_STEPS = [
     icon: Layers,
     title: "Organized automatically",
     description:
-      "ReceiptOne reads merchant, amount, date, and tax — then categorizes every expense. GST, HST, and PST tracked per province.",
+      "ReceiptOne reads the merchant, amount, date and tax, then sorts each expense into a category. GST, HST and PST are tracked by province.",
   },
   {
     icon: FileDown,
     title: "Export CRA-ready reports",
     description:
-      "Download audit-ready expense reports in one tap. Hand them to your accountant or file your own taxes — stress-free tax season, every year.",
+      "Export an expense report in one tap. Send it to your accountant or use it to file your own return.",
   },
 ];
 
@@ -35,13 +35,13 @@ const FR_STEPS = [
     icon: Layers,
     title: "Organisés automatiquement",
     description:
-      "ReceiptOne lit le commerçant, le montant, la date et les taxes, puis classe chaque dépense par catégorie. TPS, TVH et TVP suivies par province.",
+      "ReceiptOne lit le commerçant, le montant, la date et les taxes, puis classe chaque dépense par catégorie. La TPS, la TVH et la TVP sont suivies par province.",
   },
   {
     icon: FileDown,
     title: "Exportez des rapports prêts pour l'ARC",
     description:
-      "Téléchargez en un geste des rapports de dépenses prêts en cas de vérification. Remettez-les à votre comptable ou produisez vous-même votre déclaration — une période des impôts sans stress, chaque année.",
+      "Exportez un rapport de dépenses en un geste. Envoyez-le à votre comptable ou servez-vous-en pour produire vous-même votre déclaration.",
   },
 ];
 
@@ -56,13 +56,13 @@ const US_STEPS = [
     icon: Layers,
     title: "Organized automatically",
     description:
-      "ReceiptOne reads merchant, amount, date, and sales tax — then categorizes every expense into Schedule C-friendly categories.",
+      "ReceiptOne reads the merchant, amount, date and sales tax, then sorts each expense into a Schedule C-friendly category.",
   },
   {
     icon: FileDown,
     title: "Export tax-ready reports",
     description:
-      "Download audit-ready expense reports in one tap. Hand them to your accountant or file your own taxes — stress-free tax season, every year.",
+      "Export an expense report in one tap. Send it to your accountant or use it to file your own return.",
   },
 ];
 
@@ -71,16 +71,16 @@ export function HowItWorks({ region = "ca" }: { region?: Region }) {
   const steps = region === "us" ? US_STEPS : fr ? FR_STEPS : CA_STEPS;
   const heading =
     region === "us"
-      ? "Three steps to tax-ready reports"
+      ? "Three steps from receipt to report"
       : fr
-        ? "Trois étapes vers la tranquillité d'esprit fiscale"
-        : "Three steps to tax peace of mind";
+        ? "Trois étapes, du reçu au rapport"
+        : "Three steps from receipt to report";
   const sub =
     region === "us"
-      ? "Point your camera or upload that PDF. ReceiptOne reads, sorts, and reports — no spreadsheets, no tax-season scramble."
+      ? "Snap it, check it, export it. No spreadsheets."
       : fr
-        ? "Pointez votre appareil photo ou téléversez ce PDF. ReceiptOne lit, trie et produit les rapports — sans tableur ni course de fin d'année."
-        : "Point your camera or upload that PDF. ReceiptOne reads, sorts, and reports — no spreadsheets, no year-end scramble.";
+        ? "Photographiez, vérifiez, exportez. Sans tableur."
+        : "Snap it, check it, export it. No spreadsheets.";
 
   return (
     <section

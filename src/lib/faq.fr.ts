@@ -24,11 +24,11 @@ export const faqItemsFR: QA[] = [
   },
   {
     q: "ReceiptOne calcule-t-il mon remboursement d'impôt?",
-    a: "Non — et nous le disons franchement. ReceiptOne organise vos reçus, votre kilométrage et les dépenses de votre bureau à domicile avec les renseignements fiscaux que l'ARC demande — TPS/TVH, TVP et plus — pour que vos dossiers soient exacts et prêts. Votre remboursement réel dépend de l'ensemble de votre situation fiscale, que calcule votre comptable ou votre logiciel d'impôt.",
+    a: "Non, et nous le disons franchement. ReceiptOne organise vos reçus, votre kilométrage et les dépenses de votre bureau à domicile avec les renseignements fiscaux que l'ARC demande, comme la TPS/TVH et la TVP, pour que vos dossiers soient exacts et prêts. Votre remboursement réel dépend de l'ensemble de votre situation fiscale, que calcule votre comptable ou votre logiciel d'impôt.",
   },
   {
     q: "Que signifie « Taxes remboursables estimées »?",
-    a: "C'est le total cumulatif de la TPS/TVH et de la TVQ (s'il y a lieu) figurant sur vos reçus — les crédits de taxe sur les intrants (CTI) et les remboursements de la taxe sur les intrants (RTI) qu'un travailleur autonome ou une petite entreprise peut généralement récupérer auprès de l'ARC et, pour la TVQ, de Revenu Québec. C'est un chiffre de référence, pas un montant de remboursement garanti.",
+    a: "C'est le total cumulatif de la TPS/TVH et de la TVQ (s'il y a lieu) figurant sur vos reçus : les crédits de taxe sur les intrants (CTI) et les remboursements de la taxe sur les intrants (RTI) qu'un travailleur autonome ou une petite entreprise peut généralement récupérer auprès de l'ARC et, pour la TVQ, de Revenu Québec. C'est un chiffre de référence, pas un montant de remboursement garanti.",
   },
   {
     q: "Pourquoi la TVP est-elle marquée comme non remboursable?",

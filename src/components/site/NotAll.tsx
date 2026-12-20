@@ -28,31 +28,31 @@ import usGraphic6 from "@/assets/figma/mileage-auto/US/Graphic-Small6.png";
  */
 const CA_FEATURES = [
   {
-    title: "Send Receipts to Our Telegram Bot",
+    title: "Send receipts to our Telegram bot",
     desc: "Snap a receipt in Telegram and it lands in ReceiptOne. Type /report to get your annual tax report right in the chat.",
     img: naBeaverPhoneFolders,
     alt: "Beaver with phone and folders",
   },
   {
-    title: "Ask About Your Spending",
+    title: "Ask about your spending",
     desc: "Ask the built-in assistant things like \u201cHow much did I spend on fuel this year?\u201d and get the answer from your own receipts.",
     img: naBeaverThinking,
     alt: "Beaver thinking",
   },
   {
-    title: "Upload a Year of Receipts at Once",
+    title: "Upload a year of receipts at once",
     desc: "Drop in a batch of photos or PDFs. ReceiptOne reads them all, sorts them into categories and flags duplicates.",
     img: naBeaverLaptop,
     alt: "Beaver with laptop and headphones",
   },
   {
-    title: "A Mileage Logbook the CRA Expects",
+    title: "A trip-by-trip mileage logbook",
     desc: "Export a trip-by-trip logbook as PDF or CSV, with the date, distance and purpose of every business trip.",
     img: naBeaverWheel,
     alt: "Beaver at the steering wheel",
   },
   {
-    title: "Get Paid Back for Client Expenses",
+    title: "Get paid back for client expenses",
     desc: "Mark expenses as reimbursable, filter them and export a clean PDF or CSV for your client or employer.",
     img: naBeaverPeace,
     alt: "Beaver giving a peace sign",
@@ -79,7 +79,7 @@ const FR_FEATURES = [
     alt: "Castor avec un ordinateur portable et un casque d'écoute",
   },
   {
-    title: "Un registre de kilométrage comme l'ARC l'exige",
+    title: "Un registre de kilométrage trajet par trajet",
     desc: "Exportez un registre trajet par trajet en PDF ou en CSV, avec la date, les kilomètres parcourus et le motif de chaque déplacement d'affaires.",
     img: naBeaverWheel,
     alt: "Castor au volant",
@@ -94,31 +94,31 @@ const FR_FEATURES = [
 
 const US_FEATURES = [
   {
-    title: "Send Receipts to Our Telegram Bot",
+    title: "Send receipts to our Telegram bot",
     desc: "Snap a receipt in Telegram and it lands in ReceiptOne. Type /report to get your annual tax report right in the chat.",
     img: usGraphic4,
     alt: "Eagle with phone and folders",
   },
   {
-    title: "Ask About Your Spending",
+    title: "Ask about your spending",
     desc: "Ask the built-in assistant things like \u201cHow much did I spend on fuel this year?\u201d and get the answer from your own receipts.",
     img: usGraphic6,
     alt: "Eagle thinking",
   },
   {
-    title: "Upload a Year of Receipts at Once",
+    title: "Upload a year of receipts at once",
     desc: "Drop in a batch of photos or PDFs. ReceiptOne reads them all, sorts them into categories and flags duplicates.",
     img: usGraphic,
     alt: "Eagle with laptop and headset",
   },
   {
-    title: "A Mileage Log the IRS Expects",
+    title: "A trip-by-trip mileage log",
     desc: "Export a trip-by-trip log as PDF or CSV, with the date, miles and purpose of every business trip.",
     img: usGraphic2,
     alt: "Eagle tracking mileage",
   },
   {
-    title: "Get Paid Back for Client Expenses",
+    title: "Get paid back for client expenses",
     desc: "Mark expenses as reimbursable, filter them and export a clean PDF or CSV for your client or employer.",
     img: usGraphic1,
     alt: "Eagle giving a peace sign",
@@ -134,7 +134,7 @@ export function NotAll({ region = "ca" }: { region?: "ca" | "us" }) {
         {/* Header */}
         <div className="mb-10 flex items-center gap-4 sm:mb-12">
           <div className="h-px flex-1 bg-ink-10" />
-          <h2 className="eyebrow">{fr ? "Et ce n'est pas tout" : "And this is not all"}</h2>
+          <h2 className="eyebrow">{fr ? "Encore plus dans l'application" : "More in the app"}</h2>
           <div className="h-px flex-1 bg-ink-10" />
         </div>
 

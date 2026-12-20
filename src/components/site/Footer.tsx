@@ -140,10 +140,10 @@ export function Footer({ region = "ca", now }: FooterProps) {
   const home = region === "us" ? "/us" : lang === "fr" ? "/fr" : "/ca";
   const tagline =
     region === "us"
-      ? "Turn receipts into IRS-ready expense reports in seconds. Built for US freelancers and contractors."
+      ? "Snap a receipt, get an IRS-ready report. For US freelancers and contractors who'd rather work than do paperwork."
       : lang === "fr"
-        ? "Un reçu photographié, un rapport prêt pour l'ARC. Conçu pour les travailleurs autonomes et les contractuels du Canada qui préfèrent travailler plutôt que remplir des papiers."
-        : "Snap a receipt, get a CRA-ready report. Built for Canadian freelancers and contractors who'd rather work than do paperwork.";
+        ? "Un reçu photographié, un rapport prêt pour l'ARC. Pour les travailleurs autonomes et les contractuels du Canada qui préfèrent travailler plutôt que remplir des papiers."
+        : "Snap a receipt, get a CRA-ready report. For Canadian freelancers and contractors who'd rather work than do paperwork.";
 
   const scrollToSection = (id: string) => (e: React.MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault();

@@ -90,19 +90,19 @@ export function TopBanner({
               )}
             </h1>
 
-            {/* Subheadline — both paragraphs same size and color */}
+            {/* Subheadline: both paragraphs same size and color */}
             <div className="mt-5 max-w-[500px] font-sans">
               <p className="text-lead text-ink-60 sm:text-lead">
                 {fr
-                  ? "Photographiez vos reçus, notez votre kilométrage, organisez vos dépenses et exportez des rapports prêts en cas de vérification."
-                  : "Snap receipts & mileage, organize expenses, and export audit-ready reports."}
+                  ? "Photographiez vos reçus, notez votre kilométrage et exportez des rapports que votre comptable peut utiliser."
+                  : "Snap receipts, log mileage and export reports your accountant can use."}
               </p>
               <p className="mt-2 text-lead text-ink-60 sm:text-lead">
                 {region === "us"
-                  ? "Built for US freelancers, contractors, and small businesses."
+                  ? "Built for US freelancers, contractors and small businesses."
                   : fr
                     ? "Conçu pour les travailleurs autonomes, les contractuels et les petites entreprises du Canada."
-                    : "Built for Canadian freelancers, contractors, and small businesses."}
+                    : "Built for Canadian freelancers, contractors and small businesses."}
               </p>
             </div>
 

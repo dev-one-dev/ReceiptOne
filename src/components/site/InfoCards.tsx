@@ -11,29 +11,29 @@ import { useLang } from "@/lib/use-lang";
 const CA_FEATURES = [
   {
     label: "Receipts",
-    title: "All your receipts, captured and organized",
-    desc: "Every purchase captured, categorized, and organized. Snap a photo or upload an image or PDF, and ReceiptOne reads the details for you to check — no lost paper trails.",
+    title: "Every receipt in one place",
+    desc: "Snap a photo, upload an image or PDF, or forward an e-mail receipt. ReceiptOne reads the details and you check them.",
     img: abScreenReceipts,
     alt: "ReceiptOne app showing receipts list with CAD amounts",
   },
   {
     label: "Reports",
-    title: "Create reports anytime, anywhere",
-    desc: "Generate expense reports in seconds. Export to PDF and CSV with totals, categories, and receipt links — exactly how your accountant wants them.",
+    title: "Reports whenever you need them",
+    desc: "Export to PDF or CSV with totals, categories and links to each receipt.",
     img: icPhoneReports,
     alt: "ReceiptOne app showing reports list",
   },
   {
-    label: "Export",
-    title: "Scan on mobile. Manage on desktop.",
-    desc: "Capture receipts on your phone and manage everything from your computer. Your data syncs instantly so you're always working with the full picture.",
+    label: "Web app",
+    title: "Scan on your phone. Manage on your computer.",
+    desc: "Receipts you capture on your phone show up in the web app right away.",
     img: icPhoneExport,
     alt: "ReceiptOne app showing CSV export screen",
   },
   {
     label: "Mileage",
-    title: "Mileage tracking, right on your phone",
-    desc: "Turn on trip tracking once and the app records your work trips by GPS in the background. You can also add a trip by its start and end addresses. Tag each trip business or personal, and your T2125 report fills in the kilometres for Chart A — business, total and business-use percentage — so log personal trips too.",
+    title: "Mileage logged by GPS",
+    desc: "Turn on trip tracking once and your work trips are recorded in the background. Tag each trip business or personal, and your T2125 report fills in the kilometres for Chart A.",
     img: abScreenMileage,
     alt: "ReceiptOne app showing mileage map tracking",
   },
@@ -53,29 +53,29 @@ const CA_FEATURES = [
 const FR_FEATURES = [
   {
     label: "Reçus",
-    title: "Tous vos reçus, saisis et organisés",
-    desc: "Chaque achat saisi, classé et organisé. Prenez une photo ou téléversez une image ou un PDF, et ReceiptOne en lit les détails pour que vous les vérifiiez — fini les pièces justificatives perdues.",
+    title: "Tous vos reçus au même endroit",
+    desc: "Prenez une photo, téléversez une image ou un PDF, ou transférez un reçu de courriel. ReceiptOne en lit les détails et vous les vérifiez.",
     img: abScreenReceipts,
     alt: "Application ReceiptOne affichant la liste des reçus avec des montants en CAD",
   },
   {
     label: "Rapports",
-    title: "Créez des rapports n'importe quand, n'importe où",
-    desc: "Générez des rapports de dépenses en quelques secondes. Exportez en PDF et en CSV avec totaux, catégories et liens vers les reçus — exactement comme votre comptable les veut.",
+    title: "Des rapports quand vous en avez besoin",
+    desc: "Exportez en PDF ou en CSV avec les totaux, les catégories et des liens vers chaque reçu.",
     img: icPhoneReports,
     alt: "Application ReceiptOne affichant la liste des rapports",
   },
   {
-    label: "Exportation",
-    title: "Numérisez sur mobile. Gérez sur ordinateur.",
-    desc: "Saisissez vos reçus sur votre téléphone et gérez tout depuis votre ordinateur. Vos données se synchronisent instantanément : vous avez toujours le portrait complet.",
+    label: "Application Web",
+    title: "Numérisez sur votre téléphone. Gérez sur votre ordinateur.",
+    desc: "Les reçus saisis sur votre téléphone apparaissent aussitôt dans l'application Web.",
     img: icPhoneExport,
     alt: "Application ReceiptOne affichant l'écran d'exportation CSV",
   },
   {
     label: "Kilométrage",
-    title: "Le suivi du kilométrage, directement sur votre téléphone",
-    desc: "Activez le suivi des trajets une seule fois et l'application enregistre vos trajets professionnels par GPS en arrière-plan. Vous pouvez aussi ajouter un trajet par ses adresses de départ et d'arrivée. Indiquez si chaque trajet est professionnel ou personnel, et votre rapport T2125 remplit les kilomètres du Tableau A (kilomètres professionnels, total et pourcentage d'utilisation professionnelle) : enregistrez donc aussi vos trajets personnels.",
+    title: "Kilométrage enregistré par GPS",
+    desc: "Activez le suivi des trajets une seule fois et vos trajets professionnels sont enregistrés en arrière-plan. Indiquez si chaque trajet est professionnel ou personnel, et votre rapport T2125 remplit les kilomètres du Tableau A.",
     img: abScreenMileage,
     alt: "Application ReceiptOne affichant le suivi du kilométrage sur une carte",
   },
@@ -93,16 +93,15 @@ const US_FEATURES = CA_FEATURES.map((f) => {
     return {
       ...f,
       alt: "ReceiptOne app showing receipts list with USD amounts",
-      desc: "Every purchase captured, categorized, and organized. Snap a photo or upload an image or PDF, and ReceiptOne reads the details for you to check — no lost paper trails.",
     };
-  if (f.label === "Export")
+  if (f.label === "Web app")
     return { ...f, img: usExport, alt: "ReceiptOne app showing CSV export screen" };
   if (f.label === "Mileage")
     return {
       ...f,
       img: usMileage,
       alt: "ReceiptOne app showing mileage map tracking",
-      desc: "Turn on trip tracking once and the app records your work trips by GPS in the background. You can also add a trip by its start and end addresses. Tag each trip business or personal, and ReceiptOne separates business from personal miles, so your mileage log stays organized.",
+      desc: "Turn on trip tracking once and your work trips are recorded in the background. Tag each trip business or personal, and ReceiptOne separates business from personal miles, so your mileage log stays organized.",
     };
   if (f.label === "Home office")
     return {
@@ -121,16 +120,16 @@ export function InfoCards({ region = "ca" }: { region?: "ca" | "us" }) {
     region === "us"
       ? {
           eyebrow: "Features",
-          title: "Built for US tax time.",
+          title: "One app for receipts, mileage and reports.",
         }
       : fr
         ? {
             eyebrow: "Fonctionnalités",
-            title: "Conçu pour la saison des impôts au Canada.",
+            title: "Une seule application pour les reçus, le kilométrage et les rapports.",
           }
         : {
             eyebrow: "Features",
-            title: "Built for Canadian tax time.",
+            title: "One app for receipts, mileage and reports.",
           };
   return (
     <section id="benefits" className="w-full px-4 pt-16 pb-4 sm:px-6 sm:pt-20 sm:pb-6 lg:px-8">

@@ -62,11 +62,11 @@ export const faqItems: QA[] = [
   },
   {
     q: "Does ReceiptOne calculate my tax refund?",
-    a: "No — and we're upfront about that. ReceiptOne organizes your receipts, mileage, and home office expenses with the tax details CRA asks for — GST/HST, PST, and more — so your records are accurate and ready. Your actual refund depends on your full tax situation, which your accountant or tax software calculates.",
+    a: "No, and we're upfront about that. ReceiptOne organizes your receipts, mileage, and home office expenses with the tax details CRA asks for, such as GST/HST and PST, so your records are accurate and ready. Your actual refund depends on your full tax situation, which your accountant or tax software calculates.",
   },
   {
     q: 'What does "Estimated refundable taxes" mean?',
-    a: "It's the running total of GST/HST and QST (where applicable) shown on your receipts — the input tax credits (ITCs) and input tax refunds (ITRs) a self-employed person or small business can typically claim back from the CRA and, for QST, Revenu Québec. It's a reference figure, not a guaranteed refund amount.",
+    a: "It's the running total of GST/HST and QST (where applicable) shown on your receipts: the input tax credits (ITCs) and input tax refunds (ITRs) a self-employed person or small business can typically claim back from the CRA and, for QST, Revenu Québec. It's a reference figure, not a guaranteed refund amount.",
   },
   {
     q: "Why is PST marked as non-refundable?",
@@ -192,11 +192,11 @@ export const faqItemsUS: QA[] = [
   },
   {
     q: "Does ReceiptOne calculate my tax refund?",
-    a: "No — and we're upfront about that. ReceiptOne captures the sales tax on your receipts so you have accurate records for your IRS return. Your actual refund depends on your full tax situation, which your accountant or tax software calculates.",
+    a: "No, and we're upfront about that. ReceiptOne captures the sales tax on your receipts so you have accurate records for your IRS return. Your actual refund depends on your full tax situation, which your accountant or tax software calculates.",
   },
   {
     q: 'What does "Estimated refundable taxes" mean?',
-    a: "It's a running reference total of deductible expenses tracked on your receipts — useful for self-employed filers and 1099 contractors. It's not a guaranteed refund amount.",
+    a: "It's a running reference total of deductible expenses tracked on your receipts, useful for self-employed filers and 1099 contractors. It's not a guaranteed refund amount.",
   },
   {
     q: "How is sales tax handled?",
