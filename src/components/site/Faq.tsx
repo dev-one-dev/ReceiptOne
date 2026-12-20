@@ -62,7 +62,7 @@ export const faqItems: QA[] = [
   },
   {
     q: "Does ReceiptOne calculate my tax refund?",
-    a: "No, and we're upfront about that. ReceiptOne organizes your receipts, mileage, and home office expenses with the tax details CRA asks for, such as GST/HST and PST, so your records are accurate and ready. Your actual refund depends on your full tax situation, which your accountant or tax software calculates.",
+    a: "No, and we're upfront about that. ReceiptOne organizes your receipts, mileage, and home office expenses with the tax details the CRA asks for, such as GST/HST and PST, so your records are accurate and ready. Your actual refund depends on your full tax situation, which your accountant or tax software calculates.",
   },
   {
     q: 'What does "Estimated refundable taxes" mean?',
@@ -112,7 +112,7 @@ export const faqItems: QA[] = [
   },
   {
     q: "How is the home office deduction calculated?",
-    a: "Based on the square footage of your workspace relative to your home's total finished square footage, applied to your home expenses — rent or mortgage interest, home insurance, utilities (heat, electricity, water), and maintenance — per CRA's business-use-of-home rules.",
+    a: "Based on the square footage of your workspace relative to your home's total finished square footage, applied to your home expenses — rent or mortgage interest, home insurance, utilities (heat, electricity, water), and maintenance — per the CRA's business-use-of-home rules.",
     videos: [FAQ_VIDEOS["home-office"]],
   },
   {

@@ -460,7 +460,7 @@ function LogoWordmark({ compact = false }: { compact?: boolean }) {
       alt="ReceiptOne"
       width={120}
       height={24}
-      className={`${compact ? "hidden min-[360px]:block" : "block"} h-[18px] w-auto max-w-[min(140px,38vw)] shrink object-left object-contain sm:h-6 sm:max-w-none`}
+      className={`${compact ? "hidden min-[360px]:block" : "block"} h-[18px] w-auto max-w-[min(140px,38vw)] min-w-0 shrink object-left object-contain sm:h-6 sm:max-w-none`}
     />
   );
 }
