@@ -232,10 +232,11 @@ export const FR_ARTICLES: FrArticle[] = [
       {
         type: "p",
         text: "Ligne 8523 – Repas et frais de représentation : vous pouvez déduire au plus 50 % du moindre du montant dépensé et d'un montant raisonnable, et vous n'inscrivez que cette partie admissible. La limite ne s'applique pas aux repas que vous facturez à un client et qui figurent sur la facture, ni à un maximum de six événements par année auxquels tous les employés sont invités. Les conducteurs de grand routier peuvent déduire 80 % des aliments et des boissons consommés pendant un déplacement admissible.",
-        link: enOnly(
-          "Voyez comment fonctionne la limite de 50 % pour les repas et les frais de représentation, avec un exemple chiffré",
-          "/articles/meals-entertainment-50-percent-rule-canada",
-        ),
+        link: {
+          label:
+            "Voyez comment fonctionne la limite de 50 % pour les repas et les frais de représentation, avec un exemple chiffré.",
+          href: frArticle("meals-entertainment-50-percent-rule-canada"),
+        },
       },
       {
         type: "callout",
@@ -633,10 +634,11 @@ export const FR_ARTICLES: FrArticle[] = [
       {
         type: "p",
         text: "Les conducteurs de grand routier ont leur propre taux : les aliments et les boissons consommés pendant une période de déplacement admissible sont déductibles à 80 %.",
-        link: enOnly(
-          "Lisez notre guide complet sur la règle de 50 % pour les repas et les frais de représentation",
-          "/articles/meals-entertainment-50-percent-rule-canada",
-        ),
+        link: {
+          label:
+            "Lisez notre guide complet sur la règle des 50 % pour les repas et les frais de représentation.",
+          href: frArticle("meals-entertainment-50-percent-rule-canada"),
+        },
       },
       {
         type: "p",
@@ -1322,6 +1324,321 @@ export const FR_ARTICLES: FrArticle[] = [
           },
         ],
         checked: `Pages françaises de canada.ca consultées le 19 décembre 2026. Le guide T4002 le plus récent est l'édition 2025; consultez l'édition 2026 lorsqu'elle sera publiée. ${DISCLAIMER}`,
+      },
+    ],
+  }),
+
+  /* ------------------------------------------------------------------ */
+  /* meals-entertainment-50-percent-rule-canada                          */
+  /* ------------------------------------------------------------------ */
+  fr({
+    enSlug: "meals-entertainment-50-percent-rule-canada",
+    title: "Frais de repas et de représentation : règle des 50 % (2026)",
+    displayTitle:
+      "Frais de repas et de représentation : la règle des 50 % pour les travailleurs autonomes",
+    excerpt:
+      "Frais de repas et de représentation du travailleur autonome : la règle des 50 % à la ligne 8523, les exceptions de l'ARC et la limite des CTI de TPS/TVH.",
+    category: "Déductions fiscales",
+    publishedAt: "2026-12-20",
+    updatedAt: "2026-12-20",
+    image: {
+      path: "/articles/meals-entertainment-50-percent-rule-canada.webp",
+      width: 1280,
+      height: 720,
+      alt: "Assiette de restaurant servie avec des verres de vin rouge et d'eau sur une nappe blanche, un repas visé par la règle des 50 %",
+    },
+    tags: [
+      "frais de repas et de représentation",
+      "règle des 50 %",
+      "ligne 8523",
+      "repas d'affaires",
+      "crédits de taxe sur les intrants",
+      "TPS/TVH",
+      "T2125",
+      "travailleur autonome",
+    ],
+    relatedSlugs: [
+      "deductions-travailleurs-autonomes-canada",
+      "guide-formulaire-t2125",
+      "tps-tvh-travailleurs-autonomes",
+    ],
+    quickAnswer:
+      "Selon la règle des 50 % sur les frais de repas et de représentation, le travailleur autonome déduit au plus 50 % du moins élevé de la dépense et d'un montant raisonnable, à la ligne 8523 du T2125. L'ARC prévoit quelques exceptions, comme le repas refacturé. Les inscrits à la TPS/TVH demandent 50 % de la taxe en CTI.",
+    receiptOneHelps: {
+      items: [
+        "Photographiez un reçu papier, ou transférez un reçu envoyé par courriel à votre propre adresse ReceiptOne, juste après le repas, pour que la date, le montant et la taxe soient au dossier.",
+        "Votre rapport T2125 regroupe vos dépenses par ligne du T2125 pour vous ou votre comptable.",
+        "Exportez vos registres en PDF ou en CSV pour votre comptable.",
+      ],
+      link: { label: "Découvrez comment fonctionne ReceiptOne.", href: "/fr" },
+    },
+    body: [
+      {
+        type: "p",
+        text: "Un dîner avec un client ou des billets de match offerts à un client font partie des coûts ordinaires pour trouver du travail. L'article 67.1 de la Loi de l'impôt sur le revenu, tel que l'ARC le décrit, limite leur déduction à la moitié de ce que vous dépensez.",
+      },
+      {
+        type: "p",
+        text: "Ce guide présente la règle des 50 % sur les frais de repas et de représentation du travailleur autonome au Canada : ce qui est visé, les exceptions de l'ARC, les repas avec des clients, les crédits de taxe sur les intrants (CTI) de TPS/TVH, les registres et un exemple chiffré. Chaque règle provient de canada.ca; les pages sont énumérées à la fin.",
+      },
+      {
+        type: "h2",
+        text: "Qu'est-ce que la règle des 50 % sur les repas et les frais de représentation?",
+      },
+      {
+        type: "p",
+        text: "La page de l'ARC sur la ligne 8523 du formulaire T2125 indique que la partie déductible des dépenses engagées pour des aliments, des boissons ou des divertissements se limite à 50 % du moins élevé du montant engagé et du montant qui est raisonnable dans les circonstances. Vous calculez la partie déductible à des fins commerciales et n'inscrivez que cette partie à la ligne 8523.",
+      },
+      {
+        type: "p",
+        text: "Cette limite s'applique aussi au coût de vos repas lorsque vous êtes en voyage ou assistez à un congrès, à une conférence ou à une activité semblable. Les repas en voyage se déduisent avec vos autres frais de déplacement à la ligne 9200, mais le T4002 précise que la limite de 50 % s'y applique dans la plupart des cas. Le bulletin archivé IT-518R de l'ARC ajoute que la limite vise aussi les taxes et les pourboires, pas seulement la nourriture.",
+        link: {
+          label: "Voyez les autres dépenses que vous pouvez déduire comme propriétaire unique.",
+          href: frArticle("self-employed-tax-deductions-canada"),
+        },
+      },
+      {
+        type: "h2",
+        text: "Qu'est-ce que l'ARC considère comme des frais de repas et de représentation?",
+      },
+      {
+        type: "p",
+        text: "Les aliments et les boissons en sont la partie évidente. Pour les divertissements, la page de la ligne 8523 mentionne les billets et les droits d'entrée pour un spectacle ou une épreuve sportive, les gratifications, les frais d'entrée et la location de locaux pour fournir un divertissement, comme les salles de réception. L'IT-518R ajoute les loges privées dans les installations sportives, les croisières, l'entrée à un défilé de mode et le fait de recevoir des invités dans des boîtes de nuit, des clubs sportifs ou sociaux, en vacances ou lors de voyages semblables.",
+      },
+      {
+        type: "p",
+        text: "Les repas compris dans un billet d'avion, de train ou d'autobus ne sont pas considérés comme des aliments ou des boissons; les repas achetés à part le sont. Lorsque les frais d'un congrès comprennent des aliments, des boissons ou des divertissements que l'organisateur n'indique pas séparément, le T4002 vous fait soustraire 50 $ pour chaque jour où ils sont fournis. Ces 50 $ par jour constituent vos frais de repas et de représentation, et la limite de 50 % s'y applique.",
+      },
+      {
+        type: "h2",
+        text: "Y a-t-il des exceptions à la limite de 50 %?",
+      },
+      {
+        type: "p",
+        text: "Oui, mais seulement celles que l'ARC énumère. La page de la ligne 8523 et le T4002 donnent la même liste :",
+      },
+      {
+        type: "table",
+        caption:
+          "Exceptions à la limite de 50 % énumérées par l'ARC (page de la ligne 8523 et guide T4002)",
+        headers: ["Situation", "Part déductible", "Condition"],
+        rows: [
+          [
+            "Repas facturé au client",
+            "Montant total",
+            "Vous facturez à votre client les repas et les frais de représentation et vous les précisez sur la facture",
+          ],
+          [
+            "Les repas ou les divertissements sont votre activité",
+            "Montant total",
+            "Votre activité habituelle consiste à fournir des repas, des boissons ou des divertissements à des clients moyennant une contrepartie, comme un restaurant ou un hôtel",
+          ],
+          [
+            "Fête de bureau pour tous les employés",
+            "Montant total",
+            "Tous vos employés d'un emplacement particulier sont invités; au plus six événements semblables par année",
+          ],
+          [
+            "Activité de financement d'un organisme de bienfaisance",
+            "Montant total",
+            "L'activité est principalement au profit d'un organisme de bienfaisance enregistré",
+          ],
+          [
+            "Revenu d'un employé ou lieu de travail éloigné",
+            "Montant total",
+            "Le montant est inclus dans le revenu d'un employé, ou le serait sans un lieu de travail éloigné ou particulier situé à au moins 30 km d'une agglomération urbaine d'au moins 40 000 personnes",
+          ],
+          [
+            "Campement de chantier de construction",
+            "Montant total",
+            "Repas fournis aux employés logés dans un campement de travailleurs temporaire construit pour un chantier de construction",
+          ],
+          [
+            "Camionneurs de grand routier",
+            "80 %",
+            "Aliments et boissons consommés pendant une période de déplacement admissible",
+          ],
+        ],
+      },
+      {
+        type: "p",
+        text: "Pour un propriétaire unique sans personnel, l'exception du repas facturé au client est généralement la seule qui s'applique. Les exceptions de la fête de bureau, du lieu éloigné et du campement dépendent toutes d'employés, et l'IT-518R précise qu'un événement destiné seulement aux propriétaires n'y donne pas droit. Le taux des camionneurs exige une période de déplacement admissible : au moins 24 heures consécutives à l'extérieur de la municipalité où réside le conducteur, au volant d'un camion de grand routier qui transporte des marchandises à destination ou en provenance d'un lieu situé à au moins 160 kilomètres.",
+      },
+      {
+        type: "p",
+        text: "La même page prévoit une autre règle : les messagers à pied ou à bicyclette et les conducteurs de pousse-pousse travaillant à leur compte peuvent déduire un taux fixe de 23 $ par jour pour la nourriture et les boissons additionnelles qu'exige une journée de travail de huit heures, appuyé par un carnet de route. Le T4002 prévoit aussi des règles distinctes pour les pêcheurs qui nourrissent leur équipage.",
+      },
+      {
+        type: "h2",
+        text: "Un dîner avec un client est-il déductible au Canada?",
+      },
+      {
+        type: "p",
+        text: "Oui, à 50 %, si le repas visait à gagner un revenu d'entreprise et que le coût était raisonnable. L'IT-518R indique que vous devez être prêt à démontrer qu'une dépense de divertissement a été engagée en vue de produire un revenu. La déduction correspond à la moitié de l'addition, taxes et pourboire compris.",
+      },
+      {
+        type: "p",
+        text: "Le montant total n'est déductible que si vous facturez le repas au client et l'indiquez sur votre facture. L'IT-518R donne l'exemple d'un travailleur autonome qui facture à un client des repas raisonnables pris à l'extérieur de chez lui et les précise sur son compte : il déduit les repas en entier, et la limite de 50 % s'applique alors au client.",
+        link: {
+          label: "Voyez où se situe la ligne 8523 sur le formulaire T2125.",
+          href: frArticle("t2125-form-guide-canada"),
+        },
+      },
+      {
+        type: "h2",
+        text: "Puis-je déduire mes propres repas comme travailleur autonome?",
+      },
+      {
+        type: "p",
+        text: "Généralement, non. Le T4002 indique que vous ne pouvez pas déduire vos dépenses personnelles, et l'IT-518R précise que les dépenses de nature personnelle ne sont pas déductibles, sauf celles engagées pendant que vous êtes absent de chez vous dans le cadre de l'exploitation de votre entreprise. Ni le T4002 ni la page de la ligne 8523 ne prévoient de déduction pour un dîner ordinaire pris un jour de travail à votre lieu d'affaires habituel.",
+      },
+      {
+        type: "p",
+        text: "Les repas pris en voyage d'affaires sont la principale exception, toujours à 50 %. Le taux fixe de 23 $ par jour est réservé aux messagers et aux conducteurs de pousse-pousse que nomme l'ARC.",
+      },
+      {
+        type: "h2",
+        text: "Comment la limite de 50 % touche-t-elle les CTI de TPS/TVH sur les repas?",
+      },
+      {
+        type: "p",
+        text: "Le crédit de taxe sur les intrants suit la limite de l'impôt sur le revenu. Le RC4022 indique que, lorsque la déduction aux fins de l'impôt sur le revenu se limite à 50 % des frais de repas et de divertissement, vous pouvez demander des CTI pour 50 % de la TPS/TVH que vous payez sur ces frais. Le tableau d'admissibilité aux CTI de l'ARC donne 50 % pour la plupart des entreprises et 80 % pour les camionneurs de grand routier.",
+      },
+      {
+        type: "p",
+        text: "Le RC4022 prévoit deux méthodes. Demandez 50 % de la TPS/TVH réellement payée pour chaque période de déclaration, sans redressement par la suite. Ou demandez 100 % durant votre exercice et ajoutez le surplus à titre de redressement à la ligne 104 : dans la première période de déclaration de l'exercice suivant si vous produisez des déclarations mensuelles ou trimestrielles, dans la déclaration de l'exercice si vous produisez une déclaration annuelle. Selon la méthode rapide, vous ne demandez aucun CTI sur vos dépenses d'exploitation.",
+      },
+      {
+        type: "p",
+        text: "Le T4002 vous demande ensuite de réduire la dépense d'entreprise du CTI demandé : le montant inscrit à la ligne 8523 se calcule donc sur le coût après le CTI.",
+        link: {
+          label: "Lisez notre guide sur le suivi de la TPS/TVH sur les dépenses.",
+          href: frArticle("track-gst-hst-business-expenses"),
+        },
+      },
+      {
+        type: "h2",
+        text: "Quels registres conserver pour les frais de repas?",
+      },
+      {
+        type: "p",
+        text: "Conservez le reçu. La page actuelle de l'ARC sur les registres comptables mentionne les reçus d'achat et les reçus de carte de crédit parmi les registres qu'une entreprise doit tenir, et vous devez généralement les conserver pendant six ans à partir de la fin de la dernière année d'imposition à laquelle ils se rapportent.",
+      },
+      {
+        type: "p",
+        text: "Pour les repas et les frais de représentation, les indications les plus précises figurent dans l'IT-518R : tenez des registres des noms et des adresses d'affaires des clients ou autres personnes reçues, avec les endroits, les dates, les heures et les montants, accompagnés des pièces justificatives raisonnablement disponibles. Les pages actuelles de l'ARC ne reprennent pas cette liste; noter les invités et le but sur chaque reçu y répond.",
+        link: {
+          label: "Lisez notre guide sur les règles de l'ARC pour les reçus.",
+          href: frArticle("cra-receipt-rules-canada"),
+        },
+      },
+      {
+        type: "h2",
+        text: "Les cadeaux aux clients sont-ils des frais de représentation?",
+      },
+      {
+        type: "p",
+        text: "Un seul type est abordé. L'IT-518R indique que le coût d'un certificat-cadeau d'un restaurant est une dépense pour des aliments ou des boissons et qu'il est assujetti à la limite de 50 %. La page de la ligne 8523 et le T4002 ne traitent pas des autres cadeaux aux clients, comme une bouteille de vin ou un panier-cadeau, et les pages de canada.ca pour les travailleurs autonomes ne prévoient aucune règle précise à leur sujet. La règle générale s'applique alors : le T4002 vous permet de déduire une dépense courante raisonnable engagée pour gagner un revenu.",
+      },
+      {
+        type: "h2",
+        text: "Quelles sont les erreurs les plus courantes sur les frais de repas?",
+      },
+      {
+        type: "ul",
+        items: [
+          "Déduire 100 % d'un repas avec un client que vous ne lui avez pas facturé. Le montant total exige que le repas figure sur votre facture.",
+          "Oublier les taxes et le pourboire. Ils font partie du coût, et l'IT-518R les soumet à la même limite de 50 %.",
+          "Demander toute la TPS/TVH en CTI et oublier le redressement annuel.",
+          "Traiter un repas avec un client, ou un souper réservé aux propriétaires, comme une fête de bureau. Cette exception exige tous les employés d'un emplacement.",
+          "Déduire la totalité des frais d'un congrès qui comprennent des repas. Soustrayez 50 $ par jour et déduisez ce montant à 50 %.",
+          "Ne rien inscrire sur le reçu. Sans les invités et le but, il est difficile de démontrer que le repas était lié à l'entreprise.",
+        ],
+      },
+      {
+        type: "h2",
+        text: "Combien puis-je déduire sur une addition de 100 $ au restaurant? Un exemple chiffré",
+      },
+      {
+        type: "p",
+        text: "Exemple fictif : une consultante de l'Ontario invite une cliente à dîner pour planifier un projet. L'addition est de 100 $ plus la TVH de 13 %, soit 113 $, sans pourboire, et la consultante ne refacture pas le repas.",
+      },
+      {
+        type: "ul",
+        items: [
+          "Non inscrite à la TPS/TVH : le coût est de 113 $, donc 113 $ × 50 % = 56,50 $ vont à la ligne 8523.",
+          "Inscrite, avec 50 % par période : le CTI est de 13 $ × 50 % = 6,50 $. Le coût après le CTI est de 113 $ − 6,50 $ = 106,50 $, donc 106,50 $ × 50 % = 53,25 $ vont à la ligne 8523.",
+          "Inscrite, avec 100 % durant l'année : la consultante demande 13 $ en CTI tout de suite et ajoute 6,50 $ au redressement annuel, ce qui donne le même CTI de 6,50 $ et la même déduction de 53,25 $.",
+          "Dans tous les cas, la consultante inscrit le nom de la cliente et le but du repas sur le reçu.",
+        ],
+      },
+      { type: "h2", text: FR_FAQ_HEADING },
+      {
+        type: "faq",
+        q: "Puis-je déduire 100 % d'un repas avec un client?",
+        a: "Seulement si vous facturez le repas au client et l'indiquez sur votre facture, ou si une autre exception énumérée par l'ARC s'applique. Sinon, la déduction est de 50 % du moins élevé du coût et d'un montant raisonnable, à la ligne 8523.",
+      },
+      {
+        type: "faq",
+        q: "Les pourboires et les taxes sont-ils visés par la limite de 50 %?",
+        a: "Oui. Le bulletin archivé IT-518R de l'ARC indique que la limite s'applique aux taxes et aux pourboires connexes, et la page de la ligne 8523 inclut les gratifications dans les frais de représentation.",
+      },
+      {
+        type: "faq",
+        q: "À quelle ligne du formulaire T2125 inscrire les repas?",
+        a: "À la ligne 8523, Repas et frais de représentation, pour la partie admissible seulement. Les repas pris en voyage d'affaires vont avec vos frais de déplacement à la ligne 9200, et la limite de 50 % s'y applique dans la plupart des cas.",
+      },
+      {
+        type: "faq",
+        q: "Puis-je demander toute la TPS/TVH payée sur un repas d'affaires en CTI?",
+        a: "Pas au bout du compte. Vous pouvez demander 50 % de la TPS/TVH à chaque période, ou demander 100 % durant l'année et ajouter le surplus une fois par année. Les camionneurs de grand routier utilisent 80 %.",
+      },
+      {
+        type: "faq",
+        q: "L'exception des six événements par année s'applique-t-elle à un propriétaire unique?",
+        a: "Seulement si vous avez des employés. Elle vise une fête de bureau ou une fête semblable à laquelle vous invitez tous vos employés d'un emplacement particulier, jusqu'à six par année. L'IT-518R précise qu'un événement destiné seulement aux propriétaires n'y donne pas droit.",
+      },
+      {
+        type: "sources",
+        links: [
+          {
+            label: "Ligne 8523 – Repas et frais de représentation",
+            href: `${SOLE_PROP_FR}/declarer-vos-revenus-depenses-entreprise/comment-remplir-formulaire-t2125/ligne-8523-repas-frais-representation-partie-admissible-seulement.html`,
+          },
+          {
+            label: "T4002, chapitre 3 – Dépenses (ligne 8523 et dépenses de congrès)",
+            href: `${T4002_FR}/t4002-5.html`,
+          },
+          {
+            label:
+              "IT-518R (archivé), Frais pour des aliments, des boissons et des divertissements",
+            href: `${CANADA_FR}/formulaires-publications/publications/it518r/archivee-frais-aliments-boissons-divertissements.html`,
+          },
+          {
+            label:
+              "RC4022, Renseignements généraux sur la TPS/TVH pour les inscrits (frais de repas et de divertissement)",
+            href: `${CANADA_FR}/formulaires-publications/publications/rc4022/renseignements-generaux-tps-tvh-inscrits.html`,
+          },
+          {
+            label:
+              "Calculer les crédits de taxe sur les intrants : pourcentage d'admissibilité aux CTI",
+            href: `${GST_FR}/calculer-preparer-declarer/credits-taxe-intrants/calculer-pourcentage-admissibilite.html`,
+          },
+          {
+            label: "Facturer ou percevoir la TPS/TVH : quel taux exiger",
+            href: `${GST_FR}/facturer-percevoir-quel-taux.html`,
+          },
+          {
+            label:
+              "Qu'entend-on par « registres comptables », qui doit en tenir et pourquoi c'est important",
+            href: `${RECORDS_FR}/entend-on-registres-comptables-doit-tenir.html`,
+          },
+          {
+            label: "Où conserver vos registres et pendant combien de temps",
+            href: `${RECORDS_FR}/conserver-vos-registres-pendant-combien-temps-comment-obtenir-permission-detruire-avant-fin-delai-conservation.html`,
+          },
+        ],
+        checked: `Pages françaises de canada.ca consultées le 20 décembre 2026. L'IT-518R est un bulletin archivé que l'ARC ne met plus à jour; il est cité parce que le guide T4002 et la page de la ligne 8523 y renvoient encore. ${DISCLAIMER}`,
       },
     ],
   }),

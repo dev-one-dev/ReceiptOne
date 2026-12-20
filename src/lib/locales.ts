@@ -28,6 +28,8 @@ export const FRENCH_ARTICLE_SLUGS: Record<string, string> = {
     "deduction-cellulaire-internet-travailleur-autonome",
   "capital-cost-allowance-self-employed-canada":
     "deduction-pour-amortissement-travailleur-autonome",
+  "meals-entertainment-50-percent-rule-canada":
+    "frais-repas-representation-50-travailleur-autonome",
 };
 
 /** Canadian English page -> its French (fr-CA) equivalent. */

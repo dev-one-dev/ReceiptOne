@@ -55,7 +55,7 @@ export const PAGE_LASTMOD = {
   "/contact": "2026-10-18",
   "/faq": "2026-11-15",
   "/fr": "2026-11-15",
-  "/fr/articles": "2026-12-19",
+  "/fr/articles": "2026-12-20",
   "/fr/contact": "2026-10-18",
   "/fr/echeances-fiscales": "2026-11-14",
   "/fr/faq": "2026-11-15",

@@ -14,7 +14,7 @@ import { loadArticleRenderer, pageText, type Rendered } from "./lib/render-artic
  * entertainment 50% rule Canada" in the title, quick answer and description;
  * question H2s; a table of the CRA's exceptions. Placement: /articles Part 01,
  * one link each from the T2125 and deductions guides (and their French twins,
- * marked "(en anglais)"), sitemap dated 2026-12-20.
+ * which link the French guide), sitemap dated 2026-12-20.
  */
 
 type Block =
@@ -285,9 +285,9 @@ test("Meals guide: sitemap lists it with lastmod 2026-12-20", () => {
   );
 });
 
-test("Meals guide: the French T2125 and deductions twins link it once each, marked (en anglais)", () => {
+test("Meals guide: the French T2125 and deductions twins link the French guide, no (en anglais)", () => {
   const src = readFileSync("src/lib/articles.fr.ts", "utf8");
-  assert.equal(src.split(`"${PATH}"`).length - 1, 2, "two French links");
+  assert.ok(!src.includes(`"${PATH}"`), "no English-only link left");
   for (const [from, to] of [
     ['enSlug: "t2125-form-guide-canada"', 'enSlug: "self-employed-tax-deductions-canada"'],
     [
@@ -296,6 +296,7 @@ test("Meals guide: the French T2125 and deductions twins link it once each, mark
     ],
   ]) {
     const block = src.slice(src.indexOf(from), src.indexOf(to));
-    assert.match(block, new RegExp(`link: enOnly\\(\\s*"[^"]+",\\s*"${PATH}"`), from);
+    const hits = block.split('frArticle("meals-entertainment-50-percent-rule-canada")').length - 1;
+    assert.equal(hits, 1, from);
   }
 });

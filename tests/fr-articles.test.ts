@@ -153,6 +153,8 @@ const EXPECTED_SLUGS: Record<string, string> = {
     "deduction-cellulaire-internet-travailleur-autonome",
   "capital-cost-allowance-self-employed-canada":
     "deduction-pour-amortissement-travailleur-autonome",
+  "meals-entertainment-50-percent-rule-canada":
+    "frais-repas-representation-50-travailleur-autonome",
 };
 /** Translations added after the first six, with the date they were published. */
 const ADDED_2026_12_19 = new Set([
@@ -160,7 +162,12 @@ const ADDED_2026_12_19 = new Set([
   "phone-internet-deduction-self-employed-canada",
   "capital-cost-allowance-self-employed-canada",
 ]);
-const frDate = (enSlug: string) => (ADDED_2026_12_19.has(enSlug) ? "2026-12-19" : "2026-11-16");
+const frDate = (enSlug: string) =>
+  enSlug === "meals-entertainment-50-percent-rule-canada"
+    ? "2026-12-20"
+    : ADDED_2026_12_19.has(enSlug)
+      ? "2026-12-19"
+      : "2026-11-16";
 /** French pages that translate an English, non-article page (internal links must use them). */
 const FR_TWINS: Record<string, string> = {
   "/ca": "/fr",
@@ -225,7 +232,7 @@ const enIndex = await mod.render("/articles/", "/articles", {});
 
 test("fr articles: slugs are the natural French ones and each declares its English counterpart", () => {
   assert.deepEqual(mod.FRENCH_ARTICLE_SLUGS, EXPECTED_SLUGS);
-  assert.equal(mod.FR_ARTICLES.length, 9);
+  assert.equal(mod.FR_ARTICLES.length, 10);
   for (const a of mod.FR_ARTICLES) {
     assert.equal(EXPECTED_SLUGS[a.enSlug], a.slug, a.slug);
     assert.ok(en(a.enSlug), `English counterpart exists: ${a.enSlug}`);
@@ -276,15 +283,16 @@ test("fr articles: index and articles lay out with French category labels and no
     "Déductions fiscales",
     "Déductions fiscales",
     "Déductions fiscales",
+    "Déductions fiscales",
     "Kilométrage et automobile",
     "Kilométrage et automobile",
     "Notions fiscales de base",
     "TPS/TVH",
     "TPS/TVH",
   ]);
-  // The index shows all nine, one card each.
+  // The index shows all ten, one card each.
   const cards = frIndex.html.match(/href="\/fr\/articles\/[^"]+"/g) ?? [];
-  assert.equal(new Set(cards).size, 9);
+  assert.equal(new Set(cards).size, 10);
   for (const c of categories) assert.ok(text(frIndex.html).includes(c));
   assert.ok(!frIndex.html.includes("data-part"), "no parts sidebar on /fr/articles");
 });
@@ -650,7 +658,7 @@ test("fr articles: sitemap lists the French pages with today's lastmod and their
   const sitemap = readFileSync("public/sitemap.xml", "utf8");
   const entry = (path: string) =>
     sitemap.split("\n").find((l) => l.includes(`<loc>${ORIGIN}${path}</loc>`)) ?? "";
-  assert.ok(entry("/fr/articles").includes("<lastmod>2026-12-19</lastmod>"));
+  assert.ok(entry("/fr/articles").includes("<lastmod>2026-12-20</lastmod>"));
   for (const a of mod.FR_ARTICLES) {
     const fr = entry(`/fr/articles/${a.slug}`);
     const enLine = entry(`/articles/${a.enSlug}`);
