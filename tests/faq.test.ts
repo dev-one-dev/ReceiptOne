@@ -308,27 +308,42 @@ const visibleQuestions = (html: string) =>
     (m) => decode(m[1]),
   );
 
+/** The accounting answers /ca and /fr list on the landing page and close their FAQ lists. */
+const ACCOUNTING_QS = {
+  en: [
+    "Does ReceiptOne work with QuickBooks Online, Xero or FreshBooks?",
+    "Is GST/HST kept when receipts go to my accounting software?",
+    "Can receipts be sent automatically?",
+  ],
+  fr: [
+    "ReceiptOne fonctionne-t-il avec QuickBooks Online, Xero ou FreshBooks?",
+    "La TPS/TVH est-elle conservée quand mes reçus vont dans mon logiciel comptable?",
+    "Les reçus peuvent-ils être envoyés automatiquement?",
+  ],
+};
+
 const PAGES = [
-  { routeId: "/ca/", path: "/ca", list: mod.faqItems, landing: true },
-  { routeId: "/fr/", path: "/fr", list: mod.faqItemsFR, landing: true },
-  { routeId: "/us/", path: "/us", list: mod.faqItemsUS, landing: true },
+  { routeId: "/ca/", path: "/ca", list: mod.faqItems, landing: true, extra: ACCOUNTING_QS.en },
+  { routeId: "/fr/", path: "/fr", list: mod.faqItemsFR, landing: true, extra: ACCOUNTING_QS.fr },
+  { routeId: "/us/", path: "/us", list: mod.faqItemsUS, landing: true, extra: [] as string[] },
   { routeId: "/faq", path: "/faq", list: mod.faqItems, landing: false },
   { routeId: "/fr/faq", path: "/fr/faq", list: mod.faqItemsFR, landing: false },
   { routeId: "/us/faq", path: "/us/faq", list: mod.faqItemsUS, landing: false },
 ];
 
-test("faq JSON-LD: landing pages list the 3 visible questions, FAQ pages list them all", async () => {
+test("faq JSON-LD: landing pages list the visible questions, FAQ pages list them all", async () => {
   for (const p of PAGES) {
     const { matched, html } = await mod.render(p.routeId, p.path);
     assert.ok(matched, `${p.path} renders`);
     const visible = visibleQuestions(html);
     const ld = faqLd(p.routeId);
     if (p.landing) {
-      assert.equal(ld.length, 3, `${p.path} JSON-LD has 3 questions`);
+      const extra = p.extra ?? [];
+      assert.equal(ld.length, 3 + extra.length, `${p.path} JSON-LD has the visible questions`);
       assert.deepEqual(
         visible,
-        p.list.slice(0, 3).map((x) => x.q),
-        `${p.path} widget shows the first 3`,
+        [...p.list.slice(0, 3).map((x) => x.q), ...extra],
+        `${p.path} widget shows the first 3, then the Integrations group`,
       );
     } else {
       assert.equal(ld.length, p.list.length, `${p.path} JSON-LD has every question`);
@@ -531,8 +546,9 @@ test("faq: language and accountant questions appended to every list", () => {
   };
   for (const [k, rows] of Object.entries(NEW)) {
     const { items, cats } = LISTS[k as keyof typeof LISTS];
-    // Followed by the GST/HST, deadlines and File Manager entries (3 on CA/FR, 1 on US).
-    const after = k === "us" ? 1 : 3;
+    // Followed by the GST/HST, deadlines and File Manager entries (3 on CA/FR,
+    // 1 on US), then on CA/FR the three accounting answers.
+    const after = k === "us" ? 1 : 3 + ACCOUNTING_QS.en.length;
     assert.deepEqual(
       items.slice(-2 - after, -after).map((x) => x.q),
       rows.map((r) => r[0]),
@@ -583,10 +599,12 @@ test("faq: GST/HST return, tax deadlines and File Manager questions appended", (
   };
   for (const [k, rows] of Object.entries(NEW)) {
     const { items, cats } = LISTS[k as keyof typeof LISTS];
+    // CA and FR append the three accounting answers after these.
+    const after = k === "us" ? 0 : ACCOUNTING_QS.en.length;
     assert.deepEqual(
-      items.slice(-rows.length).map((x) => x.q),
+      items.slice(items.length - after - rows.length, items.length - after).map((x) => x.q),
       rows.map((r) => r[0]),
-      `${k} appended last`,
+      `${k} appended in order`,
     );
     for (const [q, cat, phrases] of rows) {
       for (const p of phrases) assert.ok(find(items, q).a.includes(p), `${k} "${q}" has "${p}"`);
@@ -632,4 +650,81 @@ test("faq: GST/HST return, tax deadlines and File Manager questions appended", (
     assert.ok(!BANNED.test(it.a), `"${it.q}" banned word`);
     assert.ok(!/\p{Extended_Pictographic}/u.test(it.q + it.a), `"${it.q}" emoji`);
   }
+});
+
+/* ------------------------- Accounting integrations ------------------------ */
+
+test("faq: accounting answers close the CA and FR lists, in Integrations, with anchors", () => {
+  const groups = { ca: ["en", "Integrations"], fr: ["fr", "Intégrations"] } as const;
+  for (const [k, [lang, cat]] of Object.entries(groups)) {
+    const { items, cats } = LISTS[k as "ca" | "fr"];
+    const tail = items.slice(-3) as (QA & { id?: string })[];
+    assert.deepEqual(
+      tail.map((x) => x.q),
+      ACCOUNTING_QS[lang],
+      `${k} accounting answers appended last`,
+    );
+    assert.deepEqual(
+      tail.map((x) => x.id),
+      ["faq-accounting-software", "faq-accounting-tax", "faq-accounting-auto-send"],
+      `${k} anchors`,
+    );
+    for (const it of tail) {
+      assert.equal(categoryOf(cats, it.q), cat, `${k} "${it.q}" category`);
+      for (const name of ["QuickBooks", "Xero", "FreshBooks"])
+        assert.ok(it.a.includes(name), `${k} "${it.q}" names ${name}`);
+      // Plaid and Wealthsimple are not live; no hype, no em dash.
+      assert.ok(
+        !/Plaid|Wealthsimple|two-way|bidirectionnel|real-time|temps réel|—/i.test(it.a),
+        `${k} "${it.q}" wording`,
+      );
+    }
+  }
+  // US is untouched.
+  assert.ok(
+    !mod.faqItemsUS.some((x) => /Xero|FreshBooks/.test(x.a)),
+    "no accounting answers on US",
+  );
+});
+
+test("integrations section: between NotAll and Testimonials on /ca and /fr, absent on /us", async () => {
+  const pages = [
+    ["/ca/", "/ca", "Send receipts to QuickBooks, Xero or FreshBooks", "Who it&#x27;s for"],
+    ["/fr/", "/fr", "Envoyez vos reçus vers QuickBooks, Xero ou FreshBooks", "Pour qui"],
+  ] as const;
+  for (const [routeId, path, heading, next] of pages) {
+    const { matched, html } = await mod.render(routeId, path);
+    assert.ok(matched, `${path} renders`);
+    const at = html.indexOf('id="integrations"');
+    assert.ok(at > 0, `${path} has the section`);
+    assert.ok(html.indexOf(heading) > at, `${path} heading`);
+    assert.ok(html.indexOf(next) > html.indexOf(heading), `${path} Testimonials follow`);
+    // Each card links to an answer that is on the page.
+    const links = [...html.slice(at).matchAll(/href="#(faq-accounting-[a-z-]+)"/g)].map(
+      (m) => m[1],
+    );
+    assert.equal(links.length, 3, `${path} three card links`);
+    for (const id of links) assert.ok(html.includes(`id="${id}"`), `${path} #${id} exists`);
+    const section = html.slice(at, html.indexOf(next));
+    assert.ok(
+      !/<(img|svg)\b/i.test(section.replace(/<svg[^>]*lucide-arrow-right[\s\S]*?<\/svg>/g, "")),
+      `${path} no logos`,
+    );
+    // featureList names the integrations.
+    const app = mod
+      .head(routeId)
+      .scripts.map((s) => JSON.parse(s.children))
+      .find((j) => j["@type"] === "SoftwareApplication");
+    assert.ok(
+      app.featureList.some((f: string) => /QuickBooks, Xero (and|et) FreshBooks/.test(f)),
+      `${path} featureList`,
+    );
+  }
+  const us = await mod.render("/us/", "/us");
+  assert.ok(!us.html.includes('id="integrations"'), "/us has no integrations section");
+  const usApp = mod
+    .head("/us/")
+    .scripts.map((s) => JSON.parse(s.children))
+    .find((j) => j["@type"] === "SoftwareApplication");
+  assert.equal(usApp.featureList, undefined, "/us schema unchanged");
 });

@@ -5,7 +5,7 @@
  * (canonicals, hreflang, OG, structured data).
  */
 import { SITE_URL as EXTERNAL_SITE_URL, siteUrl } from "@/lib/external";
-import { getPlans, type Plan } from "@/lib/pricing";
+import { CA_FEATURES, CA_FEATURES_FR, getPlans, type Plan } from "@/lib/pricing";
 import { APP_STORE_URL, PLAY_STORE_URL } from "@/lib/stores";
 import { hreflangAlternates, type Lang } from "@/lib/locales";
 import { FAQ_VIDEO_UPLOAD_DATE, isoDuration, type FaqVideo } from "@/lib/faq-videos";
@@ -137,6 +137,9 @@ export function softwareApplicationJsonLd(region: "us" | "ca", lang: Lang = "en"
           : "ReceiptOne helps Canadian freelancers, contractors, and small businesses organize receipts, track GST/HST, mileage, and export accountant-ready reports.",
     url: pageUrl,
     publisher: { "@id": ORGANIZATION_ID },
+    // The Canadian plan's feature list, as the /ca and /fr pricing cards show
+    // it (accounting integrations included). /us is left as it was.
+    ...(region === "ca" ? { featureList: fr ? CA_FEATURES_FR : CA_FEATURES } : {}),
     // areaServed sits on each Offer: schema.org defines it for Offer, not
     // for SoftwareApplication, so validators would reject it one level up.
     offers: getPlans(region).map((plan) => ({

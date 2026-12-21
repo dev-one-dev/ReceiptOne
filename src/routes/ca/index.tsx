@@ -11,7 +11,8 @@ import { NotAll } from "@/components/site/NotAll";
 import { Testimonials } from "@/components/site/Testimonials";
 import { Trust } from "@/components/site/Trust";
 import { Pricing } from "@/components/site/Pricing";
-import { Faq, landingFaqItems, faqItems } from "@/components/site/Faq";
+import { Faq, accountingFaqItems, landingFaqItems, faqItems } from "@/components/site/Faq";
+import { Integrations } from "@/components/site/Integrations";
 import { Footer } from "@/components/site/Footer";
 import {
   pageSEO,
@@ -21,6 +22,10 @@ import {
   faqJsonLd,
 } from "@/lib/seo";
 import { priceSummary } from "@/lib/pricing";
+
+/** The landing FAQ: the first three answers, then the Integrations group (also the JSON-LD). */
+const integrationsFaqGroup = { category: "Integrations", items: accountingFaqItems(faqItems) };
+const landingFaqs = [...landingFaqItems(faqItems), ...integrationsFaqGroup.items];
 
 export const Route = createFileRoute("/ca/")({
   // Roadmap data for the hero's "New · …" pill (server-rendered).
@@ -52,7 +57,7 @@ export const Route = createFileRoute("/ca/")({
         },
         {
           type: "application/ld+json",
-          children: JSON.stringify(faqJsonLd(landingFaqItems(faqItems))),
+          children: JSON.stringify(faqJsonLd(landingFaqs)),
         },
       ],
     };
@@ -72,11 +77,12 @@ function CanadaPage() {
       <HowItWorks region="ca" />
       <InfoCards />
       <NotAll />
+      <Integrations />
       <Testimonials />
       <Trust region="ca" />
       <Pricing region="ca" />
       <CanadaGuides />
-      <Faq />
+      <Faq groups={[integrationsFaqGroup]} />
       <Footer now={now} />
     </main>
   );

@@ -10,7 +10,8 @@ import { NotAll } from "@/components/site/NotAll";
 import { Testimonials } from "@/components/site/Testimonials";
 import { Trust } from "@/components/site/Trust";
 import { Pricing } from "@/components/site/Pricing";
-import { Faq, landingFaqItems } from "@/components/site/Faq";
+import { Faq, accountingFaqItems, landingFaqItems } from "@/components/site/Faq";
+import { Integrations } from "@/components/site/Integrations";
 import { Footer } from "@/components/site/Footer";
 import { faqItemsFR } from "@/lib/faq.fr";
 import {
@@ -21,6 +22,10 @@ import {
   faqJsonLd,
 } from "@/lib/seo";
 import { formatPrice, getPlan, TRIAL_DAYS } from "@/lib/pricing";
+
+/** The landing FAQ: the first three answers, then the Intégrations group (also the JSON-LD). */
+const integrationsFaqGroup = { category: "Intégrations", items: accountingFaqItems(faqItemsFR) };
+const landingFaqs = [...landingFaqItems(faqItemsFR), ...integrationsFaqGroup.items];
 
 /** French counterpart of /ca: the same Canadian sections, prices and stores, in fr-CA. */
 export const Route = createFileRoute("/fr/")({
@@ -58,7 +63,7 @@ export const Route = createFileRoute("/fr/")({
         },
         {
           type: "application/ld+json",
-          children: JSON.stringify(faqJsonLd(landingFaqItems(faqItemsFR))),
+          children: JSON.stringify(faqJsonLd(landingFaqs)),
         },
       ],
     };
@@ -78,10 +83,11 @@ function FrenchPage() {
       <HowItWorks region="ca" />
       <InfoCards />
       <NotAll />
+      <Integrations />
       <Testimonials />
       <Trust region="ca" />
       <Pricing region="ca" />
-      <Faq items={faqItemsFR} helpCenterPath="/fr/faq" />
+      <Faq items={faqItemsFR} helpCenterPath="/fr/faq" groups={[integrationsFaqGroup]} />
       <Footer now={now} />
     </main>
   );

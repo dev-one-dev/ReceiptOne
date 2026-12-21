@@ -332,7 +332,14 @@ test("existing articles: rendered text and head unchanged", async () => {
     TRANSLATED.has(path)
       ? { ...head, links: head.links?.filter((l) => l.rel !== "alternate") }
       : head;
+  // Revised on 2026-12-21 (integrations, statement upload, e-mail forwarding):
+  // their own tests are in tests/faq.test.ts and tests/accounting-guides.test.ts.
+  const REVISED = new Set([
+    "/articles/receipt-scanner-apps-canada-comparison",
+    "/articles/quickbooks-vs-receiptone-canada",
+  ]);
   for (const [path, want] of Object.entries(fixture)) {
+    if (REVISED.has(path)) continue;
     const us = path.startsWith("/us/");
     const slug = path.split("/").at(-1)!;
     const page = await mod.render(us ? "/us/articles/$slug" : "/articles/$slug", path, { slug });

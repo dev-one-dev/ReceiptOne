@@ -1,9 +1,9 @@
-import type { QA } from "@/components/site/Faq";
+import { ACCOUNTING_FAQ_IDS, type QA } from "@/components/site/Faq";
 import { FAQ_VIDEOS_FR } from "@/lib/faq-videos";
 
 /**
  * French (fr-CA) translation of the Canadian FAQ in components/site/Faq.tsx:
- * the same 29 entries in the same order, so CATEGORIZED_FAQ_FR can use the
+ * the same 32 entries in the same order, so CATEGORIZED_FAQ_FR can use the
  * same indexes. Keep the two lists in step -- add, change or remove an entry
  * in both.
  *
@@ -157,6 +157,22 @@ export const faqItemsFR: QA[] = [
     q: "Où puis-je trouver mes fichiers de reçus originaux?",
     a: "Dans le Gestionnaire de fichiers de l'application Web ReceiptOne. Il regroupe au même endroit vos images et PDF de reçus originaux et vos rapports enregistrés, classés par dossier et par année. Vous pouvez rechercher, prévisualiser, télécharger ou supprimer un fichier, et téléverser des images ou des PDF. Supprimer un fichier supprime aussi le reçu ou le rapport auquel il appartient.",
   },
+  // Appended so the first three stay the same; the same three, in English, close faqItems.
+  {
+    id: ACCOUNTING_FAQ_IDS[0],
+    q: "ReceiptOne fonctionne-t-il avec QuickBooks Online, Xero ou FreshBooks?",
+    a: "Oui. Connectez votre logiciel comptable sous Intégrations dans l'application Web ReceiptOne. Chaque reçu est envoyé avec son image ou son PDF joint : dans QuickBooks Online comme dépense, dans Xero comme dépense payée (Spend Money) ou facture à payer (Bill), et dans FreshBooks comme dépense. Par défaut, les reçus personnels ne sont pas envoyés. Les reçus vont dans un seul sens, de ReceiptOne vers votre logiciel comptable. La connexion et l'envoi nécessitent un essai ou un abonnement actif.",
+  },
+  {
+    id: ACCOUNTING_FAQ_IDS[1],
+    q: "La TPS/TVH est-elle conservée quand mes reçus vont dans mon logiciel comptable?",
+    a: "Oui. Dans QuickBooks Online, la TPS, la TVH et la TVQ récupérables sont inscrites sous le code de taxe QuickBooks correspondant, et la TVP est comptée dans le coût. Dans Xero, le reçu est inscrit au taux de taxe que vous avez associé; si ce taux ne donne pas la taxe imprimée sur le reçu, le reçu est séparé en deux lignes pour que le montant de taxe reste le même. Dans FreshBooks, les taxes du reçu sont envoyées telles qu'elles y figurent, sur au plus deux lignes de taxe.",
+  },
+  {
+    id: ACCOUNTING_FAQ_IDS[2],
+    q: "Les reçus peuvent-ils être envoyés automatiquement?",
+    a: "Oui, pour les trois, une fois l'envoi automatique activé dans les paramètres de l'intégration; il reste désactivé tant que vous ne l'activez pas. ReceiptOne envoie les reçus nouveaux et modifiés à QuickBooks Online toutes les 15 minutes, et à Xero et FreshBooks environ une fois l'heure. Vous pouvez aussi choisir des reçus et les envoyer vous-même en tout temps. Modifier un reçu déjà envoyé met à jour la même écriture dans vos livres au lieu d'en créer une deuxième, sauf si cette écriture est rapprochée ou payée dans Xero. Supprimer un reçu dans ReceiptOne ne le supprime pas de vos livres.",
+  },
 ];
 
 /** Same groups and indexes as CATEGORIZED_FAQ in components/site/Faq.tsx. */
@@ -198,7 +214,7 @@ export const CATEGORIZED_FAQ_FR: { category: string; items: QA[] }[] = [
   },
   {
     category: "Intégrations",
-    items: [faqItemsFR[14], faqItemsFR[15]],
+    items: [faqItemsFR[29], faqItemsFR[30], faqItemsFR[31], faqItemsFR[14], faqItemsFR[15]],
   },
   {
     category: "Données et sécurité",

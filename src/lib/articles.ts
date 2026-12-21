@@ -3208,7 +3208,7 @@ export const ARTICLES: Article[] = [
       "Six receipt apps compared for self-employed Canadians in 2026: prices, free tiers, GST/HST/PST capture, mileage and CRA-ready exports.",
     category: "Tools & Apps",
     publishedAt: "2026-10-05",
-    updatedAt: "2026-10-06",
+    updatedAt: "2026-12-21",
     image: {
       path: "/articles/receipt-scanner-apps-canada-comparison.webp",
       width: 1280,
@@ -3394,11 +3394,11 @@ export const ARTICLES: Article[] = [
       },
       {
         type: "p",
-        text: "ReceiptOne reads the merchant, date, total and tax lines from a receipt photo or PDF, labels each tax line GST, HST, PST or QST, and splits the tax by your province's rates when a receipt shows only a total. You can correct anything it reads wrongly. Mileage, home office and receipts sit in one app, and exports come as PDF and CSV, including a T2125 report. Receipt scanning is unlimited on every plan.",
+        text: "ReceiptOne reads the merchant, date, total and tax lines from a receipt photo or PDF, labels each tax line GST, HST, PST or QST, and splits the tax by your province's rates when a receipt shows only a total. You can correct anything it reads wrongly. Mileage, home office and receipts sit in one app, and exports come as PDF and CSV, including a T2125 report. It can also send receipts to QuickBooks Online, Xero or FreshBooks. Receipt scanning is unlimited on every plan.",
       },
       {
         type: "p",
-        text: "Who it suits: a sole proprietor who mainly needs receipts, sales tax and a mileage log in shape for T2125 and for their accountant. Where it falls short: there is no bank sync, so it will not match receipts to card transactions. Email forwarding is not available yet; receipts come in by camera, photo upload, or our Telegram bot. There is no free plan, only a 7-day trial.",
+        text: "Who it suits: a sole proprietor who mainly needs receipts, sales tax and a mileage log in shape for T2125 and for their accountant. Where it falls short: there is no live bank feed. You can upload a bank or card statement (CSV, OFX, QFX, QBO or PDF) and ReceiptOne matches its lines to your receipts, but new transactions do not arrive on their own. Receipts come in by camera, photo or PDF upload, e-mail forwarding to your own receipt address, or our Telegram bot. There is no free plan, only a 7-day trial.",
       },
       {
         type: "h2",
@@ -3442,7 +3442,7 @@ export const ARTICLES: Article[] = [
       "QuickBooks Lite vs ReceiptOne for self-employed Canadians in 2026: prices in CAD, invoicing, bank sync, mileage, GST/HST/PST and exports.",
     category: "Tools & Apps",
     publishedAt: "2026-10-05",
-    updatedAt: "2026-10-06",
+    updatedAt: "2026-12-21",
     image: {
       path: "/articles/quickbooks-vs-receiptone-canada.webp",
       width: 1280,
@@ -3467,7 +3467,7 @@ export const ARTICLES: Article[] = [
     body: [
       {
         type: "p",
-        text: "The short answer: QuickBooks Lite is bookkeeping software. It sends invoices, pulls in your bank transactions, and tracks income and expenses together, so it suits a freelancer who bills clients and wants one set of books. ReceiptOne is a receipt and expense app. It captures receipts, separates the sales tax on each one, keeps a mileage log, and exports the totals, so it suits a sole proprietor whose main job at tax time is getting expenses in order for Form T2125 or for an accountant. They overlap on receipts and mileage, and they differ on almost everything else.",
+        text: "The short answer: QuickBooks Lite is bookkeeping software. It sends invoices, pulls in your bank transactions, and tracks income and expenses together, so it suits a freelancer who bills clients and wants one set of books. ReceiptOne is a receipt and expense app. It captures receipts, separates the sales tax on each one, keeps a mileage log, and exports the totals, so it suits a sole proprietor whose main job at tax time is getting expenses in order for Form T2125 or for an accountant. They overlap on receipts and mileage, and they differ on almost everything else. They also work together: ReceiptOne can send your receipts to QuickBooks Online as expenses, so you can capture receipts in one and keep the books in the other.",
       },
       {
         type: "p",
@@ -3518,7 +3518,12 @@ export const ARTICLES: Article[] = [
           [
             "Bank sync",
             "Yes: up to 2 bank connections with automatic transaction import",
-            "No",
+            "No live bank feed. Upload a bank or card statement (CSV, OFX, QFX, QBO or PDF) and its lines are matched to your receipts",
+          ],
+          [
+            "Accounting software",
+            "Is the accounting software",
+            "Sends receipts to QuickBooks Online, Xero or FreshBooks as expenses, with the receipt file attached",
           ],
           [
             "Mileage",
@@ -3572,7 +3577,7 @@ export const ARTICLES: Article[] = [
         items: [
           "An accounting ledger. Lite gives you a preset chart of accounts, account reconciliation and a balance sheet. ReceiptOne has categories for expenses but no ledger, no reconciliation and no balance sheet.",
           "Invoicing. Lite sends unlimited invoices and estimates and lets clients pay by card or bank transfer. ReceiptOne does not invoice.",
-          "Bank feeds. Lite connects up to two bank accounts, imports transactions and matches receipt photos to them. ReceiptOne has no bank connection, so it will not catch a card charge you forgot to photograph.",
+          "Bank feeds. Lite connects up to two bank accounts, imports transactions and matches receipt photos to them. ReceiptOne has no live bank feed. You can upload a bank or card statement and it matches the lines to your receipts, which also shows the charges that have no receipt yet, but you upload each statement yourself.",
           "Income tracking. Lite records what you earn alongside what you spend, so its profit and loss report shows your net business income. ReceiptOne tracks expenses only: no income, and no GST/HST you collect from clients.",
           "Sales tax on what you sell. Lite calculates GST, HST and PST on your invoices and tracks it in a tax centre. If you are registered for GST/HST, you need a record of the tax you collect as well as the tax you paid, and ReceiptOne only covers the second half.",
         ],
@@ -3600,7 +3605,7 @@ export const ARTICLES: Article[] = [
       },
       {
         type: "p",
-        text: "What ReceiptOne will not do: it has no bank sync, no income tracking, no invoicing, and no free plan, only a 7-day trial.",
+        text: "What ReceiptOne will not do: it has no live bank feed (you upload statements instead, and it matches them to your receipts), no income tracking, no invoicing, and no free plan, only a 7-day trial.",
       },
       {
         type: "h2",
@@ -3626,7 +3631,15 @@ export const ARTICLES: Article[] = [
       },
       {
         type: "p",
-        text: "Some people use both: QuickBooks for invoicing, income and bank reconciliation, and ReceiptOne for capturing receipts and logging trips through the year. That costs more than either alone, so it only makes sense if ReceiptOne's receipt capture or per-receipt tax labels save you real time. If you go that way, decide which tool is the record for expenses, so the same receipt is not entered twice, and export ReceiptOne's CSV for your bookkeeper or accountant to bring across.",
+        text: "This does not have to be a choice. ReceiptOne captures the receipts and QuickBooks keeps the books: QuickBooks for invoicing, income and bank reconciliation, ReceiptOne for photographing receipts, reading their tax lines and logging trips through the year. ReceiptOne connects to QuickBooks Online directly, so there is no CSV to bring across.",
+      },
+      {
+        type: "p",
+        text: "Connect QuickBooks Online under Integrations in the ReceiptOne web app. Each receipt goes to QuickBooks as an expense with the receipt image or PDF attached. Recoverable GST, HST and QST go on the matching QuickBooks tax code, and PST is booked as part of the cost. Your QuickBooks expense accounts can become ReceiptOne categories, and merchants are matched to your QuickBooks vendors. Receipts marked personal are not sent. You send receipts yourself, or turn on automatic sync and new and changed receipts go out every 15 minutes. Editing a receipt updates the same expense in QuickBooks; deleting a receipt in ReceiptOne does not delete it from your books.",
+      },
+      {
+        type: "p",
+        text: "The connection works one way, from ReceiptOne to your accounting software, and needs an active ReceiptOne trial or subscription. Xero and FreshBooks are supported in the same way. Using both costs more than either alone, so it makes sense when ReceiptOne's receipt capture and per-receipt tax labels save you real time. Capture receipts only in ReceiptOne, so the same receipt is not entered twice.",
       },
       {
         type: "p",

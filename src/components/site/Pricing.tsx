@@ -10,7 +10,14 @@ import { StoreBadge } from "@/components/site/StoreBadge";
 import { PrimaryCta } from "@/components/site/PrimaryCta";
 import { ROUTES } from "@/lib/routes";
 import { cn } from "@/lib/utils";
-import { formatPrice, getPlanFeatures, getPlans, TRIAL_DAYS, type Plan } from "@/lib/pricing";
+import {
+  CA_FEATURES_FR,
+  formatPrice,
+  getPlanFeatures,
+  getPlans,
+  TRIAL_DAYS,
+  type Plan,
+} from "@/lib/pricing";
 import { useLang } from "@/lib/use-lang";
 
 type Platform = "ios" | "android" | "desktop";
@@ -57,20 +64,6 @@ const PLAN_PERIOD_FR: Record<Plan["id"], string> = {
   month: "/ mois",
   year: "/ an",
 };
-const FEATURES_FR = [
-  "Numérisation de reçus illimitée",
-  "Transfert des reçus par courriel",
-  "Suivi des dépenses et du kilométrage",
-  "Suivi de la TPS / TVH / TVP",
-  "Rapports de dépenses prêts pour l'ARC",
-  "Synchronisation multiappareil",
-  "Assistance dans l'application",
-  "Applications iOS, Android et Web",
-  "Bot Telegram pour des rapports rapides",
-  "Dépenses de bureau à domicile",
-  "Feuille de travail de déclaration de TPS/TVH",
-  "Calendrier des échéances fiscales",
-];
 
 /** A year's worth of the Monthly price. */
 function monthlyBasisPerYear(monthly: Plan): number {
@@ -108,7 +101,7 @@ function StoreCTA({ region }: { region: Region }) {
 export function Pricing({ region = "ca" }: { region?: Region }) {
   const plans = getPlans(region);
   const fr = useLang() === "fr" && region === "ca";
-  const features = fr ? FEATURES_FR : getPlanFeatures(region);
+  const features = fr ? CA_FEATURES_FR : getPlanFeatures(region);
   const planName = (p: Plan) => (fr ? PLAN_NAME_FR[p.id] : p.name);
   const planPeriod = (p: Plan) => (fr ? PLAN_PERIOD_FR[p.id] : p.period);
   const planImages = region === "us" ? US_PLAN_IMAGES : CA_PLAN_IMAGES;

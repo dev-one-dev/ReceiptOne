@@ -64,6 +64,24 @@ export const CA_FEATURES = [
   "Home office expenses",
   "GST/HST return worksheet",
   "Tax deadline calendar",
+  "Accounting sync with QuickBooks, Xero and FreshBooks",
+];
+
+/** French copy of CA_FEATURES, item for item (the /fr pricing cards and schema). */
+export const CA_FEATURES_FR = [
+  "Numérisation de reçus illimitée",
+  "Transfert des reçus par courriel",
+  "Suivi des dépenses et du kilométrage",
+  "Suivi de la TPS / TVH / TVP",
+  "Rapports de dépenses prêts pour l'ARC",
+  "Synchronisation multiappareil",
+  "Assistance dans l'application",
+  "Applications iOS, Android et Web",
+  "Bot Telegram pour des rapports rapides",
+  "Dépenses de bureau à domicile",
+  "Feuille de travail de déclaration de TPS/TVH",
+  "Calendrier des échéances fiscales",
+  "Envoi vers QuickBooks, Xero et FreshBooks",
 ];
 
 export const US_FEATURES = [

@@ -1,12 +1,17 @@
 import { Link } from "@tanstack/react-router";
 import { Plus } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useLang } from "@/lib/use-lang";
 import { FAQ_VIDEOS, FAQ_VIDEO_HEIGHT, FAQ_VIDEO_WIDTH, type FaqVideo } from "@/lib/faq-videos";
 
 export type QA = {
   q: string;
   a: string;
+  /**
+   * Anchor id: the item renders with this id, and a page address ending in
+   * #<id> opens it (the landing Integrations cards link to their answers).
+   */
+  id?: string;
   /**
    * `external` renders a plain anchor to an absolute URL instead of a router
    * Link. `en` marks an English-only target linked from a French page.
@@ -52,6 +57,47 @@ const fileManagerQA: QA = {
   q: "Where can I find my original receipt files?",
   a: "In the File Manager in the ReceiptOne web app. It keeps your original receipt images and PDFs and your saved reports in one place, by folder and year. You can search, preview, download or delete a file, and upload images or PDFs. Deleting a file also deletes the receipt or report it belongs to.",
 };
+
+/**
+ * The accounting integrations (QuickBooks Online, Xero, FreshBooks), the same
+ * in EN for /ca and /faq; faq.fr.ts carries the French. Each claim is in the
+ * portal's functions/src/{quickbooks,xero,freshbooks} (checked 2026-12-21):
+ * one way, ReceiptOne to the accounting app; the file attached; personal
+ * receipts skipped (QuickBooks always, Xero and FreshBooks by the "Business
+ * receipts only" setting, on by default); access needs an active trial or
+ * subscription (requireActiveAccess / Q14); automatic sync is a setting, off
+ * by default, run every 15 minutes (quickbooksAutoSync) or every hour
+ * (xeroAutoSync, freshbooksAutoSync); a resend updates the same document
+ * (Xero refuses one that is reconciled or paid: locked_in_xero); a deleted
+ * receipt leaves its document in the books (receiptDeleted.ts,
+ * portalOnReceiptDeleted.ts). Tax: QuickBooks taxSplit.ts (Q21), Xero
+ * mapping.ts (two lines when the rate does not give the receipt's tax),
+ * FreshBooks mapping.ts (two tax slots). No Plaid or Wealthsimple here: they
+ * are not live.
+ */
+export const ACCOUNTING_FAQ_IDS = [
+  "faq-accounting-software",
+  "faq-accounting-tax",
+  "faq-accounting-auto-send",
+] as const;
+
+const accountingQAs: QA[] = [
+  {
+    id: ACCOUNTING_FAQ_IDS[0],
+    q: "Does ReceiptOne work with QuickBooks Online, Xero or FreshBooks?",
+    a: "Yes. Connect your accounting software under Integrations in the ReceiptOne web app. Each receipt is sent with its image or PDF attached: to QuickBooks Online as an expense, to Xero as a Spend Money transaction or a bill, and to FreshBooks as an expense. By default, personal receipts aren't sent. Receipts go one way, from ReceiptOne to your accounting software. Connecting and sending need an active trial or subscription.",
+  },
+  {
+    id: ACCOUNTING_FAQ_IDS[1],
+    q: "Is GST/HST kept when receipts go to my accounting software?",
+    a: "Yes. In QuickBooks Online, recoverable GST, HST and QST go on the matching QuickBooks tax code, and PST is booked as part of the cost. In Xero, the receipt goes on the tax rate you mapped; when that rate doesn't give the tax printed on the receipt, the receipt is split into two lines so the tax amount stays the same. In FreshBooks, the receipt's taxes are sent as they appear on it, in up to two tax lines.",
+  },
+  {
+    id: ACCOUNTING_FAQ_IDS[2],
+    q: "Can receipts be sent automatically?",
+    a: "Yes, for all three, once you turn on automatic sending in the integration's settings; it's off until you do. ReceiptOne sends new and changed receipts to QuickBooks Online every 15 minutes, and to Xero and FreshBooks about once an hour. You can also choose receipts and send them yourself at any time. Editing a receipt that was already sent updates the same entry in your books instead of creating a second one, unless that entry is reconciled or paid in Xero. Deleting a receipt in ReceiptOne doesn't delete it from your books.",
+  },
+];
 
 /** Shared FAQ list (used both for UI rendering and FAQPage JSON-LD). */
 export const faqItems: QA[] = [
@@ -181,6 +227,8 @@ export const faqItems: QA[] = [
     link: { to: "/ca/tax-deadlines", label: "See all CRA deadlines" },
   },
   fileManagerQA,
+  // Appended so the first three stay the same; faq.fr.ts carries all three too.
+  ...accountingQAs,
 ];
 
 /** US FAQ list — replaces CRA/GST/PST references with IRS/sales tax equivalents. */
@@ -337,7 +385,7 @@ export const CATEGORIZED_FAQ: { category: string; items: QA[] }[] = [
   },
   {
     category: "Integrations",
-    items: [faqItems[14], faqItems[15]],
+    items: [faqItems[29], faqItems[30], faqItems[31], faqItems[14], faqItems[15]],
   },
   {
     category: "Data & Security",
@@ -474,6 +522,18 @@ export function FaqAccordion({
 }) {
   const [open, setOpen] = useState<number | null>(null);
 
+  // A link to #<item id> opens that answer, on load and on in-page jumps.
+  useEffect(() => {
+    const openFromHash = () => {
+      const id = decodeURIComponent(window.location.hash.slice(1));
+      const i = id ? items.findIndex((it) => it.id === id) : -1;
+      if (i >= 0) setOpen(i);
+    };
+    openFromHash();
+    window.addEventListener("hashchange", openFromHash);
+    return () => window.removeEventListener("hashchange", openFromHash);
+  }, [items]);
+
   return (
     <ul className="space-y-3">
       {items.map((it, i) => {
@@ -481,12 +541,13 @@ export function FaqAccordion({
         return (
           <li
             key={it.q}
+            id={it.id}
             /*
              * transition-[box-shadow,background-color,border-color] — intentionally
              * narrow. We only animate the three visual properties that change on
              * hover/open. transform is excluded to prevent card-lift side effects.
              */
-            className={`group rounded-card bg-white px-5 py-4 shadow-sm transition-[box-shadow,background-color,border-color] duration-200 hover:bg-ink-05 md:px-6 md:py-5 ${
+            className={`group ${it.id ? "scroll-mt-28 " : ""}rounded-card bg-white px-5 py-4 shadow-sm transition-[box-shadow,background-color,border-color] duration-200 hover:bg-ink-05 md:px-6 md:py-5 ${
               isOpen
                 ? "shadow-[0_18px_40px_-18px_rgba(0,0,0,0.18)] ring-1 ring-ink-05"
                 : "border border-hairline"
@@ -599,18 +660,27 @@ export function landingFaqItems(items: QA[]): QA[] {
   return items.slice(0, FAQ_LANDING_LIMIT);
 }
 
+/** The accounting-integration answers of a list (CA or FR), in ACCOUNTING_FAQ_IDS order. */
+export function accountingFaqItems(items: QA[]): QA[] {
+  return ACCOUNTING_FAQ_IDS.map((id) => items.find((it) => it.id === id)!);
+}
+
 /**
  * Landing-page FAQ section. Shows `limit` items (default FAQ_LANDING_LIMIT) with a link
- * to the full /faq help-center page.
+ * to the full /faq help-center page, then any `groups` under their own label
+ * (the Integrations answers on /ca and /fr). The page's FAQPage JSON-LD must
+ * list the same questions.
  */
 export function Faq({
   items = faqItems,
   limit = FAQ_LANDING_LIMIT,
   helpCenterPath = "/faq",
+  groups = [],
 }: {
   items?: QA[];
   limit?: number;
   helpCenterPath?: string;
+  groups?: { category: string; items: QA[] }[];
 } = {}) {
   const displayed = items.slice(0, limit);
   const fr = useLang() === "fr";
@@ -630,6 +700,18 @@ export function Faq({
 
       {/* Accordion */}
       <FaqAccordion items={displayed} showVideos={false} />
+
+      {groups.map((g) => (
+        <div key={g.category} className="mt-6">
+          <div className="mb-4 flex items-center gap-3">
+            <span className="inline-block rounded-pill bg-ink px-3 py-1 eyebrow text-paper">
+              {g.category}
+            </span>
+            <div className="h-px flex-1 bg-ink-05" aria-hidden />
+          </div>
+          <FaqAccordion items={g.items} showVideos={false} />
+        </div>
+      ))}
 
       {/* Help center link */}
       <div className="mt-6 text-center">
