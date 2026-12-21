@@ -21,6 +21,7 @@ ReceiptOne organizes records; it is not a tax filing service and does not calcul
 - [Page d'accueil](https://receipt-one.com/fr): the Canadian site in Canadian French (fr-CA); same plans and prices as /ca.
 - [Centre d'aide](https://receipt-one.com/fr/faq): frequently asked questions in French
 - [Guides fiscaux](https://receipt-one.com/fr/articles): CRA tax guides in French (T2125, deductions, receipt rules, GST/HST, vehicle and mileage, sales tax by province)
+- [Pour les comptables](https://receipt-one.com/fr/comptables): accès gratuit en lecture seule aux rapports et aux reçus des clients
 - [Nous joindre](https://receipt-one.com/fr/contact): contact form in French
 
 ## Apps
@@ -33,6 +34,7 @@ ReceiptOne organizes records; it is not a tax filing service and does not calcul
 
 - [Tax guides for Canadian freelancers](https://receipt-one.com/articles): CRA receipt rules, GST/HST, mileage and deductions
 - [Tax guides for US freelancers](https://receipt-one.com/us/articles): IRS expense rules, Schedule C, mileage and deductions
+- [For accountants (Canada)](https://receipt-one.com/ca/accountants): free, read-only access to clients' reports and receipts
 - [Help Center (Canada)](https://receipt-one.com/faq): frequently asked questions
 - [Help Center (US)](https://receipt-one.com/us/faq): frequently asked questions
 - [Contact (Canada)](https://receipt-one.com/contact)

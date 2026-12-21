@@ -87,7 +87,7 @@ export const faqItemsFR: QA[] = [
   },
   {
     q: "Puis-je transférer mes reçus par courriel?",
-    a: "Oui. Chaque compte a sa propre adresse de reçus. Transférez-y un reçu envoyé par courriel et il arrive dans l'application, avec les reçus que vous numérisez avec votre appareil photo ou téléversez depuis votre photothèque.",
+    a: "Oui. Chaque compte a sa propre adresse de reçus. Transférez-y un reçu envoyé par courriel : il attend dans votre file de vérification jusqu'à ce que vous le vérifiiez et l'enregistriez avec vos autres reçus.",
   },
   {
     id: "faq-telegram",
@@ -118,7 +118,7 @@ export const faqItemsFR: QA[] = [
   },
   {
     q: "Quels rapports puis-je exporter pour mon formulaire T2125?",
-    a: "Depuis l'application Web ReceiptOne, vous pouvez exporter un rapport T2125, en PDF et en CSV, présenté comme le formulaire T2125 de l'ARC, État des résultats des activités d'une entreprise ou d'une profession libérale : Partie 1 – Identification, vos dépenses par ligne de la partie 4, Partie 7 – Calcul des frais d'utilisation de la résidence aux fins de l'entreprise, et les kilomètres du Tableau A – Dépenses relatives aux véhicules à moteur : kilomètres parcourus dans l'exercice pour gagner un revenu d'entreprise, total des kilomètres parcourus dans l'exercice et pourcentage d'utilisation professionnelle. Les frais réels de véhicule du Tableau A, comme le carburant et l'huile, les assurances ou l'entretien et la réparation, sont laissés en blanc pour que vous les remplissiez. Vous pouvez aussi exporter un rapport de kilométrage, en PDF et en CSV, qui liste vos trajets professionnels de l'année avec leur date, leurs adresses de départ et d'arrivée, leur motif et leur distance. Ce sont des documents de travail pour vous ou votre comptable; ReceiptOne ne produit pas le formulaire.",
+    a: "Depuis l'application Web ReceiptOne, vous pouvez exporter un rapport T2125, en PDF et en CSV, présenté comme le formulaire T2125 de l'ARC, État des résultats des activités d'une entreprise ou d'une profession libérale : Partie 1 – Identification, vos dépenses par ligne de la partie 4, Partie 7 – Calcul des frais d'utilisation de la résidence aux fins de l'entreprise, et le Tableau A – Dépenses relatives aux véhicules à moteur : kilomètres parcourus dans l'exercice pour gagner un revenu d'entreprise, total des kilomètres parcourus dans l'exercice et pourcentage d'utilisation professionnelle. Le Tableau A indique aussi les frais de véhicule tirés de vos reçus, comme le carburant et l'huile, les assurances ou l'entretien et la réparation, et calcule le montant de la ligne 9281 une fois les relevés d'odomètre saisis. Vous pouvez aussi exporter un rapport de kilométrage, en PDF et en CSV, qui liste vos trajets professionnels de l'année avec leur date, leurs adresses de départ et d'arrivée, leur motif et leur distance. Ce sont des documents de travail pour vous ou votre comptable; ReceiptOne ne produit pas le formulaire.",
     videos: [FAQ_VIDEOS_FR.report],
   },
   {
@@ -145,7 +145,7 @@ export const faqItemsFR: QA[] = [
   },
   {
     q: "Puis-je envoyer mon rapport à mon comptable?",
-    a: "Oui. Ajoutez le courriel de votre comptable sous Mon comptable dans l'application Web. Ensuite, dans Rapports, choisissez Envoyer au comptable : ReceiptOne lui envoie par courriel votre rapport fiscal annuel en PDF.",
+    a: "Oui. Dans l'application Web, ouvrez le Rapport fiscal annuel dans Rapports, choisissez Envoyer au comptable et entrez son adresse courriel : ReceiptOne lui envoie le rapport en PDF. Vous pouvez aussi l'inviter sous Mon comptable pour lui donner un accès gratuit, en lecture seule, à vos rapports enregistrés.",
     videos: [FAQ_VIDEOS_FR.accountant],
   },
   {
@@ -222,7 +222,7 @@ export const faqItemsFR: QA[] = [
     id: ACCOUNT_FAQ_IDS.accountant,
     q: "Mon comptable peut-il voir mes reçus?",
     a: "Oui. Invitez-le sous Mon comptable dans l'application Web : il obtient un accès gratuit, en lecture seule, à vos rapports et photos de reçus, et peut télécharger des PDF, des CSV et un ZIP de reçus. Vous choisissez ce qu'il voit et pouvez révoquer l'accès en tout temps. L'invitation exige un essai ou un abonnement actif.",
-    link: { to: "/fr/integrations", label: "Voir les intégrations avec les logiciels comptables" },
+    link: { to: "/fr/comptables", label: "Comment fonctionne l'accès comptable gratuit" },
   },
   {
     id: ACCOUNT_FAQ_IDS.quebec,

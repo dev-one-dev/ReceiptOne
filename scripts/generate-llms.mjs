@@ -57,6 +57,7 @@ ${regionSection("United States", "/us", regions.us, "sales tax tracking and IRS-
 - [Page d'accueil](${ORIGIN}/fr): the Canadian site in Canadian French (fr-CA); same plans and prices as /ca.
 - [Centre d'aide](${ORIGIN}/fr/faq): frequently asked questions in French
 - [Guides fiscaux](${ORIGIN}/fr/articles): CRA tax guides in French (T2125, deductions, receipt rules, GST/HST, vehicle and mileage, sales tax by province)
+- [Pour les comptables](${ORIGIN}/fr/comptables): accès gratuit en lecture seule aux rapports et aux reçus des clients
 - [Nous joindre](${ORIGIN}/fr/contact): contact form in French
 
 ## Apps
@@ -68,7 +69,8 @@ ${regionSection("United States", "/us", regions.us, "sales tax tracking and IRS-
 ## Docs
 
 - [Tax guides for Canadian freelancers](${ORIGIN}/articles): CRA receipt rules, GST/HST, mileage and deductions
-${usArticlesLine}- [Help Center (Canada)](${ORIGIN}/faq): frequently asked questions
+${usArticlesLine}- [For accountants (Canada)](${ORIGIN}/ca/accountants): free, read-only access to clients' reports and receipts
+- [Help Center (Canada)](${ORIGIN}/faq): frequently asked questions
 - [Help Center (US)](${ORIGIN}/us/faq): frequently asked questions
 - [Contact (Canada)](${ORIGIN}/contact)
 - [Contact (US)](${ORIGIN}/us/contact)

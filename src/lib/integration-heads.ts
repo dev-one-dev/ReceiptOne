@@ -7,9 +7,15 @@ import {
   FRESHBOOKS_SEO,
   FRESHBOOKS_UPDATED,
 } from "@/lib/freshbooks-page";
+import {
+  ACCOUNTANTS_COPY,
+  ACCOUNTANTS_PATHS,
+  ACCOUNTANTS_SEO,
+  ACCOUNTANTS_UPDATED,
+} from "@/lib/accountants-page";
 import { HUB_COPY, HUB_PATHS, HUB_SEO, HUB_UPDATED } from "@/lib/integrations-hub";
 
-/** <head> of the Xero, FreshBooks and hub integration pages (see integrationHead). */
+/** <head> of the Xero, FreshBooks, hub and accountants pages (see integrationHead). */
 export const xeroHead = (lang: Lang) =>
   integrationHead({
     lang,
@@ -38,4 +44,14 @@ export const hubHead = (lang: Lang) =>
     updated: HUB_UPDATED,
     breadcrumb: HUB_COPY[lang].breadcrumb,
     faq: HUB_COPY[lang].faq.items,
+  });
+
+export const accountantsHead = (lang: Lang) =>
+  integrationHead({
+    lang,
+    paths: ACCOUNTANTS_PATHS,
+    seo: ACCOUNTANTS_SEO,
+    updated: ACCOUNTANTS_UPDATED,
+    breadcrumb: ACCOUNTANTS_COPY[lang].breadcrumb,
+    faq: ACCOUNTANTS_COPY[lang].faq.items,
   });

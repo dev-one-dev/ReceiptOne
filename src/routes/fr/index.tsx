@@ -46,7 +46,7 @@ export const Route = createFileRoute("/fr/")({
     const seo = pageSEO({
       path: "/fr",
       title: "Suivi des reçus et du kilométrage pour l'ARC | ReceiptOne",
-      description: `Vos reçus, votre kilométrage et la TPS/TVH en rapports T2125 prêts pour l'ARC, ou envoyés à QuickBooks, Xero ou FreshBooks. ${priceSummary("ca", "fr")}`,
+      description: `Vos reçus, votre kilométrage et la TPS/TVH en rapports T2125 pour l'ARC, ou envoyés à QuickBooks, Xero ou FreshBooks. ${priceSummary("ca", "fr")}`,
       ogTitle: "ReceiptOne Canada | Suivi des reçus, des dépenses et du kilométrage",
       ogDescription:
         "Transformez automatiquement vos reçus en rapports de dépenses prêts pour l'ARC. Conçu pour les travailleurs autonomes, les contractuels et les petites entreprises du Canada.",

@@ -42,21 +42,13 @@ const telegramQA: QA = {
  * account gets a trial on sign-up with no payment step (initializeUserPromo,
  * startTrialDays, default 7); the web app sells no subscription and sends
  * users to the stores (profilePage upgradeDialogDesc, Manage on App Store /
- * Google Play). The US text; paymentQACA corrects what an ended account can do.
- */
-const paymentQA: QA = {
-  q: "How do the free trial and payment work?",
-  a: "Every new account starts with a 7-day free trial as soon as you sign up, in the app or on the web, and we don't ask for any payment details to start it. To keep adding receipts after the trial, subscribe in the ReceiptOne app for iPhone or Android: subscriptions are sold through the App Store and Google Play, not on our website or in the web app. You manage or cancel your subscription in your App Store or Google Play account settings. If your trial or subscription ends, your account becomes read-only: you can still view and edit your records, but you can't add new ones until you subscribe.",
-};
-
-/**
- * The CA text. An ended trial or subscription is "Limited mode" in the portal
+ * Google Play). An ended trial or subscription is "Limited mode" in the portal
  * (common readOnly.bodyLimited, src/lib/expiredAccess.ts, on in production) and
  * in the mobile paywall: records stay viewable and editable and receipts can be
  * added by hand; scanning and every other new record need a subscription.
  */
-const paymentQACA: QA = {
-  q: paymentQA.q,
+const paymentQA: QA = {
+  q: "How do the free trial and payment work?",
   a: "Every new account starts with a 7-day free trial as soon as you sign up, in the app or on the web, and we don't ask for any payment details to start it. To keep scanning receipts after the trial, subscribe in the ReceiptOne app for iPhone or Android: subscriptions are sold through the App Store and Google Play, not on our website or in the web app. You manage or cancel your subscription in your App Store or Google Play account settings. If your trial or subscription ends, your account switches to limited mode: you can still view and edit your records and add receipts by hand, but scanning and other new records need an active subscription.",
 };
 
@@ -182,7 +174,7 @@ const accountQAs: QA[] = [
     id: ACCOUNT_FAQ_IDS.accountant,
     q: "Can my accountant see my receipts?",
     a: "Yes. Invite them under My accountant in the web app: your accountant gets free, read-only access to your reports and receipt photos, and can download PDF and CSV files and a ZIP of receipts. You choose what they see and can revoke access at any time. Sending an invite needs an active trial or subscription.",
-    link: { to: "/ca/integrations", label: "See the accounting software integrations" },
+    link: { to: "/ca/accountants", label: "How free accountant access works" },
   },
   {
     id: ACCOUNT_FAQ_IDS.quebec,
@@ -269,7 +261,7 @@ export const faqItems: QA[] = [
   },
   {
     q: "Can I forward receipts by email?",
-    a: "Yes. Every account gets its own receipt address. Forward an e-mail receipt to it and it lands in the app, alongside the receipts you scan with your camera or upload from your photo library.",
+    a: "Yes. Every account gets its own receipt address. Forward an e-mail receipt to it and it waits in your review queue until you check it and save it with your other receipts.",
   },
   { ...telegramQA, id: "faq-telegram" },
   {
@@ -288,11 +280,11 @@ export const faqItems: QA[] = [
   },
   {
     q: "What reports can I export for my T2125?",
-    a: "From the ReceiptOne web app you can export a T2125 report, in PDF and CSV, laid out like CRA Form T2125, Statement of Business or Professional Activities: Part 1 identification, your expenses by Part 4 line, Part 7 business-use-of-home expenses, and the kilometres for Chart A, Motor vehicle expenses: business kilometres, total kilometres and business-use percentage. Chart A's actual vehicle costs, such as fuel, insurance and repairs, are left blank for you to fill in. You can also export a mileage report, in PDF and CSV, listing your business trips in the year with their date, start and end addresses, purpose and distance. Both are working papers for you or your accountant; ReceiptOne does not file the form.",
+    a: "From the ReceiptOne web app you can export a T2125 report, in PDF and CSV, laid out like CRA Form T2125, Statement of Business or Professional Activities: Part 1 identification, your expenses by Part 4 line, Part 7 business-use-of-home expenses, and Chart A, Motor vehicle expenses: business kilometres, total kilometres and business-use percentage. Chart A also lists the vehicle costs from your receipts, such as fuel, insurance and repairs, and works out the amount for line 9281 once you've entered the odometer readings. You can also export a mileage report, in PDF and CSV, listing your business trips in the year with their date, start and end addresses, purpose and distance. Both are working papers for you or your accountant; ReceiptOne does not file the form.",
     videos: [FAQ_VIDEOS.report],
   },
-  paymentQACA,
-  // Appended after paymentQACA so the first three (shown on /ca) stay the same.
+  paymentQA,
+  // Appended after paymentQA so the first three (shown on /ca) stay the same.
   {
     q: "How does automatic trip tracking work?",
     a: "Turn on automatic trip tracking in the ReceiptOne mobile app, or in the web app under Settings → Trip tracking; the setting applies on your phone at the next sync. Your phone then records your drives in the background, and each trip arrives as To review. Mark trips business or personal on your phone or in the web app under Mileage → To review, one at a time or a whole day at once. Saved places and routes you've driven before suggest a status, and if Apply rules automatically is on, that suggestion is applied to trips you haven't reviewed yet. You can limit tracking to your work hours or pause it. Only business trips go into your mileage log and your T2125 Chart A business kilometres; personal trips aren't counted.",
@@ -314,7 +306,7 @@ export const faqItems: QA[] = [
   },
   {
     q: "Can I send my report to my accountant?",
-    a: "Yes. Add your accountant's e-mail under My accountant in the web app. Then, in Reports, choose Send to accountant: ReceiptOne e-mails them your annual tax report as a PDF.",
+    a: "Yes. In the web app, open the Annual Tax Report in Reports, choose Send to accountant and enter their e-mail address: ReceiptOne e-mails them the report as a PDF. Or invite them under My accountant for free, read-only access to your saved reports.",
     videos: [FAQ_VIDEOS.accountant],
   },
   // Appended so the first three stay the same; faq.fr.ts carries all three too.
@@ -372,7 +364,7 @@ export const faqItemsUS: QA[] = [
   },
   {
     q: "Can I cancel anytime?",
-    a: "Yes. Your subscription is billed by the App Store or Google Play, so you cancel it in your App Store or Google Play subscription settings, with no phone calls and no cancellation fees. You keep full access until the end of the period you've paid for; after that your account becomes read-only, so you can still view and edit your records but not add new ones.",
+    a: "Yes. Your subscription is billed by the App Store or Google Play, so you cancel it in your App Store or Google Play subscription settings, with no phone calls and no cancellation fees. You keep full access until the end of the period you've paid for; after that your account switches to limited mode, so you can still view and edit your records and add receipts by hand, but scanning and other new records need an active subscription.",
   },
   {
     q: "Is ReceiptOne a tax filing service?",

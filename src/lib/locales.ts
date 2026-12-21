@@ -51,6 +51,8 @@ export const FRENCH_PAGES: Record<string, string> = {
   "/ca/integrations/quickbooks": "/fr/integrations/quickbooks",
   "/ca/integrations/xero": "/fr/integrations/xero",
   "/ca/integrations/freshbooks": "/fr/integrations/freshbooks",
+  // For accountants: Canadian only (no /us copy) and its French twin.
+  "/ca/accountants": "/fr/comptables",
   // Articles: the index and each translated article.
   "/articles": "/fr/articles",
   ...Object.fromEntries(

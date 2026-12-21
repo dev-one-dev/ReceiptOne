@@ -21,10 +21,12 @@ import { Route as UsRouteImport } from './routes/us'
 import { Route as ArticlesIndexRouteImport } from './routes/articles/index'
 import { Route as ArticlesSlugRouteImport } from './routes/articles/$slug'
 import { Route as CaIndexRouteImport } from './routes/ca/index'
+import { Route as CaAccountantsRouteImport } from './routes/ca/accountants'
 import { Route as CaDriversRouteImport } from './routes/ca/drivers'
 import { Route as CaMileageLogTemplateRouteImport } from './routes/ca/mileage-log-template'
 import { Route as CaTaxDeadlinesRouteImport } from './routes/ca/tax-deadlines'
 import { Route as FrIndexRouteImport } from './routes/fr/index'
+import { Route as FrComptablesRouteImport } from './routes/fr/comptables'
 import { Route as FrContactRouteImport } from './routes/fr/contact'
 import { Route as FrEcheancesFiscalesRouteImport } from './routes/fr/echeances-fiscales'
 import { Route as FrFaqRouteImport } from './routes/fr/faq'
@@ -109,6 +111,11 @@ const CaIndexRoute = CaIndexRouteImport.update({
   path: '/',
   getParentRoute: () => CaRoute,
 } as any)
+const CaAccountantsRoute = CaAccountantsRouteImport.update({
+  id: '/accountants',
+  path: '/accountants',
+  getParentRoute: () => CaRoute,
+} as any)
 const CaDriversRoute = CaDriversRouteImport.update({
   id: '/drivers',
   path: '/drivers',
@@ -127,6 +134,11 @@ const CaTaxDeadlinesRoute = CaTaxDeadlinesRouteImport.update({
 const FrIndexRoute = FrIndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => FrRoute,
+} as any)
+const FrComptablesRoute = FrComptablesRouteImport.update({
+  id: '/comptables',
+  path: '/comptables',
   getParentRoute: () => FrRoute,
 } as any)
 const FrContactRoute = FrContactRouteImport.update({
@@ -261,9 +273,11 @@ export interface FileRoutesByFullPath {
   '/terms': typeof TermsRoute
   '/us': typeof UsRouteWithChildren
   '/articles/$slug': typeof ArticlesSlugRoute
+  '/ca/accountants': typeof CaAccountantsRoute
   '/ca/drivers': typeof CaDriversRoute
   '/ca/mileage-log-template': typeof CaMileageLogTemplateRoute
   '/ca/tax-deadlines': typeof CaTaxDeadlinesRoute
+  '/fr/comptables': typeof FrComptablesRoute
   '/fr/contact': typeof FrContactRoute
   '/fr/echeances-fiscales': typeof FrEcheancesFiscalesRoute
   '/fr/faq': typeof FrFaqRoute
@@ -299,9 +313,11 @@ export interface FileRoutesByTo {
   '/roadmap': typeof RoadmapRoute
   '/terms': typeof TermsRoute
   '/articles/$slug': typeof ArticlesSlugRoute
+  '/ca/accountants': typeof CaAccountantsRoute
   '/ca/drivers': typeof CaDriversRoute
   '/ca/mileage-log-template': typeof CaMileageLogTemplateRoute
   '/ca/tax-deadlines': typeof CaTaxDeadlinesRoute
+  '/fr/comptables': typeof FrComptablesRoute
   '/fr/contact': typeof FrContactRoute
   '/fr/echeances-fiscales': typeof FrEcheancesFiscalesRoute
   '/fr/faq': typeof FrFaqRoute
@@ -341,9 +357,11 @@ export interface FileRoutesById {
   '/terms': typeof TermsRoute
   '/us': typeof UsRouteWithChildren
   '/articles/$slug': typeof ArticlesSlugRoute
+  '/ca/accountants': typeof CaAccountantsRoute
   '/ca/drivers': typeof CaDriversRoute
   '/ca/mileage-log-template': typeof CaMileageLogTemplateRoute
   '/ca/tax-deadlines': typeof CaTaxDeadlinesRoute
+  '/fr/comptables': typeof FrComptablesRoute
   '/fr/contact': typeof FrContactRoute
   '/fr/echeances-fiscales': typeof FrEcheancesFiscalesRoute
   '/fr/faq': typeof FrFaqRoute
@@ -384,9 +402,11 @@ export interface FileRouteTypes {
     | '/terms'
     | '/us'
     | '/articles/$slug'
+    | '/ca/accountants'
     | '/ca/drivers'
     | '/ca/mileage-log-template'
     | '/ca/tax-deadlines'
+    | '/fr/comptables'
     | '/fr/contact'
     | '/fr/echeances-fiscales'
     | '/fr/faq'
@@ -422,9 +442,11 @@ export interface FileRouteTypes {
     | '/roadmap'
     | '/terms'
     | '/articles/$slug'
+    | '/ca/accountants'
     | '/ca/drivers'
     | '/ca/mileage-log-template'
     | '/ca/tax-deadlines'
+    | '/fr/comptables'
     | '/fr/contact'
     | '/fr/echeances-fiscales'
     | '/fr/faq'
@@ -463,9 +485,11 @@ export interface FileRouteTypes {
     | '/terms'
     | '/us'
     | '/articles/$slug'
+    | '/ca/accountants'
     | '/ca/drivers'
     | '/ca/mileage-log-template'
     | '/ca/tax-deadlines'
+    | '/fr/comptables'
     | '/fr/contact'
     | '/fr/echeances-fiscales'
     | '/fr/faq'
@@ -595,6 +619,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CaIndexRouteImport
       parentRoute: typeof CaRoute
     }
+    '/ca/accountants': {
+      id: '/ca/accountants'
+      path: '/accountants'
+      fullPath: '/ca/accountants'
+      preLoaderRoute: typeof CaAccountantsRouteImport
+      parentRoute: typeof CaRoute
+    }
     '/ca/drivers': {
       id: '/ca/drivers'
       path: '/drivers'
@@ -621,6 +652,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/fr/'
       preLoaderRoute: typeof FrIndexRouteImport
+      parentRoute: typeof FrRoute
+    }
+    '/fr/comptables': {
+      id: '/fr/comptables'
+      path: '/comptables'
+      fullPath: '/fr/comptables'
+      preLoaderRoute: typeof FrComptablesRouteImport
       parentRoute: typeof FrRoute
     }
     '/fr/contact': {
@@ -788,6 +826,7 @@ declare module '@tanstack/react-router' {
 }
 
 interface CaRouteChildren {
+  CaAccountantsRoute: typeof CaAccountantsRoute
   CaDriversRoute: typeof CaDriversRoute
   CaMileageLogTemplateRoute: typeof CaMileageLogTemplateRoute
   CaTaxDeadlinesRoute: typeof CaTaxDeadlinesRoute
@@ -799,6 +838,7 @@ interface CaRouteChildren {
 }
 
 const CaRouteChildren: CaRouteChildren = {
+  CaAccountantsRoute: CaAccountantsRoute,
   CaDriversRoute: CaDriversRoute,
   CaMileageLogTemplateRoute: CaMileageLogTemplateRoute,
   CaTaxDeadlinesRoute: CaTaxDeadlinesRoute,
@@ -812,6 +852,7 @@ const CaRouteChildren: CaRouteChildren = {
 const CaRouteWithChildren = CaRoute._addFileChildren(CaRouteChildren)
 
 interface FrRouteChildren {
+  FrComptablesRoute: typeof FrComptablesRoute
   FrContactRoute: typeof FrContactRoute
   FrEcheancesFiscalesRoute: typeof FrEcheancesFiscalesRoute
   FrFaqRoute: typeof FrFaqRoute
@@ -829,6 +870,7 @@ interface FrRouteChildren {
 }
 
 const FrRouteChildren: FrRouteChildren = {
+  FrComptablesRoute: FrComptablesRoute,
   FrContactRoute: FrContactRoute,
   FrEcheancesFiscalesRoute: FrEcheancesFiscalesRoute,
   FrFaqRoute: FrFaqRoute,

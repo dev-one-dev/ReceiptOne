@@ -90,7 +90,8 @@ function Block({ block }: { block: IntegrationBlock }) {
  * and the FAQPage JSON-LD come from the same IntegrationCopy (see
  * src/lib/integration-page.ts). Article-width prose (760px), interior spacing.
  * `faqId` is the FAQ heading's id; `ctaHref` the trial link of the CTA;
- * `brand` the partner logo above the eyebrow.
+ * `brand` the partner logo above the eyebrow. The accountants page uses the
+ * same layout with `heroActions` under the lead and `children` before the FAQ.
  */
 export function IntegrationPage({
   lang,
@@ -99,13 +100,17 @@ export function IntegrationPage({
   faqId,
   ctaHref,
   brand,
+  heroActions,
+  children,
 }: {
   lang: Lang;
   now: string;
   copy: IntegrationCopy;
   faqId: string;
   ctaHref: string;
-  brand: Brand;
+  brand?: Brand;
+  heroActions?: React.ReactNode;
+  children?: React.ReactNode;
 }) {
   return (
     <main
@@ -143,10 +148,11 @@ export function IntegrationPage({
             {t.breadcrumb.current}
           </span>
         </nav>
-        <BrandLogo brand={brand} eager className="mt-4" />
+        {brand && <BrandLogo brand={brand} eager className="mt-4" />}
         <p className="eyebrow mt-4">{t.eyebrow}</p>
         <h1 className="mt-1 text-ink">{t.h1}</h1>
         <p className="mt-3 text-lead text-ink-60">{t.lead}</p>
+        {heroActions}
       </section>
 
       {/* Body */}
@@ -167,6 +173,8 @@ export function IntegrationPage({
           </section>
         ))}
       </article>
+
+      {children}
 
       {/* FAQ: the same strings as the FAQPage JSON-LD in the route head */}
       <section aria-labelledby={faqId} className="w-full px-4 py-6 sm:px-6 sm:py-8 lg:px-0">

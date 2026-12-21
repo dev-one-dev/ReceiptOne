@@ -63,6 +63,7 @@ function productLinks(region: "ca" | "us", lang: Lang): FooterLink[] {
       { label: "Avantages", href: "#benefits" },
       { label: "Tarifs", href: "#pricing" },
       { label: "Intégrations", href: "/fr/integrations" },
+      { label: "Pour les comptables", href: "/fr/comptables" },
       { label: "Nouveautés", href: "/fr/roadmap" },
       { label: "Articles", href: "/fr/articles" },
       { label: "Centre d'aide", href: "/fr/faq" },
@@ -78,6 +79,7 @@ function productLinks(region: "ca" | "us", lang: Lang): FooterLink[] {
       ? [
           { label: "Integrations", href: "/ca/integrations" },
           { label: "For drivers", href: "/ca/drivers" },
+          { label: "For accountants", href: "/ca/accountants" },
         ]
       : []),
     { label: "Articles", href: `${prefix}/articles` },

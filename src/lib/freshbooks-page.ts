@@ -122,7 +122,7 @@ const EN: IntegrationCopy = {
         },
         {
           type: "p",
-          text: "Send new receipts automatically is off until you turn it on. Once it is on, new and changed receipts go to FreshBooks about once an hour. Receipts from before are sent from the list, and Send receipts dated from lets you leave older ones out. Business receipts only is on, and personal receipts are never sent.",
+          text: "Send new receipts automatically is off until you turn it on. Once it is on, new and changed receipts go to FreshBooks about once an hour. Receipts from before are sent from the list, and Send receipts dated from lets you leave older ones out. Business receipts only is on by default, so personal receipts are not sent unless you turn it off.",
         },
         {
           type: "p",
@@ -154,7 +154,7 @@ const EN: IntegrationCopy = {
           type: "ul",
           items: [
             "Your role in the FreshBooks business must allow adding expenses: connect as its owner or an admin.",
-            "Business receipts only: personal receipts are never sent.",
+            "Business receipts only by default: personal receipts are not sent unless you turn that setting off.",
             "Refunds cannot be sent to FreshBooks yet, and a receipt needs an amount and a date.",
             "Expenses go under categories your business already has; ReceiptOne does not create them.",
             "Sending needs an active ReceiptOne trial or subscription. What you already sent stays in FreshBooks.",
@@ -282,7 +282,7 @@ const FR: IntegrationCopy = {
         },
         {
           type: "p",
-          text: "L'envoi automatique des nouveaux reçus reste désactivé tant que vous ne l'activez pas. Une fois activé, les reçus ajoutés ou modifiés partent vers FreshBooks environ une fois l'heure. Les reçus antérieurs s'envoient à partir de la liste, et le paramètre Envoyer les reçus datés à partir du permet d'écarter les plus anciens. L'option Reçus d'entreprise seulement est activée, et les reçus personnels ne sont jamais envoyés.",
+          text: "L'envoi automatique des nouveaux reçus reste désactivé tant que vous ne l'activez pas. Une fois activé, les reçus ajoutés ou modifiés partent vers FreshBooks environ une fois l'heure. Les reçus antérieurs s'envoient à partir de la liste, et le paramètre Envoyer les reçus datés à partir du permet d'écarter les plus anciens. L'option Reçus d'entreprise seulement est activée par défaut : les reçus personnels ne sont pas envoyés, sauf si vous la désactivez.",
         },
         {
           type: "p",
@@ -314,7 +314,7 @@ const FR: IntegrationCopy = {
           type: "ul",
           items: [
             "Votre rôle dans l'entreprise FreshBooks doit permettre d'ajouter des dépenses : connectez-vous comme propriétaire ou administrateur.",
-            "Reçus d'entreprise seulement : les reçus personnels ne sont jamais envoyés.",
+            "Reçus d'entreprise seulement par défaut : les reçus personnels ne sont pas envoyés, sauf si vous désactivez ce réglage.",
             "Les remboursements ne peuvent pas encore être envoyés à FreshBooks, et un reçu doit avoir un montant et une date.",
             "Les dépenses vont dans des catégories que votre entreprise a déjà; ReceiptOne n'en crée pas.",
             "L'envoi nécessite un essai ou un abonnement ReceiptOne actif. Ce qui est déjà envoyé reste dans FreshBooks.",

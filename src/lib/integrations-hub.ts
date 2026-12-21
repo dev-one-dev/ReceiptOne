@@ -121,7 +121,7 @@ const EN: HubCopy = {
     items: [
       "One way: receipts go from ReceiptOne to your accounting software. Your transactions there are not imported into ReceiptOne.",
       "By hand or automatically: send receipts from the list whenever you like, or turn on automatic sending. It is off until you turn it on.",
-      "Business receipts only: personal receipts are never sent.",
+      "Business receipts only by default. QuickBooks Online never receives personal receipts; for Xero and FreshBooks you can turn that setting off.",
       "Editing a sent receipt updates the same entry. Deleting a receipt in ReceiptOne does not remove it from your books.",
       "Connecting and sending need an active ReceiptOne trial or subscription. What you already sent stays in your books.",
     ],
@@ -152,6 +152,7 @@ const EN: HubCopy = {
     label: "More from ReceiptOne",
     links: [
       { href: "/ca#pricing", label: "ReceiptOne plans and prices" },
+      { href: "/ca/accountants", label: "Free client access for accountants" },
       { href: "/faq#faq-accounting-software", label: "Accounting integrations in the Help Center" },
     ],
   },
@@ -227,7 +228,7 @@ const FR: HubCopy = {
     items: [
       "Un seul sens : les reçus vont de ReceiptOne vers votre logiciel comptable. Vos transactions de ce logiciel ne sont pas importées dans ReceiptOne.",
       "Vous-même ou automatiquement : envoyez vos reçus à partir de la liste quand vous voulez, ou activez l'envoi automatique, désactivé tant que vous ne l'activez pas.",
-      "Reçus d'entreprise seulement : les reçus personnels ne sont jamais envoyés.",
+      "Reçus d'entreprise seulement par défaut. QuickBooks Online ne reçoit jamais de reçus personnels; pour Xero et FreshBooks, vous pouvez désactiver ce réglage.",
       "Modifier un reçu envoyé met à jour la même écriture. Supprimer un reçu dans ReceiptOne ne le retire pas de vos livres.",
       "La connexion et l'envoi nécessitent un essai ou un abonnement ReceiptOne actif. Ce qui est déjà envoyé reste dans vos livres.",
     ],
@@ -258,6 +259,7 @@ const FR: HubCopy = {
     label: "Ailleurs sur ReceiptOne",
     links: [
       { href: "/fr#pricing", label: "Forfaits et tarifs de ReceiptOne" },
+      { href: "/fr/comptables", label: "Accès client gratuit pour les comptables" },
       {
         href: "/fr/faq#faq-accounting-software",
         label: "Intégrations comptables dans le Centre d'aide",
