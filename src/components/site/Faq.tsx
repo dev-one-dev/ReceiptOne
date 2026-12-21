@@ -424,7 +424,7 @@ export const faqItemsUS: QA[] = [
   },
   {
     q: "Can I forward receipts by email?",
-    a: "Yes. Every account gets its own receipt address. Forward an email receipt to it and it lands in the app, alongside the receipts you scan with your camera or upload from your photo library.",
+    a: "Yes. Every account gets its own receipt address. Forward an email receipt to it and it waits in your review queue until you check it and save it with your other receipts.",
   },
   {
     q: "What reports can I export for my Schedule C?",
@@ -437,7 +437,7 @@ export const faqItemsUS: QA[] = [
   },
   {
     q: "Can I send my report to my accountant?",
-    a: "Yes. Add your accountant's email under My accountant in the web app. Then, in Reports, choose Send to accountant: ReceiptOne emails them your annual tax report as a PDF.",
+    a: "Yes. In the web app, open the Annual Tax Report in Reports, choose Send to accountant and enter their email address: ReceiptOne emails them the report as a PDF. Or invite them under My accountant for free, read-only access to your saved reports.",
   },
   fileManagerQA,
 ];
