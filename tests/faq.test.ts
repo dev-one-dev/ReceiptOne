@@ -338,7 +338,7 @@ const LANDING_ACCOUNT_IDS = [
   "faq-free-trial",
   "faq-cancel-subscription",
   "faq-accountant-access",
-  "faq-data-location",
+  "faq-lost-phone",
   "faq-quebec-french",
 ];
 const landingAccountQs = (items: QA[]) =>
@@ -765,6 +765,19 @@ test("faq: account answers render with their id, on /faq and on the landing page
     const { html } = await mod.render(routeId, routeId.replace(/(.)\/$/, "$1"));
     for (const id of ids) assert.equal(html.split(`id="${id}"`).length, 2, `${routeId} #${id}`);
   }
+});
+
+test("faq: an ended account can add receipts by hand (CA, FR), and /us keeps its text", () => {
+  const about = (items: QA[], re: RegExp) => items.filter((x) => re.test(x.a));
+  const en = about(mod.faqItems, /limited mode/);
+  const fr = about(mod.faqItemsFR, /mode limité/);
+  assert.equal(en.length, 2);
+  assert.equal(fr.length, 2);
+  for (const x of en) assert.match(x.a, /add receipts by hand, but scanning/);
+  for (const x of fr) assert.match(x.a, /ajouter des reçus à la main, mais la numérisation/);
+  assert.equal(about(mod.faqItems, /account becomes read-only|add new ones/).length, 0);
+  assert.equal(about(mod.faqItemsFR, /mode lecture seule|ne pouvez plus ajouter/).length, 0);
+  assert.equal(about(mod.faqItemsUS, /account becomes read-only/).length, 2);
 });
 
 test("integrations section: between NotAll and Testimonials on /ca and /fr, absent on /us", async () => {

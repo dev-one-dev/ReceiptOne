@@ -134,8 +134,10 @@ test("landing pricing: no app-store subscription paragraph on /ca, /fr, /us", ()
     assert.ok(/(CAD |\$)\d/.test(pricing), `${p.path} shows prices`);
     for (const phrase of [
       "To keep adding receipts after the trial",
+      "To keep scanning receipts after the trial",
       "Subscriptions are billed through the App Store or Google Play",
       "Pour continuer à ajouter des reçus après l'essai",
+      "Pour continuer à numériser des reçus après l'essai",
       "Les abonnements sont facturés par l'App Store ou Google Play",
     ])
       assert.ok(!pricing.includes(phrase), `${p.path} pricing has no "${phrase}"`);
@@ -189,7 +191,10 @@ test("landing pricing: short e-mail item plus Telegram and home office, after th
     const [, telegram, home] = NEW_FEATURES[p.lang];
     const apps = p.lang === "fr" ? "Applications iOS, Android et Web" : "iOS, Android and web apps";
     assert.ok(pricing.indexOf(apps) < pricing.indexOf(telegram), `${p.path} Telegram after apps`);
-    assert.ok(pricing.indexOf(telegram) < pricing.indexOf(home), `${p.path} home office after Telegram`);
+    assert.ok(
+      pricing.indexOf(telegram) < pricing.indexOf(home),
+      `${p.path} home office after Telegram`,
+    );
   }
 });
 

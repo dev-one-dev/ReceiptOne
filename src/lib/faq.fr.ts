@@ -55,7 +55,7 @@ export const faqItemsFR: QA[] = [
   },
   {
     q: "Puis-je annuler en tout temps?",
-    a: "Oui. Votre abonnement est facturé par l'App Store ou Google Play : vous l'annulez donc dans les réglages d'abonnement de votre compte App Store ou Google Play, sans appel téléphonique et sans frais d'annulation. Vous gardez l'accès complet jusqu'à la fin de la période payée; ensuite, votre compte passe en mode lecture seule : vos données restent consultables et modifiables, mais vous ne pouvez plus ajouter de nouveaux éléments.",
+    a: "Oui. Votre abonnement est facturé par l'App Store ou Google Play : vous l'annulez donc dans les réglages d'abonnement de votre compte App Store ou Google Play, sans appel téléphonique et sans frais d'annulation. Vous gardez l'accès complet jusqu'à la fin de la période payée; ensuite, votre compte passe en mode limité : vos données restent consultables et modifiables et vous pouvez ajouter des reçus à la main, mais la numérisation et les autres nouveaux éléments exigent un abonnement actif.",
   },
   {
     q: "ReceiptOne est-il un service de production de déclarations?",
@@ -123,7 +123,7 @@ export const faqItemsFR: QA[] = [
   },
   {
     q: "Comment fonctionnent l'essai gratuit et le paiement?",
-    a: "Chaque nouveau compte commence par un essai gratuit de 7 jours dès votre inscription, dans l'application ou sur le Web, et nous ne demandons aucun renseignement de paiement pour le démarrer. Pour continuer à ajouter des reçus après l'essai, abonnez-vous dans l'application ReceiptOne pour iPhone ou Android : les abonnements sont vendus par l'App Store et Google Play, pas sur notre site ni dans l'application Web. Vous gérez ou annulez votre abonnement dans les réglages de votre compte App Store ou Google Play. Si votre essai ou votre abonnement prend fin, votre compte passe en mode lecture seule : vos données restent consultables et modifiables, mais vous ne pouvez plus ajouter de nouveaux éléments avant de vous abonner.",
+    a: "Chaque nouveau compte commence par un essai gratuit de 7 jours dès votre inscription, dans l'application ou sur le Web, et nous ne demandons aucun renseignement de paiement pour le démarrer. Pour continuer à numériser des reçus après l'essai, abonnez-vous dans l'application ReceiptOne pour iPhone ou Android : les abonnements sont vendus par l'App Store et Google Play, pas sur notre site ni dans l'application Web. Vous gérez ou annulez votre abonnement dans les réglages de votre compte App Store ou Google Play. Si votre essai ou votre abonnement prend fin, votre compte passe en mode limité : vos données restent consultables et modifiables et vous pouvez ajouter des reçus à la main, mais la numérisation et les autres nouveaux éléments exigent un abonnement actif.",
   },
   {
     q: "Comment fonctionne le suivi automatique des trajets?",

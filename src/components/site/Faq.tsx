@@ -42,11 +42,22 @@ const telegramQA: QA = {
  * account gets a trial on sign-up with no payment step (initializeUserPromo,
  * startTrialDays, default 7); the web app sells no subscription and sends
  * users to the stores (profilePage upgradeDialogDesc, Manage on App Store /
- * Google Play); an expired account is read-only (common readOnly.body).
+ * Google Play). The US text; paymentQACA corrects what an ended account can do.
  */
 const paymentQA: QA = {
   q: "How do the free trial and payment work?",
   a: "Every new account starts with a 7-day free trial as soon as you sign up, in the app or on the web, and we don't ask for any payment details to start it. To keep adding receipts after the trial, subscribe in the ReceiptOne app for iPhone or Android: subscriptions are sold through the App Store and Google Play, not on our website or in the web app. You manage or cancel your subscription in your App Store or Google Play account settings. If your trial or subscription ends, your account becomes read-only: you can still view and edit your records, but you can't add new ones until you subscribe.",
+};
+
+/**
+ * The CA text. An ended trial or subscription is "Limited mode" in the portal
+ * (common readOnly.bodyLimited, src/lib/expiredAccess.ts, on in production) and
+ * in the mobile paywall: records stay viewable and editable and receipts can be
+ * added by hand; scanning and every other new record need a subscription.
+ */
+const paymentQACA: QA = {
+  q: paymentQA.q,
+  a: "Every new account starts with a 7-day free trial as soon as you sign up, in the app or on the web, and we don't ask for any payment details to start it. To keep scanning receipts after the trial, subscribe in the ReceiptOne app for iPhone or Android: subscriptions are sold through the App Store and Google Play, not on our website or in the web app. You manage or cancel your subscription in your App Store or Google Play account settings. If your trial or subscription ends, your account switches to limited mode: you can still view and edit your records and add receipts by hand, but scanning and other new records need an active subscription.",
 };
 
 /**
@@ -227,7 +238,7 @@ export const faqItems: QA[] = [
   },
   {
     q: "Can I cancel anytime?",
-    a: "Yes. Your subscription is billed by the App Store or Google Play, so you cancel it in your App Store or Google Play subscription settings, with no phone calls and no cancellation fees. You keep full access until the end of the period you've paid for; after that your account becomes read-only, so you can still view and edit your records but not add new ones.",
+    a: "Yes. Your subscription is billed by the App Store or Google Play, so you cancel it in your App Store or Google Play subscription settings, with no phone calls and no cancellation fees. You keep full access until the end of the period you've paid for; after that your account switches to limited mode, so you can still view and edit your records and add receipts by hand, but scanning and other new records need an active subscription.",
   },
   {
     q: "Is ReceiptOne a tax filing service?",
@@ -280,8 +291,8 @@ export const faqItems: QA[] = [
     a: "From the ReceiptOne web app you can export a T2125 report, in PDF and CSV, laid out like CRA Form T2125, Statement of Business or Professional Activities: Part 1 identification, your expenses by Part 4 line, Part 7 business-use-of-home expenses, and the kilometres for Chart A, Motor vehicle expenses: business kilometres, total kilometres and business-use percentage. Chart A's actual vehicle costs, such as fuel, insurance and repairs, are left blank for you to fill in. You can also export a mileage report, in PDF and CSV, listing your business trips in the year with their date, start and end addresses, purpose and distance. Both are working papers for you or your accountant; ReceiptOne does not file the form.",
     videos: [FAQ_VIDEOS.report],
   },
-  paymentQA,
-  // Appended after paymentQA so the first three (shown on /ca) stay the same.
+  paymentQACA,
+  // Appended after paymentQACA so the first three (shown on /ca) stay the same.
   {
     q: "How does automatic trip tracking work?",
     a: "Turn on automatic trip tracking in the ReceiptOne mobile app, or in the web app under Settings → Trip tracking; the setting applies on your phone at the next sync. Your phone then records your drives in the background, and each trip arrives as To review. Mark trips business or personal on your phone or in the web app under Mileage → To review, one at a time or a whole day at once. Saved places and routes you've driven before suggest a status, and if Apply rules automatically is on, that suggestion is applied to trips you haven't reviewed yet. You can limit tracking to your work hours or pause it. Only business trips go into your mileage log and your T2125 Chart A business kilometres; personal trips aren't counted.",
@@ -780,8 +791,8 @@ export function accountingFaqItems(items: QA[]): QA[] {
 
 /** The account and data answers the landing pages show (CA or FR list); the rest are on /faq. */
 export function accountFaqItems(items: QA[]): QA[] {
-  const { trial, cancel, accountant, dataLocation, quebec } = ACCOUNT_FAQ_IDS;
-  return [trial, cancel, accountant, dataLocation, quebec].map((id) =>
+  const { trial, cancel, accountant, lostPhone, quebec } = ACCOUNT_FAQ_IDS;
+  return [trial, cancel, accountant, lostPhone, quebec].map((id) =>
     items.find((it) => it.id === id)!,
   );
 }
