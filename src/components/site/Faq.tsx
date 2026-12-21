@@ -86,6 +86,10 @@ const accountingQAs: QA[] = [
     id: ACCOUNTING_FAQ_IDS[0],
     q: "Does ReceiptOne work with QuickBooks Online, Xero or FreshBooks?",
     a: "Yes. Connect your accounting software under Integrations in the ReceiptOne web app. Each receipt is sent with its image or PDF attached: to QuickBooks Online as an expense, to Xero as a Spend Money transaction or a bill, and to FreshBooks as an expense. By default, personal receipts aren't sent. Receipts go one way, from ReceiptOne to your accounting software. Connecting and sending need an active trial or subscription.",
+    link: {
+      to: "/ca/integrations/quickbooks",
+      label: "How the QuickBooks Online integration works",
+    },
   },
   {
     id: ACCOUNTING_FAQ_IDS[1],

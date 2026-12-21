@@ -117,6 +117,14 @@ const PLAN_NAME_FR: Record<Plan["id"], string> = {
   year: "Annuel",
 };
 
+/**
+ * The @id of the Canadian SoftwareApplication node on /ca (en) or /fr (fr),
+ * so other pages (the integration pages) can reference it. /us has none.
+ */
+export function softwareApplicationId(lang: Lang = "en"): string {
+  return `${url(lang === "fr" ? "/fr" : "/ca")}#software`;
+}
+
 /** `lang: "fr"` is the Canadian offer described in French, at /fr. */
 export function softwareApplicationJsonLd(region: "us" | "ca", lang: Lang = "en") {
   const fr = region === "ca" && lang === "fr";
@@ -125,6 +133,7 @@ export function softwareApplicationJsonLd(region: "us" | "ca", lang: Lang = "en"
   return {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
+    ...(region === "ca" ? { "@id": softwareApplicationId(fr ? "fr" : "en") } : {}),
     name: SITE_NAME,
     applicationCategory: "FinanceApplication",
     operatingSystem: "iOS, Android, Web",
@@ -160,6 +169,35 @@ export function softwareApplicationJsonLd(region: "us" | "ca", lang: Lang = "en"
         },
       },
     })),
+  };
+}
+
+/**
+ * A WebPage node for a standalone page about the product: it names the page,
+ * its language and its breadcrumb, and points at the SoftwareApplication it
+ * describes by @id (defined on /ca or /fr), without repeating its offers.
+ */
+export function webPageJsonLd(input: {
+  path: string;
+  name: string;
+  description: string;
+  lang: Lang;
+  dateModified: string;
+}) {
+  const pageUrl = url(input.path);
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": `${pageUrl}#webpage`,
+    url: pageUrl,
+    name: input.name,
+    description: input.description,
+    inLanguage: input.lang === "fr" ? "fr-CA" : "en-CA",
+    dateModified: input.dateModified,
+    isPartOf: { "@type": "WebSite", name: SITE_NAME, url: SITE_URL },
+    publisher: { "@id": ORGANIZATION_ID },
+    about: { "@id": softwareApplicationId(input.lang) },
+    mainEntity: { "@id": softwareApplicationId(input.lang) },
   };
 }
 

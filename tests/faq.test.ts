@@ -699,13 +699,13 @@ test("integrations section: between NotAll and Testimonials on /ca and /fr, abse
     assert.ok(at > 0, `${path} has the section`);
     assert.ok(html.indexOf(heading) > at, `${path} heading`);
     assert.ok(html.indexOf(next) > html.indexOf(heading), `${path} Testimonials follow`);
-    // Each card links to an answer that is on the page.
-    const links = [...html.slice(at).matchAll(/href="#(faq-accounting-[a-z-]+)"/g)].map(
-      (m) => m[1],
-    );
-    assert.equal(links.length, 3, `${path} three card links`);
-    for (const id of links) assert.ok(html.includes(`id="${id}"`), `${path} #${id} exists`);
     const section = html.slice(at, html.indexOf(next));
+    // QuickBooks links to its page; Xero and FreshBooks to an answer on the page.
+    const qbo = path === "/fr" ? "/fr/integrations/quickbooks" : "/ca/integrations/quickbooks";
+    assert.ok(section.includes(`href="${qbo}"`), `${path} QuickBooks card links to ${qbo}`);
+    const links = [...section.matchAll(/href="#(faq-accounting-[a-z-]+)"/g)].map((m) => m[1]);
+    assert.equal(links.length, 2, `${path} two FAQ card links`);
+    for (const id of links) assert.ok(html.includes(`id="${id}"`), `${path} #${id} exists`);
     assert.ok(
       !/<(img|svg)\b/i.test(section.replace(/<svg[^>]*lucide-arrow-right[\s\S]*?<\/svg>/g, "")),
       `${path} no logos`,

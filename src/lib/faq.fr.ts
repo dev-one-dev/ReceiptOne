@@ -162,6 +162,10 @@ export const faqItemsFR: QA[] = [
     id: ACCOUNTING_FAQ_IDS[0],
     q: "ReceiptOne fonctionne-t-il avec QuickBooks Online, Xero ou FreshBooks?",
     a: "Oui. Connectez votre logiciel comptable sous Intégrations dans l'application Web ReceiptOne. Chaque reçu est envoyé avec son image ou son PDF joint : dans QuickBooks Online comme dépense, dans Xero comme dépense payée (Spend Money) ou facture à payer (Bill), et dans FreshBooks comme dépense. Par défaut, les reçus personnels ne sont pas envoyés. Les reçus vont dans un seul sens, de ReceiptOne vers votre logiciel comptable. La connexion et l'envoi nécessitent un essai ou un abonnement actif.",
+    link: {
+      to: "/fr/integrations/quickbooks",
+      label: "Comment fonctionne l'intégration QuickBooks Online",
+    },
   },
   {
     id: ACCOUNTING_FAQ_IDS[1],

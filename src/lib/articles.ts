@@ -3636,6 +3636,10 @@ export const ARTICLES: Article[] = [
       {
         type: "p",
         text: "Connect QuickBooks Online under Integrations in the ReceiptOne web app. Each receipt goes to QuickBooks as an expense with the receipt image or PDF attached. Recoverable GST, HST and QST go on the matching QuickBooks tax code, and PST is booked as part of the cost. Your QuickBooks expense accounts can become ReceiptOne categories, and merchants are matched to your QuickBooks vendors. Receipts marked personal are not sent. You send receipts yourself, or turn on automatic sync and new and changed receipts go out every 15 minutes. Editing a receipt updates the same expense in QuickBooks; deleting a receipt in ReceiptOne does not delete it from your books.",
+        link: {
+          href: "/ca/integrations/quickbooks",
+          label: "How the QuickBooks Online integration works, step by step",
+        },
       },
       {
         type: "p",

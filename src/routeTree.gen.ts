@@ -36,8 +36,10 @@ import { Route as RCodeRouteImport } from './routes/r/$code'
 import { Route as UsIndexRouteImport } from './routes/us/index'
 import { Route as UsContactRouteImport } from './routes/us/contact'
 import { Route as UsFaqRouteImport } from './routes/us/faq'
+import { Route as CaIntegrationsQuickbooksRouteImport } from './routes/ca/integrations/quickbooks'
 import { Route as FrArticlesIndexRouteImport } from './routes/fr/articles/index'
 import { Route as FrArticlesSlugRouteImport } from './routes/fr/articles/$slug'
+import { Route as FrIntegrationsQuickbooksRouteImport } from './routes/fr/integrations/quickbooks'
 import { Route as UsArticlesIndexRouteImport } from './routes/us/articles/index'
 import { Route as UsArticlesSlugRouteImport } from './routes/us/articles/$slug'
 
@@ -177,6 +179,12 @@ const UsFaqRoute = UsFaqRouteImport.update({
   path: '/faq',
   getParentRoute: () => UsRoute,
 } as any)
+const CaIntegrationsQuickbooksRoute =
+  CaIntegrationsQuickbooksRouteImport.update({
+    id: '/integrations/quickbooks',
+    path: '/integrations/quickbooks',
+    getParentRoute: () => CaRoute,
+  } as any)
 const FrArticlesIndexRoute = FrArticlesIndexRouteImport.update({
   id: '/articles/',
   path: '/articles/',
@@ -187,6 +195,12 @@ const FrArticlesSlugRoute = FrArticlesSlugRouteImport.update({
   path: '/articles/$slug',
   getParentRoute: () => FrRoute,
 } as any)
+const FrIntegrationsQuickbooksRoute =
+  FrIntegrationsQuickbooksRouteImport.update({
+    id: '/integrations/quickbooks',
+    path: '/integrations/quickbooks',
+    getParentRoute: () => FrRoute,
+  } as any)
 const UsArticlesIndexRoute = UsArticlesIndexRouteImport.update({
   id: '/articles/',
   path: '/articles/',
@@ -226,7 +240,9 @@ export interface FileRoutesByFullPath {
   '/ca/': typeof CaIndexRoute
   '/fr/': typeof FrIndexRoute
   '/us/': typeof UsIndexRoute
+  '/ca/integrations/quickbooks': typeof CaIntegrationsQuickbooksRoute
   '/fr/articles/$slug': typeof FrArticlesSlugRoute
+  '/fr/integrations/quickbooks': typeof FrIntegrationsQuickbooksRoute
   '/us/articles/$slug': typeof UsArticlesSlugRoute
   '/fr/articles/': typeof FrArticlesIndexRoute
   '/us/articles/': typeof UsArticlesIndexRoute
@@ -256,7 +272,9 @@ export interface FileRoutesByTo {
   '/ca': typeof CaIndexRoute
   '/fr': typeof FrIndexRoute
   '/us': typeof UsIndexRoute
+  '/ca/integrations/quickbooks': typeof CaIntegrationsQuickbooksRoute
   '/fr/articles/$slug': typeof FrArticlesSlugRoute
+  '/fr/integrations/quickbooks': typeof FrIntegrationsQuickbooksRoute
   '/us/articles/$slug': typeof UsArticlesSlugRoute
   '/fr/articles': typeof FrArticlesIndexRoute
   '/us/articles': typeof UsArticlesIndexRoute
@@ -290,7 +308,9 @@ export interface FileRoutesById {
   '/ca/': typeof CaIndexRoute
   '/fr/': typeof FrIndexRoute
   '/us/': typeof UsIndexRoute
+  '/ca/integrations/quickbooks': typeof CaIntegrationsQuickbooksRoute
   '/fr/articles/$slug': typeof FrArticlesSlugRoute
+  '/fr/integrations/quickbooks': typeof FrIntegrationsQuickbooksRoute
   '/us/articles/$slug': typeof UsArticlesSlugRoute
   '/fr/articles/': typeof FrArticlesIndexRoute
   '/us/articles/': typeof UsArticlesIndexRoute
@@ -325,7 +345,9 @@ export interface FileRouteTypes {
     | '/ca/'
     | '/fr/'
     | '/us/'
+    | '/ca/integrations/quickbooks'
     | '/fr/articles/$slug'
+    | '/fr/integrations/quickbooks'
     | '/us/articles/$slug'
     | '/fr/articles/'
     | '/us/articles/'
@@ -355,7 +377,9 @@ export interface FileRouteTypes {
     | '/ca'
     | '/fr'
     | '/us'
+    | '/ca/integrations/quickbooks'
     | '/fr/articles/$slug'
+    | '/fr/integrations/quickbooks'
     | '/us/articles/$slug'
     | '/fr/articles'
     | '/us/articles'
@@ -388,7 +412,9 @@ export interface FileRouteTypes {
     | '/ca/'
     | '/fr/'
     | '/us/'
+    | '/ca/integrations/quickbooks'
     | '/fr/articles/$slug'
+    | '/fr/integrations/quickbooks'
     | '/us/articles/$slug'
     | '/fr/articles/'
     | '/us/articles/'
@@ -600,6 +626,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof UsFaqRouteImport
       parentRoute: typeof UsRoute
     }
+    '/ca/integrations/quickbooks': {
+      id: '/ca/integrations/quickbooks'
+      path: '/integrations/quickbooks'
+      fullPath: '/ca/integrations/quickbooks'
+      preLoaderRoute: typeof CaIntegrationsQuickbooksRouteImport
+      parentRoute: typeof CaRoute
+    }
     '/fr/articles/': {
       id: '/fr/articles/'
       path: '/articles'
@@ -612,6 +645,13 @@ declare module '@tanstack/react-router' {
       path: '/articles/$slug'
       fullPath: '/fr/articles/$slug'
       preLoaderRoute: typeof FrArticlesSlugRouteImport
+      parentRoute: typeof FrRoute
+    }
+    '/fr/integrations/quickbooks': {
+      id: '/fr/integrations/quickbooks'
+      path: '/integrations/quickbooks'
+      fullPath: '/fr/integrations/quickbooks'
+      preLoaderRoute: typeof FrIntegrationsQuickbooksRouteImport
       parentRoute: typeof FrRoute
     }
     '/us/articles/': {
@@ -636,6 +676,7 @@ interface CaRouteChildren {
   CaMileageLogTemplateRoute: typeof CaMileageLogTemplateRoute
   CaTaxDeadlinesRoute: typeof CaTaxDeadlinesRoute
   CaIndexRoute: typeof CaIndexRoute
+  CaIntegrationsQuickbooksRoute: typeof CaIntegrationsQuickbooksRoute
 }
 
 const CaRouteChildren: CaRouteChildren = {
@@ -643,6 +684,7 @@ const CaRouteChildren: CaRouteChildren = {
   CaMileageLogTemplateRoute: CaMileageLogTemplateRoute,
   CaTaxDeadlinesRoute: CaTaxDeadlinesRoute,
   CaIndexRoute: CaIndexRoute,
+  CaIntegrationsQuickbooksRoute: CaIntegrationsQuickbooksRoute,
 }
 
 const CaRouteWithChildren = CaRoute._addFileChildren(CaRouteChildren)
@@ -657,6 +699,7 @@ interface FrRouteChildren {
   FrTermsRoute: typeof FrTermsRoute
   FrIndexRoute: typeof FrIndexRoute
   FrArticlesSlugRoute: typeof FrArticlesSlugRoute
+  FrIntegrationsQuickbooksRoute: typeof FrIntegrationsQuickbooksRoute
   FrArticlesIndexRoute: typeof FrArticlesIndexRoute
 }
 
@@ -670,6 +713,7 @@ const FrRouteChildren: FrRouteChildren = {
   FrTermsRoute: FrTermsRoute,
   FrIndexRoute: FrIndexRoute,
   FrArticlesSlugRoute: FrArticlesSlugRoute,
+  FrIntegrationsQuickbooksRoute: FrIntegrationsQuickbooksRoute,
   FrArticlesIndexRoute: FrArticlesIndexRoute,
 }
 

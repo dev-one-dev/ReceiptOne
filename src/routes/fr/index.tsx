@@ -21,7 +21,7 @@ import {
   breadcrumbJsonLd,
   faqJsonLd,
 } from "@/lib/seo";
-import { formatPrice, getPlan, TRIAL_DAYS } from "@/lib/pricing";
+import { priceSummary } from "@/lib/pricing";
 
 /** The landing FAQ: the first three answers, then the Intégrations group (also the JSON-LD). */
 const integrationsFaqGroup = { category: "Intégrations", items: accountingFaqItems(faqItemsFR) };
@@ -43,7 +43,7 @@ export const Route = createFileRoute("/fr/")({
     const seo = pageSEO({
       path: "/fr",
       title: "Suivi des reçus et du kilométrage pour l'ARC | ReceiptOne",
-      description: `Vos reçus, votre kilométrage et la TPS/TVH en rapports prêts pour l'ARC (T2125). Pour les travailleurs autonomes. ${formatPrice(getPlan("ca", "month"))}/mois, ${TRIAL_DAYS} jours gratuits.`,
+      description: `Vos reçus, votre kilométrage et la TPS/TVH en rapports T2125 prêts pour l'ARC, ou envoyés à QuickBooks, Xero ou FreshBooks. ${priceSummary("ca", "fr")}`,
       ogTitle: "ReceiptOne Canada | Suivi des reçus, des dépenses et du kilométrage",
       ogDescription:
         "Transformez automatiquement vos reçus en rapports de dépenses prêts pour l'ARC. Conçu pour les travailleurs autonomes, les contractuels et les petites entreprises du Canada.",

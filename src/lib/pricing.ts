@@ -101,7 +101,18 @@ export function getPlanFeatures(region: PricingRegion): string[] {
   return region === "us" ? US_FEATURES : CA_FEATURES;
 }
 
-/** "CAD 9.99/month, 7 days free." -- the short price line in meta descriptions. */
-export function priceSummary(region: PricingRegion): string {
-  return `${formatPrice(getPlan(region, "month"))}/month, ${TRIAL_DAYS} days free.`;
+/** "9,99 $ CA" -- the Canadian French way to write a CAD price. */
+export function formatPriceFr(plan: Plan, price: string = plan.price): string {
+  return `${price.replace(".", ",")} $ CA`;
+}
+
+/**
+ * "CAD 9.99/month, 7 days free." -- the short price line in meta descriptions.
+ * `lang: "fr"` (Canada only): "9,99 $ CA/mois, 7 jours gratuits."
+ */
+export function priceSummary(region: PricingRegion, lang: "en" | "fr" = "en"): string {
+  const plan = getPlan(region, "month");
+  return lang === "fr" && region === "ca"
+    ? `${formatPriceFr(plan)}/mois, ${TRIAL_DAYS} jours gratuits.`
+    : `${formatPrice(plan)}/month, ${TRIAL_DAYS} days free.`;
 }

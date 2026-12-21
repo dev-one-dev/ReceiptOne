@@ -46,6 +46,7 @@ function productLinks(region: "ca" | "us", lang: Lang): FooterLink[] {
       { label: "Comment ça marche", href: "#how-it-works" },
       { label: "Avantages", href: "#benefits" },
       { label: "Tarifs", href: "#pricing" },
+      { label: "Intégrations", href: "/fr/integrations/quickbooks" },
       { label: "Nouveautés", href: "/fr/roadmap" },
       { label: "Articles", href: "/fr/articles" },
       { label: "Centre d'aide", href: "/fr/faq" },
@@ -57,7 +58,12 @@ function productLinks(region: "ca" | "us", lang: Lang): FooterLink[] {
     { label: "Benefits", href: "#benefits" },
     { label: "Pricing", href: "#pricing" },
     { label: "What's new", href: "/roadmap" },
-    ...(region === "ca" ? [{ label: "For drivers", href: "/ca/drivers" }] : []),
+    ...(region === "ca"
+      ? [
+          { label: "Integrations", href: "/ca/integrations/quickbooks" },
+          { label: "For drivers", href: "/ca/drivers" },
+        ]
+      : []),
     { label: "Articles", href: `${prefix}/articles` },
     { label: "Help Center", href: `${prefix}/faq` },
     { label: "Contact", href: `${prefix}/contact` },

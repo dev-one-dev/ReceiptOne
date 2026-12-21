@@ -1,3 +1,5 @@
+import type { AppRoute } from "@/lib/routes";
+import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { useLang } from "@/lib/use-lang";
 import { ACCOUNTING_FAQ_IDS } from "@/components/site/Faq";
@@ -11,11 +13,13 @@ import { ACCOUNTING_FAQ_IDS } from "@/components/site/Faq";
  * trial". Brand names are plain text: no third-party logos. Plaid and
  * Wealthsimple are not live and are not named here.
  *
- * Each card links to the matching FAQ answer, rendered on the same page by
- * <Faq groups> (the anchor opens it).
+ * The QuickBooks card links to /ca/integrations/quickbooks (or /fr/...). The
+ * Xero and FreshBooks cards link to the matching FAQ answer, rendered on the
+ * same page by <Faq groups> (the anchor opens it), until they have pages.
  */
 
-type Card = { title: string; desc: string };
+/** `page`: the card links to the integration's own page instead of the FAQ answer. */
+type Card = { title: string; desc: string; page?: { href: string; label: string } };
 
 const COPY = {
   en: {
@@ -25,6 +29,10 @@ const COPY = {
       {
         title: "QuickBooks Online",
         desc: "Each receipt becomes an expense with its photo, GST/HST goes on the right tax code, and your accounts and vendors come back into ReceiptOne.",
+        page: {
+          href: "/ca/integrations/quickbooks",
+          label: "How the QuickBooks integration works",
+        },
       },
       {
         title: "Xero",
@@ -46,6 +54,10 @@ const COPY = {
       {
         title: "QuickBooks Online",
         desc: "Chaque reçu devient une dépense avec sa photo, la TPS/TVH va sous le bon code de taxe, et vos comptes et fournisseurs reviennent dans ReceiptOne.",
+        page: {
+          href: "/fr/integrations/quickbooks",
+          label: "Comment fonctionne l'intégration QuickBooks",
+        },
       },
       {
         title: "Xero",
@@ -62,6 +74,10 @@ const COPY = {
   },
 } as const;
 
+const CARD_LINK =
+  "group mt-auto inline-flex items-center gap-1.5 pt-4 text-sm font-medium text-ink underline-offset-2 hover:underline";
+const ARROW = "size-4 transition-transform duration-200 group-hover:translate-x-1";
+
 export function Integrations() {
   const t = COPY[useLang() === "fr" ? "fr" : "en"];
   return (
@@ -76,24 +92,25 @@ export function Integrations() {
         </div>
 
         <ul className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-          {t.cards.map((c) => (
+          {(t.cards as readonly Card[]).map((c) => (
             <li
               key={c.title}
               className="flex flex-col rounded-card border border-hairline bg-white p-6 shadow-[0_2px_12px_rgba(0,0,0,0.06)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_12px_40px_rgba(0,0,0,0.10)] sm:p-8"
             >
               <h3 className="text-lead tracking-body text-ink">{c.title}</h3>
               <p className="mt-3 text-sm text-ink-60">{c.desc}</p>
-              <a
-                href={`#${ACCOUNTING_FAQ_IDS[0]}`}
-                className="group mt-auto inline-flex items-center gap-1.5 pt-4 text-sm font-medium text-ink underline-offset-2 hover:underline"
-              >
-                {t.link}
-                <span className="sr-only">: {c.title}</span>
-                <ArrowRight
-                  className="size-4 transition-transform duration-200 group-hover:translate-x-1"
-                  aria-hidden
-                />
-              </a>
+              {c.page ? (
+                <Link to={c.page.href as AppRoute} className={CARD_LINK}>
+                  {c.page.label}
+                  <ArrowRight className={ARROW} aria-hidden />
+                </Link>
+              ) : (
+                <a href={`#${ACCOUNTING_FAQ_IDS[0]}`} className={CARD_LINK}>
+                  {t.link}
+                  <span className="sr-only">: {c.title}</span>
+                  <ArrowRight className={ARROW} aria-hidden />
+                </a>
+              )}
             </li>
           ))}
         </ul>
