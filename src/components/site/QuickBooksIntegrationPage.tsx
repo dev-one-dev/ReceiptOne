@@ -11,6 +11,7 @@ export function QuickBooksIntegrationPage({ lang, now }: { lang: Lang; now: stri
       copy={QBO_COPY[lang]}
       faqId="qbo-faq"
       ctaHref={qboCtaHref(lang)}
+      brand="quickbooks"
     />
   );
 }

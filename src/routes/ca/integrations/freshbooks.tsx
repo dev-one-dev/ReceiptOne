@@ -19,6 +19,7 @@ function Page() {
       copy={FRESHBOOKS_COPY.en}
       faqId="freshbooks-faq"
       ctaHref={freshbooksCtaHref("en")}
+      brand="freshbooks"
     />
   );
 }

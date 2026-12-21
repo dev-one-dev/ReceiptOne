@@ -704,9 +704,20 @@ test("integrations section: between NotAll and Testimonials on /ca and /fr, abse
     const base = path === "/fr" ? "/fr/integrations" : "/ca/integrations";
     for (const href of [base, `${base}/quickbooks`, `${base}/xero`, `${base}/freshbooks`])
       assert.ok(section.includes(`href="${href}"`), `${path} section links to ${href}`);
+    // One partner logo per card: decorative (the brand is the card's heading),
+    // with width and height set; no other images or inline SVGs.
+    const imgs = section.match(/<img\b[^>]*>/g) ?? [];
+    assert.equal(imgs.length, 3, `${path} one logo per card`);
+    for (const img of imgs) {
+      assert.ok(/\salt=""/.test(img), `${path} logo alt is empty: ${img}`);
+      assert.ok(
+        /\swidth="\d+"/.test(img) && /\sheight="\d+"/.test(img),
+        `${path} logo size: ${img}`,
+      );
+    }
     assert.ok(
-      !/<(img|svg)\b/i.test(section.replace(/<svg[^>]*lucide-arrow-right[\s\S]*?<\/svg>/g, "")),
-      `${path} no logos`,
+      !/<svg\b/i.test(section.replace(/<svg[^>]*lucide-arrow-right[\s\S]*?<\/svg>/g, "")),
+      `${path} no inline SVGs`,
     );
     // featureList names the integrations.
     const app = mod

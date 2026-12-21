@@ -19,6 +19,7 @@ function Page() {
       copy={XERO_COPY.en}
       faqId="xero-faq"
       ctaHref={xeroCtaHref("en")}
+      brand="xero"
     />
   );
 }

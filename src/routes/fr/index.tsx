@@ -88,7 +88,7 @@ function FrenchPage() {
       <Trust region="ca" />
       <Pricing region="ca" />
       <Faq items={faqItemsFR} helpCenterPath="/fr/faq" groups={[integrationsFaqGroup]} plainLinks />
-      <Footer now={now} />
+      <Footer now={now} trademarks />
     </main>
   );
 }

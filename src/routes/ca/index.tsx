@@ -83,7 +83,7 @@ function CanadaPage() {
       <Pricing region="ca" />
       <CanadaGuides />
       <Faq groups={[integrationsFaqGroup]} plainLinks />
-      <Footer now={now} />
+      <Footer now={now} trademarks />
     </main>
   );
 }

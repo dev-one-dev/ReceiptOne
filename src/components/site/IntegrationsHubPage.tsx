@@ -5,6 +5,8 @@ import { Header } from "@/components/site/Header";
 import { PrimaryCta } from "@/components/site/PrimaryCta";
 import { Footer } from "@/components/site/Footer";
 import { InternalLink } from "@/components/site/IntegrationPage";
+import { BrandLogo } from "@/components/site/BrandLogo";
+import { brandFromHref } from "@/lib/brand-logos";
 import type { Lang } from "@/lib/locales";
 import { HUB_COPY, hubCtaHref, type HubCard } from "@/lib/integrations-hub";
 
@@ -25,6 +27,11 @@ function Facts({ items }: { items: string[] }) {
       ))}
     </ul>
   );
+}
+
+function CardLogo({ card }: { card: HubCard }) {
+  const brand = brandFromHref(card.href);
+  return brand ? <BrandLogo brand={brand} className="mb-4" /> : null;
 }
 
 function CardLink({ card }: { card: HubCard }) {
@@ -99,6 +106,7 @@ export function IntegrationsHubPage({ lang, now }: { lang: Lang; now: string }) 
         <ul className="grid gap-3 md:grid-cols-3">
           {t.accounting.cards.map((c) => (
             <li key={c.href} className={`flex flex-col ${CARD} ${CARD_HOVER} p-4 sm:p-5`}>
+              <CardLogo card={c} />
               <h3 className="text-lead tracking-body text-ink">{c.name}</h3>
               <p className="mt-1.5 text-body text-ink-60">{c.text}</p>
               <Facts items={c.facts} />
@@ -116,6 +124,7 @@ export function IntegrationsHubPage({ lang, now }: { lang: Lang; now: string }) 
         <SectionHeader id="hub-telegram" eyebrow={t.telegram.eyebrow} h2={t.telegram.h2} />
         <div className={`flex flex-col gap-3 ${CARD} p-4 sm:p-5 md:flex-row md:gap-6`}>
           <div className="flex flex-col md:flex-1">
+            <CardLogo card={tg} />
             <h3 className="text-lead tracking-body text-ink">{tg.name}</h3>
             <p className="mt-1.5 text-body text-ink-60">{tg.text}</p>
             <CardLink card={tg} />
@@ -194,7 +203,7 @@ export function IntegrationsHubPage({ lang, now }: { lang: Lang; now: string }) 
         </div>
       </section>
 
-      <Footer region="ca" now={now} />
+      <Footer region="ca" now={now} trademarks />
     </main>
   );
 }

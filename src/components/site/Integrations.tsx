@@ -2,6 +2,8 @@ import type { AppRoute } from "@/lib/routes";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { useLang } from "@/lib/use-lang";
+import { BrandLogo } from "@/components/site/BrandLogo";
+import { brandFromHref } from "@/lib/brand-logos";
 
 /*
  * The accounting integrations, between NotAll and Testimonials on /ca and /fr.
@@ -9,10 +11,10 @@ import { useLang } from "@/lib/use-lang";
  * (2026-12-21): receipts go one way, ReceiptOne to the accounting app, with the
  * file attached; connecting and sending need an active trial or subscription
  * (requireActiveAccess), which the footnote says as "every plan and the free
- * trial". Brand names are plain text: no third-party logos. Plaid and
+ * trial". Each card carries the partner's logo (BrandLogo). Plaid and
  * Wealthsimple are not live and are not named here.
  *
- * Each card links to the integration's page (/ca/integrations/* or
+ * Each card shows the brand's logo (see BrandLogo) and links to the integration's page (/ca/integrations/* or
  * /fr/integrations/*), and the footnote to the integrations hub.
  */
 
@@ -105,19 +107,23 @@ export function Integrations() {
         </div>
 
         <ul className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-          {(t.cards as readonly Card[]).map((c) => (
-            <li
-              key={c.title}
-              className="flex flex-col rounded-card border border-hairline bg-white p-6 shadow-[0_2px_12px_rgba(0,0,0,0.06)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_12px_40px_rgba(0,0,0,0.10)] sm:p-8"
-            >
-              <h3 className="text-lead tracking-body text-ink">{c.title}</h3>
-              <p className="mt-3 text-sm text-ink-60">{c.desc}</p>
-              <Link to={c.page.href as AppRoute} data-no-anim className={CARD_LINK}>
-                {c.page.label}
-                <ArrowRight className={ARROW} aria-hidden />
-              </Link>
-            </li>
-          ))}
+          {(t.cards as readonly Card[]).map((c) => {
+            const brand = brandFromHref(c.page.href);
+            return (
+              <li
+                key={c.title}
+                className="flex flex-col rounded-card border border-hairline bg-white p-6 shadow-[0_2px_12px_rgba(0,0,0,0.06)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_12px_40px_rgba(0,0,0,0.10)] sm:p-8"
+              >
+                {brand && <BrandLogo brand={brand} className="mb-4" />}
+                <h3 className="text-lead tracking-body text-ink">{c.title}</h3>
+                <p className="mt-3 text-sm text-ink-60">{c.desc}</p>
+                <Link to={c.page.href as AppRoute} data-no-anim className={CARD_LINK}>
+                  {c.page.label}
+                  <ArrowRight className={ARROW} aria-hidden />
+                </Link>
+              </li>
+            );
+          })}
         </ul>
 
         <p className="mt-6 text-center text-sm text-ink-60">{t.footnote}</p>

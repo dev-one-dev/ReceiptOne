@@ -5,6 +5,8 @@ import { Header } from "@/components/site/Header";
 import { PrimaryCta } from "@/components/site/PrimaryCta";
 import { Footer } from "@/components/site/Footer";
 import type { Lang } from "@/lib/locales";
+import { BrandLogo } from "@/components/site/BrandLogo";
+import type { Brand } from "@/lib/brand-logos";
 import type { IntegrationBlock, IntegrationCopy } from "@/lib/integration-page";
 
 const CARD = "rounded-card border border-hairline bg-white shadow-[0_2px_12px_rgba(0,0,0,0.06)]";
@@ -86,7 +88,8 @@ function Block({ block }: { block: IntegrationBlock }) {
  * One integration page (/ca/integrations/* and the French twins). The copy
  * and the FAQPage JSON-LD come from the same IntegrationCopy (see
  * src/lib/integration-page.ts). Article-width prose (760px), interior spacing.
- * `faqId` is the FAQ heading's id; `ctaHref` the trial link of the CTA.
+ * `faqId` is the FAQ heading's id; `ctaHref` the trial link of the CTA;
+ * `brand` the partner logo above the eyebrow.
  */
 export function IntegrationPage({
   lang,
@@ -94,12 +97,14 @@ export function IntegrationPage({
   copy: t,
   faqId,
   ctaHref,
+  brand,
 }: {
   lang: Lang;
   now: string;
   copy: IntegrationCopy;
   faqId: string;
   ctaHref: string;
+  brand: Brand;
 }) {
   return (
     <main
@@ -137,6 +142,7 @@ export function IntegrationPage({
             {t.breadcrumb.current}
           </span>
         </nav>
+        <BrandLogo brand={brand} eager className="mt-4" />
         <p className="eyebrow mt-4">{t.eyebrow}</p>
         <h1 className="mt-1 text-ink">{t.h1}</h1>
         <p className="mt-3 text-lead text-ink-60">{t.lead}</p>
@@ -218,7 +224,7 @@ export function IntegrationPage({
         </div>
       </section>
 
-      <Footer region="ca" now={now} />
+      <Footer region="ca" now={now} trademarks />
     </main>
   );
 }

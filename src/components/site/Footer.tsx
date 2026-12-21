@@ -29,6 +29,21 @@ type FooterProps = {
    * show the upcoming CRA deadlines; without it (or on /us) there is no strip.
    */
   now?: string;
+  /**
+   * The partner trademark notice, on pages that show the QuickBooks, Xero and
+   * FreshBooks logos (/ca, /fr, the integrations hub and pages). Off on /us.
+   */
+  trademarks?: boolean;
+};
+
+/*
+ * Owners checked 2026-12-21: Intuit Inc. (intuit.com/legal/trademark), Xero
+ * Limited (xero.com media page; USPTO XERO registrations), 2ndSite Inc.
+ * (FreshBooks terms of service: "2NDSITE Inc."; FRESHBOOKS registrations).
+ */
+const TRADEMARK_NOTICE: Record<Lang, string> = {
+  en: "QuickBooks and Intuit are trademarks of Intuit Inc. Xero is a trademark of Xero Limited. FreshBooks is a trademark of 2ndSite Inc. ReceiptOne is not affiliated with, endorsed by or sponsored by these companies.",
+  fr: "QuickBooks et Intuit sont des marques de commerce d'Intuit Inc. Xero est une marque de commerce de Xero Limited. FreshBooks est une marque de commerce de 2ndSite Inc. ReceiptOne n'est pas affiliée à ces sociétés, et n'est ni approuvée ni commanditée par elles.",
 };
 
 /**
@@ -138,7 +153,7 @@ function scrollToTop() {
 const scrollOffset = () =>
   typeof window !== "undefined" && window.matchMedia("(max-width: 1023px)").matches ? 88 : 104;
 
-export function Footer({ region = "ca", now }: FooterProps) {
+export function Footer({ region = "ca", now, trademarks = false }: FooterProps) {
   const navigate = useNavigate();
   const { pathname } = useLocation();
   const lang: Lang = useLang() === "fr" && region === "ca" ? "fr" : "en";
@@ -331,6 +346,11 @@ export function Footer({ region = "ca", now }: FooterProps) {
             ))}
           </div>
         </div>
+        {trademarks && region === "ca" && (
+          <p className="mt-2 text-center font-sans text-sm text-paper-60 sm:text-left">
+            {TRADEMARK_NOTICE[lang]}
+          </p>
+        )}
       </div>
     </footer>
   );
