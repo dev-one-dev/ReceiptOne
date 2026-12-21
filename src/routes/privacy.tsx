@@ -36,6 +36,7 @@ const SECTIONS: PrivacySectionMeta[] = [
         title: "2.7 Categories of Personal Information for California Residents",
         region: "us",
       },
+      { id: "2.8", title: "2.8 Connected Mailboxes (Gmail and Outlook)" },
     ],
   },
   { number: "3", title: "How We Use Personal Information" },
@@ -159,7 +160,7 @@ function PrivacyPage() {
       header={
         <>
           <p className="text-sm font-medium text-muted-foreground">
-            Last updated: November 14, 2026
+            Last updated: December 21, 2026
           </p>
           <h1 className="mt-3 font-display text-4xl font-semibold tracking-normal sm:text-5xl">
             ReceiptOne — Privacy Policy
@@ -423,6 +424,53 @@ function PrivacyPage() {
             We use it only for limited purposes reasonably necessary to provide the Services,
             maintain security, detect errors or fraud, comply with law, and perform other permitted
             business purposes.
+          </p>
+        </SubSection>
+
+        <SubSection title="2.8 Connected Mailboxes (Gmail and Outlook)">
+          <p>
+            Connecting a mailbox is optional. If you connect a Gmail mailbox or, where available, an
+            Outlook mailbox, ReceiptOne gets read-only access to it. We cannot send, change, or
+            delete your email.
+          </p>
+          <p>
+            <strong>What we read:</strong> only the emails of the period you choose, and only to
+            find receipts and invoices.
+          </p>
+          <p>
+            <strong>What we keep:</strong> the receipts and invoices we find, with their
+            attachments, in your ReceiptOne account until you delete them. For other emails we keep
+            no subject, address, or text. For 90 days we keep a technical record of the messages we
+            processed (date, score, result), so that a message is not processed twice.
+          </p>
+          <p>
+            <strong>How it is processed:</strong> automated filters and an AI model running on
+            Google Cloud (see Sections 4 and 5) decide whether an email is a receipt and read its
+            fields. Nothing from your mailbox is sold, used for advertising, or used to train AI
+            models.
+          </p>
+          <p>
+            <strong>Access keys:</strong> the keys that let us read your mailbox are stored
+            encrypted on our servers and never reach your browser or phone.
+          </p>
+          <p>
+            <strong>Disconnecting:</strong> you can disconnect a mailbox at any time in the
+            ReceiptOne web application. ReceiptOne then stops reading it and deletes its access keys
+            and scan records. Receipts already found stay in your account. You can also remove
+            ReceiptOne&apos;s permission in your Google or Microsoft account.
+          </p>
+          <p>
+            ReceiptOne&apos;s use and transfer to any other app of information received from Google
+            APIs will adhere to the{" "}
+            <a
+              className="underline underline-offset-4"
+              href="https://developers.google.com/terms/api-services-user-data-policy"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Google API Services User Data Policy
+            </a>
+            , including the Limited Use requirements.
           </p>
         </SubSection>
       </Section>

@@ -38,6 +38,7 @@ const SECTIONS: PrivacySectionMeta[] = [
         title: "2.7 Catégories de renseignements personnels pour les résidents de la Californie",
         region: "us",
       },
+      { id: "2.8", title: "2.8 Comptes de courriel connectés (Gmail et Outlook)" },
     ],
   },
   { number: "3", title: "Comment nous utilisons les renseignements personnels" },
@@ -163,7 +164,7 @@ function FrenchPrivacyPage() {
         <>
           <FrenchPrecedenceNote />
           <p className="text-sm font-medium text-muted-foreground">
-            Dernière mise à jour : 14 novembre 2026
+            Dernière mise à jour : 21 décembre 2026
           </p>
           <h1 className="mt-3 font-display text-4xl font-semibold tracking-normal sm:text-5xl">
             ReceiptOne — Politique de confidentialité
@@ -456,6 +457,56 @@ function FrenchPrivacyPage() {
             caractéristiques sur des personnes. Nous les utilisons uniquement à des fins limitées
             raisonnablement nécessaires pour fournir les Services, assurer la sécurité, détecter les
             erreurs ou la fraude, respecter la loi et accomplir d’autres fins commerciales permises.
+          </p>
+        </SubSection>
+
+        <SubSection title="2.8 Comptes de courriel connectés (Gmail et Outlook)">
+          <p>
+            La connexion d’un compte de courriel est facultative. Si vous connectez un compte Gmail
+            ou, lorsqu’il est offert, un compte Outlook, ReceiptOne y obtient un accès en lecture
+            seule. Nous ne pouvons ni envoyer, ni modifier, ni supprimer vos courriels.
+          </p>
+          <p>
+            <strong>Ce que nous lisons :</strong> seulement les courriels de la période que vous
+            choisissez, et uniquement pour trouver des reçus et des factures.
+          </p>
+          <p>
+            <strong>Ce que nous conservons :</strong> les reçus et les factures trouvés, avec leurs
+            pièces jointes, dans votre compte ReceiptOne jusqu’à ce que vous les supprimiez. Pour
+            les autres courriels, nous ne conservons ni objet, ni adresse, ni texte. Pendant 90
+            jours, nous gardons une trace technique des messages traités (date, pointage, résultat)
+            afin qu’un message ne soit pas traité deux fois.
+          </p>
+          <p>
+            <strong>Comment c’est traité :</strong> des filtres automatisés et un modèle d’IA
+            hébergé sur Google Cloud (voir les sections 4 et 5) déterminent si un courriel est un
+            reçu et en lisent les champs. Rien de votre compte de courriel n’est vendu, utilisé pour
+            la publicité ou utilisé pour entraîner des modèles d’IA.
+          </p>
+          <p>
+            <strong>Clés d’accès :</strong> les clés qui nous permettent de lire votre compte de
+            courriel sont conservées chiffrées sur nos serveurs et n’atteignent jamais votre
+            navigateur ni votre téléphone.
+          </p>
+          <p>
+            <strong>Déconnexion :</strong> vous pouvez déconnecter un compte de courriel en tout
+            temps dans l’application Web ReceiptOne. ReceiptOne cesse alors de le lire et supprime
+            ses clés d’accès et ses journaux d’analyse. Les reçus déjà trouvés restent dans votre
+            compte. Vous pouvez aussi retirer l’autorisation de ReceiptOne dans votre compte Google
+            ou Microsoft.
+          </p>
+          <p>
+            L’utilisation par ReceiptOne des informations reçues des API Google, et leur transfert à
+            toute autre application, respectent la{" "}
+            <a
+              className="underline underline-offset-4"
+              href="https://developers.google.com/terms/api-services-user-data-policy"
+              target="_blank"
+              rel="noreferrer"
+            >
+              politique relative aux données utilisateur des services API Google
+            </a>
+            , y compris les exigences d’utilisation limitée.
           </p>
         </SubSection>
       </Section>
