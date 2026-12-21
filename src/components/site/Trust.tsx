@@ -9,16 +9,16 @@ interface TrustItem {
   desc: string;
 }
 
+/*
+ * /ca and /fr show the three security items only (encryption, backup,
+ * privacy), in one row from md up. /us keeps its six items and its
+ * 2/3-column grid unchanged.
+ */
 const CA_ITEMS: TrustItem[] = [
   {
     Icon: LockIcon,
     title: "Encrypted in transit (TLS) and at rest (AES-256)",
     desc: "Receipts and financial data are encrypted on the way to our servers and while stored.",
-  },
-  {
-    Icon: ShieldCheckIcon,
-    title: "CRA-ready reports",
-    desc: "Reports organized for your T2125 and GST/HST return, ready to hand over if the CRA asks.",
   },
   {
     Icon: CloudIcon,
@@ -30,16 +30,6 @@ const CA_ITEMS: TrustItem[] = [
     title: "Privacy-first design",
     desc: "Your financial data is never sold or used for advertising.",
   },
-  {
-    Icon: FileCheckIcon,
-    title: "Audit-ready documentation",
-    desc: "Every receipt image is kept with its date, so your records are complete if the CRA asks.",
-  },
-  {
-    Icon: ReceiptTaxIcon,
-    title: "GST / HST / PST tracking",
-    desc: "GST/HST, PST and QST are recorded from each receipt, by province.",
-  },
 ];
 
 const FR_ITEMS: TrustItem[] = [
@@ -47,11 +37,6 @@ const FR_ITEMS: TrustItem[] = [
     Icon: LockIcon,
     title: "Chiffré en transit (TLS) et au repos (AES-256)",
     desc: "Les reçus et les données financières sont chiffrés pendant leur envoi vers nos serveurs et pendant leur stockage.",
-  },
-  {
-    Icon: ShieldCheckIcon,
-    title: "Rapports prêts pour l'ARC",
-    desc: "Des rapports organisés pour votre T2125 et votre déclaration de TPS/TVH, prêts à remettre si l'ARC les demande.",
   },
   {
     Icon: CloudIcon,
@@ -62,16 +47,6 @@ const FR_ITEMS: TrustItem[] = [
     Icon: EyeOffIcon,
     title: "Confidentialité avant tout",
     desc: "Vos données financières ne sont jamais vendues ni utilisées à des fins publicitaires.",
-  },
-  {
-    Icon: FileCheckIcon,
-    title: "Documentation prête en cas de vérification",
-    desc: "Chaque image de reçu est conservée avec sa date, pour que vos dossiers soient complets si l'ARC les demande.",
-  },
-  {
-    Icon: ReceiptTaxIcon,
-    title: "Suivi de la TPS / TVH / TVP",
-    desc: "La TPS/TVH, la TVP et la TVQ sont enregistrées à partir de chaque reçu, par province.",
   },
 ];
 
@@ -138,7 +113,13 @@ export function Trust({ region = "ca" }: { region?: Region }) {
         </div>
 
         {/* Cards */}
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div
+          className={
+            region === "us"
+              ? "grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
+              : "grid grid-cols-1 gap-4 md:grid-cols-3"
+          }
+        >
           {items.map((item) => (
             <div
               key={item.title}

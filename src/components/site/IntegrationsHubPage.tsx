@@ -12,7 +12,7 @@ const CARD = "rounded-card border border-hairline bg-white shadow-[0_2px_12px_rg
 const CARD_HOVER =
   "transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_12px_40px_rgba(0,0,0,0.10)]";
 const CARD_LINK =
-  "group mt-auto inline-flex items-center gap-1.5 pt-3 text-sm font-medium text-ink underline-offset-2 hover:underline";
+  "group mt-auto inline-flex items-center gap-1.5 pt-3 text-sm font-medium text-ink";
 
 function Facts({ items }: { items: string[] }) {
   return (

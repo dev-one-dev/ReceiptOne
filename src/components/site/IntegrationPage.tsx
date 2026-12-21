@@ -14,6 +14,8 @@ const LINK =
 /**
  * Internal links: a router Link for a plain path, an <a> for one with a hash
  * (the router would drop the scroll target on a same-origin jump otherwise).
+ * data-no-anim: every caller styles its own hover (an underline, a card), so
+ * the global li/p link underline in styles.css would draw a second line.
  */
 export function InternalLink({
   href,
@@ -26,12 +28,12 @@ export function InternalLink({
 }) {
   if (href.includes("#"))
     return (
-      <a href={href} className={className}>
+      <a href={href} data-no-anim className={className}>
         {children}
       </a>
     );
   return (
-    <Link to={href as AppRoute} className={className}>
+    <Link to={href as AppRoute} data-no-anim className={className}>
       {children}
     </Link>
   );

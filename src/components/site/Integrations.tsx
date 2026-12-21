@@ -81,8 +81,14 @@ const COPY = {
   },
 } as const;
 
+/*
+ * Card links match the other landing cards (ArticlesSection's "Read article"):
+ * no underline, the arrow nudges on hover. data-no-anim opts them out of the
+ * global li/p link underline in styles.css, which otherwise stacked a second
+ * line under the text.
+ */
 const CARD_LINK =
-  "group mt-auto inline-flex items-center gap-1.5 pt-4 text-sm font-medium text-ink underline-offset-2 hover:underline";
+  "group mt-auto inline-flex items-center gap-1.5 pt-4 text-sm font-medium text-ink";
 const ARROW = "size-4 transition-transform duration-200 group-hover:translate-x-1";
 
 export function Integrations() {
@@ -106,7 +112,7 @@ export function Integrations() {
             >
               <h3 className="text-lead tracking-body text-ink">{c.title}</h3>
               <p className="mt-3 text-sm text-ink-60">{c.desc}</p>
-              <Link to={c.page.href as AppRoute} className={CARD_LINK}>
+              <Link to={c.page.href as AppRoute} data-no-anim className={CARD_LINK}>
                 {c.page.label}
                 <ArrowRight className={ARROW} aria-hidden />
               </Link>
@@ -116,7 +122,7 @@ export function Integrations() {
 
         <p className="mt-6 text-center text-sm text-ink-60">{t.footnote}</p>
         <p className="mt-2 text-center">
-          <Link to={t.hub.href as AppRoute} className={`${CARD_LINK} pt-0`}>
+          <Link to={t.hub.href as AppRoute} data-no-anim className={`${CARD_LINK} pt-0`}>
             {t.hub.label}
             <ArrowRight className={ARROW} aria-hidden />
           </Link>
