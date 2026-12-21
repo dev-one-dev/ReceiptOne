@@ -216,48 +216,79 @@ export function FeatureCard({
         </div>
 
         {/* Image — order-first on odd rows puts it left */}
-        {f.illustration ? (
-          // 3:2 illustration that carries its own background: shown flat at
-          // the column's width, with no glow, shadow or device corners.
-          <div className={`flex justify-center ${imageFirst ? "lg:order-first" : ""}`}>
-            <img
+        <div className={`flex justify-center ${imageFirst ? "lg:order-first" : ""}`}>
+          {f.illustration ? (
+            // 3:2 illustration in the same lifted frame as the phone cards.
+            // 450px wide from sm is 300px tall, the height of the square
+            // phone images; below sm it fills the card's width.
+            <MockupFrame
               src={f.img}
               alt={f.alt}
               width={768}
               height={512}
-              className="h-auto w-full rounded-card"
-              loading="lazy"
-              draggable={false}
+              wrapperClass="relative w-full sm:w-auto"
+              widthClass="w-full"
+              smWidthClass="sm:w-[450px]"
             />
-          </div>
-        ) : (
-          <div className={`flex justify-center ${imageFirst ? "lg:order-first" : ""}`}>
-            <div className="relative">
-              {/* rounded-[2.5rem] traces the device body below, not a card.
-                Deliberately outside the two-radius vocabulary -- do not
-                collapse to rounded-card. */}
-              <div className="absolute inset-0 rounded-[2.5rem] bg-ember/10 blur-2xl" />
-              {/* rounded-[2rem] is the phone's own corner radius, not a card
-                radius. Deliberately outside the two-radius vocabulary --
-                collapsing it to 12px makes the mockup read as a bug. */}
-              <img
-                src={f.img}
-                srcSet={f.srcSet}
-                // Matches the rendered width below: 260px, 300px from sm.
-                sizes={f.srcSet ? "(min-width: 640px) 300px, 260px" : undefined}
-                alt={f.alt}
-                // Every feature image is square (CA webp at 600px = 2x the 300px
-                // max display; US PNGs at 1344px), so these reserve the box.
-                width={600}
-                height={600}
-                className="relative h-auto w-[260px] rounded-[2rem] shadow-[0_24px_64px_rgba(0,0,0,0.5)] sm:w-[300px]"
-                loading="lazy"
-                draggable={false}
-              />
-            </div>
-          </div>
-        )}
+          ) : (
+            <MockupFrame
+              src={f.img}
+              srcSet={f.srcSet}
+              // Matches the rendered width below: 260px, 300px from sm.
+              sizes={f.srcSet ? "(min-width: 640px) 300px, 260px" : undefined}
+              alt={f.alt}
+              // Every feature image is square (CA webp at 600px = 2x the 300px
+              // max display; US PNGs at 1344px), so these reserve the box.
+              width={600}
+              height={600}
+              widthClass="w-[260px]"
+              smWidthClass="sm:w-[300px]"
+            />
+          )}
+        </div>
       </div>
+    </div>
+  );
+}
+
+/**
+ * The lifted image frame every feature card uses: a soft ember glow behind
+ * the image, 2rem corners and a large drop shadow. Only the width differs
+ * between the square phone images and the 3:2 illustrations.
+ */
+function MockupFrame({
+  wrapperClass = "relative",
+  widthClass,
+  smWidthClass,
+  ...img
+}: {
+  src: string;
+  srcSet?: string;
+  sizes?: string;
+  alt: string;
+  width: number;
+  height: number;
+  wrapperClass?: string;
+  /** Width below sm, e.g. "w-[260px]". */
+  widthClass: string;
+  /** Width from sm, e.g. "sm:w-[300px]". */
+  smWidthClass: string;
+}) {
+  return (
+    <div className={wrapperClass}>
+      {/* rounded-[2.5rem] traces the image's corners below, not a card.
+          Deliberately outside the two-radius vocabulary -- do not
+          collapse to rounded-card. */}
+      <div className="absolute inset-0 rounded-[2.5rem] bg-ember/10 blur-2xl" />
+      {/* rounded-[2rem] is the phone's own corner radius, not a card
+          radius. Deliberately outside the two-radius vocabulary --
+          collapsing it to 12px makes the mockup read as a bug. */}
+      <img
+        {...img}
+        className={`relative h-auto ${widthClass} rounded-[2rem] shadow-[0_24px_64px_rgba(0,0,0,0.5)] ${smWidthClass}`}
+        loading="lazy"
+        draggable={false}
+      />
     </div>
   );
 }
