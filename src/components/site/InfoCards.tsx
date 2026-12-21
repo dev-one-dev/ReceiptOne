@@ -3,32 +3,59 @@ import abScreenMileage from "@/assets/figma/feat-mileage.webp";
 import icPhoneReports from "@/assets/figma/feat-reports.webp";
 import icPhoneExport from "@/assets/figma/feat-export.webp";
 import icPhoneHomeOffice from "@/assets/figma/feat-home-office.webp";
+import abScreenReceipts1200 from "@/assets/figma/feat-receipts@1200.webp";
+import icPhoneReports1200 from "@/assets/figma/feat-reports@1200.webp";
+import icPhoneExport1200 from "@/assets/figma/feat-export@1200.webp";
+import icPhoneHomeOffice1200 from "@/assets/figma/feat-home-office@1200.webp";
+import usReceipts from "@/assets/figma/feat-receipts-us.webp";
+import usReports from "@/assets/figma/feat-reports-us.webp";
 import usExport from "@/assets/figma/mileage-auto/US/Animation.png";
 import usMileage from "@/assets/figma/mileage-auto/US/Animation1.png";
 import usHomeOffice from "@/assets/figma/mileage-auto/US/Animation2.png";
 import { useLang } from "@/lib/use-lang";
 
-const CA_FEATURES = [
+type Feature = {
+  label: string;
+  title: string;
+  desc: string;
+  img: string;
+  /** 600w + 1200w candidates. Left unset on cards without a 1200px file. */
+  srcSet?: string;
+  alt: string;
+};
+
+/** 600w + 1200w srcset for a square card image. */
+const srcset = (w600: string, w1200: string) => `${w600} 600w, ${w1200} 1200w`;
+
+const RECEIPTS_SRCSET = srcset(abScreenReceipts, abScreenReceipts1200);
+const REPORTS_SRCSET = srcset(icPhoneReports, icPhoneReports1200);
+const EXPORT_SRCSET = srcset(icPhoneExport, icPhoneExport1200);
+const HOME_OFFICE_SRCSET = srcset(icPhoneHomeOffice, icPhoneHomeOffice1200);
+
+const CA_FEATURES: Feature[] = [
   {
     label: "Receipts",
     title: "Every receipt in one place",
     desc: "Snap a photo, upload an image or PDF, or forward an e-mail receipt. ReceiptOne reads the details and you check them.",
     img: abScreenReceipts,
-    alt: "ReceiptOne app showing receipts list with CAD amounts",
+    srcSet: RECEIPTS_SRCSET,
+    alt: "ReceiptOne receipt list with tax and deductible amounts in CAD",
   },
   {
     label: "Reports",
     title: "Reports whenever you need them",
     desc: "Export to PDF or CSV with totals, categories and links to each receipt.",
     img: icPhoneReports,
-    alt: "ReceiptOne app showing reports list",
+    srcSet: REPORTS_SRCSET,
+    alt: "T2125 report with CRA line numbers and expense totals in CAD",
   },
   {
     label: "Web app",
     title: "Scan on your phone. Manage on your computer.",
     desc: "Receipts you capture on your phone show up in the web app right away.",
     img: icPhoneExport,
-    alt: "ReceiptOne app showing CSV export screen",
+    srcSet: EXPORT_SRCSET,
+    alt: "Receipt forwarding address and setup steps for emailed receipts",
   },
   {
     label: "Mileage",
@@ -42,7 +69,8 @@ const CA_FEATURES = [
     title: "Track your home office expenses",
     desc: "Enter your home expenses and the size of your workspace and your home. ReceiptOne works out the workspace percentage and applies it to your home costs, ready for your T2125.",
     img: icPhoneHomeOffice,
-    alt: "ReceiptOne app showing home office deduction results",
+    srcSet: HOME_OFFICE_SRCSET,
+    alt: "Business-use-of-home expenses on T2125 line 9945 with the workspace share",
   },
 ];
 
@@ -50,27 +78,30 @@ const CA_FEATURES = [
  * French copy of CA_FEATURES (same images). Tax wording follows the portal's
  * fr locale: "Tableau A", "pourcentage d'utilisation professionnelle".
  */
-const FR_FEATURES = [
+const FR_FEATURES: Feature[] = [
   {
     label: "Reçus",
     title: "Tous vos reçus au même endroit",
     desc: "Prenez une photo, téléversez une image ou un PDF, ou transférez un reçu de courriel. ReceiptOne en lit les détails et vous les vérifiez.",
     img: abScreenReceipts,
-    alt: "Application ReceiptOne affichant la liste des reçus avec des montants en CAD",
+    srcSet: RECEIPTS_SRCSET,
+    alt: "Liste de reçus ReceiptOne avec les taxes et les montants déductibles en CAD",
   },
   {
     label: "Rapports",
     title: "Des rapports quand vous en avez besoin",
     desc: "Exportez en PDF ou en CSV avec les totaux, les catégories et des liens vers chaque reçu.",
     img: icPhoneReports,
-    alt: "Application ReceiptOne affichant la liste des rapports",
+    srcSet: REPORTS_SRCSET,
+    alt: "Rapport T2125 avec les numéros de ligne de l'ARC et les totaux des dépenses en CAD",
   },
   {
     label: "Application Web",
     title: "Numérisez sur votre téléphone. Gérez sur votre ordinateur.",
     desc: "Les reçus saisis sur votre téléphone apparaissent aussitôt dans l'application Web.",
     img: icPhoneExport,
-    alt: "Application ReceiptOne affichant l'écran d'exportation CSV",
+    srcSet: EXPORT_SRCSET,
+    alt: "Adresse de transfert des reçus et étapes pour envoyer vos reçus par courriel",
   },
   {
     label: "Kilométrage",
@@ -84,16 +115,24 @@ const FR_FEATURES = [
     title: "Suivez les dépenses de votre bureau à domicile",
     desc: "Entrez vos dépenses du domicile ainsi que la superficie de votre espace de travail et de votre domicile. ReceiptOne calcule le pourcentage de l'espace de travail et l'applique à vos frais de résidence, prêt pour votre T2125.",
     img: icPhoneHomeOffice,
-    alt: "Application ReceiptOne affichant les résultats de la déduction pour bureau à domicile",
+    srcSet: HOME_OFFICE_SRCSET,
+    alt: "Frais d'utilisation de la résidence aux fins de l'entreprise, ligne 9945 du T2125, avec la part de l'espace de travail",
   },
 ];
 
-const US_FEATURES = CA_FEATURES.map((f) => {
+/**
+ * /us keeps its own images (the -us files are the CA art from before the
+ * 2026-12 refresh) and its own alt text, and renders without a srcset.
+ */
+const US_FEATURES: Feature[] = CA_FEATURES.map(({ srcSet: _caSrcSet, ...f }) => {
   if (f.label === "Receipts")
     return {
       ...f,
+      img: usReceipts,
       alt: "ReceiptOne app showing receipts list with USD amounts",
     };
+  if (f.label === "Reports")
+    return { ...f, img: usReports, alt: "ReceiptOne app showing reports list" };
   if (f.label === "Web app")
     return { ...f, img: usExport, alt: "ReceiptOne app showing CSV export screen" };
   if (f.label === "Mileage")
@@ -151,8 +190,6 @@ export function InfoCards({ region = "ca" }: { region?: "ca" | "us" }) {
   );
 }
 
-type Feature = (typeof CA_FEATURES)[number];
-
 /** The Canadian "Mileage" card, also shown on /ca/drivers. */
 export const CA_MILEAGE_FEATURE: Feature = CA_FEATURES.find((f) => f.label === "Mileage")!;
 
@@ -187,6 +224,9 @@ export function FeatureCard({
                 collapsing it to 12px makes the mockup read as a bug. */}
             <img
               src={f.img}
+              srcSet={f.srcSet}
+              // Matches the rendered width below: 260px, 300px from sm.
+              sizes={f.srcSet ? "(min-width: 640px) 300px, 260px" : undefined}
               alt={f.alt}
               // Every feature image is square (CA webp at 600px = 2x the 300px
               // max display; US PNGs at 1344px), so these reserve the box.
