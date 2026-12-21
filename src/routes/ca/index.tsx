@@ -82,7 +82,7 @@ function CanadaPage() {
       <Trust region="ca" />
       <Pricing region="ca" />
       <CanadaGuides />
-      <Faq groups={[integrationsFaqGroup]} />
+      <Faq groups={[integrationsFaqGroup]} plainLinks />
       <Footer now={now} />
     </main>
   );

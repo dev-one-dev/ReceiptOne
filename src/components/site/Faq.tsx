@@ -519,10 +519,18 @@ export function FaqVideoPlayer({ video }: { video: FaqVideo }) {
 export function FaqAccordion({
   items,
   showVideos = true,
+  plainLinks = false,
 }: {
   items: QA[];
   /** The landing widget passes false: its pages stay video-free. */
   showVideos?: boolean;
+  /**
+   * Marks answer links data-no-anim, so the global li/p hover underline in
+   * styles.css does not stack a second line under their own underline.
+   * Passed by /ca, /fr, /faq and /fr/faq; /us and /us/faq leave it off so
+   * their markup is unchanged.
+   */
+  plainLinks?: boolean;
 }) {
   const [open, setOpen] = useState<number | null>(null);
 
@@ -613,6 +621,7 @@ export function FaqAccordion({
                           href={it.link.to}
                           target="_blank"
                           rel="noopener noreferrer"
+                          data-no-anim={plainLinks || undefined}
                           className="font-medium text-ink underline underline-offset-2 transition-[text-underline-offset] duration-150 hover:underline-offset-4"
                         >
                           {it.link.label}
@@ -622,6 +631,7 @@ export function FaqAccordion({
                           to={it.link.to as any}
                           params={it.link.slug ? ({ slug: it.link.slug } as any) : undefined}
                           hrefLang={it.link.en ? "en" : undefined}
+                          data-no-anim={plainLinks || undefined}
                           className="font-medium text-ink underline underline-offset-2 transition-[text-underline-offset] duration-150 hover:underline-offset-4"
                         >
                           {it.link.label}
@@ -680,11 +690,14 @@ export function Faq({
   limit = FAQ_LANDING_LIMIT,
   helpCenterPath = "/faq",
   groups = [],
+  plainLinks = false,
 }: {
   items?: QA[];
   limit?: number;
   helpCenterPath?: string;
   groups?: { category: string; items: QA[] }[];
+  /** See FaqAccordion. */
+  plainLinks?: boolean;
 } = {}) {
   const displayed = items.slice(0, limit);
   const fr = useLang() === "fr";
@@ -703,7 +716,7 @@ export function Faq({
       </div>
 
       {/* Accordion */}
-      <FaqAccordion items={displayed} showVideos={false} />
+      <FaqAccordion items={displayed} showVideos={false} plainLinks={plainLinks} />
 
       {groups.map((g) => (
         <div key={g.category} className="mt-6">
@@ -713,7 +726,7 @@ export function Faq({
             </span>
             <div className="h-px flex-1 bg-ink-05" aria-hidden />
           </div>
-          <FaqAccordion items={g.items} showVideos={false} />
+          <FaqAccordion items={g.items} showVideos={false} plainLinks={plainLinks} />
         </div>
       ))}
 

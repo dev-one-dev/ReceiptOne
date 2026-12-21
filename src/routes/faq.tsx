@@ -80,7 +80,7 @@ function FaqPage() {
                   <div className="h-px flex-1 bg-ink-05" aria-hidden />
                 </div>
 
-                <FaqAccordion items={items} />
+                <FaqAccordion items={items} plainLinks />
               </div>
             ))}
           </div>
