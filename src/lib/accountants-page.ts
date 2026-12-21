@@ -18,7 +18,9 @@ import type { IntegrationCopy, IntegrationSeo } from "@/lib/integration-page";
  * subscription; period ZIP up to 24 months); emailAccountantInvite (live);
  * AccountantClients.tsx and AccountantReport.tsx (client list, report tiles,
  * receipts, downloads); annualTaxReport.ts (T2125 parts and lines, Chart A,
- * CCA never calculated). There is no way for an accountant to ask a client
+ * line 9936); assetsPage.{en,fr}.json (CCA by class estimated on the Assets
+ * page and written to the tax year by the client; recapture and terminal loss
+ * not carried over), or CCA entered by hand. There is no way for an accountant to ask a client
  * for access from the app, and no GST/HST return in the accountant's view.
  */
 
@@ -210,7 +212,15 @@ const EN: IntegrationCopy = {
         },
         {
           type: "p",
-          text: "Gross income appears if the client entered it. ReceiptOne does not calculate capital cost allowance, does not decide whether an expense is deductible and does not file the return. That judgement stays with you.",
+          text: "Capital cost allowance (CCA) goes on line 9936. The client can enter the amounts, or list equipment and vehicles on the Assets page, which estimates CCA by class for them to use in the tax year. Recapture and terminal loss are shown there but not carried into the report, so check the CCA before you file.",
+          link: {
+            href: "/articles/capital-cost-allowance-self-employed-canada",
+            label: "Read our guide to capital cost allowance",
+          },
+        },
+        {
+          type: "p",
+          text: "Gross income appears if the client entered it. ReceiptOne does not decide whether an expense is deductible and does not file the return. That judgement stays with you.",
           link: {
             href: "/articles/t2125-form-guide-canada",
             label: "Read our line-by-line guide to Form T2125",
@@ -405,7 +415,15 @@ const FR: IntegrationCopy = {
         },
         {
           type: "p",
-          text: "Le revenu brut y figure si le client l'a saisi. ReceiptOne ne calcule pas la déduction pour amortissement, ne décide pas si une dépense est déductible et ne produit pas la déclaration. Ce jugement vous revient.",
+          text: "La déduction pour amortissement (DPA) va à la ligne 9936. Le client peut saisir les montants, ou inscrire son équipement et ses véhicules à la page Immobilisations, qui estime la DPA par catégorie pour qu'il l'utilise dans l'année d'imposition. La récupération et la perte finale y sont affichées, mais ne sont pas reportées dans le rapport : vérifiez donc la DPA avant de produire la déclaration.",
+          link: {
+            href: "/fr/articles/deduction-pour-amortissement-travailleur-autonome",
+            label: "Lire notre guide sur la déduction pour amortissement",
+          },
+        },
+        {
+          type: "p",
+          text: "Le revenu brut y figure si le client l'a saisi. ReceiptOne ne décide pas si une dépense est déductible et ne produit pas la déclaration. Ce jugement vous revient.",
           link: {
             href: "/fr/articles/guide-formulaire-t2125",
             label: "Lire notre guide du formulaire T2125, ligne par ligne",

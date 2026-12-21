@@ -1,5 +1,9 @@
 # ReceiptOne — Claude Code Guidelines
 
+## Working rule
+
+Working rule from the owner: if you find a factual error, outdated text, broken link, failing test or small bug while working on any task, fix it in the same run and list it in the report. Do not stop to ask. Ask first ONLY for: deleting user data, changing Firestore data or firestore.rules, changing another owner's functions (Alexei's), changes to /us beyond factual fixes, spending money, or anything that can't be undone. Deploying portal-owned Cloud Functions by name is allowed when the change requires it (account db@receipt-one.com; if login expired, stop and say so).
+
 ## Design System
 
 All tokens live in `src/receiptone-tokens.css`, imported once from
