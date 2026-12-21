@@ -319,7 +319,7 @@ test("existing articles: rendered text and head unchanged", async () => {
       .replace(/<p[^>]*data-correction-line[^>]*>[\s\S]*?<\/p>/, "")
       .replace(/<div data-app-qr[^>]*>[\s\S]*?<\/div>/g, "")
       // The footer's Integrations link (2026-12-21) is on every page.
-      .replace(/<li><a href="\/ca\/integrations\/quickbooks"[^>]*>Integrations<\/a><\/li>/, "");
+      .replace(/<li><a href="\/ca\/integrations"[^>]*>Integrations<\/a><\/li>/, "");
   // Articles translated into French later gained hreflang alternates (en-CA,
   // fr-CA, x-default) in <head> only; tests/fr-articles.test.ts asserts that
   // exact set. Drop them so the hash still guards the rest of the head.

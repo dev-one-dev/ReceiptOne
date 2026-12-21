@@ -2,7 +2,6 @@ import type { AppRoute } from "@/lib/routes";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { useLang } from "@/lib/use-lang";
-import { ACCOUNTING_FAQ_IDS } from "@/components/site/Faq";
 
 /*
  * The accounting integrations, between NotAll and Testimonials on /ca and /fr.
@@ -13,13 +12,11 @@ import { ACCOUNTING_FAQ_IDS } from "@/components/site/Faq";
  * trial". Brand names are plain text: no third-party logos. Plaid and
  * Wealthsimple are not live and are not named here.
  *
- * The QuickBooks card links to /ca/integrations/quickbooks (or /fr/...). The
- * Xero and FreshBooks cards link to the matching FAQ answer, rendered on the
- * same page by <Faq groups> (the anchor opens it), until they have pages.
+ * Each card links to the integration's page (/ca/integrations/* or
+ * /fr/integrations/*), and the footnote to the integrations hub.
  */
 
-/** `page`: the card links to the integration's own page instead of the FAQ answer. */
-type Card = { title: string; desc: string; page?: { href: string; label: string } };
+type Card = { title: string; desc: string; page: { href: string; label: string } };
 
 const COPY = {
   en: {
@@ -37,13 +34,18 @@ const COPY = {
       {
         title: "Xero",
         desc: "Receipts go in as Spend Money or bills, with the file attached, on your own accounts and tax rates.",
+        page: { href: "/ca/integrations/xero", label: "How the Xero integration works" },
       },
       {
         title: "FreshBooks",
         desc: "Receipts become expenses with the file and the receipt's taxes, filed under your own categories.",
+        page: {
+          href: "/ca/integrations/freshbooks",
+          label: "How the FreshBooks integration works",
+        },
       },
     ] satisfies Card[],
-    link: "How it works",
+    hub: { href: "/ca/integrations", label: "See all integrations" },
     footnote:
       "Connect under Integrations in the web app. Included in every plan and in the free trial.",
   },
@@ -62,13 +64,18 @@ const COPY = {
       {
         title: "Xero",
         desc: "Les reçus arrivent en dépenses payées (Spend Money) ou en factures à payer, avec le fichier joint, selon vos comptes et vos taux de taxe.",
+        page: { href: "/fr/integrations/xero", label: "Comment fonctionne l'intégration Xero" },
       },
       {
         title: "FreshBooks",
         desc: "Les reçus deviennent des dépenses avec le fichier et les taxes du reçu, classées dans vos propres catégories.",
+        page: {
+          href: "/fr/integrations/freshbooks",
+          label: "Comment fonctionne l'intégration FreshBooks",
+        },
       },
     ] satisfies Card[],
-    link: "Comment ça marche",
+    hub: { href: "/fr/integrations", label: "Voir toutes les intégrations" },
     footnote:
       "Connectez votre logiciel sous Intégrations dans l'application Web. Inclus dans tous les forfaits et pendant l'essai gratuit.",
   },
@@ -99,23 +106,21 @@ export function Integrations() {
             >
               <h3 className="text-lead tracking-body text-ink">{c.title}</h3>
               <p className="mt-3 text-sm text-ink-60">{c.desc}</p>
-              {c.page ? (
-                <Link to={c.page.href as AppRoute} className={CARD_LINK}>
-                  {c.page.label}
-                  <ArrowRight className={ARROW} aria-hidden />
-                </Link>
-              ) : (
-                <a href={`#${ACCOUNTING_FAQ_IDS[0]}`} className={CARD_LINK}>
-                  {t.link}
-                  <span className="sr-only">: {c.title}</span>
-                  <ArrowRight className={ARROW} aria-hidden />
-                </a>
-              )}
+              <Link to={c.page.href as AppRoute} className={CARD_LINK}>
+                {c.page.label}
+                <ArrowRight className={ARROW} aria-hidden />
+              </Link>
             </li>
           ))}
         </ul>
 
         <p className="mt-6 text-center text-sm text-ink-60">{t.footnote}</p>
+        <p className="mt-2 text-center">
+          <Link to={t.hub.href as AppRoute} className={`${CARD_LINK} pt-0`}>
+            {t.hub.label}
+            <ArrowRight className={ARROW} aria-hidden />
+          </Link>
+        </p>
       </div>
     </section>
   );

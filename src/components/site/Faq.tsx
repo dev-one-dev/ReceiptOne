@@ -173,7 +173,7 @@ export const faqItems: QA[] = [
     q: "Can I forward receipts by email?",
     a: "Yes. Every account gets its own receipt address. Forward an e-mail receipt to it and it lands in the app, alongside the receipts you scan with your camera or upload from your photo library.",
   },
-  telegramQA,
+  { ...telegramQA, id: "faq-telegram" },
   {
     q: "Where is my data stored?",
     a: "Your data is stored and processed on Firebase and Google Cloud in the United States: the database in the nam5 multi-region (Iowa and South Carolina), receipt images and files in Cloud Storage in the United States, and server-side processing in us-central1 (Iowa). Some of our service providers also process information outside Canada — see our Privacy Policy for the full list.",

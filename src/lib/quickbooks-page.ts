@@ -1,5 +1,10 @@
 import type { Lang } from "@/lib/locales";
-import { appUrl } from "@/lib/external";
+import {
+  integrationCtaHref,
+  type IntegrationBlock,
+  type IntegrationCopy,
+  type IntegrationSection,
+} from "@/lib/integration-page";
 import { TRIAL_DAYS } from "@/lib/pricing";
 
 /**
@@ -38,37 +43,19 @@ export const QBO_SEO: Record<Lang, { title: string; description: string }> = {
 };
 
 export function qboCtaHref(lang: Lang): string {
-  return `${appUrl("/signup")}?utm_source=landing&utm_medium=integration-page&utm_campaign=quickbooks&utm_content=${lang}`;
+  return integrationCtaHref("quickbooks", lang);
 }
 
-/** A paragraph; `link` renders as an inline internal link after the text. */
-export type QboBlock =
-  | { type: "p"; text: string; link?: { href: string; label: string } }
-  | { type: "ul"; items: string[] }
-  | { type: "ol"; items: string[] };
-
-export interface QboSection {
-  id: string;
-  h2: string;
-  blocks: QboBlock[];
-}
-
-export interface QboCopy {
-  breadcrumb: { home: string; homePath: string; current: string };
-  eyebrow: string;
-  h1: string;
-  lead: string;
-  sections: QboSection[];
-  faq: { eyebrow: string; h2: string; items: { q: string; a: string }[] };
-  related: { label: string; links: { href: string; label: string }[] };
-  cta: { h2: string; body: string; button: string };
-}
+export type QboBlock = IntegrationBlock;
+export type QboSection = IntegrationSection;
+export type QboCopy = IntegrationCopy;
 
 const EN: QboCopy = {
   breadcrumb: {
     home: "ReceiptOne Canada",
     homePath: "/ca",
-    current: "QuickBooks Online integration",
+    parent: { label: "Integrations", path: "/ca/integrations" },
+    current: "QuickBooks Online",
   },
   eyebrow: "QuickBooks Online integration",
   h1: "Send receipts to QuickBooks Online, with GST/HST in place",
@@ -211,7 +198,9 @@ const EN: QboCopy = {
   related: {
     label: "More from ReceiptOne",
     links: [
-      { href: "/ca#integrations", label: "Xero and FreshBooks integrations" },
+      { href: "/ca/integrations/xero", label: "Xero integration" },
+      { href: "/ca/integrations/freshbooks", label: "FreshBooks integration" },
+      { href: "/ca/integrations", label: "All ReceiptOne integrations" },
       { href: "/ca#pricing", label: "ReceiptOne plans and prices" },
       { href: "/faq#faq-accounting-software", label: "Accounting integrations in the Help Center" },
       {
@@ -231,7 +220,8 @@ const FR: QboCopy = {
   breadcrumb: {
     home: "ReceiptOne Canada",
     homePath: "/fr",
-    current: "Intégration QuickBooks Online",
+    parent: { label: "Intégrations", path: "/fr/integrations" },
+    current: "QuickBooks Online",
   },
   eyebrow: "Intégration QuickBooks Online",
   h1: "Vos reçus dans QuickBooks Online, TPS/TVH et TVQ comprises",
@@ -374,7 +364,9 @@ const FR: QboCopy = {
   related: {
     label: "Ailleurs sur ReceiptOne",
     links: [
-      { href: "/fr#integrations", label: "Intégrations Xero et FreshBooks" },
+      { href: "/fr/integrations/xero", label: "Intégration Xero" },
+      { href: "/fr/integrations/freshbooks", label: "Intégration FreshBooks" },
+      { href: "/fr/integrations", label: "Toutes les intégrations de ReceiptOne" },
       { href: "/fr#pricing", label: "Forfaits et tarifs de ReceiptOne" },
       {
         href: "/fr/faq#faq-accounting-software",

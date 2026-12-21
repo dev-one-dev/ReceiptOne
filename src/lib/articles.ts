@@ -3643,7 +3643,20 @@ export const ARTICLES: Article[] = [
       },
       {
         type: "p",
-        text: "The connection works one way, from ReceiptOne to your accounting software, and needs an active ReceiptOne trial or subscription. Xero and FreshBooks are supported in the same way. Using both costs more than either alone, so it makes sense when ReceiptOne's receipt capture and per-receipt tax labels save you real time. Capture receipts only in ReceiptOne, so the same receipt is not entered twice.",
+        text: "The connection works one way, from ReceiptOne to your accounting software, and needs an active ReceiptOne trial or subscription. Using both costs more than either alone, so it makes sense when ReceiptOne's receipt capture and per-receipt tax labels save you real time. Capture receipts only in ReceiptOne, so the same receipt is not entered twice.",
+      },
+      {
+        type: "p",
+        text: "Xero and FreshBooks are supported in the same way. In Xero, each receipt goes in as Spend Money or a bill with its file attached, on the tax rate you choose.",
+        link: { href: "/ca/integrations/xero", label: "How the Xero integration works" },
+      },
+      {
+        type: "p",
+        text: "In FreshBooks, each receipt becomes an expense with its file and up to two tax lines from the receipt.",
+        link: {
+          href: "/ca/integrations/freshbooks",
+          label: "How the FreshBooks integration works",
+        },
       },
       {
         type: "p",

@@ -195,7 +195,7 @@ test("qbo page: WebPage, BreadcrumbList and FAQPage JSON-LD; WebPage refers to t
     const crumbs = nodes.find((n) => n["@type"] === "BreadcrumbList").itemListElement;
     assert.deepEqual(
       crumbs.map((c: { item: string }) => c.item),
-      [ORIGIN + p.home, ORIGIN + p.path],
+      [ORIGIN + p.home, `${ORIGIN}${p.home}/integrations`, ORIGIN + p.path],
     );
     // The FAQ JSON-LD is the FAQ on the page, question for question.
     const faq = nodes.find((n) => n["@type"] === "FAQPage").mainEntity;
@@ -274,8 +274,8 @@ test("qbo page: linked from the landing card, the footer, the FAQ answer and the
   ] as const) {
     const { html } = await mod.render(routeId, path);
     const count = html.split(`href="${target}"`).length - 1;
-    // Integrations card, FAQ answer (landing Integrations group) and footer.
-    assert.ok(count >= 3, `${path} links to ${target} ${count} times`);
+    // Integrations card and FAQ answer (landing Integrations group).
+    assert.ok(count >= 2, `${path} links to ${target} ${count} times`);
   }
   const { html: us } = await mod.render("/us/", "/us");
   assert.ok(!us.includes("integrations/quickbooks"), "/us does not link to the page");

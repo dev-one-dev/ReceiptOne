@@ -36,10 +36,16 @@ import { Route as RCodeRouteImport } from './routes/r/$code'
 import { Route as UsIndexRouteImport } from './routes/us/index'
 import { Route as UsContactRouteImport } from './routes/us/contact'
 import { Route as UsFaqRouteImport } from './routes/us/faq'
+import { Route as CaIntegrationsIndexRouteImport } from './routes/ca/integrations/index'
+import { Route as CaIntegrationsFreshbooksRouteImport } from './routes/ca/integrations/freshbooks'
 import { Route as CaIntegrationsQuickbooksRouteImport } from './routes/ca/integrations/quickbooks'
+import { Route as CaIntegrationsXeroRouteImport } from './routes/ca/integrations/xero'
 import { Route as FrArticlesIndexRouteImport } from './routes/fr/articles/index'
 import { Route as FrArticlesSlugRouteImport } from './routes/fr/articles/$slug'
+import { Route as FrIntegrationsIndexRouteImport } from './routes/fr/integrations/index'
+import { Route as FrIntegrationsFreshbooksRouteImport } from './routes/fr/integrations/freshbooks'
 import { Route as FrIntegrationsQuickbooksRouteImport } from './routes/fr/integrations/quickbooks'
+import { Route as FrIntegrationsXeroRouteImport } from './routes/fr/integrations/xero'
 import { Route as UsArticlesIndexRouteImport } from './routes/us/articles/index'
 import { Route as UsArticlesSlugRouteImport } from './routes/us/articles/$slug'
 
@@ -179,12 +185,28 @@ const UsFaqRoute = UsFaqRouteImport.update({
   path: '/faq',
   getParentRoute: () => UsRoute,
 } as any)
+const CaIntegrationsIndexRoute = CaIntegrationsIndexRouteImport.update({
+  id: '/integrations/',
+  path: '/integrations/',
+  getParentRoute: () => CaRoute,
+} as any)
+const CaIntegrationsFreshbooksRoute =
+  CaIntegrationsFreshbooksRouteImport.update({
+    id: '/integrations/freshbooks',
+    path: '/integrations/freshbooks',
+    getParentRoute: () => CaRoute,
+  } as any)
 const CaIntegrationsQuickbooksRoute =
   CaIntegrationsQuickbooksRouteImport.update({
     id: '/integrations/quickbooks',
     path: '/integrations/quickbooks',
     getParentRoute: () => CaRoute,
   } as any)
+const CaIntegrationsXeroRoute = CaIntegrationsXeroRouteImport.update({
+  id: '/integrations/xero',
+  path: '/integrations/xero',
+  getParentRoute: () => CaRoute,
+} as any)
 const FrArticlesIndexRoute = FrArticlesIndexRouteImport.update({
   id: '/articles/',
   path: '/articles/',
@@ -195,12 +217,28 @@ const FrArticlesSlugRoute = FrArticlesSlugRouteImport.update({
   path: '/articles/$slug',
   getParentRoute: () => FrRoute,
 } as any)
+const FrIntegrationsIndexRoute = FrIntegrationsIndexRouteImport.update({
+  id: '/integrations/',
+  path: '/integrations/',
+  getParentRoute: () => FrRoute,
+} as any)
+const FrIntegrationsFreshbooksRoute =
+  FrIntegrationsFreshbooksRouteImport.update({
+    id: '/integrations/freshbooks',
+    path: '/integrations/freshbooks',
+    getParentRoute: () => FrRoute,
+  } as any)
 const FrIntegrationsQuickbooksRoute =
   FrIntegrationsQuickbooksRouteImport.update({
     id: '/integrations/quickbooks',
     path: '/integrations/quickbooks',
     getParentRoute: () => FrRoute,
   } as any)
+const FrIntegrationsXeroRoute = FrIntegrationsXeroRouteImport.update({
+  id: '/integrations/xero',
+  path: '/integrations/xero',
+  getParentRoute: () => FrRoute,
+} as any)
 const UsArticlesIndexRoute = UsArticlesIndexRouteImport.update({
   id: '/articles/',
   path: '/articles/',
@@ -240,11 +278,17 @@ export interface FileRoutesByFullPath {
   '/ca/': typeof CaIndexRoute
   '/fr/': typeof FrIndexRoute
   '/us/': typeof UsIndexRoute
+  '/ca/integrations/freshbooks': typeof CaIntegrationsFreshbooksRoute
   '/ca/integrations/quickbooks': typeof CaIntegrationsQuickbooksRoute
+  '/ca/integrations/xero': typeof CaIntegrationsXeroRoute
   '/fr/articles/$slug': typeof FrArticlesSlugRoute
+  '/fr/integrations/freshbooks': typeof FrIntegrationsFreshbooksRoute
   '/fr/integrations/quickbooks': typeof FrIntegrationsQuickbooksRoute
+  '/fr/integrations/xero': typeof FrIntegrationsXeroRoute
   '/us/articles/$slug': typeof UsArticlesSlugRoute
+  '/ca/integrations/': typeof CaIntegrationsIndexRoute
   '/fr/articles/': typeof FrArticlesIndexRoute
+  '/fr/integrations/': typeof FrIntegrationsIndexRoute
   '/us/articles/': typeof UsArticlesIndexRoute
 }
 export interface FileRoutesByTo {
@@ -272,11 +316,17 @@ export interface FileRoutesByTo {
   '/ca': typeof CaIndexRoute
   '/fr': typeof FrIndexRoute
   '/us': typeof UsIndexRoute
+  '/ca/integrations/freshbooks': typeof CaIntegrationsFreshbooksRoute
   '/ca/integrations/quickbooks': typeof CaIntegrationsQuickbooksRoute
+  '/ca/integrations/xero': typeof CaIntegrationsXeroRoute
   '/fr/articles/$slug': typeof FrArticlesSlugRoute
+  '/fr/integrations/freshbooks': typeof FrIntegrationsFreshbooksRoute
   '/fr/integrations/quickbooks': typeof FrIntegrationsQuickbooksRoute
+  '/fr/integrations/xero': typeof FrIntegrationsXeroRoute
   '/us/articles/$slug': typeof UsArticlesSlugRoute
+  '/ca/integrations': typeof CaIntegrationsIndexRoute
   '/fr/articles': typeof FrArticlesIndexRoute
+  '/fr/integrations': typeof FrIntegrationsIndexRoute
   '/us/articles': typeof UsArticlesIndexRoute
 }
 export interface FileRoutesById {
@@ -308,11 +358,17 @@ export interface FileRoutesById {
   '/ca/': typeof CaIndexRoute
   '/fr/': typeof FrIndexRoute
   '/us/': typeof UsIndexRoute
+  '/ca/integrations/freshbooks': typeof CaIntegrationsFreshbooksRoute
   '/ca/integrations/quickbooks': typeof CaIntegrationsQuickbooksRoute
+  '/ca/integrations/xero': typeof CaIntegrationsXeroRoute
   '/fr/articles/$slug': typeof FrArticlesSlugRoute
+  '/fr/integrations/freshbooks': typeof FrIntegrationsFreshbooksRoute
   '/fr/integrations/quickbooks': typeof FrIntegrationsQuickbooksRoute
+  '/fr/integrations/xero': typeof FrIntegrationsXeroRoute
   '/us/articles/$slug': typeof UsArticlesSlugRoute
+  '/ca/integrations/': typeof CaIntegrationsIndexRoute
   '/fr/articles/': typeof FrArticlesIndexRoute
+  '/fr/integrations/': typeof FrIntegrationsIndexRoute
   '/us/articles/': typeof UsArticlesIndexRoute
 }
 export interface FileRouteTypes {
@@ -345,11 +401,17 @@ export interface FileRouteTypes {
     | '/ca/'
     | '/fr/'
     | '/us/'
+    | '/ca/integrations/freshbooks'
     | '/ca/integrations/quickbooks'
+    | '/ca/integrations/xero'
     | '/fr/articles/$slug'
+    | '/fr/integrations/freshbooks'
     | '/fr/integrations/quickbooks'
+    | '/fr/integrations/xero'
     | '/us/articles/$slug'
+    | '/ca/integrations/'
     | '/fr/articles/'
+    | '/fr/integrations/'
     | '/us/articles/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -377,11 +439,17 @@ export interface FileRouteTypes {
     | '/ca'
     | '/fr'
     | '/us'
+    | '/ca/integrations/freshbooks'
     | '/ca/integrations/quickbooks'
+    | '/ca/integrations/xero'
     | '/fr/articles/$slug'
+    | '/fr/integrations/freshbooks'
     | '/fr/integrations/quickbooks'
+    | '/fr/integrations/xero'
     | '/us/articles/$slug'
+    | '/ca/integrations'
     | '/fr/articles'
+    | '/fr/integrations'
     | '/us/articles'
   id:
     | '__root__'
@@ -412,11 +480,17 @@ export interface FileRouteTypes {
     | '/ca/'
     | '/fr/'
     | '/us/'
+    | '/ca/integrations/freshbooks'
     | '/ca/integrations/quickbooks'
+    | '/ca/integrations/xero'
     | '/fr/articles/$slug'
+    | '/fr/integrations/freshbooks'
     | '/fr/integrations/quickbooks'
+    | '/fr/integrations/xero'
     | '/us/articles/$slug'
+    | '/ca/integrations/'
     | '/fr/articles/'
+    | '/fr/integrations/'
     | '/us/articles/'
   fileRoutesById: FileRoutesById
 }
@@ -626,11 +700,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof UsFaqRouteImport
       parentRoute: typeof UsRoute
     }
+    '/ca/integrations/': {
+      id: '/ca/integrations/'
+      path: '/integrations'
+      fullPath: '/ca/integrations/'
+      preLoaderRoute: typeof CaIntegrationsIndexRouteImport
+      parentRoute: typeof CaRoute
+    }
+    '/ca/integrations/freshbooks': {
+      id: '/ca/integrations/freshbooks'
+      path: '/integrations/freshbooks'
+      fullPath: '/ca/integrations/freshbooks'
+      preLoaderRoute: typeof CaIntegrationsFreshbooksRouteImport
+      parentRoute: typeof CaRoute
+    }
     '/ca/integrations/quickbooks': {
       id: '/ca/integrations/quickbooks'
       path: '/integrations/quickbooks'
       fullPath: '/ca/integrations/quickbooks'
       preLoaderRoute: typeof CaIntegrationsQuickbooksRouteImport
+      parentRoute: typeof CaRoute
+    }
+    '/ca/integrations/xero': {
+      id: '/ca/integrations/xero'
+      path: '/integrations/xero'
+      fullPath: '/ca/integrations/xero'
+      preLoaderRoute: typeof CaIntegrationsXeroRouteImport
       parentRoute: typeof CaRoute
     }
     '/fr/articles/': {
@@ -647,11 +742,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FrArticlesSlugRouteImport
       parentRoute: typeof FrRoute
     }
+    '/fr/integrations/': {
+      id: '/fr/integrations/'
+      path: '/integrations'
+      fullPath: '/fr/integrations/'
+      preLoaderRoute: typeof FrIntegrationsIndexRouteImport
+      parentRoute: typeof FrRoute
+    }
+    '/fr/integrations/freshbooks': {
+      id: '/fr/integrations/freshbooks'
+      path: '/integrations/freshbooks'
+      fullPath: '/fr/integrations/freshbooks'
+      preLoaderRoute: typeof FrIntegrationsFreshbooksRouteImport
+      parentRoute: typeof FrRoute
+    }
     '/fr/integrations/quickbooks': {
       id: '/fr/integrations/quickbooks'
       path: '/integrations/quickbooks'
       fullPath: '/fr/integrations/quickbooks'
       preLoaderRoute: typeof FrIntegrationsQuickbooksRouteImport
+      parentRoute: typeof FrRoute
+    }
+    '/fr/integrations/xero': {
+      id: '/fr/integrations/xero'
+      path: '/integrations/xero'
+      fullPath: '/fr/integrations/xero'
+      preLoaderRoute: typeof FrIntegrationsXeroRouteImport
       parentRoute: typeof FrRoute
     }
     '/us/articles/': {
@@ -676,7 +792,10 @@ interface CaRouteChildren {
   CaMileageLogTemplateRoute: typeof CaMileageLogTemplateRoute
   CaTaxDeadlinesRoute: typeof CaTaxDeadlinesRoute
   CaIndexRoute: typeof CaIndexRoute
+  CaIntegrationsFreshbooksRoute: typeof CaIntegrationsFreshbooksRoute
   CaIntegrationsQuickbooksRoute: typeof CaIntegrationsQuickbooksRoute
+  CaIntegrationsXeroRoute: typeof CaIntegrationsXeroRoute
+  CaIntegrationsIndexRoute: typeof CaIntegrationsIndexRoute
 }
 
 const CaRouteChildren: CaRouteChildren = {
@@ -684,7 +803,10 @@ const CaRouteChildren: CaRouteChildren = {
   CaMileageLogTemplateRoute: CaMileageLogTemplateRoute,
   CaTaxDeadlinesRoute: CaTaxDeadlinesRoute,
   CaIndexRoute: CaIndexRoute,
+  CaIntegrationsFreshbooksRoute: CaIntegrationsFreshbooksRoute,
   CaIntegrationsQuickbooksRoute: CaIntegrationsQuickbooksRoute,
+  CaIntegrationsXeroRoute: CaIntegrationsXeroRoute,
+  CaIntegrationsIndexRoute: CaIntegrationsIndexRoute,
 }
 
 const CaRouteWithChildren = CaRoute._addFileChildren(CaRouteChildren)
@@ -699,8 +821,11 @@ interface FrRouteChildren {
   FrTermsRoute: typeof FrTermsRoute
   FrIndexRoute: typeof FrIndexRoute
   FrArticlesSlugRoute: typeof FrArticlesSlugRoute
+  FrIntegrationsFreshbooksRoute: typeof FrIntegrationsFreshbooksRoute
   FrIntegrationsQuickbooksRoute: typeof FrIntegrationsQuickbooksRoute
+  FrIntegrationsXeroRoute: typeof FrIntegrationsXeroRoute
   FrArticlesIndexRoute: typeof FrArticlesIndexRoute
+  FrIntegrationsIndexRoute: typeof FrIntegrationsIndexRoute
 }
 
 const FrRouteChildren: FrRouteChildren = {
@@ -713,8 +838,11 @@ const FrRouteChildren: FrRouteChildren = {
   FrTermsRoute: FrTermsRoute,
   FrIndexRoute: FrIndexRoute,
   FrArticlesSlugRoute: FrArticlesSlugRoute,
+  FrIntegrationsFreshbooksRoute: FrIntegrationsFreshbooksRoute,
   FrIntegrationsQuickbooksRoute: FrIntegrationsQuickbooksRoute,
+  FrIntegrationsXeroRoute: FrIntegrationsXeroRoute,
   FrArticlesIndexRoute: FrArticlesIndexRoute,
+  FrIntegrationsIndexRoute: FrIntegrationsIndexRoute,
 }
 
 const FrRouteWithChildren = FrRoute._addFileChildren(FrRouteChildren)
