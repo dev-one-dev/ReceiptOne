@@ -1,11 +1,11 @@
 import abScreenReceipts from "@/assets/figma/feat-receipts.webp";
 import abScreenMileage from "@/assets/figma/feat-mileage.webp";
 import icPhoneReports from "@/assets/figma/feat-reports.webp";
-import webAppDashboard from "@/assets/figma/feat-webapp.webp";
+import webAppScan from "@/assets/figma/webapp-scan-mobile.webp";
 import icPhoneHomeOffice from "@/assets/figma/feat-home-office.webp";
 import abScreenReceipts1200 from "@/assets/figma/feat-receipts@1200.webp";
 import icPhoneReports1200 from "@/assets/figma/feat-reports@1200.webp";
-import webAppDashboard1200 from "@/assets/figma/feat-webapp@1200.webp";
+import webAppScan1200 from "@/assets/figma/webapp-scan-mobile@1200.webp";
 import icPhoneHomeOffice1200 from "@/assets/figma/feat-home-office@1200.webp";
 import usReceipts from "@/assets/figma/feat-receipts-us.webp";
 import usReports from "@/assets/figma/feat-reports-us.webp";
@@ -29,7 +29,7 @@ const srcset = (w600: string, w1200: string) => `${w600} 600w, ${w1200} 1200w`;
 
 const RECEIPTS_SRCSET = srcset(abScreenReceipts, abScreenReceipts1200);
 const REPORTS_SRCSET = srcset(icPhoneReports, icPhoneReports1200);
-const WEBAPP_SRCSET = srcset(webAppDashboard, webAppDashboard1200);
+const WEBAPP_SRCSET = srcset(webAppScan, webAppScan1200);
 const HOME_OFFICE_SRCSET = srcset(icPhoneHomeOffice, icPhoneHomeOffice1200);
 
 const CA_FEATURES: Feature[] = [
@@ -53,9 +53,9 @@ const CA_FEATURES: Feature[] = [
     label: "Web app",
     title: "Scan on your phone. Manage on your computer.",
     desc: "Receipts you capture on your phone show up in the web app right away.",
-    img: webAppDashboard,
+    img: webAppScan,
     srcSet: WEBAPP_SRCSET,
-    alt: "ReceiptOne web app dashboard with expenses, home office, vehicle costs and business mileage",
+    alt: "Phone camera scanning a CAD $40.00 fuel receipt in the ReceiptOne app",
   },
   {
     label: "Mileage",
@@ -99,9 +99,9 @@ const FR_FEATURES: Feature[] = [
     label: "Application Web",
     title: "Numérisez sur votre téléphone. Gérez sur votre ordinateur.",
     desc: "Les reçus saisis sur votre téléphone apparaissent aussitôt dans l'application Web.",
-    img: webAppDashboard,
+    img: webAppScan,
     srcSet: WEBAPP_SRCSET,
-    alt: "Tableau de bord de l'application Web ReceiptOne avec les dépenses, le bureau à domicile, les frais de véhicule et le kilométrage d'affaires",
+    alt: "Numérisation d'un reçu d'essence de 40,00 $ avec l'appareil photo du téléphone dans l'application ReceiptOne",
   },
   {
     label: "Kilométrage",
