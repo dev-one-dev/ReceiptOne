@@ -1,12 +1,10 @@
 import abScreenReceipts from "@/assets/figma/feat-receipts.webp";
 import abScreenMileage from "@/assets/figma/feat-mileage.webp";
-import icPhoneReports from "@/assets/figma/feat-reports.webp";
+import reportsIllustration from "@/assets/figma/reports-illustration-768.webp";
 import webAppScan from "@/assets/figma/webapp-scan-mobile.webp";
-import icPhoneHomeOffice from "@/assets/figma/feat-home-office.webp";
+import homeOfficeIllustration from "@/assets/figma/home-office-illustration-768.webp";
 import abScreenReceipts1200 from "@/assets/figma/feat-receipts@1200.webp";
-import icPhoneReports1200 from "@/assets/figma/feat-reports@1200.webp";
 import webAppScan1200 from "@/assets/figma/webapp-scan-mobile@1200.webp";
-import icPhoneHomeOffice1200 from "@/assets/figma/feat-home-office@1200.webp";
 import usReceipts from "@/assets/figma/feat-receipts-us.webp";
 import usReports from "@/assets/figma/feat-reports-us.webp";
 import usExport from "@/assets/figma/mileage-auto/US/Animation.png";
@@ -22,15 +20,18 @@ type Feature = {
   /** 600w + 1200w candidates. Left unset on cards without a 1200px file. */
   srcSet?: string;
   alt: string;
+  /**
+   * A 768x512 (3:2) illustration with its own background, shown flat at full
+   * column width instead of as a phone mockup with a glow and shadow.
+   */
+  illustration?: boolean;
 };
 
 /** 600w + 1200w srcset for a square card image. */
 const srcset = (w600: string, w1200: string) => `${w600} 600w, ${w1200} 1200w`;
 
 const RECEIPTS_SRCSET = srcset(abScreenReceipts, abScreenReceipts1200);
-const REPORTS_SRCSET = srcset(icPhoneReports, icPhoneReports1200);
 const WEBAPP_SRCSET = srcset(webAppScan, webAppScan1200);
-const HOME_OFFICE_SRCSET = srcset(icPhoneHomeOffice, icPhoneHomeOffice1200);
 
 const CA_FEATURES: Feature[] = [
   {
@@ -45,9 +46,9 @@ const CA_FEATURES: Feature[] = [
     label: "Reports",
     title: "Reports whenever you need them",
     desc: "Export to PDF or CSV with totals, categories and links to each receipt.",
-    img: icPhoneReports,
-    srcSet: REPORTS_SRCSET,
-    alt: "T2125 report with CRA line numbers and expense totals in CAD",
+    img: reportsIllustration,
+    illustration: true,
+    alt: "ReceiptOne reports screen with total expenses and a T2125 report ready to export as PDF or CSV",
   },
   {
     label: "Web app",
@@ -68,9 +69,9 @@ const CA_FEATURES: Feature[] = [
     label: "Home office",
     title: "Track your home office expenses",
     desc: "Enter your home expenses and the size of your workspace and your home. ReceiptOne works out the workspace percentage and applies it to your home costs, ready for your T2125.",
-    img: icPhoneHomeOffice,
-    srcSet: HOME_OFFICE_SRCSET,
-    alt: "Business-use-of-home expenses on T2125 line 9945 with the workspace share",
+    img: homeOfficeIllustration,
+    illustration: true,
+    alt: "ReceiptOne home office calculation with a CAD 4,320 deduction on T2125 line 9945 and a 14.12% business-use share",
   },
 ];
 
@@ -91,9 +92,9 @@ const FR_FEATURES: Feature[] = [
     label: "Rapports",
     title: "Des rapports quand vous en avez besoin",
     desc: "Exportez en PDF ou en CSV avec les totaux, les catégories et des liens vers chaque reçu.",
-    img: icPhoneReports,
-    srcSet: REPORTS_SRCSET,
-    alt: "Rapport T2125 avec les numéros de ligne de l'ARC et les totaux des dépenses en CAD",
+    img: reportsIllustration,
+    illustration: true,
+    alt: "Écran des rapports de ReceiptOne avec le total des dépenses et un rapport T2125 prêt à exporter en PDF ou en CSV",
   },
   {
     label: "Application Web",
@@ -114,9 +115,9 @@ const FR_FEATURES: Feature[] = [
     label: "Bureau à domicile",
     title: "Suivez les dépenses de votre bureau à domicile",
     desc: "Entrez vos dépenses du domicile ainsi que la superficie de votre espace de travail et de votre domicile. ReceiptOne calcule le pourcentage de l'espace de travail et l'applique à vos frais de résidence, prêt pour votre T2125.",
-    img: icPhoneHomeOffice,
-    srcSet: HOME_OFFICE_SRCSET,
-    alt: "Frais d'utilisation de la résidence aux fins de l'entreprise, ligne 9945 du T2125, avec la part de l'espace de travail",
+    img: homeOfficeIllustration,
+    illustration: true,
+    alt: "Calcul du bureau à domicile dans ReceiptOne avec une déduction de 4 320 $ CA à la ligne 9945 du T2125 et un pourcentage d'utilisation professionnelle de 14,12 %",
   },
 ];
 
@@ -124,33 +125,35 @@ const FR_FEATURES: Feature[] = [
  * /us keeps its own images (the -us files are the CA art from before the
  * 2026-12 refresh) and its own alt text, and renders without a srcset.
  */
-const US_FEATURES: Feature[] = CA_FEATURES.map(({ srcSet: _caSrcSet, ...f }) => {
-  if (f.label === "Receipts")
-    return {
-      ...f,
-      img: usReceipts,
-      alt: "ReceiptOne app showing receipts list with USD amounts",
-    };
-  if (f.label === "Reports")
-    return { ...f, img: usReports, alt: "ReceiptOne app showing reports list" };
-  if (f.label === "Web app")
-    return { ...f, img: usExport, alt: "ReceiptOne app showing CSV export screen" };
-  if (f.label === "Mileage")
-    return {
-      ...f,
-      img: usMileage,
-      alt: "ReceiptOne app showing mileage map tracking",
-      desc: "Turn on trip tracking once and your work trips are recorded in the background. Tag each trip business or personal, and ReceiptOne separates business from personal miles, so your mileage log stays organized.",
-    };
-  if (f.label === "Home office")
-    return {
-      ...f,
-      img: usHomeOffice,
-      alt: "ReceiptOne app showing home office deduction results",
-      desc: "Enter your home expenses and your office and home square footage. ReceiptOne works out your office percentage of home costs (the regular method) and, on the web app, the simplified method at $5 per sq ft up to 300 sq ft, so you can compare them.",
-    };
-  return f;
-});
+const US_FEATURES: Feature[] = CA_FEATURES.map(
+  ({ srcSet: _caSrcSet, illustration: _caIllustration, ...f }) => {
+    if (f.label === "Receipts")
+      return {
+        ...f,
+        img: usReceipts,
+        alt: "ReceiptOne app showing receipts list with USD amounts",
+      };
+    if (f.label === "Reports")
+      return { ...f, img: usReports, alt: "ReceiptOne app showing reports list" };
+    if (f.label === "Web app")
+      return { ...f, img: usExport, alt: "ReceiptOne app showing CSV export screen" };
+    if (f.label === "Mileage")
+      return {
+        ...f,
+        img: usMileage,
+        alt: "ReceiptOne app showing mileage map tracking",
+        desc: "Turn on trip tracking once and your work trips are recorded in the background. Tag each trip business or personal, and ReceiptOne separates business from personal miles, so your mileage log stays organized.",
+      };
+    if (f.label === "Home office")
+      return {
+        ...f,
+        img: usHomeOffice,
+        alt: "ReceiptOne app showing home office deduction results",
+        desc: "Enter your home expenses and your office and home square footage. ReceiptOne works out your office percentage of home costs (the regular method) and, on the web app, the simplified method at $5 per sq ft up to 300 sq ft, so you can compare them.",
+      };
+    return f;
+  },
+);
 
 export function InfoCards({ region = "ca" }: { region?: "ca" | "us" }) {
   const fr = useLang() === "fr" && region === "ca";
@@ -212,32 +215,48 @@ export function FeatureCard({
           <p className="mt-4 text-body text-ink-80">{f.desc}</p>
         </div>
 
-        {/* Phone mockup — order-first on odd rows puts image left */}
-        <div className={`flex justify-center ${imageFirst ? "lg:order-first" : ""}`}>
-          <div className="relative">
-            {/* rounded-[2.5rem] traces the device body below, not a card.
-                Deliberately outside the two-radius vocabulary -- do not
-                collapse to rounded-card. */}
-            <div className="absolute inset-0 rounded-[2.5rem] bg-ember/10 blur-2xl" />
-            {/* rounded-[2rem] is the phone's own corner radius, not a card
-                radius. Deliberately outside the two-radius vocabulary --
-                collapsing it to 12px makes the mockup read as a bug. */}
+        {/* Image — order-first on odd rows puts it left */}
+        {f.illustration ? (
+          // 3:2 illustration that carries its own background: shown flat at
+          // the column's width, with no glow, shadow or device corners.
+          <div className={`flex justify-center ${imageFirst ? "lg:order-first" : ""}`}>
             <img
               src={f.img}
-              srcSet={f.srcSet}
-              // Matches the rendered width below: 260px, 300px from sm.
-              sizes={f.srcSet ? "(min-width: 640px) 300px, 260px" : undefined}
               alt={f.alt}
-              // Every feature image is square (CA webp at 600px = 2x the 300px
-              // max display; US PNGs at 1344px), so these reserve the box.
-              width={600}
-              height={600}
-              className="relative h-auto w-[260px] rounded-[2rem] shadow-[0_24px_64px_rgba(0,0,0,0.5)] sm:w-[300px]"
+              width={768}
+              height={512}
+              className="h-auto w-full rounded-card"
               loading="lazy"
               draggable={false}
             />
           </div>
-        </div>
+        ) : (
+          <div className={`flex justify-center ${imageFirst ? "lg:order-first" : ""}`}>
+            <div className="relative">
+              {/* rounded-[2.5rem] traces the device body below, not a card.
+                Deliberately outside the two-radius vocabulary -- do not
+                collapse to rounded-card. */}
+              <div className="absolute inset-0 rounded-[2.5rem] bg-ember/10 blur-2xl" />
+              {/* rounded-[2rem] is the phone's own corner radius, not a card
+                radius. Deliberately outside the two-radius vocabulary --
+                collapsing it to 12px makes the mockup read as a bug. */}
+              <img
+                src={f.img}
+                srcSet={f.srcSet}
+                // Matches the rendered width below: 260px, 300px from sm.
+                sizes={f.srcSet ? "(min-width: 640px) 300px, 260px" : undefined}
+                alt={f.alt}
+                // Every feature image is square (CA webp at 600px = 2x the 300px
+                // max display; US PNGs at 1344px), so these reserve the box.
+                width={600}
+                height={600}
+                className="relative h-auto w-[260px] rounded-[2rem] shadow-[0_24px_64px_rgba(0,0,0,0.5)] sm:w-[300px]"
+                loading="lazy"
+                draggable={false}
+              />
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );
