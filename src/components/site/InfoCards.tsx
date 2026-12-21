@@ -1,12 +1,12 @@
-import receipts768 from "@/assets/figma/feature-receipts-768.webp";
+import receipts640 from "@/assets/figma/feature-receipts-640.webp";
 import receiptsFull from "@/assets/figma/feature-receipts.webp";
-import reports768 from "@/assets/figma/feature-reports-768.webp";
+import reports640 from "@/assets/figma/feature-reports-640.webp";
 import reportsFull from "@/assets/figma/feature-reports.webp";
-import homeOffice768 from "@/assets/figma/feature-home-office-768.webp";
+import homeOffice640 from "@/assets/figma/feature-home-office-640.webp";
 import homeOfficeFull from "@/assets/figma/feature-home-office.webp";
-import webApp768 from "@/assets/figma/feature-webapp-768.webp";
+import webApp640 from "@/assets/figma/feature-webapp-640.webp";
 import webAppFull from "@/assets/figma/feature-webapp.webp";
-import mileage768 from "@/assets/figma/feature-mileage-768.webp";
+import mileage640 from "@/assets/figma/feature-mileage-640.webp";
 import mileageFull from "@/assets/figma/feature-mileage.webp";
 import usReceipts from "@/assets/figma/feat-receipts-us.webp";
 import usReports from "@/assets/figma/feat-reports-us.webp";
@@ -24,27 +24,27 @@ type Feature = {
   srcSet?: string;
   alt: string;
   /**
-   * A 3:2 illustration (768x512 and 1248x832 files) shown 450px wide from sm
+   * A 4:3 illustration (640x480 and 960x720 files) shown 450px wide from sm
    * instead of a 300px square phone image. Set on every CA/FR card.
    */
   illustration?: boolean;
 };
 
-/** 768w + full-width (1248w) srcset for a 3:2 feature illustration. */
-const srcset = (w768: string, full: string) => `${w768} 768w, ${full} 1248w`;
+/** 640w + 960w srcset for a 4:3 feature illustration. */
+const srcset = (w640: string, w960: string) => `${w640} 640w, ${w960} 960w`;
 
-const RECEIPTS_SRCSET = srcset(receipts768, receiptsFull);
-const REPORTS_SRCSET = srcset(reports768, reportsFull);
-const WEBAPP_SRCSET = srcset(webApp768, webAppFull);
-const MILEAGE_SRCSET = srcset(mileage768, mileageFull);
-const HOME_OFFICE_SRCSET = srcset(homeOffice768, homeOfficeFull);
+const RECEIPTS_SRCSET = srcset(receipts640, receiptsFull);
+const REPORTS_SRCSET = srcset(reports640, reportsFull);
+const WEBAPP_SRCSET = srcset(webApp640, webAppFull);
+const MILEAGE_SRCSET = srcset(mileage640, mileageFull);
+const HOME_OFFICE_SRCSET = srcset(homeOffice640, homeOfficeFull);
 
 const CA_FEATURES: Feature[] = [
   {
     label: "Receipts",
     title: "Every receipt in one place",
     desc: "Snap a photo, upload an image or PDF, or forward an e-mail receipt. ReceiptOne reads the details and you check them.",
-    img: receipts768,
+    img: receipts640,
     srcSet: RECEIPTS_SRCSET,
     illustration: true,
     alt: "ReceiptOne expense list with Esso, Adobe and Air Canada receipts and merchant, total and GST/HST read automatically",
@@ -53,7 +53,7 @@ const CA_FEATURES: Feature[] = [
     label: "Reports",
     title: "Reports whenever you need them",
     desc: "Export to PDF or CSV with totals, categories and links to each receipt.",
-    img: reports768,
+    img: reports640,
     srcSet: REPORTS_SRCSET,
     illustration: true,
     alt: "ReceiptOne reports screen with total expenses and a T2125 report ready to export as PDF or CSV",
@@ -62,7 +62,7 @@ const CA_FEATURES: Feature[] = [
     label: "Web app",
     title: "Scan on your phone. Manage on your computer.",
     desc: "Receipts you capture on your phone show up in the web app right away.",
-    img: webApp768,
+    img: webApp640,
     srcSet: WEBAPP_SRCSET,
     illustration: true,
     alt: "ReceiptOne web app dashboard on a laptop next to the mobile app, with a receipt synced from the phone",
@@ -71,7 +71,7 @@ const CA_FEATURES: Feature[] = [
     label: "Mileage",
     title: "Mileage logged by GPS",
     desc: "Turn on trip tracking once and your work trips are recorded in the background. Tag each trip business or personal, and your T2125 report fills in the kilometres for Chart A.",
-    img: mileage768,
+    img: mileage640,
     srcSet: MILEAGE_SRCSET,
     illustration: true,
     alt: "ReceiptOne mileage map with a GPS route, 4,091.2 business kilometres and 34.1% business use",
@@ -80,7 +80,7 @@ const CA_FEATURES: Feature[] = [
     label: "Home office",
     title: "Track your home office expenses",
     desc: "Enter your home expenses and the size of your workspace and your home. ReceiptOne works out the workspace percentage and applies it to your home costs, ready for your T2125.",
-    img: homeOffice768,
+    img: homeOffice640,
     srcSet: HOME_OFFICE_SRCSET,
     illustration: true,
     alt: "ReceiptOne home office calculation with a CAD 4,320 deduction on T2125 line 9945 and a 14.12% business-use share",
@@ -96,7 +96,7 @@ const FR_FEATURES: Feature[] = [
     label: "Reçus",
     title: "Tous vos reçus au même endroit",
     desc: "Prenez une photo, téléversez une image ou un PDF, ou transférez un reçu de courriel. ReceiptOne en lit les détails et vous les vérifiez.",
-    img: receipts768,
+    img: receipts640,
     srcSet: RECEIPTS_SRCSET,
     illustration: true,
     alt: "Liste des dépenses de ReceiptOne avec des reçus d'Esso, d'Adobe et d'Air Canada, dont le commerçant, le total et la TPS/TVH sont lus automatiquement",
@@ -105,7 +105,7 @@ const FR_FEATURES: Feature[] = [
     label: "Rapports",
     title: "Des rapports quand vous en avez besoin",
     desc: "Exportez en PDF ou en CSV avec les totaux, les catégories et des liens vers chaque reçu.",
-    img: reports768,
+    img: reports640,
     srcSet: REPORTS_SRCSET,
     illustration: true,
     alt: "Écran des rapports de ReceiptOne avec le total des dépenses et un rapport T2125 prêt à exporter en PDF ou en CSV",
@@ -114,7 +114,7 @@ const FR_FEATURES: Feature[] = [
     label: "Application Web",
     title: "Numérisez sur votre téléphone. Gérez sur votre ordinateur.",
     desc: "Les reçus saisis sur votre téléphone apparaissent aussitôt dans l'application Web.",
-    img: webApp768,
+    img: webApp640,
     srcSet: WEBAPP_SRCSET,
     illustration: true,
     alt: "Tableau de bord de l'application Web ReceiptOne sur un ordinateur portable à côté de l'application mobile, avec un reçu synchronisé depuis le téléphone",
@@ -123,7 +123,7 @@ const FR_FEATURES: Feature[] = [
     label: "Kilométrage",
     title: "Kilométrage enregistré par GPS",
     desc: "Activez le suivi des trajets une seule fois et vos trajets professionnels sont enregistrés en arrière-plan. Indiquez si chaque trajet est professionnel ou personnel, et votre rapport T2125 remplit les kilomètres du Tableau A.",
-    img: mileage768,
+    img: mileage640,
     srcSet: MILEAGE_SRCSET,
     illustration: true,
     alt: "Carte du kilométrage de ReceiptOne avec un trajet GPS, 4 091,2 kilomètres professionnels et une utilisation professionnelle de 34,1 %",
@@ -132,7 +132,7 @@ const FR_FEATURES: Feature[] = [
     label: "Bureau à domicile",
     title: "Suivez les dépenses de votre bureau à domicile",
     desc: "Entrez vos dépenses du domicile ainsi que la superficie de votre espace de travail et de votre domicile. ReceiptOne calcule le pourcentage de l'espace de travail et l'applique à vos frais de résidence, prêt pour votre T2125.",
-    img: homeOffice768,
+    img: homeOffice640,
     srcSet: HOME_OFFICE_SRCSET,
     illustration: true,
     alt: "Calcul du bureau à domicile dans ReceiptOne avec une déduction de 4 320 $ CA à la ligne 9945 du T2125 et un pourcentage d'utilisation professionnelle de 14,12 %",
@@ -236,9 +236,9 @@ export function FeatureCard({
         {/* Image — order-first on odd rows puts it left */}
         <div className={`flex justify-center ${imageFirst ? "lg:order-first" : ""}`}>
           {f.illustration ? (
-            // 3:2 illustration (every CA/FR card) in the same lifted frame as
-            // the /us phone images. 450px wide from sm is 300px tall, the
-            // height of a square phone image; below sm it fills the card,
+            // 4:3 illustration (every CA/FR card) in the same lifted frame as
+            // the /us phone images. 450px wide from sm, so 337.5px tall, a
+            // little taller than a 300px phone image; below sm it fills the card,
             // which is the viewport less 16px section and 32px card padding
             // on each side.
             <MockupFrame
@@ -246,8 +246,8 @@ export function FeatureCard({
               srcSet={f.srcSet}
               sizes={f.srcSet ? "(min-width: 640px) 450px, calc(100vw - 96px)" : undefined}
               alt={f.alt}
-              width={768}
-              height={512}
+              width={640}
+              height={480}
               wrapperClass="relative w-full sm:w-auto"
               widthClass="w-full"
               smWidthClass="sm:w-[450px]"
