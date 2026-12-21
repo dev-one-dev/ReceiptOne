@@ -10,8 +10,9 @@ import { NotAll } from "@/components/site/NotAll";
 import { Testimonials } from "@/components/site/Testimonials";
 import { Trust } from "@/components/site/Trust";
 import { Pricing } from "@/components/site/Pricing";
-import { Faq, accountingFaqItems, landingFaqItems } from "@/components/site/Faq";
+import { Faq, accountFaqItems, accountingFaqItems, landingFaqItems } from "@/components/site/Faq";
 import { Integrations } from "@/components/site/Integrations";
+import { StickyMobileCta } from "@/components/site/StickyMobileCta";
 import { Footer } from "@/components/site/Footer";
 import { faqItemsFR } from "@/lib/faq.fr";
 import {
@@ -23,9 +24,11 @@ import {
 } from "@/lib/seo";
 import { priceSummary } from "@/lib/pricing";
 
-/** The landing FAQ: the first three answers, then the Intégrations group (also the JSON-LD). */
+/** The landing FAQ: the first three answers, then the two groups (also the JSON-LD). */
 const integrationsFaqGroup = { category: "Intégrations", items: accountingFaqItems(faqItemsFR) };
-const landingFaqs = [...landingFaqItems(faqItemsFR), ...integrationsFaqGroup.items];
+const accountFaqGroup = { category: "Compte et données", items: accountFaqItems(faqItemsFR) };
+const faqGroups = [integrationsFaqGroup, accountFaqGroup];
+const landingFaqs = [...landingFaqItems(faqItemsFR), ...faqGroups.flatMap((g) => g.items)];
 
 /** French counterpart of /ca: the same Canadian sections, prices and stores, in fr-CA. */
 export const Route = createFileRoute("/fr/")({
@@ -87,7 +90,8 @@ function FrenchPage() {
       <Testimonials />
       <Trust region="ca" />
       <Pricing region="ca" />
-      <Faq items={faqItemsFR} helpCenterPath="/fr/faq" groups={[integrationsFaqGroup]} plainLinks />
+      <Faq items={faqItemsFR} helpCenterPath="/fr/faq" groups={faqGroups} plainLinks />
+      <StickyMobileCta lang="fr" />
       <Footer now={now} trademarks />
     </main>
   );

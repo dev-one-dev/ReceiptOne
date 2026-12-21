@@ -32,7 +32,8 @@ import { APP_URL } from "./external.ts";
 
 export type CtaType = "signup" | "login" | "app_store" | "google_play";
 /** TopBanner renders the landing hero, so its CTAs report "hero". */
-export type CtaLocation = "header" | "top_banner" | "hero" | "pricing" | "final_cta" | "footer";
+export type CtaLocation =
+  "header" | "top_banner" | "hero" | "pricing" | "final_cta" | "footer" | "sticky_mobile";
 
 const CTA_LOCATIONS: readonly CtaLocation[] = [
   "header",
@@ -41,6 +42,7 @@ const CTA_LOCATIONS: readonly CtaLocation[] = [
   "pricing",
   "final_cta",
   "footer",
+  "sticky_mobile",
 ];
 
 /** Set on the section that owns a CTA; read by the delegated click listener. */

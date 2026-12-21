@@ -3,6 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, CheckCircle2 } from "lucide-react";
 import { Header } from "@/components/site/Header";
 import { PrimaryCta } from "@/components/site/PrimaryCta";
+import { StickyMobileCta } from "@/components/site/StickyMobileCta";
 import { Footer } from "@/components/site/Footer";
 import { InternalLink } from "@/components/site/IntegrationPage";
 import { BrandLogo } from "@/components/site/BrandLogo";
@@ -189,6 +190,8 @@ export function IntegrationsHubPage({ lang, now }: { lang: Lang; now: string }) 
           </ul>
         </nav>
       </section>
+
+      <StickyMobileCta lang={lang} href={hubCtaHref(lang)} />
 
       {/* CTA: dark strip */}
       <section data-cta-location="final_cta" className="w-full px-4 py-6 sm:px-6 sm:py-8 lg:px-8">

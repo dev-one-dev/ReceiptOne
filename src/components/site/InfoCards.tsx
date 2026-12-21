@@ -192,7 +192,10 @@ export function InfoCards({ region = "ca" }: { region?: "ca" | "us" }) {
             title: "One app for receipts, mileage and reports.",
           };
   return (
-    <section id="benefits" className="w-full px-4 pt-16 pb-4 sm:px-6 sm:pt-20 sm:pb-6 lg:px-8">
+    <section
+      id="benefits"
+      className={`w-full px-4 pt-16 pb-4 sm:px-6 sm:pt-20 sm:pb-6 lg:px-8${region === "us" ? "" : " scroll-mt-22 lg:scroll-mt-26"}`}
+    >
       <div className="mx-auto w-full max-w-[1200px]">
         {/* Header */}
         <div className="mx-auto mb-12 max-w-2xl text-center">

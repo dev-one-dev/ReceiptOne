@@ -1,9 +1,12 @@
-import { ACCOUNTING_FAQ_IDS, type QA } from "@/components/site/Faq";
+import { ACCOUNT_FAQ_IDS, ACCOUNTING_FAQ_IDS, type QA } from "@/components/site/Faq";
+import { formatPriceFr, getPlan, TRIAL_DAYS } from "@/lib/pricing";
 import { FAQ_VIDEOS_FR } from "@/lib/faq-videos";
+
+const prixCa = (id: "week" | "month" | "year") => formatPriceFr(getPlan("ca", id));
 
 /**
  * French (fr-CA) translation of the Canadian FAQ in components/site/Faq.tsx:
- * the same 32 entries in the same order, so CATEGORIZED_FAQ_FR can use the
+ * the same 40 entries in the same order, so CATEGORIZED_FAQ_FR can use the
  * same indexes. Keep the two lists in step -- add, change or remove an entry
  * in both.
  *
@@ -178,6 +181,64 @@ export const faqItemsFR: QA[] = [
     q: "Les reçus peuvent-ils être envoyés automatiquement?",
     a: "Oui, pour les trois, une fois l'envoi automatique activé dans les paramètres de l'intégration; il reste désactivé tant que vous ne l'activez pas. ReceiptOne envoie les reçus nouveaux et modifiés à QuickBooks Online toutes les 15 minutes, et à Xero et FreshBooks environ une fois l'heure. Vous pouvez aussi choisir des reçus et les envoyer vous-même en tout temps. Modifier un reçu déjà envoyé met à jour la même écriture dans vos livres au lieu d'en créer une deuxième, sauf si cette écriture est rapprochée ou payée dans Xero. Supprimer un reçu dans ReceiptOne ne le supprime pas de vos livres.",
   },
+  // Account and data: the same eight, in English, close faqItems (facts noted there).
+  {
+    id: ACCOUNT_FAQ_IDS.cancel,
+    q: "Comment annuler mon abonnement ReceiptOne?",
+    a: "Annulez-le dans la boutique qui vous facture : les réglages d'abonnement de l'App Store ou de Google Play. Supprimer votre compte ReceiptOne ne l'annule pas. Vous gardez l'accès complet jusqu'à la fin de la période payée. Ensuite, la numérisation s'arrête, mais vous pouvez encore consulter et modifier vos dossiers et télécharger vos rapports enregistrés.",
+  },
+  {
+    id: ACCOUNT_FAQ_IDS.trial,
+    q: "Peut-on essayer ReceiptOne gratuitement?",
+    a: `Oui, ReceiptOne est gratuit pendant ${TRIAL_DAYS} jours, sans carte de crédit. L'essai commence à votre inscription, sur le Web ou dans l'application iPhone ou Android. Pour continuer à numériser vos reçus ensuite, abonnez-vous dans l'App Store ou Google Play : ${prixCa("week")} par semaine, ${prixCa("month")} par mois ou ${prixCa("year")} par année.`,
+    link: { to: "/fr#pricing", label: "Comparer les forfaits et tarifs de ReceiptOne" },
+  },
+  {
+    id: ACCOUNT_FAQ_IDS.switchPlan,
+    q: "Puis-je passer d'un forfait hebdomadaire à un forfait mensuel ou annuel?",
+    a: "Oui. Changez de forfait dans la boutique où vous vous êtes abonné, sous les abonnements de l'App Store ou de Google Play. Ce changement ne se fait ni sur notre site ni dans l'application Web. Les trois forfaits offrent les mêmes fonctions, de la numérisation des reçus au suivi du kilométrage : seuls le prix et la période de facturation changent.",
+    link: { to: "/fr#pricing", label: "Voir les tarifs par semaine, par mois et par année" },
+  },
+  {
+    id: ACCOUNT_FAQ_IDS.dataLocation,
+    q: "Mes reçus sont-ils stockés au Canada?",
+    a: "Non. ReceiptOne stocke vos données aux États-Unis, sur Google Cloud et Firebase. Vos dossiers sont en Iowa et en Caroline du Sud, vos images et PDF de reçus dans Cloud Storage aux États-Unis, et le traitement se fait en Iowa. Vous pouvez télécharger vos rapports et vos fichiers de reçus pour en garder une copie.",
+    link: {
+      to: "/fr/privacy#section-6",
+      label: "Lieux de stockage dans notre politique de confidentialité",
+    },
+  },
+  {
+    id: ACCOUNT_FAQ_IDS.exportDelete,
+    q: "Comment exporter mes données ou supprimer mon compte ReceiptOne?",
+    a: "Pour exporter, ouvrez Rapports dans l'application Web et téléchargez un rapport en PDF, en CSV ou en archive ZIP avec vos fichiers de reçus. Pour supprimer votre compte et ses données, allez dans Paramètres → Compte → Zone de danger. La suppression se fait dans les 7 jours et elle est irréversible : exportez d'abord vos données.",
+    link: {
+      to: "https://app.receipt-one.com/delete-account",
+      label: "Ce qui est supprimé et ce qui est conservé",
+      external: true,
+    },
+  },
+  {
+    id: ACCOUNT_FAQ_IDS.accountant,
+    q: "Mon comptable peut-il voir mes reçus?",
+    a: "Oui. Invitez-le sous Mon comptable dans l'application Web : il obtient un accès gratuit, en lecture seule, à vos rapports et photos de reçus, et peut télécharger des PDF, des CSV et un ZIP de reçus. Vous choisissez ce qu'il voit et pouvez révoquer l'accès en tout temps. L'invitation exige un essai ou un abonnement actif.",
+    link: { to: "/fr/integrations", label: "Voir les intégrations avec les logiciels comptables" },
+  },
+  {
+    id: ACCOUNT_FAQ_IDS.quebec,
+    q: "ReceiptOne fonctionne-t-il au Québec, avec la TPS et la TVQ?",
+    a: "Oui. ReceiptOne lit la TPS et la TVQ sur vos reçus et les suit séparément. L'application Web, l'application mobile et le robot Telegram sont offerts en français. Si vous êtes inscrit aux deux taxes, la feuille de travail de TPS/TVH ajoute les lignes de TVQ du formulaire FPZ-500 de Revenu Québec. ReceiptOne ne produit pas la déclaration pour vous.",
+    link: {
+      to: "/fr/articles/$slug",
+      slug: "taxes-de-vente-par-province-travailleurs-autonomes",
+      label: "Lire le guide des taxes de vente par province",
+    },
+  },
+  {
+    id: ACCOUNT_FAQ_IDS.lostPhone,
+    q: "Que deviennent mes reçus si je perds mon téléphone?",
+    a: "Ils restent dans votre compte ReceiptOne, pas seulement sur votre téléphone. Vos reçus sont enregistrés dans le nuage : connectez-vous sur un nouveau téléphone ou dans l'application Web pour les retrouver, avec vos trajets et vos rapports. Une exception : un reçu ajouté hors ligne se synchronise au retour du réseau et pourrait être perdu avant.",
+  },
 ];
 
 /** Same groups and indexes as CATEGORIZED_FAQ in components/site/Faq.tsx. */
@@ -207,11 +268,20 @@ export const CATEGORIZED_FAQ_FR: { category: string; items: QA[] }[] = [
       faqItemsFR[25],
       faqItemsFR[26],
       faqItemsFR[27],
+      faqItemsFR[37],
+      faqItemsFR[38],
     ],
   },
   {
     category: "Tarifs et forfaits",
-    items: [faqItemsFR[7], faqItemsFR[8], faqItemsFR[20]],
+    items: [
+      faqItemsFR[7],
+      faqItemsFR[8],
+      faqItemsFR[20],
+      faqItemsFR[32],
+      faqItemsFR[33],
+      faqItemsFR[34],
+    ],
   },
   {
     category: "Kilométrage et bureau à domicile",
@@ -223,6 +293,6 @@ export const CATEGORIZED_FAQ_FR: { category: string; items: QA[] }[] = [
   },
   {
     category: "Données et sécurité",
-    items: [faqItemsFR[16], faqItemsFR[17]],
+    items: [faqItemsFR[16], faqItemsFR[17], faqItemsFR[35], faqItemsFR[36], faqItemsFR[39]],
   },
 ];

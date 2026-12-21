@@ -238,7 +238,7 @@ test("legal-fr: French footer, cookie banner and FAQ link to the French legal pa
   const policy = faqLinks.filter((l) => /confidentialit/i.test(l.label));
   assert.ok(policy.length > 0);
   for (const l of policy) {
-    assert.equal(l.to, "/fr/privacy");
+    assert.equal(l.to.split("#")[0], "/fr/privacy");
     assert.ok(
       !l.en && !l.label.includes("(en anglais)"),
       `FAQ link "${l.label}" still marked English`,

@@ -166,7 +166,15 @@ test("classifyCta: each CTA type, and everything else is ignored", () => {
 });
 
 test("parseCtaLocation accepts only the known locations", () => {
-  for (const loc of ["header", "top_banner", "hero", "pricing", "final_cta", "footer"]) {
+  for (const loc of [
+    "header",
+    "top_banner",
+    "hero",
+    "pricing",
+    "final_cta",
+    "footer",
+    "sticky_mobile",
+  ]) {
     assert.equal(parseCtaLocation(loc), loc);
   }
   assert.equal(parseCtaLocation("sidebar"), null);

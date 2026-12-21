@@ -9,6 +9,7 @@ import { FRENCH_PAGES, US_PAGES, canadianPageOf, langOf, type Lang } from "@/lib
 const COPY: Record<Lang, Record<string, string>> = {
   en: {
     howItWorks: "How It Works",
+    integrations: "Integrations",
     benefits: "Benefits",
     pricing: "Pricing",
     faq: "FAQ",
@@ -25,6 +26,7 @@ const COPY: Record<Lang, Record<string, string>> = {
   },
   fr: {
     howItWorks: "Comment ça marche",
+    integrations: "Intégrations",
     benefits: "Avantages",
     pricing: "Tarifs",
     faq: "FAQ",
@@ -40,6 +42,20 @@ const COPY: Record<Lang, Record<string, string>> = {
     language: "Langue",
   },
 };
+
+/**
+ * The CA/FR nav: a section of the landing page (`id`) or a page of its own.
+ * Every item is a real link with a full path (/ca#pricing, not #pricing), so
+ * it is crawlable and works from any page. /us keeps its own buttons.
+ */
+type NavItem = { key: string; id: string } | { key: string; page: Record<Lang, AppRoute> };
+const NAV_ITEMS: NavItem[] = [
+  { key: "howItWorks", id: "how-it-works" },
+  { key: "benefits", id: "benefits" },
+  { key: "integrations", page: { en: "/ca/integrations", fr: "/fr/integrations" } },
+  { key: "pricing", id: "pricing" },
+  { key: "faq", id: "faq" },
+];
 
 /**
  * Header — pixel-mapped from Figma node 29:26473
@@ -131,6 +147,40 @@ export function Header() {
   const mobileNavBtnClass =
     "w-full rounded-card px-4 py-3 text-left font-sans text-body font-medium text-ink transition-colors hover:bg-ink-05";
 
+  // One step smaller between lg and xl: with five items (and the longer French
+  // labels) the wordmark would otherwise be squeezed out.
+  const compactLg = isUS ? "" : " lg:max-xl:text-sm";
+  const desktopNavClass = `rounded-card px-0.5 py-1 transition-opacity hover:opacity-70 whitespace-nowrap${compactLg}`;
+
+  const navLink = (item: NavItem, className: string) =>
+    "page" in item ? (
+      <Link
+        key={item.key}
+        to={item.page[lang]}
+        activeOptions={{ exact: true }}
+        onClick={() => setMobileNavOpen(false)}
+        data-no-anim
+        className={className}
+      >
+        {t[item.key]}
+      </Link>
+    ) : (
+      <a
+        key={item.key}
+        href={`${home}#${item.id}`}
+        onClick={(e) => {
+          // Leave open-in-new-tab and the like to the browser.
+          if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+          e.preventDefault();
+          scrollTo(item.id)();
+        }}
+        data-no-anim
+        className={className}
+      >
+        {t[item.key]}
+      </a>
+    );
+
   // Rendered twice below (desktop, grouped with the nav; mobile, next to the
   // hamburger) -- each wrapper's responsive visibility is mutually exclusive
   // (lg:hidden vs hidden lg:flex), so only one copy is ever visible/reachable
@@ -155,8 +205,9 @@ export function Header() {
           <FlagUSA className="size-7 sm:size-8" />
         )}
         {/* The flag carries the region on phones, where the language switch
-            needs the room next to the wordmark. */}
-        <span className={isUS ? undefined : "hidden sm:inline"}>
+            needs the room next to the wordmark, and between lg and xl, where
+            the CA/FR nav does. */}
+        <span className={isUS ? undefined : "hidden sm:inline lg:max-xl:hidden"}>
           {current === "ca" ? "CA" : "US"}
         </span>
         <svg
@@ -271,42 +322,48 @@ export function Header() {
 
           <div className="hidden flex-1 items-center justify-center gap-3 lg:flex">
             <ul className="flex items-center gap-3 font-sans text-body font-medium text-ink">
-              <li>
-                <button
-                  type="button"
-                  onClick={scrollTo("how-it-works")}
-                  className="rounded-card px-0.5 py-1 transition-opacity hover:opacity-70 whitespace-nowrap"
-                >
-                  {t.howItWorks}
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  onClick={scrollTo("benefits")}
-                  className="rounded-card px-0.5 py-1 transition-opacity hover:opacity-70"
-                >
-                  {t.benefits}
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  onClick={scrollTo("pricing")}
-                  className="rounded-card px-0.5 py-1 transition-opacity hover:opacity-70"
-                >
-                  {t.pricing}
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  onClick={scrollTo("faq")}
-                  className="rounded-card px-0.5 py-1 transition-opacity hover:opacity-70"
-                >
-                  {t.faq}
-                </button>
-              </li>
+              {isUS ? (
+                <>
+                  <li>
+                    <button
+                      type="button"
+                      onClick={scrollTo("how-it-works")}
+                      className="rounded-card px-0.5 py-1 transition-opacity hover:opacity-70 whitespace-nowrap"
+                    >
+                      {t.howItWorks}
+                    </button>
+                  </li>
+                  <li>
+                    <button
+                      type="button"
+                      onClick={scrollTo("benefits")}
+                      className="rounded-card px-0.5 py-1 transition-opacity hover:opacity-70"
+                    >
+                      {t.benefits}
+                    </button>
+                  </li>
+                  <li>
+                    <button
+                      type="button"
+                      onClick={scrollTo("pricing")}
+                      className="rounded-card px-0.5 py-1 transition-opacity hover:opacity-70"
+                    >
+                      {t.pricing}
+                    </button>
+                  </li>
+                  <li>
+                    <button
+                      type="button"
+                      onClick={scrollTo("faq")}
+                      className="rounded-card px-0.5 py-1 transition-opacity hover:opacity-70"
+                    >
+                      {t.faq}
+                    </button>
+                  </li>
+                </>
+              ) : (
+                NAV_ITEMS.map((item) => <li key={item.key}>{navLink(item, desktopNavClass)}</li>)
+              )}
             </ul>
 
             {languageSwitcher}
@@ -322,13 +379,13 @@ export function Header() {
             <div className="hidden items-center gap-2 sm:gap-3 lg:flex">
               <a
                 href={ROUTES.login}
-                className="shrink-0 whitespace-nowrap rounded-pill border border-ink px-3 py-2 font-display text-body font-semibold text-ink transition-colors hover:bg-ink-05"
+                className={`shrink-0 whitespace-nowrap rounded-pill border border-ink px-3 py-2 font-display text-body font-semibold text-ink transition-colors hover:bg-ink-05${compactLg}`}
               >
                 {t.login}
               </a>
               <a
                 href={ROUTES.signup}
-                className="shrink-0 whitespace-nowrap rounded-pill bg-ink px-3 py-2 font-display text-body font-semibold text-paper transition-opacity hover:opacity-90"
+                className={`shrink-0 whitespace-nowrap rounded-pill bg-ink px-3 py-2 font-display text-body font-semibold text-paper transition-opacity hover:opacity-90${compactLg}`}
               >
                 {t.join}
               </a>
@@ -358,22 +415,32 @@ export function Header() {
             className="absolute left-0 right-0 top-full z-40 mt-2 rounded-card border border-hairline bg-white/95 p-3 shadow-[0_16px_48px_rgba(0,0,0,0.12)] backdrop-blur-xl lg:hidden"
           >
             <div className="flex flex-col gap-0.5 border-b border-hairline pb-2">
-              <button
-                type="button"
-                className={mobileNavBtnClass}
-                onClick={scrollTo("how-it-works")}
-              >
-                {t.howItWorks}
-              </button>
-              <button type="button" className={mobileNavBtnClass} onClick={scrollTo("benefits")}>
-                {t.benefits}
-              </button>
-              <button type="button" className={mobileNavBtnClass} onClick={scrollTo("pricing")}>
-                {t.pricing}
-              </button>
-              <button type="button" className={mobileNavBtnClass} onClick={scrollTo("faq")}>
-                {t.faq}
-              </button>
+              {isUS ? (
+                <>
+                  <button
+                    type="button"
+                    className={mobileNavBtnClass}
+                    onClick={scrollTo("how-it-works")}
+                  >
+                    {t.howItWorks}
+                  </button>
+                  <button
+                    type="button"
+                    className={mobileNavBtnClass}
+                    onClick={scrollTo("benefits")}
+                  >
+                    {t.benefits}
+                  </button>
+                  <button type="button" className={mobileNavBtnClass} onClick={scrollTo("pricing")}>
+                    {t.pricing}
+                  </button>
+                  <button type="button" className={mobileNavBtnClass} onClick={scrollTo("faq")}>
+                    {t.faq}
+                  </button>
+                </>
+              ) : (
+                NAV_ITEMS.map((item) => navLink(item, mobileNavBtnClass))
+              )}
             </div>
             <div className="mt-3 flex flex-col gap-2">
               <a

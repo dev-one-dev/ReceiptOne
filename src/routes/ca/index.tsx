@@ -11,8 +11,15 @@ import { NotAll } from "@/components/site/NotAll";
 import { Testimonials } from "@/components/site/Testimonials";
 import { Trust } from "@/components/site/Trust";
 import { Pricing } from "@/components/site/Pricing";
-import { Faq, accountingFaqItems, landingFaqItems, faqItems } from "@/components/site/Faq";
+import {
+  Faq,
+  accountFaqItems,
+  accountingFaqItems,
+  landingFaqItems,
+  faqItems,
+} from "@/components/site/Faq";
 import { Integrations } from "@/components/site/Integrations";
+import { StickyMobileCta } from "@/components/site/StickyMobileCta";
 import { Footer } from "@/components/site/Footer";
 import {
   pageSEO,
@@ -23,9 +30,11 @@ import {
 } from "@/lib/seo";
 import { priceSummary } from "@/lib/pricing";
 
-/** The landing FAQ: the first three answers, then the Integrations group (also the JSON-LD). */
+/** The landing FAQ: the first three answers, then the two groups (also the JSON-LD). */
 const integrationsFaqGroup = { category: "Integrations", items: accountingFaqItems(faqItems) };
-const landingFaqs = [...landingFaqItems(faqItems), ...integrationsFaqGroup.items];
+const accountFaqGroup = { category: "Account & Data", items: accountFaqItems(faqItems) };
+const faqGroups = [integrationsFaqGroup, accountFaqGroup];
+const landingFaqs = [...landingFaqItems(faqItems), ...faqGroups.flatMap((g) => g.items)];
 
 export const Route = createFileRoute("/ca/")({
   // Roadmap data for the hero's "New · …" pill (server-rendered).
@@ -82,7 +91,8 @@ function CanadaPage() {
       <Trust region="ca" />
       <Pricing region="ca" />
       <CanadaGuides />
-      <Faq groups={[integrationsFaqGroup]} plainLinks />
+      <Faq groups={faqGroups} plainLinks />
+      <StickyMobileCta lang="en" />
       <Footer now={now} trademarks />
     </main>
   );

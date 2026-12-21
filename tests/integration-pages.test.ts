@@ -310,8 +310,8 @@ test("integration pages: landing section and footer link to the hub and app page
       assert.ok(html.includes(`href="${href}"`), `${path} links ${href}`);
     }
     assert.ok(
-      html.split(`href="${path}/integrations"`).length - 1 >= 2,
-      `${path} section + footer`,
+      html.split(`href="${path}/integrations"`).length - 1 >= 3,
+      `${path} nav + section + footer`,
     );
   }
   const { html: us } = await mod.render("/us/", "/us");
@@ -319,6 +319,60 @@ test("integration pages: landing section and footer link to the hub and app page
   const articles = readFileSync("src/lib/articles.ts", "utf8");
   for (const href of ["/ca/integrations/xero", "/ca/integrations/freshbooks"])
     assert.ok(articles.includes(`href: "${href}"`), `guide links ${href}`);
+});
+
+const count = (html: string, s: string) => html.split(s).length - 1;
+
+test("nav: CA/FR header links the hub and full-path sections; every anchor exists", async () => {
+  const LABEL = { "/ca": "Integrations", "/fr": "Intégrations" } as const;
+  for (const [routeId, path, base] of [
+    ["/ca/", "/ca", "/ca"],
+    ["/fr/", "/fr", "/fr"],
+    ...PAGES.map((p) => [p.path, p.path, home(p)] as const),
+  ] as [string, string, "/ca" | "/fr"][]) {
+    const { html } = await mod.render(routeId, path);
+    const header = html.slice(html.indexOf("<header"), html.indexOf("</header>"));
+    assert.match(
+      header,
+      new RegExp(`<a [^>]*href="${base}/integrations"[^>]*>${LABEL[base]}</a>`),
+      `${path} nav link`,
+    );
+    for (const id of ["how-it-works", "benefits", "pricing", "faq"])
+      assert.ok(header.includes(`href="${base}#${id}"`), `${path} nav #${id}`);
+    assert.ok(!/href="#/.test(html), `${path} has no bare hash link`);
+  }
+  for (const [routeId, path] of [
+    ["/ca/", "/ca"],
+    ["/fr/", "/fr"],
+  ] as const) {
+    const { html } = await mod.render(routeId, path);
+    for (const [, id] of html.matchAll(new RegExp(`href="${path}#([^"]+)"`, "g")))
+      assert.equal(count(html, `id="${id}"`), 1, `${path}#${id} exists once`);
+  }
+});
+
+test("sticky CTA: once on CA/FR landing and integration pages, below md only, never on /us", async () => {
+  for (const [routeId, path, fr] of [
+    ["/ca/", "/ca", false],
+    ["/fr/", "/fr", true],
+    ...PAGES.map((p) => [p.path, p.path, p.lang === "fr"] as const),
+  ] as [string, string, boolean][]) {
+    const { html } = await mod.render(routeId, path);
+    assert.equal(count(html, "data-sticky-cta"), 1, `${path} one bar`);
+    const at = html.indexOf('<div role="region"');
+    const bar = html.slice(at, html.indexOf("</div>", at));
+    assert.match(bar, /data-sticky-cta="hidden"/, "hidden in the server HTML");
+    assert.match(bar, new RegExp(`aria-label="${fr ? "Essai gratuit" : "Free trial"}"`));
+    for (const c of ["fixed", "md:hidden", "invisible"])
+      assert.match(bar, new RegExp(`[" ]${c}[" ]`), `${path} ${c}`);
+    assert.match(bar, /<a href="https:\/\/[^"]+\/signup[^"]*"/, "a real link");
+    assert.ok(
+      decode(bar).includes(fr ? "Commencer l'essai gratuit de 7 jours" : "Start 7-day free trial"),
+    );
+    assert.doesNotMatch(bar, /<h[1-6]/);
+  }
+  const { html: us } = await mod.render("/us/", "/us");
+  assert.ok(!us.includes("sticky"), "/us has no bar");
 });
 
 test("integration pages: in the sitemap with lastmod 2026-12-21 and alternates", () => {

@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { Plus } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useLang } from "@/lib/use-lang";
+import { formatPrice, getPlan, TRIAL_DAYS } from "@/lib/pricing";
 import { FAQ_VIDEOS, FAQ_VIDEO_HEIGHT, FAQ_VIDEO_WIDTH, type FaqVideo } from "@/lib/faq-videos";
 
 export type QA = {
@@ -14,7 +15,7 @@ export type QA = {
   id?: string;
   /**
    * `external` renders a plain anchor to an absolute URL instead of a router
-   * Link. `en` marks an English-only target linked from a French page.
+   * Link; so does a `to` with a hash (a section or another answer). `en` marks an English-only target linked from a French page.
    */
   link?: { to: string; slug?: string; label: string; external?: boolean; en?: boolean };
   /**
@@ -100,6 +101,92 @@ const accountingQAs: QA[] = [
     id: ACCOUNTING_FAQ_IDS[2],
     q: "Can receipts be sent automatically?",
     a: "Yes, for all three, once you turn on automatic sending in the integration's settings; it's off until you do. ReceiptOne sends new and changed receipts to QuickBooks Online every 15 minutes, and to Xero and FreshBooks about once an hour. You can also choose receipts and send them yourself at any time. Editing a receipt that was already sent updates the same entry in your books instead of creating a second one, unless that entry is reconciled or paid in Xero. Deleting a receipt in ReceiptOne doesn't delete it from your books.",
+  },
+];
+
+/**
+ * Account and data answers, in EN for /ca and /faq; faq.fr.ts carries the
+ * French. 40 to 60 words each, the answer first. Checked 2026-12-21 against
+ * the web portal (and its live bundle), the mobile app and the legal pages:
+ * - cancel, switch: the stores bill and manage plans (portal profilePage,
+ *   deleteAccountPage.subscriptionBody; mobile pay_error_has_subscription
+ *   "To change your plan, manage it in {store}"); after it ends, scanning
+ *   needs a subscription but records stay (common.readOnly.bodyLimited);
+ * - trial and prices: pricing.ts; no payment details (initializeUserPromo);
+ * - data location: Privacy Policy, section 6;
+ * - export, deletion: reportsPage.zip, deleteAccountPage (within 7 days);
+ * - accountant: accountant.owner (read-only, free, revocable; inviting needs
+ *   active access);
+ * - Quebec: gstReturns FPZ-500 lines; French web app, mobile app and bot;
+ * - lost phone: mobile keeps offline receipts on the phone until it syncs.
+ */
+export const ACCOUNT_FAQ_IDS = {
+  cancel: "faq-cancel-subscription",
+  trial: "faq-free-trial",
+  switchPlan: "faq-switch-plan",
+  dataLocation: "faq-data-location",
+  exportDelete: "faq-export-delete-data",
+  accountant: "faq-accountant-access",
+  quebec: "faq-quebec-french",
+  lostPhone: "faq-lost-phone",
+} as const;
+
+const caPrice = (id: "week" | "month" | "year") => formatPrice(getPlan("ca", id));
+
+const accountQAs: QA[] = [
+  {
+    id: ACCOUNT_FAQ_IDS.cancel,
+    q: "How do I cancel my ReceiptOne subscription?",
+    a: "Cancel it in the store that bills you: your App Store or Google Play subscription settings. Deleting your ReceiptOne account doesn't cancel it. You keep full access until the end of the period you've paid for. After that, receipt scanning stops, but you can still view and edit your records and download saved reports.",
+  },
+  {
+    id: ACCOUNT_FAQ_IDS.trial,
+    q: "Is ReceiptOne free to try?",
+    a: `Yes, ReceiptOne is free for ${TRIAL_DAYS} days, and you don't need a credit card. The trial starts when you sign up, on the web or in the iPhone or Android app. To keep scanning receipts after that, subscribe through the App Store or Google Play: ${caPrice("week")} a week, ${caPrice("month")} a month or ${caPrice("year")} a year.`,
+    link: { to: "/ca#pricing", label: "Compare ReceiptOne plans and prices" },
+  },
+  {
+    id: ACCOUNT_FAQ_IDS.switchPlan,
+    q: "Can I switch between weekly, monthly and yearly plans?",
+    a: "Yes. Change your plan in the store where you subscribed, in your App Store or Google Play subscription settings. You can't change it on our website or in the web app. The weekly, monthly and yearly plans include the same features, from receipt scanning to mileage tracking, so only the price and the billing period differ.",
+    link: { to: "/ca#pricing", label: "See weekly, monthly and yearly prices" },
+  },
+  {
+    id: ACCOUNT_FAQ_IDS.dataLocation,
+    q: "Is my receipt data stored in Canada?",
+    a: "No. ReceiptOne stores your data in the United States, on Google Cloud and Firebase. Your account, receipt and mileage records are in Iowa and South Carolina, your receipt images and PDFs are in Cloud Storage in the United States, and processing runs in Iowa. You can download your reports and receipt files to keep your own copy.",
+    link: { to: "/privacy#section-6", label: "Data locations in our Privacy Policy" },
+  },
+  {
+    id: ACCOUNT_FAQ_IDS.exportDelete,
+    q: "How do I export my data or delete my ReceiptOne account?",
+    a: "To export, open Reports in the web app and download a report as a PDF, a CSV or a ZIP archive with your receipt files. To delete your account and its data, go to Settings → Account → Danger zone and choose Delete account. Deletion happens within 7 days and can't be undone, so export first.",
+    link: {
+      to: "https://app.receipt-one.com/delete-account",
+      label: "What is deleted and what is kept",
+      external: true,
+    },
+  },
+  {
+    id: ACCOUNT_FAQ_IDS.accountant,
+    q: "Can my accountant see my receipts?",
+    a: "Yes. Invite them under My accountant in the web app: your accountant gets free, read-only access to your reports and receipt photos, and can download PDF and CSV files and a ZIP of receipts. You choose what they see and can revoke access at any time. Sending an invite needs an active trial or subscription.",
+    link: { to: "/ca/integrations", label: "See the accounting software integrations" },
+  },
+  {
+    id: ACCOUNT_FAQ_IDS.quebec,
+    q: "Does ReceiptOne work in Quebec, with QST and in French?",
+    a: "Yes. ReceiptOne reads the GST and QST on your receipts and tracks them separately. The web app, the mobile app and the Telegram bot are available in French. If you're registered for both taxes, the GST/HST return worksheet adds the QST lines for Revenu Québec's FPZ-500. ReceiptOne doesn't file the return for you.",
+    link: {
+      to: "/articles/$slug",
+      slug: "sales-tax-by-province-self-employed-canada",
+      label: "Read the guide to sales tax by province",
+    },
+  },
+  {
+    id: ACCOUNT_FAQ_IDS.lostPhone,
+    q: "What happens to my receipts if I lose my phone?",
+    a: "They stay in your ReceiptOne account, not only on your phone. Receipts are saved in the cloud, so sign in on a new phone or in the web app to find your receipts, mileage and reports. The exception is a receipt added offline: it syncs when the phone reconnects, so it could be lost before then.",
   },
 ];
 
@@ -233,6 +320,8 @@ export const faqItems: QA[] = [
   fileManagerQA,
   // Appended so the first three stay the same; faq.fr.ts carries all three too.
   ...accountingQAs,
+  // Appended so the indexes below stay the same; faq.fr.ts carries all eight too.
+  ...accountQAs,
 ];
 
 /** US FAQ list — replaces CRA/GST/PST references with IRS/sales tax equivalents. */
@@ -377,11 +466,13 @@ export const CATEGORIZED_FAQ: { category: string; items: QA[] }[] = [
       faqItems[25],
       faqItems[26],
       faqItems[27],
+      faqItems[37],
+      faqItems[38],
     ],
   },
   {
     category: "Pricing & Plans",
-    items: [faqItems[7], faqItems[8], faqItems[20]],
+    items: [faqItems[7], faqItems[8], faqItems[20], faqItems[32], faqItems[33], faqItems[34]],
   },
   {
     category: "Mileage & Home Office",
@@ -393,7 +484,7 @@ export const CATEGORIZED_FAQ: { category: string; items: QA[] }[] = [
   },
   {
     category: "Data & Security",
-    items: [faqItems[16], faqItems[17]],
+    items: [faqItems[16], faqItems[17], faqItems[35], faqItems[36], faqItems[39]],
   },
 ];
 
@@ -616,7 +707,15 @@ export function FaqAccordion({
                   {it.link && (
                     <>
                       {" "}
-                      {it.link.external ? (
+                      {!it.link.external && it.link.to.includes("#") ? (
+                        <a
+                          href={it.link.to}
+                          data-no-anim={plainLinks || undefined}
+                          className="font-medium text-ink underline underline-offset-2 transition-[text-underline-offset] duration-150 hover:underline-offset-4"
+                        >
+                          {it.link.label}
+                        </a>
+                      ) : it.link.external ? (
                         <a
                           href={it.link.to}
                           target="_blank"
@@ -679,10 +778,18 @@ export function accountingFaqItems(items: QA[]): QA[] {
   return ACCOUNTING_FAQ_IDS.map((id) => items.find((it) => it.id === id)!);
 }
 
+/** The account and data answers the landing pages show (CA or FR list); the rest are on /faq. */
+export function accountFaqItems(items: QA[]): QA[] {
+  const { trial, cancel, accountant, dataLocation, quebec } = ACCOUNT_FAQ_IDS;
+  return [trial, cancel, accountant, dataLocation, quebec].map((id) =>
+    items.find((it) => it.id === id)!,
+  );
+}
+
 /**
  * Landing-page FAQ section. Shows `limit` items (default FAQ_LANDING_LIMIT) with a link
  * to the full /faq help-center page, then any `groups` under their own label
- * (the Integrations answers on /ca and /fr). The page's FAQPage JSON-LD must
+ * (the Integrations and Account & Data answers on /ca and /fr). The page's FAQPage JSON-LD must
  * list the same questions.
  */
 export function Faq({

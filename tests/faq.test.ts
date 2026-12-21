@@ -308,7 +308,7 @@ const visibleQuestions = (html: string) =>
     (m) => decode(m[1]),
   );
 
-/** The accounting answers /ca and /fr list on the landing page and close their FAQ lists. */
+/** The accounting answers /ca and /fr list on the landing page. */
 const ACCOUNTING_QS = {
   en: [
     "Does ReceiptOne work with QuickBooks Online, Xero or FreshBooks?",
@@ -322,9 +322,43 @@ const ACCOUNTING_QS = {
   ],
 };
 
+/** The account and data answers that follow them, in list order. */
+const ACCOUNT_IDS = [
+  "faq-cancel-subscription",
+  "faq-free-trial",
+  "faq-switch-plan",
+  "faq-data-location",
+  "faq-export-delete-data",
+  "faq-accountant-access",
+  "faq-quebec-french",
+  "faq-lost-phone",
+];
+/** The ones the landing pages show, in page order. */
+const LANDING_ACCOUNT_IDS = [
+  "faq-free-trial",
+  "faq-cancel-subscription",
+  "faq-accountant-access",
+  "faq-data-location",
+  "faq-quebec-french",
+];
+const landingAccountQs = (items: QA[]) =>
+  LANDING_ACCOUNT_IDS.map((id) => (items as (QA & { id?: string })[]).find((x) => x.id === id)!.q);
+
 const PAGES = [
-  { routeId: "/ca/", path: "/ca", list: mod.faqItems, landing: true, extra: ACCOUNTING_QS.en },
-  { routeId: "/fr/", path: "/fr", list: mod.faqItemsFR, landing: true, extra: ACCOUNTING_QS.fr },
+  {
+    routeId: "/ca/",
+    path: "/ca",
+    list: mod.faqItems,
+    landing: true,
+    extra: [...ACCOUNTING_QS.en, ...landingAccountQs(mod.faqItems)],
+  },
+  {
+    routeId: "/fr/",
+    path: "/fr",
+    list: mod.faqItemsFR,
+    landing: true,
+    extra: [...ACCOUNTING_QS.fr, ...landingAccountQs(mod.faqItemsFR)],
+  },
   { routeId: "/us/", path: "/us", list: mod.faqItemsUS, landing: true, extra: [] as string[] },
   { routeId: "/faq", path: "/faq", list: mod.faqItems, landing: false },
   { routeId: "/fr/faq", path: "/fr/faq", list: mod.faqItemsFR, landing: false },
@@ -343,7 +377,7 @@ test("faq JSON-LD: landing pages list the visible questions, FAQ pages list them
       assert.deepEqual(
         visible,
         [...p.list.slice(0, 3).map((x) => x.q), ...extra],
-        `${p.path} widget shows the first 3, then the Integrations group`,
+        `${p.path} widget shows the first 3, then the two groups`,
       );
     } else {
       assert.equal(ld.length, p.list.length, `${p.path} JSON-LD has every question`);
@@ -547,8 +581,8 @@ test("faq: language and accountant questions appended to every list", () => {
   for (const [k, rows] of Object.entries(NEW)) {
     const { items, cats } = LISTS[k as keyof typeof LISTS];
     // Followed by the GST/HST, deadlines and File Manager entries (3 on CA/FR,
-    // 1 on US), then on CA/FR the three accounting answers.
-    const after = k === "us" ? 1 : 3 + ACCOUNTING_QS.en.length;
+    // 1 on US), then on CA/FR the accounting and the account answers.
+    const after = k === "us" ? 1 : 3 + ACCOUNTING_QS.en.length + ACCOUNT_IDS.length;
     assert.deepEqual(
       items.slice(-2 - after, -after).map((x) => x.q),
       rows.map((r) => r[0]),
@@ -599,8 +633,8 @@ test("faq: GST/HST return, tax deadlines and File Manager questions appended", (
   };
   for (const [k, rows] of Object.entries(NEW)) {
     const { items, cats } = LISTS[k as keyof typeof LISTS];
-    // CA and FR append the three accounting answers after these.
-    const after = k === "us" ? 0 : ACCOUNTING_QS.en.length;
+    // CA and FR append the accounting and the account answers after these.
+    const after = k === "us" ? 0 : ACCOUNTING_QS.en.length + ACCOUNT_IDS.length;
     assert.deepEqual(
       items.slice(items.length - after - rows.length, items.length - after).map((x) => x.q),
       rows.map((r) => r[0]),
@@ -654,11 +688,13 @@ test("faq: GST/HST return, tax deadlines and File Manager questions appended", (
 
 /* ------------------------- Accounting integrations ------------------------ */
 
-test("faq: accounting answers close the CA and FR lists, in Integrations, with anchors", () => {
+test("faq: accounting answers come before the account ones on CA and FR, in Integrations, with anchors", () => {
   const groups = { ca: ["en", "Integrations"], fr: ["fr", "Intégrations"] } as const;
   for (const [k, [lang, cat]] of Object.entries(groups)) {
     const { items, cats } = LISTS[k as "ca" | "fr"];
-    const tail = items.slice(-3) as (QA & { id?: string })[];
+    const tail = items.slice(-3 - ACCOUNT_IDS.length, -ACCOUNT_IDS.length) as (QA & {
+      id?: string;
+    })[];
     assert.deepEqual(
       tail.map((x) => x.q),
       ACCOUNTING_QS[lang],
@@ -685,6 +721,50 @@ test("faq: accounting answers close the CA and FR lists, in Integrations, with a
     !mod.faqItemsUS.some((x) => /Xero|FreshBooks/.test(x.a)),
     "no accounting answers on US",
   );
+});
+
+/* ---------------------------- Account and data ---------------------------- */
+
+test("faq: account answers close the CA and FR lists: ids, length, wording, links", () => {
+  type Item = QA & { id?: string; link?: { to: string; slug?: string; label: string } };
+  const CATS = {
+    ca: ["Pricing & Plans", "Data & Security", "Tax & CRA"],
+    fr: ["Tarifs et forfaits", "Données et sécurité", "Impôts et ARC"],
+  };
+  const CAT_OF = [0, 0, 0, 1, 1, 2, 2, 1];
+  for (const k of ["ca", "fr"] as const) {
+    const { items, cats } = LISTS[k];
+    const tail = items.slice(-ACCOUNT_IDS.length) as Item[];
+    assert.deepEqual(
+      tail.map((x) => x.id),
+      ACCOUNT_IDS,
+    );
+    tail.forEach((it, i) => {
+      assert.equal(categoryOf(cats, it.q), CATS[k][CAT_OF[i]], `${k} "${it.q}" category`);
+      const words = it.a.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
+      assert.ok(words >= 40 && words <= 60, `${k} "${it.q}" has ${words} words`);
+      assert.ok(!/—/.test(it.q + it.a), `${k} "${it.q}" em dash`);
+      if (it.link)
+        assert.ok(!/^(learn more|en savoir plus|click here)$/i.test(it.link.label), it.link.label);
+    });
+    // Unique questions and ids across the whole list.
+    assert.equal(new Set(items.map((x) => x.q)).size, items.length, `${k} unique questions`);
+    const ids = (items as Item[]).flatMap((x) => (x.id ? [x.id] : []));
+    assert.equal(new Set(ids).size, ids.length, `${k} unique ids`);
+  }
+  assert.ok(!(mod.faqItemsUS as Item[]).some((x) => x.id), "US list has no anchors");
+});
+
+test("faq: account answers render with their id, on /faq and on the landing pages", async () => {
+  for (const [routeId, ids] of [
+    ["/faq", ACCOUNT_IDS],
+    ["/fr/faq", ACCOUNT_IDS],
+    ["/ca/", LANDING_ACCOUNT_IDS],
+    ["/fr/", LANDING_ACCOUNT_IDS],
+  ] as const) {
+    const { html } = await mod.render(routeId, routeId.replace(/(.)\/$/, "$1"));
+    for (const id of ids) assert.equal(html.split(`id="${id}"`).length, 2, `${routeId} #${id}`);
+  }
 });
 
 test("integrations section: between NotAll and Testimonials on /ca and /fr, absent on /us", async () => {

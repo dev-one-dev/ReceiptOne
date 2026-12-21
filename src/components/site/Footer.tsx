@@ -168,6 +168,7 @@ export function Footer({ region = "ca", now, trademarks = false }: FooterProps) 
         : "Snap a receipt, get a CRA-ready report. For Canadian freelancers and contractors who'd rather work than do paperwork.";
 
   const scrollToSection = (id: string) => (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
     const el = document.getElementById(id);
     if (el) {
@@ -244,7 +245,8 @@ export function Footer({ region = "ca", now, trademarks = false }: FooterProps) 
                   return (
                     <li key={label}>
                       <a
-                        href={href}
+                        // /ca#pricing, not #pricing: the section is on the landing page.
+                        href={isHashLink && region === "ca" ? `${home}${href}` : href}
                         hrefLang={en ? "en" : undefined}
                         onClick={isHashLink ? scrollToSection(href.slice(1)) : undefined}
                         className="font-sans text-sm text-paper-60 transition-colors hover:text-paper"
