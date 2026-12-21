@@ -39,11 +39,12 @@ type FooterProps = {
 /*
  * Owners checked 2026-12-21: Intuit Inc. (intuit.com/legal/trademark), Xero
  * Limited (xero.com media page; USPTO XERO registrations), 2ndSite Inc.
- * (FreshBooks terms of service: "2NDSITE Inc."; FRESHBOOKS registrations).
+ * (FreshBooks terms of service: "2NDSITE Inc."; FRESHBOOKS registrations),
+ * Telegram FZ-LLC (CIPO TELEGRAM no. 1675027, registered owner).
  */
 const TRADEMARK_NOTICE: Record<Lang, string> = {
-  en: "QuickBooks and Intuit are trademarks of Intuit Inc. Xero is a trademark of Xero Limited. FreshBooks is a trademark of 2ndSite Inc. ReceiptOne is not affiliated with, endorsed by or sponsored by these companies.",
-  fr: "QuickBooks et Intuit sont des marques de commerce d'Intuit Inc. Xero est une marque de commerce de Xero Limited. FreshBooks est une marque de commerce de 2ndSite Inc. ReceiptOne n'est pas affiliée à ces sociétés, et n'est ni approuvée ni commanditée par elles.",
+  en: "QuickBooks and Intuit are trademarks of Intuit Inc. Xero is a trademark of Xero Limited. FreshBooks is a trademark of 2ndSite Inc. Telegram is a trademark of Telegram FZ-LLC. ReceiptOne is not affiliated with, endorsed by or sponsored by these companies.",
+  fr: "QuickBooks et Intuit sont des marques de commerce d'Intuit Inc. Xero est une marque de commerce de Xero Limited. FreshBooks est une marque de commerce de 2ndSite Inc. Telegram est une marque de commerce de Telegram FZ-LLC. ReceiptOne n'est pas affiliée à ces sociétés, et n'est ni approuvée ni commanditée par elles.",
 };
 
 /**

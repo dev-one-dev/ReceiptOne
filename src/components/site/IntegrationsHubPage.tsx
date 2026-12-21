@@ -6,7 +6,7 @@ import { PrimaryCta } from "@/components/site/PrimaryCta";
 import { Footer } from "@/components/site/Footer";
 import { InternalLink } from "@/components/site/IntegrationPage";
 import { BrandLogo } from "@/components/site/BrandLogo";
-import { brandFromHref } from "@/lib/brand-logos";
+import { brandFromHref, XERO_HUB_INSET } from "@/lib/brand-logos";
 import type { Lang } from "@/lib/locales";
 import { HUB_COPY, hubCtaHref, type HubCard } from "@/lib/integrations-hub";
 
@@ -31,7 +31,10 @@ function Facts({ items }: { items: string[] }) {
 
 function CardLogo({ card }: { card: HubCard }) {
   const brand = brandFromHref(card.href);
-  return brand ? <BrandLogo brand={brand} className="mb-4" /> : null;
+  if (!brand) return null;
+  return (
+    <BrandLogo brand={brand} className={brand === "xero" ? `mb-4 ${XERO_HUB_INSET}` : "mb-4"} />
+  );
 }
 
 function CardLink({ card }: { card: HubCard }) {
