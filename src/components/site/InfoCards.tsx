@@ -35,7 +35,7 @@ const CA_FEATURES = [
     title: "Mileage logged by GPS",
     desc: "Turn on trip tracking once and your work trips are recorded in the background. Tag each trip business or personal, and your T2125 report fills in the kilometres for Chart A.",
     img: abScreenMileage,
-    alt: "ReceiptOne app showing mileage map tracking",
+    alt: "ReceiptOne app showing GPS-tracked trips in kilometres on a map",
   },
   {
     label: "Home office",
