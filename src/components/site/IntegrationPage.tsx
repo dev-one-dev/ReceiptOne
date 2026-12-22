@@ -89,8 +89,7 @@ function Block({ block }: { block: IntegrationBlock }) {
 /**
  * One integration page (/ca/integrations/* and the French twins). The copy
  * and the FAQPage JSON-LD come from the same IntegrationCopy (see
- * src/lib/integration-page.ts). PageContainer width, body text at the prose
- * measure, interior spacing.
+ * src/lib/integration-page.ts). PageContainer width throughout, interior spacing.
  * `faqId` is the FAQ heading's id; `ctaHref` the trial link of the CTA;
  * `brand` the partner logo above the eyebrow. The accountants page uses the
  * same layout with `heroActions` under the lead, `heroMedia` below them and
@@ -156,13 +155,13 @@ export function IntegrationPage({
         {brand && <BrandLogo brand={brand} eager className="mt-4" />}
         <p className="eyebrow mt-4">{t.eyebrow}</p>
         <h1 className="mt-1 text-ink">{t.h1}</h1>
-        <p className="mt-3 max-w-measure text-lead text-ink-60">{t.lead}</p>
+        <p className="mt-3 text-lead text-ink-60">{t.lead}</p>
         {heroActions}
         {heroMedia}
       </PageContainer>
 
       {/* Body */}
-      <PageContainer as="article" className="py-6 sm:py-8" innerClassName="page-prose">
+      <PageContainer as="article" className="py-6 sm:py-8">
         {t.sections.map((s) => (
           <section
             key={s.id}

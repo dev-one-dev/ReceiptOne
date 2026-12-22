@@ -208,7 +208,7 @@ function FrArticlePage() {
             {article.category}
           </span>
           <h1 className="mt-4 text-ink">{title}</h1>
-          <p className="mt-4 max-w-measure font-sans text-lead text-ink-60">{article.excerpt}</p>
+          <p className="mt-4 font-sans text-lead text-ink-60">{article.excerpt}</p>
           <div className="mt-6 flex flex-wrap items-center gap-4 border-t border-hairline pt-6">
             <div className="flex size-10 shrink-0 items-center justify-center rounded-pill bg-[#fed7aa] font-display text-sm font-semibold text-[#9a3412]">
               R
@@ -225,7 +225,7 @@ function FrArticlePage() {
           </div>
         </PageContainer>
 
-        <PageContainer className="pb-10" innerClassName="page-prose">
+        <PageContainer className="pb-10">
           <ArticleBody article={article} lang="fr" />
           <CorrectionLine
             lang="fr"

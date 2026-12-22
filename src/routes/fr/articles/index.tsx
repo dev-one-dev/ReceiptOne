@@ -91,7 +91,7 @@ function FrArticlesIndexPage() {
         <PageContainer>
           <p className="eyebrow">{FR_ARTICLES_INDEX.eyebrow}</p>
           <h1 className="mt-3 text-ink">{FR_ARTICLES_INDEX.heading}</h1>
-          <p className="mt-4 max-w-measure font-sans text-body text-ink-60 sm:text-lead">
+          <p className="mt-4 font-sans text-body text-ink-60 sm:text-lead">
             {FR_ARTICLES_INDEX.subheading}
           </p>
         </PageContainer>

@@ -9,8 +9,7 @@ type Tag = "div" | "section" | "header" | "article";
  * and the integration pages all take their width from here.
  *
  * `className` styles the outer element (vertical padding, scroll margin);
- * `innerClassName` the 1200px box. Long-form text inside it keeps a readable
- * measure through `.page-prose` (receiptone-tokens.css) or `max-w-measure`.
+ * `innerClassName` the 1200px box. Body text, tables and images all fill it.
  */
 export function PageContainer({
   as,

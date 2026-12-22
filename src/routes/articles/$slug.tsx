@@ -465,7 +465,7 @@ function ArticleDetailPage() {
           <h1 className="mt-4 text-ink">{articleDisplayTitle(article)}</h1>
 
           {/* Excerpt / lead */}
-          <p className="mt-4 max-w-measure font-sans text-lead text-ink-60">{article.excerpt}</p>
+          <p className="mt-4 font-sans text-lead text-ink-60">{article.excerpt}</p>
 
           {/* Author + meta */}
           <div className="mt-6 flex flex-wrap items-center gap-4 border-t border-hairline pt-6">
@@ -489,7 +489,7 @@ function ArticleDetailPage() {
         </PageContainer>
 
         {/* Article body */}
-        <PageContainer className="pb-16" innerClassName="page-prose">
+        <PageContainer className="pb-16">
           <ArticleBody article={article} />
           <CorrectionLine
             lang="en"

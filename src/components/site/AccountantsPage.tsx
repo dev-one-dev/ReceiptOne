@@ -66,7 +66,7 @@ function ShareWithClients({ lang }: { lang: Lang }) {
         <h2 id={`${id}-h`} className="mt-1 text-h3 text-ink">
           {t.h2}
         </h2>
-        <p className="mt-2 max-w-measure text-body text-ink-60">{t.text}</p>
+        <p className="mt-2 text-body text-ink-60">{t.text}</p>
         <p className="mt-3 text-sm text-ink-60">{t.urlLabel}</p>
         <p className="mt-1 text-body font-medium break-all text-ink select-all">{t.url}</p>
         <div className="mt-4 flex flex-col gap-3 sm:flex-row">

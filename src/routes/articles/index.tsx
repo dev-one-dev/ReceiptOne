@@ -89,7 +89,7 @@ function ArticlesIndexPage() {
 
           <h1 className="mt-3 text-ink">Tax guides for self-employed Canadians</h1>
 
-          <p className="mt-4 max-w-measure font-sans text-body text-ink-60 sm:text-lead">
+          <p className="mt-4 font-sans text-body text-ink-60 sm:text-lead">
             CRA-ready tips on receipts, GST/HST, mileage and deductions for freelancers, contractors
             and drivers.
           </p>
@@ -98,7 +98,7 @@ function ArticlesIndexPage() {
         </PageContainer>
       </section>
 
-      {/* Five parts, each a card grid at the full container width */}
+      {/* Five parts: sticky contents sidebar on lg+, card grids on the right */}
       <ArticlesHub parts={PARTS} />
 
       {/* CTA strip */}

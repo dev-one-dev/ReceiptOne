@@ -97,7 +97,7 @@ export function IntegrationsHubPage({ lang, now }: { lang: Lang; now: string }) 
         </nav>
         <p className="eyebrow mt-4">{t.eyebrow}</p>
         <h1 className="mt-1 text-ink">{t.h1}</h1>
-        <p className="mt-3 max-w-measure text-lead text-ink-60">{t.lead}</p>
+        <p className="mt-3 text-lead text-ink-60">{t.lead}</p>
       </PageContainer>
 
       {/* Accounting integrations */}
@@ -139,7 +139,7 @@ export function IntegrationsHubPage({ lang, now }: { lang: Lang; now: string }) 
       {/* How sending works */}
       <PageContainer as="section" aria-labelledby="hub-how" className="py-6 sm:py-8 lg:py-10">
         <SectionHeader id="hub-how" eyebrow={t.how.eyebrow} h2={t.how.h2} />
-        <ul className="max-w-measure space-y-3">
+        <ul className="space-y-3">
           {t.how.items.map((item) => (
             <li key={item} className="flex gap-3">
               <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-ink-40" aria-hidden />

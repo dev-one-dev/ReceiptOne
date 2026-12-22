@@ -6,8 +6,8 @@ import { loadArticleRenderer, pageText } from "./lib/render-articles.ts";
 
 /**
  * The Canadian articles hub (/articles): five parts defined once in
- * src/lib/articles.parts.ts, each a section with an H2 anchor, reached
- * from the jump buttons, and a full-width card grid; and an ItemList
+ * src/lib/articles.parts.ts, each a section with an H2 anchor; a contents
+ * sidebar whose links point at existing anchors and routes; and an ItemList
  * with every CA article in display order. Also checks that the five
  * Bookkeeping articles carry no 2025 example dates (2026-11-14 correction).
  */
@@ -99,7 +99,7 @@ test("articles hub: each section shows its part's article cards and the deadline
   assert.ok(parts[0].links?.some((l) => l.href === "/ca/tax-deadlines"));
 });
 
-test("articles hub: jump buttons and card links point to existing anchors and routes", () => {
+test("articles hub: jump buttons and sidebar links point to existing anchors and routes", () => {
   const ids = new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]));
   const routeExists = (path: string) => {
     const art = /^\/articles\/([a-z0-9-]+)$/.exec(path);
@@ -107,30 +107,27 @@ test("articles hub: jump buttons and card links point to existing anchors and ro
     const base = resolve("src/routes", `.${path}`);
     return existsSync(`${base}.tsx`) || existsSync(resolve(base, "index.tsx"));
   };
-  const at = html.indexOf('aria-label="Article parts"');
-  assert.ok(at > 0, "jump nav renders");
-  const nav = html.slice(at, html.indexOf("</nav>", at));
-  const hrefs = [...nav.matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
-  assert.deepEqual(
-    hrefs,
-    EXPECTED.map(([id]) => `#${id}`),
-  );
-  for (const h of hrefs) assert.ok(ids.has(h.slice(1)), `${h} exists`);
-  // The cards are the only route to each guide: every internal link resolves.
-  const hub = html.slice(at, html.indexOf('data-surface="void"'));
-  const cards = [...hub.matchAll(/href="(\/[^"]+)"/g)].map((m) => m[1]);
-  for (const h of cards) assert.ok(routeExists(h), `${h} resolves`);
-  assert.equal(
-    new Set(cards.filter((h) => h.startsWith("/articles/"))).size,
-    27,
-    "all 27 articles",
-  );
+  for (const label of ["Article parts", "Contents"]) {
+    const at = html.indexOf(`aria-label="${label}"`);
+    assert.ok(at > 0, `${label} nav renders`);
+    const nav = html.slice(at, html.indexOf("</nav>", at));
+    const hrefs = [...nav.matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
+    const anchors = hrefs.filter((h) => h.startsWith("#"));
+    assert.deepEqual(
+      anchors,
+      EXPECTED.map(([id]) => `#${id}`),
+      `${label} anchors`,
+    );
+    for (const a of anchors) assert.ok(ids.has(a.slice(1)), `${label}: ${a} exists`);
+    for (const h of hrefs.filter((h) => !h.startsWith("#")))
+      assert.ok(routeExists(h), `${label}: ${h} resolves`);
+    if (label === "Contents")
+      assert.equal(hrefs.filter((h) => h.startsWith("/articles/")).length, 27, "all 27 articles");
+  }
 });
 
-test("articles hub: card grids are 1, 2 and 3 columns in the full-width container", () => {
-  const start = html.indexOf('data-part="filing"');
-  assert.match(html.slice(start), /grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3/);
-  assert.doesNotMatch(html, /aria-label="Contents"/);
+test("articles hub: no part is highlighted in the server HTML (client-only, no hydration mismatch)", () => {
+  assert.doesNotMatch(html, /aria-current="location"/);
 });
 
 test("articles hub: CollectionPage + ItemList of all 27 CA articles in display order", () => {
