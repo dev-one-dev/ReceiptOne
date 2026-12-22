@@ -3,7 +3,7 @@ import { Clock } from "lucide-react";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { CardImage, CategoryPill } from "@/components/site/ArticlesSection";
-import { ArticlesHub } from "@/components/site/ArticlesHub";
+import { ArticlesHub, PartJumpLinks } from "@/components/site/ArticlesHub";
 import { FrArticlesCta } from "@/components/site/FrArticlesCta";
 import { PageContainer } from "@/components/site/PageContainer";
 import { getServerNow } from "@/lib/server-time.functions";
@@ -94,6 +94,8 @@ function FrArticlesIndexPage() {
           <p className="mt-4 font-sans text-body text-ink-60 sm:text-lead">
             {FR_ARTICLES_INDEX.subheading}
           </p>
+
+          <PartJumpLinks parts={PARTS} lang="fr" />
         </PageContainer>
       </section>
 

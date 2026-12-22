@@ -6,18 +6,23 @@ import { articleDisplayTitle, type Article } from "@/lib/articles";
 import type { HubLink, ResolvedPart } from "@/lib/articles.parts";
 import type { Lang } from "@/lib/locales";
 
-const HUB: Record<Lang, { articlePath: string; contents: string; part: string }> = {
-  en: { articlePath: "/articles/$slug", contents: "Contents", part: "Part" },
-  fr: { articlePath: "/fr/articles/$slug", contents: "Table des matières", part: "Partie" },
+const HUB: Record<Lang, { articlePath: string; jump: string; contents: string; part: string }> = {
+  en: { articlePath: "/articles/$slug", jump: "Article parts", contents: "Contents", part: "Part" },
+  fr: {
+    articlePath: "/fr/articles/$slug",
+    jump: "Parties des articles",
+    contents: "Table des matières",
+    part: "Partie",
+  },
 };
 
 /* ----------------------------- Jump buttons ------------------------------- */
 
 /** One pill per part. Wraps on desktop; on narrow screens it is a
  * single horizontally scrollable row that bleeds to the screen edges. */
-export function PartJumpLinks({ parts }: { parts: ResolvedPart[] }) {
+export function PartJumpLinks({ parts, lang = "en" }: { parts: ResolvedPart[]; lang?: Lang }) {
   return (
-    <nav aria-label="Article parts" className="mt-4 -mx-4 sm:-mx-6 lg:mx-0">
+    <nav aria-label={HUB[lang].jump} className="mt-4 -mx-4 sm:-mx-6 lg:mx-0">
       <ul className="flex snap-x gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:px-6 lg:flex-wrap lg:overflow-visible lg:px-0 [&::-webkit-scrollbar]:hidden">
         {parts.map((part) => (
           <li key={part.id} className="shrink-0 snap-start">

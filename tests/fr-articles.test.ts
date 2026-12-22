@@ -340,6 +340,37 @@ test("fr articles: the index groups articles into the English parts, with a cont
   assert.doesNotMatch(text(nav), /Contents|Part 0/);
 });
 
+test("fr articles: part jump buttons under the intro, one per shown part, as on /articles", () => {
+  const jumpNav = (html: string, label: string) => {
+    const at = html.indexOf(`<nav aria-label="${label}"`);
+    assert.ok(at > 0, `${label} nav renders`);
+    return { at, html: html.slice(at, html.indexOf("</nav>", at)) };
+  };
+  const fr = jumpNav(frIndex.html, "Parties des articles");
+  const en = jumpNav(enIndex.html, "Article parts");
+
+  // After the H1 and before the first part.
+  assert.ok(frIndex.html.indexOf("</h1>") < fr.at);
+  assert.ok(fr.at < frIndex.html.indexOf("data-part="));
+
+  const links = [...fr.html.matchAll(/<a href="#([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)];
+  assert.deepEqual(
+    links.map((m) => [m[1], text(m[2])]),
+    [
+      ["declaration", "01Déclaration et notions fiscales"],
+      ["recus", "02Reçus et registres pour l'ARC"],
+      ["kilometrage", "03Kilométrage et véhicule"],
+    ],
+  );
+  // Every button lands on a part heading, and every shown part has a button.
+  for (const [, id] of links) assert.match(frIndex.html, new RegExp(`<h2 id="${id}"`));
+  assert.equal(frIndex.html.match(/data-part="/g)?.length, links.length);
+
+  // Same component, same styling as the English buttons.
+  const classes = (h: string) => [...new Set([...h.matchAll(/class="([^"]*)"/g)].map((m) => m[1]))];
+  assert.deepEqual(classes(fr.html), classes(en.html));
+});
+
 /* -------------------------------- hreflang -------------------------------- */
 
 test("fr articles: canonical self-references and hreflang en-CA <-> fr-CA is reciprocal", async () => {
