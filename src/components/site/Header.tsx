@@ -1,5 +1,5 @@
-import { Link, useLocation, useNavigate } from "@tanstack/react-router";
-import { useEffect, useRef, useState } from "react";
+import { Link, createLink, useLocation, useNavigate } from "@tanstack/react-router";
+import { forwardRef, useEffect, useRef, useState, type ComponentPropsWithoutRef } from "react";
 import logoMark from "@/assets/figma/logo-mark.svg";
 import logoWordmark from "@/assets/figma/logo-wordmark.svg";
 import { ROUTES, type AppRoute } from "@/lib/routes";
@@ -157,7 +157,7 @@ export function Header() {
       <Link
         key={item.key}
         to={item.page[lang]}
-        activeOptions={{ exact: true }}
+        activeOptions={{ exact: true, includeSearch: false }}
         onClick={() => setMobileNavOpen(false)}
         data-no-anim
         className={className}
@@ -304,8 +304,9 @@ export function Header() {
           }`}
           aria-label={t.primary}
         >
-          <Link
+          <LogoLink
             to={home}
+            current={location.pathname.replace(/\/$/, "") === home}
             onClick={(e) => {
               if (location.pathname === home) {
                 e.preventDefault();
@@ -318,7 +319,7 @@ export function Header() {
           >
             <LogoMark />
             <LogoWordmark compact={!isUS} />
-          </Link>
+          </LogoLink>
 
           <div className="hidden flex-1 items-center justify-center gap-3 lg:flex">
             <ul className="flex items-center gap-3 font-sans text-body font-medium text-ink">
@@ -498,6 +499,19 @@ function MenuCloseIcon() {
 }
 
 /* ---------- Inline SVGs (no external assets needed) ---------- */
+
+/**
+ * The logo's link. The router marks a link as current on every page below its
+ * target ("/ca" on "/ca/accountants"), so aria-current is set here instead:
+ * only when `current`, on the home page itself.
+ */
+const LogoLink = createLink(
+  forwardRef<HTMLAnchorElement, ComponentPropsWithoutRef<"a"> & { current: boolean }>(
+    function LogoAnchor({ current, ...props }, ref) {
+      return <a {...props} ref={ref} aria-current={current ? "page" : undefined} />;
+    },
+  ),
+);
 
 /**
  * Bing counts alt="" as a missing alt, so the mark carries text. It is not
