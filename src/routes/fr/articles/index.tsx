@@ -3,19 +3,19 @@ import { Clock } from "lucide-react";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { CardImage, CategoryPill } from "@/components/site/ArticlesSection";
+import { ArticlesHub } from "@/components/site/ArticlesHub";
 import { FrArticlesCta } from "@/components/site/FrArticlesCta";
 import { PageContainer } from "@/components/site/PageContainer";
 import { getServerNow } from "@/lib/server-time.functions";
 import { pageSEO, breadcrumbJsonLd, regionHreflang, SITE_URL } from "@/lib/seo";
-import { articleDisplayTitle, readingMinutes } from "@/lib/articles";
-import {
-  FR_ARTICLES,
-  FR_ARTICLES_INDEX,
-  formatFrArticleDate,
-  type FrArticle,
-} from "@/lib/articles.fr";
+import { articleDisplayTitle, readingMinutes, type Article } from "@/lib/articles";
+import { FR_ARTICLES, FR_ARTICLES_INDEX, formatFrArticleDate } from "@/lib/articles.fr";
+import { resolveFrArticleParts } from "@/lib/articles.fr-parts";
 
-/** French articles index (fr-CA): a plain card grid, paired with /articles for hreflang. */
+/** Resolved once at module load: an article outside every part throws here. */
+const PARTS = resolveFrArticleParts();
+
+/** French articles index (fr-CA): the layout of /articles, its hreflang pair. */
 export const Route = (createFileRoute as any)("/fr/articles/")({
   loader: async () => ({ now: await getServerNow() }),
   head: () => {
@@ -54,7 +54,7 @@ export const Route = (createFileRoute as any)("/fr/articles/")({
   component: FrArticlesIndexPage,
 });
 
-function FrCard({ article, eager }: { article: FrArticle; eager: boolean }) {
+function FrCard({ article, eager }: { article: Article; eager: boolean }) {
   return (
     <Link
       to={"/fr/articles/$slug" as any}
@@ -64,7 +64,7 @@ function FrCard({ article, eager }: { article: FrArticle; eager: boolean }) {
       <CardImage article={article} eager={eager} />
       <div className="flex flex-1 flex-col p-3">
         <CategoryPill label={article.category} />
-        <h2 className="mt-1.5 text-lead tracking-body text-ink">{articleDisplayTitle(article)}</h2>
+        <h3 className="mt-1.5 text-lead tracking-body text-ink">{articleDisplayTitle(article)}</h3>
         <div className="mt-auto flex items-center gap-3 pt-2 text-label text-ink-60">
           <span className="flex items-center gap-1">
             <Clock className="size-3" aria-hidden />
@@ -97,15 +97,11 @@ function FrArticlesIndexPage() {
         </PageContainer>
       </section>
 
-      <PageContainer
-        as="section"
-        className="py-6 sm:py-8 lg:py-10"
-        innerClassName="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3"
-      >
-        {FR_ARTICLES.map((article, i) => (
-          <FrCard key={article.slug} article={article} eager={i < 3} />
-        ))}
-      </PageContainer>
+      <ArticlesHub
+        parts={PARTS}
+        lang="fr"
+        renderCard={(article, eager) => <FrCard article={article} eager={eager} />}
+      />
 
       <FrArticlesCta />
       <Footer region="ca" now={now} />

@@ -3,13 +3,18 @@
  * place that assigns each CA article to a part; the hub, its sidebar, its jump
  * buttons and its ItemList JSON-LD all read from it, and
  * tests/articles-hub.test.ts checks that every CA article appears in exactly
- * one part. No React imports.
+ * one part. The French index groups its articles by the same parts
+ * (src/lib/articles.fr-parts.ts). No React imports.
  */
 import { ARTICLES, getArticlesByRegion, type Article } from "@/lib/articles";
 
 /** A card that links to a site page rather than an article. */
 export interface HubLink {
-  href: "/ca/tax-deadlines" | "/ca/mileage-log-template";
+  href:
+    | "/ca/tax-deadlines"
+    | "/ca/mileage-log-template"
+    | "/fr/echeances-fiscales"
+    | "/fr/modele-registre-kilometrage";
   title: string;
   category: string;
   excerpt: string;

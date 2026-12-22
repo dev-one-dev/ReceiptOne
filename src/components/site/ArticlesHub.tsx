@@ -1,9 +1,15 @@
-import { useEffect, useState } from "react";
+import { Fragment, useEffect, useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { PageContainer } from "@/components/site/PageContainer";
 import { CategoryPill, SmallCard } from "@/components/site/ArticlesSection";
-import { articleDisplayTitle } from "@/lib/articles";
+import { articleDisplayTitle, type Article } from "@/lib/articles";
 import type { HubLink, ResolvedPart } from "@/lib/articles.parts";
+import type { Lang } from "@/lib/locales";
+
+const HUB: Record<Lang, { articlePath: string; contents: string; part: string }> = {
+  en: { articlePath: "/articles/$slug", contents: "Contents", part: "Part" },
+  fr: { articlePath: "/fr/articles/$slug", contents: "Table des matières", part: "Partie" },
+};
 
 /* ----------------------------- Jump buttons ------------------------------- */
 
@@ -99,13 +105,22 @@ function useActivePart(ids: string[]): string | null {
   return active;
 }
 
-function PartsSidebar({ parts, active }: { parts: ResolvedPart[]; active: string | null }) {
+function PartsSidebar({
+  parts,
+  active,
+  lang,
+}: {
+  parts: ResolvedPart[];
+  active: string | null;
+  lang: Lang;
+}) {
+  const t = HUB[lang];
   return (
     <nav
-      aria-label="Contents"
+      aria-label={t.contents}
       className="sticky top-28 max-h-[calc(100vh-8rem)] overflow-y-auto pr-2 [scrollbar-width:thin]"
     >
-      <p className="eyebrow">Contents</p>
+      <p className="eyebrow">{t.contents}</p>
       <ol className="mt-3 space-y-3">
         {parts.map((part) => {
           const isActive = part.id === active;
@@ -131,7 +146,7 @@ function PartsSidebar({ parts, active }: { parts: ResolvedPart[]; active: string
                 {part.articles.map((a) => (
                   <li key={a.slug}>
                     <Link
-                      to="/articles/$slug"
+                      to={t.articlePath as "/articles/$slug"}
                       params={{ slug: a.slug }}
                       data-no-anim
                       className={`block font-sans text-sm transition-colors duration-200 hover:text-ink ${
@@ -166,7 +181,22 @@ function PartsSidebar({ parts, active }: { parts: ResolvedPart[]; active: string
 
 /* ----------------------------- Hub ---------------------------------------- */
 
-export function ArticlesHub({ parts }: { parts: ResolvedPart[] }) {
+/**
+ * The parts of an articles index: a sticky contents sidebar from lg up and a
+ * card grid per part. Used by /articles and, with lang="fr" and its own
+ * French card, by /fr/articles.
+ */
+export function ArticlesHub({
+  parts,
+  lang = "en",
+  renderCard = (article, eager) => (
+    <SmallCard article={article} basePath="/articles" eager={eager} />
+  ),
+}: {
+  parts: ResolvedPart[];
+  lang?: Lang;
+  renderCard?: (article: Article, eager: boolean) => ReactNode;
+}) {
   const [ids] = useState(() => parts.map((p) => p.id));
   const active = useActivePart(ids);
 
@@ -174,7 +204,7 @@ export function ArticlesHub({ parts }: { parts: ResolvedPart[] }) {
     <PageContainer className="pt-4 pb-6 sm:pb-8 lg:pb-10">
       <div className="lg:grid lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-6">
         <aside className="hidden lg:block">
-          <PartsSidebar parts={parts} active={active} />
+          <PartsSidebar parts={parts} active={active} lang={lang} />
         </aside>
 
         <div>
@@ -186,7 +216,9 @@ export function ArticlesHub({ parts }: { parts: ResolvedPart[] }) {
               className="py-6 first:pt-2 sm:py-8 sm:first:pt-2"
             >
               <div className="mb-4">
-                <p className="eyebrow">Part {part.number}</p>
+                <p className="eyebrow">
+                  {HUB[lang].part} {part.number}
+                </p>
                 <h2 id={part.id} className="mt-1 scroll-mt-28 text-ink">
                   {part.title}
                 </h2>
@@ -195,12 +227,7 @@ export function ArticlesHub({ parts }: { parts: ResolvedPart[] }) {
 
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
                 {part.articles.map((a, i) => (
-                  <SmallCard
-                    key={a.slug}
-                    article={a}
-                    basePath="/articles"
-                    eager={partIndex === 0 && i === 0}
-                  />
+                  <Fragment key={a.slug}>{renderCard(a, partIndex === 0 && i === 0)}</Fragment>
                 ))}
                 {part.links.map((l) => (
                   <LinkCard key={l.href} link={l} />

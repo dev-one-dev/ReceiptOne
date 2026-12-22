@@ -49,6 +49,7 @@ await build({
       import { Route as FrArticle } from "@/routes/fr/articles/$slug";
       export { ARTICLES } from "@/lib/articles";
       export { FR_ARTICLES, FR_ARTICLES_INDEX, frenchTypography } from "@/lib/articles.fr";
+      export { ARTICLE_PARTS } from "@/lib/articles.parts";
       export { FRENCH_ARTICLE_SLUGS, FRENCH_PAGES } from "@/lib/locales";
 
       const ROUTES = {
@@ -133,6 +134,7 @@ const mod = (await import(pathToFileURL(OUT).href)) as {
   ) => Promise<{ matched: boolean; html: string; head: Head }>;
   ARTICLES: Art[];
   FR_ARTICLES: FrArt[];
+  ARTICLE_PARTS: { id: string; slugs: string[] }[];
   FR_ARTICLES_INDEX: { heading: string; subheading: string };
   FRENCH_ARTICLE_SLUGS: Record<string, string>;
   FRENCH_PAGES: Record<string, string>;
@@ -276,7 +278,7 @@ test("fr articles: index and every article render; an unknown slug does not", as
   assert.ok(src.includes("if (!getFrArticle(params.slug)) throw notFound("), "real loader 404s");
 });
 
-test("fr articles: index and articles lay out with French category labels and no parts sidebar", () => {
+test("fr articles: index and articles lay out with French category labels, one card per article", () => {
   const categories = mod.FR_ARTICLES.map((a) => a.category).sort();
   assert.deepEqual(categories, [
     "Conformité fiscale",
@@ -294,7 +296,48 @@ test("fr articles: index and articles lay out with French category labels and no
   const cards = frIndex.html.match(/href="\/fr\/articles\/[^"]+"/g) ?? [];
   assert.equal(new Set(cards).size, 10);
   for (const c of categories) assert.ok(text(frIndex.html).includes(c));
-  assert.ok(!frIndex.html.includes("data-part"), "no parts sidebar on /fr/articles");
+});
+
+test("fr articles: the index groups articles into the English parts, with a contents sidebar", () => {
+  const html = frIndex.html;
+  const PARTS = [
+    ["declaration", "Déclaration et notions fiscales", "filing"],
+    ["recus", "Reçus et registres pour l'ARC", "receipts"],
+    ["kilometrage", "Kilométrage et véhicule", "mileage"],
+  ];
+  const starts = PARTS.map(([id]) => html.indexOf(`data-part="${id}"`));
+  assert.equal(html.match(/data-part="/g)?.length, PARTS.length);
+  const slugsIn = (s: string) => [
+    ...new Set([...s.matchAll(/href="\/fr\/articles\/([^"]+)"/g)].map((m) => m[1])),
+  ];
+  const order: string[] = [];
+  PARTS.forEach(([id, title, enId], i) => {
+    assert.ok(starts[i] > 0 && starts[i] > (starts[i - 1] ?? 0), `${id} section in order`);
+    const section = html.slice(starts[i], starts[i + 1] ?? html.indexOf('data-surface="void"'));
+    assert.match(section, new RegExp(`<h2 id="${id}"`));
+    assert.ok(text(section).includes(title));
+    assert.ok(text(section).includes(`Partie 0${i + 1}`));
+    const en = mod.ARTICLE_PARTS.find((p) => p.id === enId)!.slugs;
+    const expected = en.flatMap((s) => mod.FR_ARTICLES.find((a) => a.enSlug === s)?.slug ?? []);
+    assert.deepEqual(slugsIn(section), expected, `${id} articles`);
+    order.push(...expected);
+  });
+  assert.equal(order.length, mod.FR_ARTICLES.length);
+
+  // Server-rendered <a href> links: a jump link per part, then every article.
+  const at = html.indexOf('aria-label="Table des matières"');
+  assert.ok(at > 0, "contents sidebar renders");
+  const nav = html.slice(at, html.indexOf("</nav>", at));
+  assert.deepEqual(
+    [...nav.matchAll(/href="#([^"]+)"/g)].map((m) => m[1]),
+    PARTS.map(([id]) => id),
+  );
+  assert.deepEqual(slugsIn(nav), order);
+  for (const path of ["/fr/echeances-fiscales", "/fr/modele-registre-kilometrage"])
+    assert.ok(nav.includes(`href="${path}"`), path);
+  // The highlight is client-only, so hydration matches the server HTML.
+  assert.doesNotMatch(html, /aria-current="location"/);
+  assert.doesNotMatch(text(nav), /Contents|Part 0/);
 });
 
 /* -------------------------------- hreflang -------------------------------- */
@@ -659,7 +702,7 @@ test("fr articles: sitemap lists the French pages with today's lastmod and their
   const sitemap = readFileSync("public/sitemap.xml", "utf8");
   const entry = (path: string) =>
     sitemap.split("\n").find((l) => l.includes(`<loc>${ORIGIN}${path}</loc>`)) ?? "";
-  assert.ok(entry("/fr/articles").includes("<lastmod>2026-12-20</lastmod>"));
+  assert.ok(entry("/fr/articles").includes("<lastmod>2026-12-22</lastmod>"));
   for (const a of mod.FR_ARTICLES) {
     const fr = entry(`/fr/articles/${a.slug}`);
     const enLine = entry(`/articles/${a.enSlug}`);
