@@ -25,7 +25,7 @@ import type { IntegrationCopy, IntegrationSeo } from "@/lib/integration-page";
  */
 
 /** Content date: WebPage dateModified and the sitemap lastmod. */
-export const ACCOUNTANTS_UPDATED = "2026-12-21";
+export const ACCOUNTANTS_UPDATED = "2026-12-22";
 
 export const ACCOUNTANTS_PATHS: Record<Lang, string> = {
   en: "/ca/accountants",

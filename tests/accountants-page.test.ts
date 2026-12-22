@@ -193,6 +193,27 @@ test("accountants: schema matches the page", async () => {
   }
 });
 
+test("accountants: hero photo is eager, sized, described and the schema's primary image", async () => {
+  for (const p of PAGES) {
+    const { html } = await mod.render(p.path, p.path);
+    const imgs = [...html.matchAll(/<img[^>]*fetchPriority="high"[^>]*>/gi)].map((m) => m[0]);
+    assert.equal(imgs.length, 1, p.path);
+    const [img] = imgs;
+    assert.match(img, /loading="eager"/);
+    assert.match(img, / 800w, .* 1600w"/);
+    assert.match(img, /sizes="/);
+    assert.match(img, /width="1600" height="900"/);
+    assert.match(decode(img), p.lang === "fr" ? /alt="Comptable / : /alt="Accountant /);
+    const page = mod
+      .head(p.path)
+      .scripts.map((s) => JSON.parse(s.children))
+      .find((n) => n["@type"] === "WebPage");
+    const { url, ...image } = page.primaryImageOfPage;
+    assert.deepEqual(image, { "@type": "ImageObject", width: 1600, height: 900 });
+    assert.ok(url.startsWith(`${ORIGIN}/`));
+  }
+});
+
 test("accountants: >= 700 words, and the wording rules", () => {
   for (const p of PAGES) {
     const c = mod.ACCOUNTANTS_COPY[p.lang];
@@ -260,7 +281,7 @@ test("accountants: in the sitemap with alternates; /us/faq lastmod follows its c
   const entry = (path: string) =>
     xml.match(new RegExp(`<url><loc>${ORIGIN}${path}</loc>[\\s\\S]*?</url>`))?.[0] ?? "";
   for (const p of PAGES) {
-    assert.ok(entry(p.path).includes("<lastmod>2026-12-21</lastmod>"), p.path);
+    assert.ok(entry(p.path).includes("<lastmod>2026-12-22</lastmod>"), p.path);
     assert.ok(entry(p.path).includes(`hreflang="en-CA" href="${ORIGIN}/ca/accountants"`));
     assert.ok(entry(p.path).includes(`hreflang="fr-CA" href="${ORIGIN}/fr/comptables"`));
   }

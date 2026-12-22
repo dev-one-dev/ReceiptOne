@@ -183,6 +183,8 @@ export function webPageJsonLd(input: {
   description: string;
   lang: Lang;
   dateModified: string;
+  /** The page's main image; `src` is a site path (e.g. a Vite asset). */
+  image?: { src: string; width: number; height: number };
 }) {
   const pageUrl = url(input.path);
   return {
@@ -198,6 +200,14 @@ export function webPageJsonLd(input: {
     publisher: { "@id": ORGANIZATION_ID },
     about: { "@id": softwareApplicationId(input.lang) },
     mainEntity: { "@id": softwareApplicationId(input.lang) },
+    ...(input.image && {
+      primaryImageOfPage: {
+        "@type": "ImageObject",
+        url: url(input.image.src),
+        width: input.image.width,
+        height: input.image.height,
+      },
+    }),
   };
 }
 

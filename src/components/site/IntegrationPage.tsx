@@ -91,7 +91,8 @@ function Block({ block }: { block: IntegrationBlock }) {
  * src/lib/integration-page.ts). Article-width prose (760px), interior spacing.
  * `faqId` is the FAQ heading's id; `ctaHref` the trial link of the CTA;
  * `brand` the partner logo above the eyebrow. The accountants page uses the
- * same layout with `heroActions` under the lead and `children` before the FAQ.
+ * same layout with `heroActions` under the lead, `heroMedia` below them and
+ * `children` before the FAQ.
  */
 export function IntegrationPage({
   lang,
@@ -101,6 +102,7 @@ export function IntegrationPage({
   ctaHref,
   brand,
   heroActions,
+  heroMedia,
   children,
 }: {
   lang: Lang;
@@ -110,6 +112,7 @@ export function IntegrationPage({
   ctaHref: string;
   brand?: Brand;
   heroActions?: React.ReactNode;
+  heroMedia?: React.ReactNode;
   children?: React.ReactNode;
 }) {
   return (
@@ -153,6 +156,7 @@ export function IntegrationPage({
         <h1 className="mt-1 text-ink">{t.h1}</h1>
         <p className="mt-3 text-lead text-ink-60">{t.lead}</p>
         {heroActions}
+        {heroMedia}
       </section>
 
       {/* Body */}

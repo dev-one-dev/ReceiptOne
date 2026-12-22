@@ -58,13 +58,15 @@ export function integrationHead(opts: {
   updated: string;
   breadcrumb: IntegrationCopy["breadcrumb"];
   faq: { q: string; a: string }[];
+  /** The page's hero image, for the WebPage's primaryImageOfPage. */
+  image?: { src: string; width: number; height: number };
 }) {
-  const { lang, paths, updated, breadcrumb, faq } = opts;
+  const { lang, paths, updated, breadcrumb, faq, image } = opts;
   const { title, description } = opts.seo[lang];
   const path = paths[lang];
   const seo = pageSEO({ path, title, description, hreflang: regionHreflang(paths.en) });
   const ld = [
-    webPageJsonLd({ path, name: title, description, lang, dateModified: updated }),
+    webPageJsonLd({ path, name: title, description, lang, dateModified: updated, image }),
     breadcrumbJsonLd([
       { name: lang === "fr" ? "Accueil" : "Home", path: breadcrumb.homePath },
       ...(breadcrumb.parent
