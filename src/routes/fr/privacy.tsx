@@ -54,6 +54,7 @@ const SECTIONS: PrivacySectionMeta[] = [
       { id: "8.2", title: "8.2 États-Unis (Californie et autres États)", region: "us" },
       { id: "8.3", title: "8.3 Comment présenter une demande" },
       { id: "8.4", title: "8.4 Vérification et appels" },
+      { id: "8.5", title: "8.5 Suppression du compte" },
     ],
   },
   {
@@ -95,7 +96,11 @@ const PRIVACY_SUMMARY: SummaryItem[] = [
   },
   {
     title: "Communication",
-    body: "Limitée aux fournisseurs de services énumérés à la section 5 (hébergement, traitement par l’IA, cartographie, abonnements, courriel, messagerie), situés pour la plupart aux États-Unis, ainsi qu’aux communications exigées par la loi ou à des fins de conformité.",
+    body: "Limitée aux fournisseurs de services énumérés à la section 5 (hébergement, traitement par l’IA, cartographie, abonnements, courriel, messagerie), situés pour la plupart aux États-Unis, à un comptable que vous invitez, ainsi qu’aux communications exigées par la loi ou à des fins de conformité.",
+  },
+  {
+    title: "Suppression du compte",
+    body: "Supprimez votre compte dans l’application (Profil → Modifier le profil → Supprimer le compte) ou sur le Web. Votre compte et ses données sont supprimés dans un délai de 7 jours. Les abonnements des magasins d’applications doivent être annulés séparément.",
   },
   {
     title: "Vos droits",
@@ -233,7 +238,9 @@ function FrenchPrivacyPage() {
             items={[
               "Nom",
               "Adresse courriel",
-              "Identifiants de connexion au compte",
+              "Identifiants de connexion au compte, ou le nom et l’adresse courriel communiqués par Apple ou Google lorsque vous choisissez « Se connecter avec Apple » ou « Se connecter avec Google »",
+              "Renseignements de profil facultatifs, comme le genre (avec l’option « Je préfère ne pas répondre ») et une photo de profil",
+              "Renseignements d’entreprise facultatifs pour l’état T2125 (Canada), comme votre numéro d’assurance sociale (NAS), le nom et l’adresse de l’entreprise, le numéro d’entreprise, le code d’activité économique et le revenu brut",
               "Renseignements sur l’état de l’abonnement et de la facturation reçus des plateformes de magasins d’applications (Apple App Store, Google Play Store)",
               "Préférences et paramètres de l’application",
               "Pays, province ou État, et autres données de configuration utiles à la logique fiscale et aux rapports",
@@ -252,7 +259,9 @@ function FrenchPrivacyPage() {
               "Les images de reçus et de documents que vous téléversez",
               "Les données extraites des reçus ou des documents par reconnaissance optique de caractères (ROC), comme le nom du commerçant, la date de l’opération, le montant, les taxes et la devise",
               "Les dépenses saisies manuellement et les notes connexes",
-              "Les registres de kilométrage et de trajets",
+              "Les registres de kilométrage et de trajets, y compris les véhicules, les lieux enregistrés ainsi que les points de départ et d’arrivée des trajets, les adresses, la distance et un itinéraire simplifié",
+              "La position précise pendant l’enregistrement d’un trajet (voir la section 2.6) : les points GPS détaillés enregistrés pendant un trajet restent sur votre appareil, et nous conservons les détails du trajet énumérés ci-dessus",
+              "Les courriels contenant des reçus que vous ou vos expéditeurs transférez à votre adresse de reçus ReceiptOne personnelle, ainsi que leurs pièces jointes",
               "Les renseignements sur le bureau à domicile, comme la superficie, les pourcentages de répartition et les données de dépenses connexes",
               "Les formulaires, rapports ou documents fiscaux que vous téléversez ou produisez au moyen des Services",
             ]}
@@ -298,7 +307,8 @@ function FrenchPrivacyPage() {
               "Type d’appareil, système d’exploitation et version de l’application",
               "Adresse IP et position approximative déduite de l’adresse IP",
               "Données d’utilisation, d’interaction et d’activité des fonctions",
-              "Rapports de plantage, diagnostics et renseignements sur le rendement",
+              "Diagnostics et renseignements sur le rendement (comme le temps de démarrage de l’application, la latence du réseau et le modèle de l’appareil) recueillis au moyen de Firebase Performance Monitoring, et identifiants d’instance de l’application utilisés par Firebase Performance Monitoring et Remote Config",
+              "Rapports de plantage qu’Apple ou Google peuvent nous fournir par l’intermédiaire de leurs consoles pour développeurs (nous n’utilisons ni trousse SDK distincte de rapports de plantage ni trousses SDK publicitaires)",
               "Renseignements de sécurité et journaux nécessaires pour détecter les utilisations abusives, la fraude ou les erreurs de service",
             ]}
           />
@@ -348,8 +358,8 @@ function FrenchPrivacyPage() {
                 "Oui",
               ],
               [
-                "Notifications push",
-                "Envoyer des rappels, des alertes et des mises à jour liés au service",
+                "Notifications",
+                "Afficher des rappels et des alertes liés au service ainsi que l’état du suivi des trajets",
                 "Oui",
               ],
               [
@@ -360,6 +370,11 @@ function FrenchPrivacyPage() {
               [
                 "Localisation en arrière-plan (« Toujours autoriser » sur Android, « Toujours » sur iOS)",
                 "Continuer d’enregistrer un trajet que vous avez lancé lorsque l’application est en arrière-plan ou fermée (voir la section 2.6)",
+                "Oui",
+              ],
+              [
+                "Activité physique / Mouvement",
+                "Détecter le moment où vous commencez et cessez de conduire afin que les trajets automatiques commencent et se terminent d’eux-mêmes (les données d’activité restent sur votre appareil)",
                 "Oui",
               ],
             ]}
@@ -448,7 +463,7 @@ function FrenchPrivacyPage() {
               ["Géolocalisation approximative", "Déduite de l’adresse IP"],
               [
                 "Renseignements personnels sensibles",
-                "Renseignements financiers ou liés aux dépenses contenus dans les reçus, les rapports et les documents téléversés; géolocalisation précise enregistrée pendant l’enregistrement d’un trajet que vous avez lancé",
+                "Renseignements financiers ou liés aux dépenses contenus dans les reçus, les rapports et les documents téléversés; géolocalisation précise enregistrée pendant l’enregistrement d’un trajet que vous avez lancé; numéro d’assurance sociale (seulement si vous le saisissez)",
               ],
             ]}
           />
@@ -577,8 +592,9 @@ function FrenchPrivacyPage() {
             "Fournisseurs de services de ROC, d’analyse de documents et d’IA",
             "Fournisseurs de services de journalisation, de diagnostic et de rapports de plantage",
             "Fournisseurs de services de cartographie et de recherche d’adresses",
-            "Fournisseurs de services de gestion des abonnements",
+            "Fournisseurs de services de gestion des abonnements et plateformes de magasins d’applications",
             "Fournisseurs de services de courriel, de messagerie et de communication avec la clientèle",
+            "Un comptable ou un teneur de livres que vous invitez à accéder à votre compte, pour les données auxquelles vous choisissez de lui donner accès (vous pouvez révoquer cet accès en tout temps)",
             "Conseillers professionnels, vérificateurs, assureurs et fournisseurs de services de conformité juridique, lorsque cela est raisonnablement nécessaire",
             "Autorités gouvernementales, tribunaux, organismes de réglementation, forces de l’ordre ou autres tiers, lorsque la loi ou une procédure judiciaire l’exige",
           ]}
@@ -596,21 +612,21 @@ function FrenchPrivacyPage() {
           headers={["Fournisseur", "Renseignements reçus", "Fin", "Lieu de traitement"]}
           rows={[
             [
-              "Google Cloud / Firebase (Google LLC) : Authentication, Cloud Firestore, Cloud Storage, Cloud Functions, Cloud Messaging",
-              "Renseignements de compte (nom, courriel, identifiants de connexion), reçus et documents téléversés, registres de dépenses, de kilométrage, de localisation des trajets et de bureau à domicile, demandes de soutien, jetons d’appareil et journaux de service",
-              "Hébergement, connexion, stockage de la base de données et des fichiers, traitement côté serveur et notifications push",
+              "Google Cloud / Firebase (Google LLC) : Authentication, Cloud Firestore, Cloud Storage, Cloud Functions, Remote Config, Performance Monitoring",
+              "Renseignements de compte (nom, courriel, identifiants de connexion), reçus et documents téléversés, registres de dépenses, de kilométrage, de localisation des trajets et de bureau à domicile, demandes de soutien, identifiants d’instance de l’application, données de rendement de l’application et journaux de service",
+              "Hébergement, connexion, stockage de la base de données et des fichiers, traitement côté serveur, configuration de l’application, surveillance du rendement et journalisation",
               "États-Unis — à l’extérieur du Canada. Cloud Firestore : multirégion nam5 (Iowa et Caroline du Sud). Cloud Functions : us-central1 (Iowa). Cloud Storage : États-Unis.",
             ],
             [
               "Google Vertex AI — Gemini (Google LLC)",
               "Images et PDF de reçus et le texte qui en est extrait; pour l’assistant IA, vos questions et les registres de dépenses nécessaires pour y répondre",
-              "Reconnaissance des reçus et extraction des données, et assistant IA intégré à l’application",
+              "Reconnaissance des reçus et extraction des données, suggestions de catégories, et assistant IA intégré à l’application",
               "Point de terminaison mondial de Google, qui peut acheminer les requêtes vers n’importe quelle région Google, y compris les États-Unis — à l’extérieur du Canada",
             ],
             [
               "Google Cloud Vision API (Google LLC)",
-              "Images de reçus prises dans l’application mobile",
-              "Extraction du texte des images de reçus",
+              "Images de reçus et documents PDF numérisés dans l’application mobile",
+              "Extraction du texte (ROC) des images de reçus et des documents PDF",
               "Point de terminaison mondial de Google, qui peut acheminer les requêtes vers n’importe quelle région Google, y compris les États-Unis — à l’extérieur du Canada",
             ],
             [
@@ -621,9 +637,15 @@ function FrenchPrivacyPage() {
             ],
             [
               "Google Maps Platform (Google LLC)",
-              "Adresses et recherches de lieux que vous saisissez, points de départ et d’arrivée des trajets, votre adresse IP",
-              "Recherche d’adresses et calcul des itinéraires et des distances pour les trajets",
+              "Adresses et recherches de lieux que vous saisissez, points de départ et d’arrivée des trajets et itinéraire affiché sur la carte d’un trajet, votre adresse IP",
+              "Recherche et saisie semi-automatique d’adresses, conversion des coordonnées des trajets en adresses, cartes de vos trajets, et calcul des itinéraires et des distances pour les trajets",
               "États-Unis et autres emplacements de Google — à l’extérieur du Canada",
+            ],
+            [
+              "Se connecter avec Apple (Apple Inc.) et Connexion Google (Google LLC) — uniquement si vous choisissez l’une de ces options",
+              "La demande de connexion; Apple ou Google nous communique votre nom et votre adresse courriel",
+              "Connexion, lorsque vous choisissez l’une de ces options",
+              "Systèmes d’Apple et de Google — possiblement à l’extérieur du Canada",
             ],
             [
               "RevenueCat, Inc.",
@@ -632,15 +654,21 @@ function FrenchPrivacyPage() {
               "États-Unis — à l’extérieur du Canada",
             ],
             [
-              "Telegram (uniquement si vous connectez le robot ReceiptOne)",
+              "Mailgun Technologies, Inc. — uniquement si des courriels sont envoyés à votre adresse de reçus ReceiptOne personnelle",
+              "Les courriels envoyés à cette adresse, avec leurs pièces jointes et les renseignements sur l’expéditeur",
+              "Réception des courriels contenant des reçus envoyés à votre adresse de reçus ReceiptOne personnelle",
+              "États-Unis — à l’extérieur du Canada",
+            ],
+            [
+              "Telegram (Telegram Messenger Inc.) — uniquement si vous connectez le robot ReceiptOne",
               "Vos identifiants d’utilisateur et de conversation Telegram, les photos de reçus, fichiers et messages que vous envoyez au robot, et nos réponses",
               "Réception de reçus et de messages de soutien par Telegram",
               "Centres de données de Telegram situés dans plusieurs pays — à l’extérieur du Canada",
             ],
             [
-              "Resend",
+              "Resend (Plus Five Five, Inc.)",
               "Votre adresse courriel et votre nom, le contenu des messages et tout rapport que vous choisissez d’envoyer par courriel",
-              "Envoi de courriels transactionnels, de réponses du soutien et de rapports par courriel",
+              "Envoi de courriels de service, comme les avis relatifs à l’essai et au compte, les invitations de comptables, les réponses du soutien et les rapports que vous choisissez d’envoyer par courriel",
               "États-Unis — à l’extérieur du Canada",
             ],
             [
@@ -684,7 +712,7 @@ function FrenchPrivacyPage() {
         <p>
           Apple (App Store) et Google (Google Play) traitent les paiements des abonnements mobiles
           selon leurs propres conditions et politiques de confidentialité, comme il est décrit à la
-          section 2.3.
+          section 2.3. Nous ne voyons jamais les renseignements de votre carte.
         </p>
         <p>
           Nous demandons à tous les fournisseurs de services de traiter les renseignements
@@ -777,6 +805,10 @@ function FrenchPrivacyPage() {
               "Copies de sauvegarde",
               "Période limitée conformément aux processus de sauvegarde, de reprise après sinistre et de gestion des documents",
             ],
+            [
+              "Après la suppression de votre compte",
+              "Supprimées dans un délai de 7 jours suivant votre demande, à l’exception des registres limités décrits à la section 8.5 (Suppression du compte)",
+            ],
           ]}
         />
         <p>
@@ -784,11 +816,11 @@ function FrenchPrivacyPage() {
             Remarque importante concernant la mise en cache par les fournisseurs de services :
           </strong>{" "}
           Malgré la suppression de nos systèmes actifs, nos fournisseurs de services (y compris
-          Google Cloud et OpenAI) peuvent conserver des copies hachées, journalisées ou mises en
-          cache des données pendant une période limitée (généralement jusqu’à 30 jours) à des fins
-          de sécurité, de prévention des abus et de détection de la fraude. Cela est permis par
-          leurs conditions de service respectives et par la loi applicable. Après cette période, les
-          copies résiduelles sont supprimées ou rendues illisibles.
+          Google Cloud, OpenAI et Mailgun) peuvent conserver des copies hachées, journalisées ou
+          mises en cache des données pendant une période limitée (généralement jusqu’à 30 jours) à
+          des fins de sécurité, de prévention des abus et de détection de la fraude. Cela est permis
+          par leurs conditions de service respectives et par la loi applicable. Après cette période,
+          les copies résiduelles sont supprimées ou rendues illisibles.
         </p>
       </Section>
 
@@ -861,6 +893,18 @@ function FrenchPrivacyPage() {
             <strong>Courrier :</strong> Responsable de la protection des renseignements personnels,
             Flutter Horizon, 6555 Bonsor Ave, Burnaby, BC V5H 3E9, Canada.
           </p>
+          <p>
+            Pour supprimer votre compte, vous pouvez aussi utiliser les options offertes dans
+            l’application et sur le Web, décrites à la section 8.5 (Suppression du compte), ou
+            consulter{" "}
+            <a
+              className="font-medium text-foreground underline underline-offset-4"
+              href="https://app.receipt-one.com/delete-account"
+            >
+              app.receipt-one.com/delete-account
+            </a>
+            .
+          </p>
           <p>Dans votre demande, veuillez indiquer :</p>
           <BulletList
             items={[
@@ -913,6 +957,81 @@ function FrenchPrivacyPage() {
             délais prévus par la loi applicable (généralement 30 jours en vertu de la LPRPDE et 45
             jours en vertu de la CCPA/CPRA, avec possibilité de prolongation lorsque cela est
             permis).
+          </p>
+        </SubSection>
+
+        <SubSection title="8.5 Suppression du compte">
+          <p>
+            Vous pouvez supprimer votre compte ReceiptOne et ses données en tout temps, de l’une des
+            façons suivantes :
+          </p>
+          <BulletList
+            items={[
+              "Dans l’application mobile (Android ou iPhone) : Profil → Modifier le profil → Supprimer le compte → Suppression définitive du profil. Les comptes de comptable peuvent aussi le faire à partir des paramètres du mode comptable.",
+              "Sur le Web : connectez-vous à app.receipt-one.com → Paramètres → Zone de danger → Supprimer le compte.",
+              "Par courriel : écrivez à support@receipt-one.com à partir de l’adresse courriel de votre compte, avec l’objet « Supprimer mon compte ». Nous vérifions la demande de la manière décrite à la section 8.4.",
+            ]}
+          />
+          <p>
+            Des instructions détaillées sont aussi accessibles sans connexion à{" "}
+            <a
+              className="font-medium text-foreground underline underline-offset-4"
+              href="https://app.receipt-one.com/delete-account"
+            >
+              https://app.receipt-one.com/delete-account
+            </a>
+            .
+          </p>
+          <p>
+            <strong>Ce qui se passe :</strong> Lorsque vous confirmez, la suppression de votre
+            compte est planifiée et vos renseignements d’entreprise pour l’état T2125, y compris
+            votre numéro d’assurance sociale, sont supprimés immédiatement. Si vous vous connectez
+            avec Apple, nous révoquons aussi l’accès de ReceiptOne à votre identifiant Apple. Notre
+            processus de suppression s’exécute chaque semaine; dans un délai de 7 jours, nous
+            supprimons donc votre compte de connexion et toutes les données qui y sont liées,
+            notamment :
+          </p>
+          <BulletList
+            items={[
+              "Votre profil et vos paramètres",
+              "Les reçus et les dépenses, avec leurs photos, leurs PDF et les autres fichiers téléversés",
+              "Les trajets, les itinéraires, les lieux enregistrés et les véhicules",
+              "Les rapports et les fichiers produits pour ceux-ci, les registres de bureau à domicile, les années d’imposition et les déclarations de TPS/TVH",
+              "Votre boîte de réception de reçus par courriel, les courriels qui y ont été reçus et les reçus en attente de vérification",
+              "Les demandes de soutien et leurs pièces jointes, les conversations avec l’assistant IA, les notifications et les journaux d’activité liés à votre compte",
+              "Les registres de l’état de votre abonnement et le lien avec le robot Telegram, s’il y a lieu",
+            ]}
+          />
+          <p>
+            Tout accès accordé à un comptable prend fin : les accès actifs que vous avez accordés
+            (ou, pour les comptables, reçus) sont révoqués, les invitations en attente sont annulées
+            et les fichiers d’exportation préparés pour un comptable sont supprimés. La suppression
+            est irréversible. Si une étape échoue, elle est reprise lors de l’exécution hebdomadaire
+            suivante.
+          </p>
+          <p>
+            <strong>Ce que nous conservons :</strong>
+          </p>
+          <BulletList
+            items={[
+              "La partie du nom (avant le @) de votre adresse de reçus par courriel, sans aucun lien avec vous ni avec vos données, afin que l’adresse ne soit jamais attribuée à une autre personne et que le courrier qui vous est destiné ne parvienne jamais à un inconnu",
+              "Les registres indiquant que l’accès d’un comptable a été révoqué ou qu’une invitation a été annulée, ainsi que les journaux d’accès des comptables, conservés comme registres de sécurité et de vérification",
+              "Les registres de vérification des actions que notre personnel a accomplies à l’égard de demandes de soutien ou à des fins de modération",
+              "Des compteurs techniques et des registres de stockage ne comportant pas le contenu de vos reçus ou de vos fichiers (par exemple, les limites de fréquence et le chemin de stockage de chaque fichier supprimé, qui peut comprendre le nom du fichier), liés uniquement à un identifiant de compte aléatoire",
+              "Les journaux des serveurs et les copies de sauvegarde pendant les périodes limitées décrites à la section 7, ainsi que tout registre que la loi nous oblige à conserver",
+            ]}
+          />
+          <p>
+            <strong>Abonnements :</strong> La suppression de votre compte n’annule pas un abonnement
+            acheté dans Google Play ou l’App Store d’Apple. Annulez-le séparément dans Google Play
+            (Paiements et abonnements → Abonnements) ou dans les réglages de votre identifiant Apple
+            (Abonnements), de préférence avant de supprimer votre compte. Apple, Google et
+            RevenueCat conservent leurs propres registres de vos achats conformément à leurs propres
+            politiques.
+          </p>
+          <p>
+            Vous pouvez aussi supprimer en tout temps des reçus, des trajets, des rapports et des
+            photos dans l’application sans supprimer votre compte.
           </p>
         </SubSection>
       </Section>

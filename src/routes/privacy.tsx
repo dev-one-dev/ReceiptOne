@@ -52,6 +52,7 @@ const SECTIONS: PrivacySectionMeta[] = [
       { id: "8.2", title: "8.2 United States (California and other states)", region: "us" },
       { id: "8.3", title: "8.3 How to Submit Requests" },
       { id: "8.4", title: "8.4 Verification and Appeals" },
+      { id: "8.5", title: "8.5 Account Deletion" },
     ],
   },
   {
@@ -92,7 +93,11 @@ const PRIVACY_SUMMARY: SummaryItem[] = [
   },
   {
     title: "Sharing",
-    body: "Limited to the service providers listed in Section 5 (hosting, AI processing, maps, subscriptions, email, messaging), most of them in the United States, plus legal/compliance disclosures when required.",
+    body: "Limited to the service providers listed in Section 5 (hosting, AI processing, maps, subscriptions, email, messaging), most of them in the United States, an accountant you invite, and legal/compliance disclosures when required.",
+  },
+  {
+    title: "Account deletion",
+    body: "Delete your account in the app (Profile → Edit profile → Delete account) or on the web. Your account and its data are deleted within 7 days. Store subscriptions must be cancelled separately.",
   },
   {
     title: "Your rights",
@@ -226,7 +231,9 @@ function PrivacyPage() {
             items={[
               "Name",
               "Email address",
-              "Account credentials",
+              "Account credentials, or the name and email address shared by Apple or Google when you choose Sign in with Apple or Sign in with Google",
+              'Optional profile details, such as gender (with a "prefer not to say" option) and a profile photo',
+              "Optional business details for the T2125 statement (Canada), such as your Social Insurance Number (SIN), business name and address, business number, industry code, and gross income",
               "Subscription and billing status information received from app store platforms (Apple App Store, Google Play Store)",
               "App preferences and settings",
               "Country, province/state, and other configuration data relevant to tax logic and reporting",
@@ -245,7 +252,9 @@ function PrivacyPage() {
               "Images of receipts and documents uploaded by you",
               "Data extracted from receipts or documents using OCR, such as merchant name, transaction date, amount, taxes, and currency",
               "Manually entered expenses and related notes",
-              "Mileage and trip records",
+              "Mileage and trip records, including vehicles, saved places, and trip start and end points, addresses, distance, and a simplified route",
+              "Precise location while a trip is recording (see Section 2.6): the detailed GPS points recorded during a trip stay on your device, and we store the trip details listed above",
+              "Emails with receipts that you or your senders forward to your personal ReceiptOne receipt address, and their attachments",
               "Home office information, such as square footage, allocation percentages, and related expense inputs",
               "Tax-related forms, reports, or documents that you upload or generate through the Services",
             ]}
@@ -290,7 +299,8 @@ function PrivacyPage() {
               "Device type, operating system, and app version",
               "IP address and approximate location derived from IP address",
               "Usage, interaction, and feature activity data",
-              "Crash reports, diagnostics, and performance information",
+              "Diagnostics and performance information (such as app start time, network latency, and device model) collected through Firebase Performance Monitoring, and app instance identifiers used by Firebase Performance Monitoring and Remote Config",
+              "Crash reports that Apple or Google may provide to us through their developer consoles (we do not use a separate crash reporting SDK or advertising SDKs)",
               "Security and log information necessary to detect misuse, fraud, or service errors",
             ]}
           />
@@ -332,7 +342,11 @@ function PrivacyPage() {
                 "Select files or images that you choose to upload",
                 "Yes",
               ],
-              ["Push Notifications", "Send service-related reminders, alerts, and updates", "Yes"],
+              [
+                "Notifications",
+                "Show service-related reminders, alerts, and trip tracking status",
+                "Yes",
+              ],
               [
                 "Location (while using the app)",
                 "Record a trip you start and look up trip addresses (see Section 2.6)",
@@ -341,6 +355,11 @@ function PrivacyPage() {
               [
                 'Background location ("Allow all the time" on Android, "Always" on iOS)',
                 "Keep recording a trip you started while the app is in the background or closed (see Section 2.6)",
+                "Yes",
+              ],
+              [
+                "Physical activity / Motion",
+                "Detect when you start and stop driving so automatic trips begin and end on their own (activity data stays on your device)",
                 "Yes",
               ],
             ]}
@@ -415,7 +434,7 @@ function PrivacyPage() {
               ["Approximate geolocation", "Derived from IP address"],
               [
                 "Sensitive personal information",
-                "Financial or expense-related information contained in receipts, reports, and uploaded documents; precise geolocation recorded while a trip you started is recording",
+                "Financial or expense-related information contained in receipts, reports, and uploaded documents; precise geolocation recorded while a trip you started is recording; Social Insurance Number (only if you enter it)",
               ],
             ]}
           />
@@ -540,8 +559,9 @@ function PrivacyPage() {
             "OCR, document analysis, and AI service providers",
             "Logging, diagnostics, and crash reporting providers",
             "Mapping and address lookup providers",
-            "Subscription management providers",
+            "Subscription management providers and app store platforms",
             "Email, messaging, and customer communication providers",
+            "An accountant or bookkeeper you invite to your account, for the data you choose to give them access to (you can revoke this access at any time)",
             "Professional advisors, auditors, insurers, and legal compliance providers where reasonably necessary",
             "Government authorities, courts, regulators, law enforcement, or other third parties where required by law or legal process",
           ]}
@@ -558,21 +578,21 @@ function PrivacyPage() {
           headers={["Provider", "Information received", "Purpose", "Where processed"]}
           rows={[
             [
-              "Google Cloud / Firebase (Google LLC): Authentication, Cloud Firestore, Cloud Storage, Cloud Functions, Cloud Messaging",
-              "Account details (name, email, sign-in identifiers), receipts and uploaded documents, expense, mileage, trip location, and home office records, support requests, device tokens, and service logs",
-              "Hosting, sign-in, database and file storage, server-side processing, and push notifications",
+              "Google Cloud / Firebase (Google LLC): Authentication, Cloud Firestore, Cloud Storage, Cloud Functions, Remote Config, Performance Monitoring",
+              "Account details (name, email, sign-in identifiers), receipts and uploaded documents, expense, mileage, trip location, and home office records, support requests, app instance identifiers, app performance data, and service logs",
+              "Hosting, sign-in, database and file storage, server-side processing, app configuration, performance monitoring, and logging",
               "United States — outside Canada. Cloud Firestore: nam5 multi-region (Iowa and South Carolina). Cloud Functions: us-central1 (Iowa). Cloud Storage: United States.",
             ],
             [
               "Google Vertex AI — Gemini (Google LLC)",
               "Receipt images and PDFs and the text read from them; for the AI assistant, your questions and the expense records needed to answer them",
-              "Receipt recognition and data extraction, and the in-app AI assistant",
+              "Receipt recognition and data extraction, category suggestions, and the in-app AI assistant",
               "Google's global endpoint, which may route requests to any Google region, including the United States — outside Canada",
             ],
             [
               "Google Cloud Vision API (Google LLC)",
-              "Receipt images captured in the mobile app",
-              "Extracting text from receipt images",
+              "Receipt images and PDF documents scanned in the mobile app",
+              "Extracting text (OCR) from receipt images and PDF documents",
               "Google's global endpoint, which may route requests to any Google region, including the United States — outside Canada",
             ],
             [
@@ -583,9 +603,15 @@ function PrivacyPage() {
             ],
             [
               "Google Maps Platform (Google LLC)",
-              "Addresses and place searches you enter, trip start and end points, your IP address",
-              "Address lookup and route and distance calculation for mileage trips",
+              "Addresses and place searches you enter, trip start and end points and the route shown on a trip's map, your IP address",
+              "Address search and autocomplete, converting trip coordinates into addresses, maps of your trips, and route and distance calculation for mileage trips",
               "United States and other Google locations — outside Canada",
+            ],
+            [
+              "Sign in with Apple (Apple Inc.) and Google Sign-In (Google LLC) — only if you choose one of these options",
+              "The sign-in request; Apple or Google shares your name and email address with us",
+              "Sign-in, when you choose one of these options",
+              "Apple's and Google's own systems — may be outside Canada",
             ],
             [
               "RevenueCat, Inc.",
@@ -594,15 +620,21 @@ function PrivacyPage() {
               "United States — outside Canada",
             ],
             [
-              "Telegram (only if you connect the ReceiptOne bot)",
+              "Mailgun Technologies, Inc. — only if email is sent to your personal ReceiptOne receipt address",
+              "The emails sent to that address, with their attachments and sender details",
+              "Receiving the emails with receipts sent to your personal ReceiptOne receipt address",
+              "United States — outside Canada",
+            ],
+            [
+              "Telegram (Telegram Messenger Inc.) — only if you connect the ReceiptOne bot",
               "Your Telegram user and chat identifiers, the receipt photos, files and messages you send the bot, and our replies",
               "Receiving receipts and support messages through Telegram",
               "Telegram's data centres in several countries — outside Canada",
             ],
             [
-              "Resend",
+              "Resend (Plus Five Five, Inc.)",
               "Your email address and name, message contents, and any report you choose to email",
-              "Sending transactional email, support replies, and emailed reports",
+              "Sending service emails, such as trial and account notices, accountant invitations, support replies, and reports you choose to email",
               "United States — outside Canada",
             ],
             [
@@ -645,7 +677,8 @@ function PrivacyPage() {
         />
         <p>
           Apple (App Store) and Google (Google Play) process payments for mobile subscriptions under
-          their own terms and privacy policies, as described in Section 2.3.
+          their own terms and privacy policies, as described in Section 2.3. We never see your card
+          details.
         </p>
         <p>
           We instruct all service providers to process personal information on our behalf and for
@@ -733,15 +766,19 @@ function PrivacyPage() {
               "Backup copies",
               "Limited period according to backup, disaster recovery, and record management processes",
             ],
+            [
+              "After you delete your account",
+              "Deleted within 7 days of your request, except the limited records described in Section 8.5 (Account Deletion)",
+            ],
           ]}
         />
         <p>
           <strong>Important note regarding service provider caching:</strong> Despite deletion from
-          our active systems, our service providers (including Google Cloud and OpenAI) may retain
-          hashed, logged, or cached copies of data for a limited period (typically up to 30 days)
-          for security, abuse prevention, and fraud detection purposes. This is permitted under
-          their respective terms of service and applicable law. After such period, residual copies
-          are deleted or rendered unreadable.
+          our active systems, our service providers (including Google Cloud, OpenAI, and Mailgun)
+          may retain hashed, logged, or cached copies of data for a limited period (typically up to
+          30 days) for security, abuse prevention, and fraud detection purposes. This is permitted
+          under their respective terms of service and applicable law. After such period, residual
+          copies are deleted or rendered unreadable.
         </p>
       </Section>
 
@@ -809,6 +846,17 @@ function PrivacyPage() {
             <strong>Mail:</strong> Privacy Officer, Flutter Horizon, 6555 Bonsor Ave, Burnaby, BC
             V5H 3E9, Canada.
           </p>
+          <p>
+            To delete your account, you can also use the in-app and web options described in Section
+            8.5 (Account Deletion) or at{" "}
+            <a
+              className="font-medium text-foreground underline underline-offset-4"
+              href="https://app.receipt-one.com/delete-account"
+            >
+              app.receipt-one.com/delete-account
+            </a>
+            .
+          </p>
           <p>In your request, please include:</p>
           <BulletList
             items={[
@@ -858,6 +906,76 @@ function PrivacyPage() {
             <strong>Response timing:</strong> We will respond to verified requests within the
             timeframes required by applicable law (typically 30 days for PIPEDA, 45 days for
             CCPA/CPRA, with possible extensions where permitted).
+          </p>
+        </SubSection>
+
+        <SubSection title="8.5 Account Deletion">
+          <p>
+            You can delete your ReceiptOne account and its data at any time, in any of these ways:
+          </p>
+          <BulletList
+            items={[
+              "In the mobile app (Android or iPhone): Profile → Edit profile → Delete account → Delete profile permanently. Accountant accounts can also start from Accountant Settings.",
+              "On the web: sign in at app.receipt-one.com → Settings → Danger zone → Delete account.",
+              'By email: write to support@receipt-one.com from the email address of your account with the subject "Delete my account". We verify the request as described in Section 8.4.',
+            ]}
+          />
+          <p>
+            Step-by-step instructions are also available without signing in at{" "}
+            <a
+              className="font-medium text-foreground underline underline-offset-4"
+              href="https://app.receipt-one.com/delete-account"
+            >
+              https://app.receipt-one.com/delete-account
+            </a>
+            .
+          </p>
+          <p>
+            <strong>What happens:</strong> When you confirm, your account is scheduled for deletion
+            and your T2125 business details, including your Social Insurance Number, are deleted
+            right away. If you sign in with Apple, we also revoke ReceiptOne&apos;s access to your
+            Apple ID. Our deletion process runs weekly, so within 7 days we delete your sign-in
+            account and all data linked to it, including:
+          </p>
+          <BulletList
+            items={[
+              "Your profile and settings",
+              "Receipts and expenses, with their photos, PDFs, and other uploaded files",
+              "Trips, routes, saved places, and vehicles",
+              "Reports and the files generated for them, home office records, tax years, and GST/HST returns",
+              "Your receipt email inbox, the emails received there, and the receipts waiting for review",
+              "Support requests and their attachments, AI assistant conversations, notifications, and activity logs linked to your account",
+              "Your subscription status records and the Telegram bot link, if any",
+            ]}
+          />
+          <p>
+            Any accountant access ends: active access you granted (or, for accountants, received) is
+            revoked, pending invitations are cancelled, and export files prepared for an accountant
+            are deleted. Deletion cannot be undone. If a step fails, it is retried in the next
+            weekly run.
+          </p>
+          <p>
+            <strong>What we keep:</strong>
+          </p>
+          <BulletList
+            items={[
+              "The name part (before the @) of your receipt email address, with no link to you or your data, so the address is never issued to another person and mail meant for you never reaches a stranger",
+              "Records that an accountant's access was revoked or an invitation cancelled, and accountant access logs, kept as security and audit records",
+              "Audit records of actions our staff took on support requests or for moderation",
+              "Technical counters and storage records without the content of your receipts or files (for example, rate limits, and the storage path of each deleted file, which may include its file name), linked only to a random account identifier",
+              "Server logs and backup copies for the limited periods described in Section 7, and any records we must keep by law",
+            ]}
+          />
+          <p>
+            <strong>Subscriptions:</strong> Deleting your account does not cancel a subscription
+            purchased through Google Play or the Apple App Store. Cancel it separately in Google
+            Play (Payments &amp; subscriptions → Subscriptions) or in your Apple ID settings
+            (Subscriptions), preferably before you delete your account. Apple, Google, and
+            RevenueCat keep their own records of your purchases under their own policies.
+          </p>
+          <p>
+            You can also delete individual receipts, trips, reports, and photos in the app at any
+            time without deleting your account.
           </p>
         </SubSection>
       </Section>
