@@ -80,7 +80,7 @@ const SECTIONS: PrivacySectionMeta[] = [
 const PRIVACY_SUMMARY: SummaryItem[] = [
   {
     title: "Ce que nous recueillons",
-    body: "Renseignements de compte, reçus et dépenses que vous téléversez, données extraites par ROC, position de l’appareil pendant l’enregistrement d’un trajet, diagnostics d’appareil et d’utilisation, et métadonnées d’abonnement limitées provenant d’Apple et de Google.",
+    body: "Renseignements de compte, reçus et dépenses que vous téléversez, données extraites par ROC, relevés bancaires que vous téléversez, registres provenant des services bancaires, comptables ou de placement que vous choisissez de connecter, position de l’appareil pendant l’enregistrement d’un trajet, diagnostics d’appareil et d’utilisation, et métadonnées d’abonnement limitées provenant d’Apple et de Google.",
   },
   {
     title: "Localisation",
@@ -96,7 +96,7 @@ const PRIVACY_SUMMARY: SummaryItem[] = [
   },
   {
     title: "Communication",
-    body: "Limitée aux fournisseurs de services énumérés à la section 5 (hébergement, traitement par l’IA, cartographie, abonnements, courriel, messagerie), situés pour la plupart aux États-Unis, à un comptable que vous invitez, ainsi qu’aux communications exigées par la loi ou à des fins de conformité.",
+    body: "Limitée aux fournisseurs de services énumérés à la section 5 (hébergement, traitement par l’IA, cartographie, abonnements, courriel, messagerie), situés pour la plupart aux États-Unis, aux services que vous choisissez de connecter (Plaid, QuickBooks, Xero, FreshBooks, SnapTrade), à un comptable que vous invitez, ainsi qu’aux communications exigées par la loi ou à des fins de conformité.",
   },
   {
     title: "Suppression du compte",
@@ -169,7 +169,7 @@ function FrenchPrivacyPage() {
         <>
           <FrenchPrecedenceNote />
           <p className="text-sm font-medium text-muted-foreground">
-            Dernière mise à jour : 21 décembre 2026
+            Dernière mise à jour : 22 décembre 2026
           </p>
           <h1 className="mt-3 font-display text-4xl font-semibold tracking-normal sm:text-5xl">
             ReceiptOne — Politique de confidentialité
@@ -262,6 +262,9 @@ function FrenchPrivacyPage() {
               "Les registres de kilométrage et de trajets, y compris les véhicules, les lieux enregistrés ainsi que les points de départ et d’arrivée des trajets, les adresses, la distance et un itinéraire simplifié",
               "La position précise pendant l’enregistrement d’un trajet (voir la section 2.6) : les points GPS détaillés enregistrés pendant un trajet restent sur votre appareil, et nous conservons les détails du trajet énumérés ci-dessus",
               "Les courriels contenant des reçus que vous ou vos expéditeurs transférez à votre adresse de reçus ReceiptOne personnelle, ainsi que leurs pièces jointes",
+              "Les relevés bancaires ou de carte que vous téléversez (fichiers PDF, CSV, OFX, QFX ou QBO) et les opérations qui en sont extraites",
+              "Les registres de placement aux fins de l’impôt canadien, si vous utilisez cette section : les opérations que vous saisissez ou que vous importez à partir d’un fichier exporté de votre courtier",
+              "Si vous connectez un compte bancaire par l’intermédiaire de Plaid, un compte de courtage par l’intermédiaire de SnapTrade, ou votre comptabilité QuickBooks en ligne, Xero ou FreshBooks : les renseignements que nous recevons de ce service, énumérés à la section 5",
               "Les renseignements sur le bureau à domicile, comme la superficie, les pourcentages de répartition et les données de dépenses connexes",
               "Les formulaires, rapports ou documents fiscaux que vous téléversez ou produisez au moyen des Services",
             ]}
@@ -463,7 +466,7 @@ function FrenchPrivacyPage() {
               ["Géolocalisation approximative", "Déduite de l’adresse IP"],
               [
                 "Renseignements personnels sensibles",
-                "Renseignements financiers ou liés aux dépenses contenus dans les reçus, les rapports et les documents téléversés; géolocalisation précise enregistrée pendant l’enregistrement d’un trajet que vous avez lancé; numéro d’assurance sociale (seulement si vous le saisissez)",
+                "Renseignements financiers ou liés aux dépenses contenus dans les reçus, les rapports, les documents téléversés et les registres bancaires ou de placement que vous téléversez ou importez; géolocalisation précise enregistrée pendant l’enregistrement d’un trajet que vous avez lancé; numéro d’assurance sociale (seulement si vous le saisissez)",
               ],
             ]}
           />
@@ -487,10 +490,13 @@ function FrenchPrivacyPage() {
           </p>
           <p>
             <strong>Ce que nous conservons :</strong> les reçus et les factures trouvés, avec leurs
-            pièces jointes, dans votre compte ReceiptOne jusqu’à ce que vous les supprimiez. Pour
-            les autres courriels, nous ne conservons ni objet, ni adresse, ni texte. Pendant 90
-            jours, nous gardons une trace technique des messages traités (date, pointage, résultat)
-            afin qu’un message ne soit pas traité deux fois.
+            pièces jointes, dans votre compte ReceiptOne jusqu’à ce que vous les supprimiez. Un
+            courriel que nos filtres retiennent comme reçu possible est conservé pendant 7 jours au
+            plus, même s’il s’avère ne pas être un reçu, afin qu’il puisse être relu à votre
+            demande; par la suite, pour les courriels qui ne sont pas des reçus, nous ne conservons
+            ni objet, ni adresse, ni texte. Les courriels que les filtres écartent ne sont pas
+            enregistrés du tout. Pendant 90 jours, nous gardons une trace technique des messages
+            traités (date, pointage, résultat) afin qu’un message ne soit pas traité deux fois.
           </p>
           <p>
             <strong>Comment c’est traité :</strong> des filtres automatisés et un modèle d’IA
@@ -506,9 +512,9 @@ function FrenchPrivacyPage() {
           <p>
             <strong>Déconnexion :</strong> vous pouvez déconnecter un compte de courriel en tout
             temps dans l’application Web ReceiptOne. ReceiptOne cesse alors de le lire et supprime
-            ses clés d’accès et ses journaux d’analyse. Les reçus déjà trouvés restent dans votre
-            compte. Vous pouvez aussi retirer l’autorisation de ReceiptOne dans votre compte Google
-            ou Microsoft.
+            ses clés d’accès, ses journaux d’analyse et les courriels qui en proviennent et qui sont
+            encore conservés. Les reçus déjà trouvés restent dans votre compte. Vous pouvez aussi
+            retirer l’autorisation de ReceiptOne dans votre compte Google ou Microsoft.
           </p>
           <p>
             L’utilisation par ReceiptOne des informations reçues des API Google, et leur transfert à
@@ -536,6 +542,7 @@ function FrenchPrivacyPage() {
             "Organiser, classer et résumer les dépenses et les registres fiscaux",
             "Produire des rapports, des exportations et les résultats que vous demandez",
             "Synchroniser les données entre les appareils et les plateformes prises en charge",
+            "Envoyer vos reçus aux services bancaires, comptables et de placement que vous choisissez de connecter, et importer des registres à partir de ces services",
             "Communiquer avec vous au sujet des avis liés au service, du soutien, des mises à jour et des questions de sécurité",
             "Détecter, examiner et prévenir la fraude, les abus, les incidents de sécurité ou les problèmes techniques, ou y répondre",
             "Respecter nos obligations légales, faire respecter nos ententes et protéger les droits, la sécurité et les biens",
@@ -594,6 +601,7 @@ function FrenchPrivacyPage() {
             "Fournisseurs de services de cartographie et de recherche d’adresses",
             "Fournisseurs de services de gestion des abonnements et plateformes de magasins d’applications",
             "Fournisseurs de services de courriel, de messagerie et de communication avec la clientèle",
+            "Services bancaires, comptables et de placement que vous choisissez de connecter à votre compte (voir « Services que vous choisissez de connecter » ci-dessous)",
             "Un comptable ou un teneur de livres que vous invitez à accéder à votre compte, pour les données auxquelles vous choisissez de lui donner accès (vous pouvez révoquer cet accès en tout temps)",
             "Conseillers professionnels, vérificateurs, assureurs et fournisseurs de services de conformité juridique, lorsque cela est raisonnablement nécessaire",
             "Autorités gouvernementales, tribunaux, organismes de réglementation, forces de l’ordre ou autres tiers, lorsque la loi ou une procédure judiciaire l’exige",
@@ -619,8 +627,8 @@ function FrenchPrivacyPage() {
             ],
             [
               "Google Vertex AI — Gemini (Google LLC)",
-              "Images et PDF de reçus et le texte qui en est extrait; pour l’assistant IA, vos questions et les registres de dépenses nécessaires pour y répondre",
-              "Reconnaissance des reçus et extraction des données, suggestions de catégories, et assistant IA intégré à l’application",
+              "Images et PDF de reçus et le texte qui en est extrait; courriels contenant des reçus et leurs pièces jointes (envoyés à votre adresse de reçus ReceiptOne ou trouvés dans un compte de courriel que vous avez connecté); relevés bancaires PDF que vous téléversez; pour l’assistant IA, vos questions et les registres de dépenses nécessaires pour y répondre",
+              "Reconnaissance des reçus et extraction des données, vérification qu’un courriel est bien un reçu, lecture des relevés bancaires PDF, suggestions de catégories, et assistant IA intégré à l’application",
               "Point de terminaison mondial de Google, qui peut acheminer les requêtes vers n’importe quelle région Google, y compris les États-Unis — à l’extérieur du Canada",
             ],
             [
@@ -720,6 +728,74 @@ function FrenchPrivacyPage() {
           des Services, sous réserve des contrats applicables, des obligations de confidentialité et
           des exigences de sécurité.
         </p>
+        <h3 className="font-display text-lg font-semibold text-foreground">
+          Services que vous choisissez de connecter
+        </h3>
+        <p>
+          ReceiptOne peut échanger des renseignements avec les services ci-dessous. Cela se produit
+          uniquement si vous connectez vous-même le service à votre compte ReceiptOne, et cesse
+          lorsque vous le déconnectez. Pour le connecter, vous ouvrez une session sur la page du
+          service et y approuvez l’accès : ReceiptOne ne voit ni ne conserve le mot de passe de
+          votre banque, de votre logiciel comptable ou de votre courtier. Chacun de ces services
+          traite les renseignements qu’il détient selon ses propres conditions et sa propre
+          politique de confidentialité. Les comptes de courriel connectés (Gmail et Outlook) sont
+          décrits à la section 2.8.
+        </p>
+        <DataTable
+          headers={["Service", "Renseignements envoyés et reçus", "Fin", "Lieu de traitement"]}
+          rows={[
+            [
+              "QuickBooks en ligne (Intuit) — uniquement si vous connectez votre entreprise QuickBooks",
+              "Nous envoyons : les reçus d’entreprise que vous choisissez d’envoyer, ou les nouveaux reçus d’entreprise si vous activez l’envoi automatique, chacun avec le commerçant, la date, les montants, les taxes, la catégorie, le commentaire, le numéro de facture et le fichier du reçu. Les reçus personnels ne sont pas envoyés. Nous recevons : le nom, le pays et la devise de votre entreprise, ainsi que ses listes de comptes, de codes de taxe et de fournisseurs. Nous ne lisons pas les opérations de vos livres QuickBooks; nous apprenons seulement si une écriture créée à partir de l’un de vos reçus y est ensuite supprimée ou annulée.",
+              "Inscription de vos reçus dans vos livres QuickBooks en ligne sous forme de dépenses, de factures à payer ou d’écritures de journal, avec le fichier du reçu joint",
+              "Systèmes d’Intuit — possiblement à l’extérieur du Canada",
+            ],
+            [
+              "Xero — uniquement si vous connectez votre organisation Xero",
+              "Nous envoyons : les reçus que vous choisissez d’envoyer, ou les nouveaux reçus si vous activez l’envoi automatique (les reçus d’entreprise seulement, sauf si vous modifiez ce paramètre), chacun avec le commerçant, la date, les montants, les taxes, le compte et, sauf si vous désactivez cette option, le fichier du reçu. Nous recevons : le nom, le pays et la devise de votre organisation, ses listes de comptes de dépenses, de comptes de paiement et de taux de taxe, ainsi que le contact Xero qui correspond au commerçant d’un reçu. Rien de ce qui se trouve dans Xero n’est lu pour alimenter vos registres ReceiptOne.",
+              "Inscription de vos reçus dans Xero comme dépenses payées ou comme factures fournisseurs, avec le fichier du reçu joint",
+              "Systèmes de Xero — possiblement à l’extérieur du Canada",
+            ],
+            [
+              "FreshBooks — uniquement si vous connectez votre compte FreshBooks",
+              "Nous envoyons : les reçus que vous choisissez d’envoyer, ou les nouveaux reçus si vous activez l’envoi automatique (les reçus d’entreprise seulement, sauf si vous modifiez ce paramètre), chacun avec le fournisseur, la date, le montant, la devise, les taxes, la catégorie, une note comportant la référence ReceiptOne du reçu et un lien vers celui-ci et, sauf si vous désactivez cette option, le fichier du reçu. Nous recevons : les entreprises associées à votre compte FreshBooks (leur nom et votre rôle dans chacune) ainsi que les listes de catégories de dépenses et de taxes de l’entreprise choisie. Rien de ce qui se trouve dans FreshBooks n’est lu pour alimenter vos registres ReceiptOne.",
+              "Inscription de vos reçus dans FreshBooks comme dépenses, avec le fichier du reçu joint",
+              "Systèmes de FreshBooks — possiblement à l’extérieur du Canada",
+            ],
+            [
+              "Plaid — uniquement si vous connectez un compte bancaire, lorsque cette option est offerte",
+              "Nous envoyons : votre identifiant de compte ReceiptOne, avec la demande de connexion. Vous ouvrez une session auprès de votre banque dans la fenêtre de Plaid et y choisissez les comptes à partager. Nous recevons : le nom de votre banque; le nom, le type, la devise et les derniers chiffres du numéro de chaque compte choisi; et les opérations de ce compte, à compter d’au plus 90 jours avant la connexion, dont nous conservons la date, le montant, la devise, la description, le nom du commerçant et le fait que l’opération est encore en attente ou non.",
+              "Importation de vos opérations bancaires et de carte afin que vous puissiez les rapprocher de vos reçus et repérer les dépenses sans reçu",
+              "Systèmes de Plaid — possiblement à l’extérieur du Canada",
+            ],
+            [
+              "SnapTrade — uniquement si vous connectez un compte de courtage, lorsque cette option est offerte",
+              "Nous envoyons : un identifiant aléatoire créé pour vous, avec la demande de connexion; ni votre nom, ni votre adresse courriel, ni votre identifiant de compte ReceiptOne. Vous acceptez les conditions d’utilisation de SnapTrade (End User Terms) et ouvrez une session auprès de votre courtier dans la fenêtre de SnapTrade. Nous recevons, avec un accès en lecture seule (ReceiptOne ne peut ni négocier de titres ni déplacer de fonds) : le nom de votre courtier; le nom, le type, la devise, l’état, la valeur et le numéro masqué de chaque compte; vos positions; et vos opérations, y compris la date, le type, le titre, la quantité, le prix, le montant, les frais, la devise et la description. Nous ne conservons ni le nom, ni l’adresse courriel, ni l’adresse postale du titulaire du compte et, au lieu du numéro de compte complet, nous ne gardons qu’un code dérivé de ce numéro, qui ne permet pas de le reconstituer.",
+              "Importation de vos opérations de placement afin de calculer votre prix de base rajusté et vos gains en capital pour l’annexe 3 d’une déclaration de revenus canadienne",
+              "Systèmes de SnapTrade — possiblement à l’extérieur du Canada",
+            ],
+          ]}
+        />
+        <p>
+          Vous n’avez pas à connecter une banque ni un courtier. Vous pouvez téléverser un fichier
+          de relevé bancaire ou de carte, ou importer un fichier exporté de votre courtier; ces
+          fichiers sont transmis à ReceiptOne seulement et ne passent ni par Plaid ni par SnapTrade.
+        </p>
+        <p>
+          <strong>Clés d’accès :</strong> les clés qui permettent à ReceiptOne d’accéder à un
+          service connecté sont conservées chiffrées sur nos serveurs et n’atteignent jamais votre
+          navigateur ni votre téléphone.
+        </p>
+        <p>
+          <strong>Déconnexion :</strong> vous pouvez déconnecter un service en tout temps dans
+          ReceiptOne, même après la fin de votre essai ou de votre abonnement. ReceiptOne cesse
+          alors d’échanger des renseignements avec ce service, lui demande de mettre fin à notre
+          accès et supprime les clés d’accès dont il n’a plus besoin. Ce que vous avez déjà envoyé à
+          QuickBooks, à Xero ou à FreshBooks reste dans vos livres à cet endroit jusqu’à ce que vous
+          l’y supprimiez. Les registres bancaires et de placement déjà importés restent dans votre
+          compte ReceiptOne jusqu’à ce que vous les supprimiez et, lorsque vous déconnectez une
+          banque ou un courtier, vous pouvez choisir de supprimer ce qui en a été importé.
+        </p>
         <p>
           <strong>Opérations d’entreprise :</strong> Nous pouvons aussi communiquer des
           renseignements personnels dans le cadre d’une fusion, d’un financement, d’une acquisition,
@@ -748,7 +824,9 @@ function FrenchPrivacyPage() {
           </strong>{" "}
           D’autres fournisseurs de services énumérés à la section 5 traitent aussi des
           renseignements personnels à l’extérieur du Canada, principalement aux États-Unis; ce
-          tableau indique le lieu de traitement de chacun.
+          tableau indique le lieu de traitement de chacun. Les services que vous choisissez de
+          connecter (section 5) traitent les renseignements dans leurs propres systèmes, qui peuvent
+          se trouver à l’extérieur du Canada.
         </p>
         <p>
           <strong>Pour les résidents du Québec :</strong> vos renseignements personnels sont
@@ -792,6 +870,14 @@ function FrenchPrivacyPage() {
             [
               "Données de localisation des trajets",
               "Conservées avec le trajet jusqu’à ce que vous supprimiez le trajet ou votre compte",
+            ],
+            [
+              "Opérations bancaires et registres de placement",
+              "Jusqu’à ce que vous les supprimiez ou que votre compte soit supprimé",
+            ],
+            [
+              "Connexions aux services que vous choisissez de connecter (section 5) et leurs clés d’accès",
+              "Jusqu’à ce que vous déconnectiez le service ou que votre compte soit supprimé; une connexion bancaire ou de courtage est aussi fermée 30 jours après la fin de votre essai ou de votre abonnement",
             ],
             [
               "Communications avec le soutien",
@@ -968,7 +1054,7 @@ function FrenchPrivacyPage() {
           <BulletList
             items={[
               "Dans l’application mobile (Android ou iPhone) : Profil → Modifier le profil → Supprimer le compte → Suppression définitive du profil. Les comptes de comptable peuvent aussi le faire à partir des paramètres du mode comptable.",
-              "Sur le Web : connectez-vous à app.receipt-one.com → Paramètres → Zone de danger → Supprimer le compte.",
+              "Sur le Web : connectez-vous à app.receipt-one.com → Paramètres → Compte → Zone de danger → Supprimer le compte.",
               "Par courriel : écrivez à support@receipt-one.com à partir de l’adresse courriel de votre compte, avec l’objet « Supprimer mon compte ». Nous vérifions la demande de la manière décrite à la section 8.4.",
             ]}
           />
@@ -998,6 +1084,7 @@ function FrenchPrivacyPage() {
               "Les trajets, les itinéraires, les lieux enregistrés et les véhicules",
               "Les rapports et les fichiers produits pour ceux-ci, les registres de bureau à domicile, les années d’imposition et les déclarations de TPS/TVH",
               "Votre boîte de réception de reçus par courriel, les courriels qui y ont été reçus et les reçus en attente de vérification",
+              "Les relevés et les opérations bancaires, les registres de placement et vos connexions aux services bancaires, comptables, de placement et de courriel, avec leurs clés d’accès (ce que vous avez déjà envoyé à QuickBooks, à Xero ou à FreshBooks reste dans vos livres à cet endroit)",
               "Les demandes de soutien et leurs pièces jointes, les conversations avec l’assistant IA, les notifications et les journaux d’activité liés à votre compte",
               "Les registres de l’état de votre abonnement et le lien avec le robot Telegram, s’il y a lieu",
             ]}
@@ -1018,6 +1105,7 @@ function FrenchPrivacyPage() {
               "Les registres indiquant que l’accès d’un comptable a été révoqué ou qu’une invitation a été annulée, ainsi que les journaux d’accès des comptables, conservés comme registres de sécurité et de vérification",
               "Les registres de vérification des actions que notre personnel a accomplies à l’égard de demandes de soutien ou à des fins de modération",
               "Des compteurs techniques et des registres de stockage ne comportant pas le contenu de vos reçus ou de vos fichiers (par exemple, les limites de fréquence et le chemin de stockage de chaque fichier supprimé, qui peut comprendre le nom du fichier), liés uniquement à un identifiant de compte aléatoire",
+              "Si vous avez connecté un compte de courtage par l’intermédiaire de SnapTrade : l’enregistrement de votre acceptation des conditions d’utilisation de SnapTrade (version des conditions, date, plateforme et identifiant aléatoire utilisé auprès de SnapTrade), conservé pendant 6 ans à titre de preuve de ce consentement, sans nom ni adresse courriel, votre identifiant de compte étant remplacé par un code qui ne permet pas de le reconstituer",
               "Les journaux des serveurs et les copies de sauvegarde pendant les périodes limitées décrites à la section 7, ainsi que tout registre que la loi nous oblige à conserver",
             ]}
           />

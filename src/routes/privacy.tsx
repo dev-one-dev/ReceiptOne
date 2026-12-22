@@ -77,7 +77,7 @@ const SECTIONS: PrivacySectionMeta[] = [
 const PRIVACY_SUMMARY: SummaryItem[] = [
   {
     title: "What we collect",
-    body: "Account info, receipts/expenses you upload, OCR-extracted data, device location while you record a trip, device & usage diagnostics, and limited subscription metadata from Apple/Google.",
+    body: "Account info, receipts/expenses you upload, OCR-extracted data, bank statements you upload, records from the bank, accounting, or investment services you choose to connect, device location while you record a trip, device & usage diagnostics, and limited subscription metadata from Apple/Google.",
   },
   {
     title: "Location",
@@ -93,7 +93,7 @@ const PRIVACY_SUMMARY: SummaryItem[] = [
   },
   {
     title: "Sharing",
-    body: "Limited to the service providers listed in Section 5 (hosting, AI processing, maps, subscriptions, email, messaging), most of them in the United States, an accountant you invite, and legal/compliance disclosures when required.",
+    body: "Limited to the service providers listed in Section 5 (hosting, AI processing, maps, subscriptions, email, messaging), most of them in the United States, the services you choose to connect (Plaid, QuickBooks, Xero, FreshBooks, SnapTrade), an accountant you invite, and legal/compliance disclosures when required.",
   },
   {
     title: "Account deletion",
@@ -165,7 +165,7 @@ function PrivacyPage() {
       header={
         <>
           <p className="text-sm font-medium text-muted-foreground">
-            Last updated: December 21, 2026
+            Last updated: December 22, 2026
           </p>
           <h1 className="mt-3 font-display text-4xl font-semibold tracking-normal sm:text-5xl">
             ReceiptOne — Privacy Policy
@@ -255,6 +255,9 @@ function PrivacyPage() {
               "Mileage and trip records, including vehicles, saved places, and trip start and end points, addresses, distance, and a simplified route",
               "Precise location while a trip is recording (see Section 2.6): the detailed GPS points recorded during a trip stay on your device, and we store the trip details listed above",
               "Emails with receipts that you or your senders forward to your personal ReceiptOne receipt address, and their attachments",
+              "Bank or card statements you upload (PDF, CSV, OFX, QFX, or QBO files) and the transactions read from them",
+              "Investment records for Canadian tax reporting, if you use that section: the transactions you enter or import from a file exported from your broker",
+              "If you connect a bank account through Plaid, a brokerage account through SnapTrade, or your books in QuickBooks Online, Xero, or FreshBooks: the information we receive from that service, listed in Section 5",
               "Home office information, such as square footage, allocation percentages, and related expense inputs",
               "Tax-related forms, reports, or documents that you upload or generate through the Services",
             ]}
@@ -434,7 +437,7 @@ function PrivacyPage() {
               ["Approximate geolocation", "Derived from IP address"],
               [
                 "Sensitive personal information",
-                "Financial or expense-related information contained in receipts, reports, and uploaded documents; precise geolocation recorded while a trip you started is recording; Social Insurance Number (only if you enter it)",
+                "Financial or expense-related information contained in receipts, reports, uploaded documents, and bank or investment records you upload or import; precise geolocation recorded while a trip you started is recording; Social Insurance Number (only if you enter it)",
               ],
             ]}
           />
@@ -458,9 +461,12 @@ function PrivacyPage() {
           </p>
           <p>
             <strong>What we keep:</strong> the receipts and invoices we find, with their
-            attachments, in your ReceiptOne account until you delete them. For other emails we keep
-            no subject, address, or text. For 90 days we keep a technical record of the messages we
-            processed (date, score, result), so that a message is not processed twice.
+            attachments, in your ReceiptOne account until you delete them. An email that our filters
+            pick out as a possible receipt is kept for up to 7 days, even if it turns out not to be
+            a receipt, so that it can be read again at your request; after that, for emails that are
+            not receipts we keep no subject, address, or text. Emails that the filters set aside are
+            not saved at all. For 90 days we keep a technical record of the messages we processed
+            (date, score, result), so that a message is not processed twice.
           </p>
           <p>
             <strong>How it is processed:</strong> automated filters and an AI model running on
@@ -474,9 +480,10 @@ function PrivacyPage() {
           </p>
           <p>
             <strong>Disconnecting:</strong> you can disconnect a mailbox at any time in the
-            ReceiptOne web application. ReceiptOne then stops reading it and deletes its access keys
-            and scan records. Receipts already found stay in your account. You can also remove
-            ReceiptOne&apos;s permission in your Google or Microsoft account.
+            ReceiptOne web application. ReceiptOne then stops reading it and deletes its access
+            keys, its scan records, and any emails from it that are still being kept. Receipts
+            already found stay in your account. You can also remove ReceiptOne&apos;s permission in
+            your Google or Microsoft account.
           </p>
           <p>
             ReceiptOne&apos;s use and transfer to any other app of information received from Google
@@ -504,6 +511,7 @@ function PrivacyPage() {
             "To organize, classify, and summarize expenses and tax-related records",
             "To generate reports, exports, and user-requested outputs",
             "To sync data across devices and supported platforms",
+            "To send your receipts to, and import records from, the bank, accounting, and investment services you choose to connect",
             "To communicate with you about service-related notices, support, updates, and security matters",
             "To detect, investigate, prevent, or respond to fraud, abuse, security incidents, or technical issues",
             "To comply with legal obligations, enforce agreements, and protect rights, safety, and property",
@@ -561,6 +569,7 @@ function PrivacyPage() {
             "Mapping and address lookup providers",
             "Subscription management providers and app store platforms",
             "Email, messaging, and customer communication providers",
+            'Bank, accounting, and investment services that you choose to connect to your account (see "Services you choose to connect" below)',
             "An accountant or bookkeeper you invite to your account, for the data you choose to give them access to (you can revoke this access at any time)",
             "Professional advisors, auditors, insurers, and legal compliance providers where reasonably necessary",
             "Government authorities, courts, regulators, law enforcement, or other third parties where required by law or legal process",
@@ -585,8 +594,8 @@ function PrivacyPage() {
             ],
             [
               "Google Vertex AI — Gemini (Google LLC)",
-              "Receipt images and PDFs and the text read from them; for the AI assistant, your questions and the expense records needed to answer them",
-              "Receipt recognition and data extraction, category suggestions, and the in-app AI assistant",
+              "Receipt images and PDFs and the text read from them; emails with receipts and their attachments (sent to your ReceiptOne receipt address or found in a mailbox you connected); PDF bank statements you upload; for the AI assistant, your questions and the expense records needed to answer them",
+              "Receipt recognition and data extraction, deciding whether an email is a receipt, reading PDF bank statements, category suggestions, and the in-app AI assistant",
               "Google's global endpoint, which may route requests to any Google region, including the United States — outside Canada",
             ],
             [
@@ -685,6 +694,70 @@ function PrivacyPage() {
           limited purposes related to providing and supporting the Services, subject to applicable
           contracts, confidentiality obligations, and security requirements.
         </p>
+        <h3 className="font-display text-lg font-semibold text-foreground">
+          Services you choose to connect
+        </h3>
+        <p>
+          ReceiptOne can exchange information with the services below. This happens only if you
+          connect the service to your ReceiptOne account yourself, and it stops when you disconnect
+          it. To connect, you sign in on the service&apos;s own page and approve the access there:
+          ReceiptOne does not see or store the password of your bank, your accounting software, or
+          your broker. Each of these services handles the information it holds under its own terms
+          and privacy policy. Connected mailboxes (Gmail and Outlook) are described in Section 2.8.
+        </p>
+        <DataTable
+          headers={["Service", "Information sent and received", "Purpose", "Where processed"]}
+          rows={[
+            [
+              "QuickBooks Online (Intuit) — only if you connect your QuickBooks company",
+              "Sent: the business receipts you choose to send, or new business receipts if you turn on automatic sending, each with its merchant, date, amounts, taxes, category, comment, invoice number, and the receipt file. Personal receipts are not sent. Received: your company's name, country, and currency, and its lists of accounts, tax codes, and vendors. We do not read the transactions in your QuickBooks books; we only learn if an entry made from one of your receipts is later deleted or voided there.",
+              "Recording your receipts in your QuickBooks Online books as expenses, bills, or journal entries, with the receipt file attached",
+              "Intuit's own systems — may be outside Canada",
+            ],
+            [
+              "Xero — only if you connect your Xero organisation",
+              "Sent: the receipts you choose to send, or new receipts if you turn on automatic sending (business receipts only, unless you change that setting), each with its merchant, date, amounts, taxes, account, and, unless you turn it off, the receipt file. Received: your organisation's name, country, and currency, its lists of expense accounts, payment accounts, and tax rates, and the Xero contact that matches a receipt's merchant. Nothing from Xero is read into your ReceiptOne records.",
+              "Recording your receipts in Xero as spend money transactions or bills, with the receipt file attached",
+              "Xero's own systems — may be outside Canada",
+            ],
+            [
+              "FreshBooks — only if you connect your FreshBooks account",
+              "Sent: the receipts you choose to send, or new receipts if you turn on automatic sending (business receipts only, unless you change that setting), each with its vendor, date, amount, currency, taxes, category, a note with the receipt's ReceiptOne reference and link, and, unless you turn it off, the receipt file. Received: the businesses on your FreshBooks sign-in (their names and your role in each) and the chosen business's lists of expense categories and taxes. Nothing from FreshBooks is read into your ReceiptOne records.",
+              "Recording your receipts in FreshBooks as expenses, with the receipt file attached",
+              "FreshBooks' own systems — may be outside Canada",
+            ],
+            [
+              "Plaid — only if you connect a bank account, where this option is available",
+              "Sent: your ReceiptOne account identifier, with the connection request. You sign in to your bank in Plaid's window and choose there which accounts to share. Received: your bank's name; each chosen account's name, type, currency, and the last digits of its number; and that account's transactions, starting up to 90 days before you connect, of which we keep the date, amount, currency, description, merchant name, and whether the transaction is still pending.",
+              "Importing your bank and card transactions so that you can match them to receipts and find spending that has no receipt",
+              "Plaid's own systems — may be outside Canada",
+            ],
+            [
+              "SnapTrade — only if you connect a brokerage account, where this option is available",
+              "Sent: a random identifier created for you, with the connection request; not your name, email address, or ReceiptOne account identifier. You accept SnapTrade's End User Terms and sign in to your broker in SnapTrade's window. Received, with read-only access (ReceiptOne cannot trade or move money): your broker's name; each account's name, type, currency, status, value, and masked number; your holdings; and your transactions, including their date, type, security, quantity, price, amount, fees, currency, and description. We do not store the account holder's name, email address, or postal address, and instead of the full account number we keep only a code derived from it that cannot be turned back into the number.",
+              "Importing your investment transactions to work out your adjusted cost base and capital gains for Schedule 3 of a Canadian tax return",
+              "SnapTrade's own systems — may be outside Canada",
+            ],
+          ]}
+        />
+        <p>
+          You do not have to connect a bank or a broker. You can upload a bank or card statement
+          file, or import a file exported from your broker; these files come to ReceiptOne only and
+          do not pass through Plaid or SnapTrade.
+        </p>
+        <p>
+          <strong>Access keys:</strong> the keys that let ReceiptOne reach a connected service are
+          stored encrypted on our servers and never reach your browser or phone.
+        </p>
+        <p>
+          <strong>Disconnecting:</strong> you can disconnect a service at any time in ReceiptOne,
+          also after your trial or subscription has ended. ReceiptOne then stops exchanging
+          information with it, asks the service to end our access, and deletes the access keys it no
+          longer needs. What you already sent to QuickBooks, Xero, or FreshBooks stays in your books
+          there until you delete it there. Bank and investment records already imported stay in your
+          ReceiptOne account until you delete them, and when you disconnect a bank or a broker you
+          can choose to delete what was imported from it.
+        </p>
         <p>
           <strong>Corporate transactions:</strong> We may also disclose personal information in
           connection with a merger, financing, acquisition, reorganization, sale of assets,
@@ -711,7 +784,9 @@ function PrivacyPage() {
             States.
           </strong>{" "}
           Other service providers listed in Section 5 also process personal information outside
-          Canada, mainly in the United States; that table shows where each one processes it.
+          Canada, mainly in the United States; that table shows where each one processes it. The
+          services you choose to connect (Section 5) process information in their own systems, which
+          may be outside Canada.
         </p>
         <p>
           <strong>For residents of Quebec:</strong> your personal information is communicated
@@ -753,6 +828,14 @@ function PrivacyPage() {
             [
               "Trip location data",
               "Stored with the trip until you delete the trip or your account",
+            ],
+            [
+              "Bank transactions and investment records",
+              "Until you delete them or your account is deleted",
+            ],
+            [
+              "Connections to the services you choose to connect (Section 5) and their access keys",
+              "Until you disconnect the service or your account is deleted; a bank or brokerage connection is also closed 30 days after your trial or subscription ends",
             ],
             [
               "Support communications",
@@ -916,7 +999,7 @@ function PrivacyPage() {
           <BulletList
             items={[
               "In the mobile app (Android or iPhone): Profile → Edit profile → Delete account → Delete profile permanently. Accountant accounts can also start from Accountant Settings.",
-              "On the web: sign in at app.receipt-one.com → Settings → Danger zone → Delete account.",
+              "On the web: sign in at app.receipt-one.com → Settings → Account → Danger zone → Delete account.",
               'By email: write to support@receipt-one.com from the email address of your account with the subject "Delete my account". We verify the request as described in Section 8.4.',
             ]}
           />
@@ -944,6 +1027,7 @@ function PrivacyPage() {
               "Trips, routes, saved places, and vehicles",
               "Reports and the files generated for them, home office records, tax years, and GST/HST returns",
               "Your receipt email inbox, the emails received there, and the receipts waiting for review",
+              "Bank statements and bank transactions, investment records, and your connections to bank, accounting, investment, and mailbox services, with their access keys (what you already sent to QuickBooks, Xero, or FreshBooks stays in your books there)",
               "Support requests and their attachments, AI assistant conversations, notifications, and activity logs linked to your account",
               "Your subscription status records and the Telegram bot link, if any",
             ]}
@@ -963,6 +1047,7 @@ function PrivacyPage() {
               "Records that an accountant's access was revoked or an invitation cancelled, and accountant access logs, kept as security and audit records",
               "Audit records of actions our staff took on support requests or for moderation",
               "Technical counters and storage records without the content of your receipts or files (for example, rate limits, and the storage path of each deleted file, which may include its file name), linked only to a random account identifier",
+              "If you connected a brokerage account through SnapTrade: the record that you accepted SnapTrade's End User Terms (terms version, date, platform, and the random identifier used with SnapTrade), kept for 6 years as proof of that consent, with no name or email address and with your account identifier replaced by a code that cannot be turned back into it",
               "Server logs and backup copies for the limited periods described in Section 7, and any records we must keep by law",
             ]}
           />

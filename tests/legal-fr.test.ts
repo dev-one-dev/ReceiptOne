@@ -125,10 +125,31 @@ test("legal-fr: the precedence note is on both French pages and neither English 
 });
 
 test("legal-fr: French pages keep the English 'Last updated' dates", () => {
-  assert.match(text(pages["/privacy"].html), /Last updated: December 21, 2026/);
-  assert.match(text(pages["/fr/privacy"].html), /Dernière mise à jour : 21 décembre 2026/);
+  assert.match(text(pages["/privacy"].html), /Last updated: December 22, 2026/);
+  assert.match(text(pages["/fr/privacy"].html), /Dernière mise à jour : 22 décembre 2026/);
   assert.match(text(pages["/terms"].html), /Last updated: October 18, 2026/);
   assert.match(text(pages["/fr/terms"].html), /Dernière mise à jour : 18 octobre 2026/);
+});
+
+test("legal-fr: both privacy pages name the services a user can connect", () => {
+  const CONNECTED = ["Plaid", "QuickBooks", "Xero", "FreshBooks", "SnapTrade"];
+  for (const p of ["/privacy", "/fr/privacy"] as const) {
+    // The summary is open on first render and names them.
+    const t = text(pages[p].html);
+    for (const name of CONNECTED) assert.ok(t.includes(name), `${p} summary names ${name}`);
+  }
+  // Section 5 is collapsed on first render; its tables live in the source.
+  const en = readFileSync("src/routes/privacy.tsx", "utf8");
+  const fr = readFileSync("src/routes/fr/privacy.tsx", "utf8");
+  const tableRow = (src: string, name: string) =>
+    new RegExp(`\\[\\s*"${name}[^"]* — [^"]*",`).test(src);
+  for (const name of CONNECTED) {
+    assert.ok(tableRow(en, name), `/privacy has a table row for ${name}`);
+    assert.ok(tableRow(fr, name), `/fr/privacy has a table row for ${name}`);
+  }
+  const count = (src: string, needle: string) => src.split(needle).length - 1;
+  assert.equal(count(fr, "<DataTable"), count(en, "<DataTable"), "same number of tables");
+  assert.equal(count(fr, "<h3 "), count(en, "<h3 "), "same number of sub-headings");
 });
 
 test("legal-fr: French pages keep the operator name and address verbatim", () => {
