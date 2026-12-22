@@ -53,6 +53,7 @@ function USFaqPage() {
             Can't find what you're looking for?{" "}
             <Link
               to={"/us/contact" as any}
+              data-no-anim
               className="font-medium text-ink underline underline-offset-2 transition-[text-underline-offset] duration-150 hover:underline-offset-4"
             >
               Reach out to our team

@@ -216,6 +216,7 @@ function USArticleDetailPage() {
             <Link
               to={"/us/articles/$slug" as any}
               params={{ slug: article.clusterPillar } as any}
+              data-no-anim
               className="font-medium text-ink underline underline-offset-2 transition-[text-underline-offset] duration-150 hover:underline-offset-4"
             >
               {article.clusterName}

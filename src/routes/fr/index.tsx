@@ -90,7 +90,7 @@ function FrenchPage() {
       <Testimonials />
       <Trust region="ca" />
       <Pricing region="ca" />
-      <Faq items={faqItemsFR} helpCenterPath="/fr/faq" groups={faqGroups} plainLinks />
+      <Faq items={faqItemsFR} helpCenterPath="/fr/faq" groups={faqGroups} />
       <StickyMobileCta lang="fr" />
       <Footer now={now} trademarks />
     </main>

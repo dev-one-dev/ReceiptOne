@@ -154,6 +154,7 @@ function DriversPage() {
             Rather keep a paper log?{" "}
             <Link
               to="/ca/mileage-log-template"
+              data-no-anim
               className="text-ink underline underline-offset-2 hover:text-ink-80"
             >
               Download a free mileage log template
@@ -174,6 +175,7 @@ function DriversPage() {
             href={CRA_SHARING_ECONOMY_URL}
             target="_blank"
             rel="noopener"
+            data-no-anim
             className="underline underline-offset-2 hover:text-ink"
           >
             Canada Revenue Agency
@@ -184,6 +186,7 @@ function DriversPage() {
           <Link
             to="/articles/$slug"
             params={{ slug: "tax-deductions-rideshare-delivery-drivers-canada" }}
+            data-no-anim
             className="underline underline-offset-2 hover:text-ink"
           >
             Read our tax guide for rideshare and delivery drivers

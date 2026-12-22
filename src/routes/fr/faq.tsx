@@ -58,6 +58,7 @@ function FrenchFaqPage() {
             Vous ne trouvez pas ce que vous cherchez?{" "}
             <Link
               to="/fr/contact"
+              data-no-anim
               className="font-medium text-ink underline underline-offset-2 transition-[text-underline-offset] duration-150 hover:underline-offset-4"
             >
               Écrivez à notre équipe
@@ -81,7 +82,7 @@ function FrenchFaqPage() {
                   <div className="h-px flex-1 bg-ink-05" aria-hidden />
                 </div>
 
-                <FaqAccordion items={items} plainLinks />
+                <FaqAccordion items={items} />
               </div>
             ))}
           </div>

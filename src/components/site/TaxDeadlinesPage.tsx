@@ -131,6 +131,7 @@ export function TaxDeadlinesPage({ lang, now }: { lang: Lang; now: string }) {
                     <Link
                       to="/articles/$slug"
                       params={{ slug: block.link.slug }}
+                      data-no-anim
                       className="underline underline-offset-2 hover:text-ink"
                     >
                       {block.link.label}
@@ -198,6 +199,7 @@ export function TaxDeadlinesPage({ lang, now }: { lang: Lang; now: string }) {
                   href={s.url}
                   target="_blank"
                   rel="noopener"
+                  data-no-anim
                   className="underline underline-offset-2 hover:text-ink"
                 >
                   {s.label}

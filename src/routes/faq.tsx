@@ -57,6 +57,7 @@ function FaqPage() {
             Can't find what you're looking for?{" "}
             <Link
               to={"/contact" as any}
+              data-no-anim
               className="font-medium text-ink underline underline-offset-2 transition-[text-underline-offset] duration-150 hover:underline-offset-4"
             >
               Reach out to our team
@@ -80,7 +81,7 @@ function FaqPage() {
                   <div className="h-px flex-1 bg-ink-05" aria-hidden />
                 </div>
 
-                <FaqAccordion items={items} plainLinks />
+                <FaqAccordion items={items} />
               </div>
             ))}
           </div>

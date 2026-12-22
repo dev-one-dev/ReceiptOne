@@ -91,7 +91,7 @@ function CanadaPage() {
       <Trust region="ca" />
       <Pricing region="ca" />
       <CanadaGuides />
-      <Faq groups={faqGroups} plainLinks />
+      <Faq groups={faqGroups} />
       <StickyMobileCta lang="en" />
       <Footer now={now} trademarks />
     </main>
@@ -115,6 +115,8 @@ const CA_ARTICLE_GUIDES = [
   },
 ] as const;
 
+// Links with this class carry data-no-anim: the card has its own border and
+// hover, so the global li link underline would draw a second line inside it.
 const guideCardClass =
   "group flex h-full items-center justify-between gap-3 rounded-card border border-hairline bg-white p-3 text-body text-ink shadow-[0_2px_12px_rgba(0,0,0,0.06)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_12px_40px_rgba(0,0,0,0.10)]";
 
@@ -138,14 +140,19 @@ function CanadaGuides() {
         <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {CA_ARTICLE_GUIDES.map((guide) => (
             <li key={guide.slug}>
-              <Link to="/articles/$slug" params={{ slug: guide.slug }} className={guideCardClass}>
+              <Link
+                to="/articles/$slug"
+                params={{ slug: guide.slug }}
+                data-no-anim
+                className={guideCardClass}
+              >
                 {guide.label}
                 <GuideArrow />
               </Link>
             </li>
           ))}
           <li>
-            <Link to="/ca/mileage-log-template" className={guideCardClass}>
+            <Link to="/ca/mileage-log-template" data-no-anim className={guideCardClass}>
               Free CRA mileage log template
               <GuideArrow />
             </Link>

@@ -185,3 +185,12 @@ test("bookkeeping articles: corrected paragraphs state the rule and link the dea
   for (const a of all.filter((x) => /instalments/.test(text(x))))
     assert.match(text(a), /\/ca\/tax-deadlines/, `${a.slug} links the deadlines page`);
 });
+
+test("articles hub: jump pills opt out of the global link underline", () => {
+  const at = html.indexOf('aria-label="Article parts"');
+  const nav = html.slice(at, html.indexOf("</nav>", at));
+  const pills = [...nav.matchAll(/<a\s[^>]*>/g)].map((m) => m[0]);
+  assert.equal(pills.length, EXPECTED.length);
+  // Without it, styles.css draws a second line inside the pill border on hover.
+  for (const a of pills) assert.match(a, /data-no-anim/);
+});

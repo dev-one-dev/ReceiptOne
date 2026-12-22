@@ -49,6 +49,7 @@ export function CorrectionLine({
       {c.before}
       <a
         href={correctionMailto(lang, title, path)}
+        data-no-anim
         className="text-ink-80 underline underline-offset-2 hover:text-ink"
       >
         {SUPPORT_EMAIL}

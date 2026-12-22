@@ -42,6 +42,7 @@ export function renderBlock(block: ContentBlock, index: number, lang: Lang = "en
               <a
                 href={block.link.href}
                 hrefLang={block.link.hrefLang}
+                data-no-anim
                 className="text-ink underline underline-offset-2 hover:text-ink-80"
               >
                 {block.link.label}
@@ -157,6 +158,7 @@ export function renderBlock(block: ContentBlock, index: number, lang: Lang = "en
                   {...(link.href.startsWith("http")
                     ? { target: "_blank", rel: "noopener noreferrer" }
                     : {})}
+                  data-no-anim
                   className="text-ink-80 underline underline-offset-2 hover:text-ink"
                 >
                   {link.label}
@@ -214,6 +216,7 @@ function ReceiptOneHelps({
           <p className="mt-4 font-sans text-body">
             <a
               href={helps.link.href}
+              data-no-anim
               className="font-medium text-ink underline underline-offset-2 hover:text-ink-80"
             >
               {helps.link.label}

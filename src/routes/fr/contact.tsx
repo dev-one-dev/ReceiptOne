@@ -60,6 +60,7 @@ function FrenchContactPage() {
             Vous préférez le courriel? Écrivez-nous à{" "}
             <a
               href="mailto:support@receipt-one.com"
+              data-no-anim
               className="font-medium text-ink underline underline-offset-2 hover:underline-offset-4"
             >
               support@receipt-one.com

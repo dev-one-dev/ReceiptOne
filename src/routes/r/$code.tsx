@@ -63,7 +63,7 @@ function ReferralRedirect() {
     >
       <p className="text-body text-ink-60">
         Taking you to sign up…{" "}
-        <a href={target} className="text-ink underline underline-offset-4">
+        <a href={target} data-no-anim className="text-ink underline underline-offset-4">
           Continue
         </a>{" "}
         if nothing happens.

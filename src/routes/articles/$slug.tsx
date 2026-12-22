@@ -130,6 +130,7 @@ function renderBlock(block: ContentBlock, index: number) {
               {" "}
               <a
                 href={block.link.href}
+                data-no-anim
                 className="text-ink underline underline-offset-2 hover:text-ink-80"
               >
                 {block.link.label}
@@ -244,6 +245,7 @@ function renderBlock(block: ContentBlock, index: number) {
                   {...(link.href.startsWith("http")
                     ? { target: "_blank", rel: "noopener noreferrer" }
                     : {})}
+                  data-no-anim
                   className="text-ink-80 underline underline-offset-2 hover:text-ink"
                 >
                   {link.label}
@@ -295,6 +297,7 @@ function ReceiptOneHelps({ helps }: { helps: NonNullable<Article["receiptOneHelp
           <p className="mt-4 font-sans text-body">
             <a
               href={helps.link.href}
+              data-no-anim
               className="font-medium text-ink underline underline-offset-2 hover:text-ink-80"
             >
               {helps.link.label}
@@ -425,6 +428,7 @@ function ArticleDetailPage() {
             <Link
               to={"/articles/$slug" as any}
               params={{ slug: article.clusterPillar } as any}
+              data-no-anim
               className="font-medium text-ink underline underline-offset-2 transition-[text-underline-offset] duration-150 hover:underline-offset-4"
             >
               {article.clusterName}

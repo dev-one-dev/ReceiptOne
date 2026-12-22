@@ -19,16 +19,22 @@ const HUB: Record<Lang, { articlePath: string; jump: string; contents: string; p
 /* ----------------------------- Jump buttons ------------------------------- */
 
 /** One pill per part. Wraps on desktop; on narrow screens it is a
- * single horizontally scrollable row that bleeds to the screen edges. */
+ * single horizontally scrollable row that bleeds to the screen edges.
+ *
+ * data-no-anim: the pill has its own border, so the global li link underline in
+ * styles.css would draw a second line inside it on hover. The focus radius is
+ * `!`-important because the global focus rule would square the pill off; the
+ * row's py-1 leaves room for the 3px focus ring, which overflow would clip. */
 export function PartJumpLinks({ parts, lang = "en" }: { parts: ResolvedPart[]; lang?: Lang }) {
   return (
-    <nav aria-label={HUB[lang].jump} className="mt-4 -mx-4 sm:-mx-6 lg:mx-0">
-      <ul className="flex snap-x gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:px-6 lg:flex-wrap lg:overflow-visible lg:px-0 [&::-webkit-scrollbar]:hidden">
+    <nav aria-label={HUB[lang].jump} className="mt-3 -mx-4 sm:-mx-6 lg:mx-0">
+      <ul className="flex snap-x gap-2 overflow-x-auto px-4 py-1 [scrollbar-width:none] sm:px-6 lg:flex-wrap lg:overflow-visible lg:px-0 [&::-webkit-scrollbar]:hidden">
         {parts.map((part) => (
           <li key={part.id} className="shrink-0 snap-start">
             <a
               href={`#${part.id}`}
-              className="inline-flex items-center gap-2 rounded-pill border border-hairline bg-white px-4 py-2 font-sans text-sm font-medium text-ink transition-colors duration-200 hover:border-ink"
+              data-no-anim
+              className="inline-flex items-center gap-2 rounded-pill border border-hairline bg-white px-4 py-2 font-sans text-sm font-medium text-ink transition-colors duration-200 hover:border-ink focus-visible:rounded-pill!"
             >
               <span className="font-mono text-nav font-normal uppercase tracking-mono text-ink-60">
                 {part.number}
