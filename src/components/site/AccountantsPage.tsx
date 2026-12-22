@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Check, Copy } from "lucide-react";
 import { IntegrationPage } from "@/components/site/IntegrationPage";
+import { PageContainer } from "@/components/site/PageContainer";
 import { PrimaryCta } from "@/components/site/PrimaryCta";
 import {
   ACCOUNTANTS_COPY,
@@ -54,17 +55,18 @@ function ShareWithClients({ lang }: { lang: Lang }) {
   const t = SHARE_COPY[lang];
   const id = SHARE_ID[lang];
   return (
-    <section
+    <PageContainer
+      as="section"
       id={id}
       aria-labelledby={`${id}-h`}
-      className="w-full scroll-mt-28 px-4 py-6 sm:px-6 sm:py-8 lg:px-0"
+      className="scroll-mt-28 py-6 sm:py-8"
     >
-      <div className="mx-auto max-w-[760px] rounded-card border border-hairline bg-white p-4 shadow-[0_2px_12px_rgba(0,0,0,0.06)] sm:p-5">
+      <div className="rounded-card border border-hairline bg-white p-4 shadow-[0_2px_12px_rgba(0,0,0,0.06)] sm:p-5">
         <p className="eyebrow">{t.eyebrow}</p>
         <h2 id={`${id}-h`} className="mt-1 text-h3 text-ink">
           {t.h2}
         </h2>
-        <p className="mt-2 text-body text-ink-60">{t.text}</p>
+        <p className="mt-2 max-w-measure text-body text-ink-60">{t.text}</p>
         <p className="mt-3 text-sm text-ink-60">{t.urlLabel}</p>
         <p className="mt-1 text-body font-medium break-all text-ink select-all">{t.url}</p>
         <div className="mt-4 flex flex-col gap-3 sm:flex-row">
@@ -72,12 +74,12 @@ function ShareWithClients({ lang }: { lang: Lang }) {
           <CopyLinkButton lang={lang} />
         </div>
       </div>
-    </section>
+    </PageContainer>
   );
 }
 
 /**
- * The hero photo: the page's 760px column, under the feature images' shadow.
+ * The hero photo: the full container width, rounded, no shadow (as in articles).
  * In the first screen on most viewports, so eager and high priority; width and
  * height reserve its box.
  */
@@ -90,7 +92,7 @@ function HeroPhoto({ lang }: { lang: Lang }) {
       loading="eager"
       decoding="async"
       fetchPriority="high"
-      className="mt-6 h-auto w-full rounded-card shadow-[0_24px_64px_rgba(0,0,0,0.5)]"
+      className="mt-6 h-auto w-full rounded-card"
     />
   );
 }

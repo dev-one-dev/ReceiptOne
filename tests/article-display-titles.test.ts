@@ -5,7 +5,7 @@ import { loadArticleRenderer, pageText, type Head } from "./lib/render-articles.
 
 /**
  * On-page article titles carry no year (2026-11-14): cards on the CA and US
- * indexes, the /articles contents sidebar, related-article cards, the
+ * indexes, related-article cards, the
  * breadcrumb and the H1 read `displayTitle` through articleDisplayTitle().
  * The SEO title keeps its year: <title>, og:title, twitter:title and the
  * JSON-LD headline must equal tests/fixtures/article-seo-titles.json, which
@@ -29,7 +29,7 @@ const US = mod.US_ARTICLES;
 const shown = mod.articleDisplayTitle;
 /** One exception (2026-12-19 SEO pass): the CRA mileage rate guide's display
  * title carries its primary keyword "CRA mileage rate 2027", year included, so
- * its H1, cards, sidebar entry and breadcrumb show the year. */
+ * its H1, cards and breadcrumb show the year. */
 const YEAR_IN_H1 = new Set(["cra-mileage-rate-canada"]);
 const EXEMPT = new Set(
   [...mod.ARTICLES, ...mod.US_ARTICLES].filter((a) => YEAR_IN_H1.has(a.slug)).map(shown),
@@ -88,20 +88,12 @@ for (const [region, list, route, base] of [
   ["CA", CA, "/articles/", "/articles"],
   ["US", US, "/us/articles/", "/us/articles"],
 ] as const) {
-  test(`display titles: ${region} index cards${region === "CA" ? " and contents sidebar" : ""} show no year`, async () => {
+  test(`display titles: ${region} index cards show no year`, async () => {
     const page = await mod.render(route, base, {});
     assert.ok(page.matched, `${base} renders`);
     const cards = cardTitles(page.html);
     for (const a of list) assert.ok(cards.includes(shown(a)), `${base}: card for ${a.slug}`);
     for (const t of cards) noYear(t, `${base} card: "${t}"`);
-    if (region === "CA") {
-      const at = page.html.indexOf('aria-label="Contents"');
-      assert.ok(at > 0, "contents sidebar renders");
-      const nav = page.html.slice(at, page.html.indexOf("</nav>", at));
-      const links = tagTexts(nav, "a").filter(Boolean);
-      for (const a of list) assert.ok(links.includes(shown(a)), `sidebar: ${a.slug}`);
-      for (const t of links) noYear(t, `sidebar: "${t}"`);
-    }
   });
 
   test(`display titles: ${region} article H1, breadcrumb and related cards show no year; SEO title unchanged`, async () => {

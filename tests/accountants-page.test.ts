@@ -200,6 +200,8 @@ test("accountants: hero photo is eager, sized, described and the schema's primar
     assert.equal(imgs.length, 1, p.path);
     const [img] = imgs;
     assert.match(img, /loading="eager"/);
+    assert.match(img, /rounded-card/);
+    assert.doesNotMatch(img, /shadow/);
     assert.match(img, / 800w, .* 1600w"/);
     assert.match(img, /sizes="/);
     assert.match(img, /width="1600" height="900"/);

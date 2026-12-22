@@ -4,6 +4,7 @@ import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { CardImage, CategoryPill } from "@/components/site/ArticlesSection";
 import { FrArticlesCta } from "@/components/site/FrArticlesCta";
+import { PageContainer } from "@/components/site/PageContainer";
 import { getServerNow } from "@/lib/server-time.functions";
 import { pageSEO, breadcrumbJsonLd, regionHreflang, SITE_URL } from "@/lib/seo";
 import { articleDisplayTitle, readingMinutes } from "@/lib/articles";
@@ -86,23 +87,25 @@ function FrArticlesIndexPage() {
     >
       <Header />
 
-      <section className="pt-24 pb-4 text-center">
-        <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
+      <section className="pt-24 pb-4">
+        <PageContainer>
           <p className="eyebrow">{FR_ARTICLES_INDEX.eyebrow}</p>
           <h1 className="mt-3 text-ink">{FR_ARTICLES_INDEX.heading}</h1>
-          <p className="mx-auto mt-4 max-w-xl font-sans text-body text-ink-60 sm:text-lead">
+          <p className="mt-4 max-w-measure font-sans text-body text-ink-60 sm:text-lead">
             {FR_ARTICLES_INDEX.subheading}
           </p>
-        </div>
+        </PageContainer>
       </section>
 
-      <section className="py-6 sm:py-8 lg:py-10">
-        <div className="mx-auto grid max-w-[1200px] grid-cols-1 gap-3 px-4 sm:grid-cols-2 sm:px-6 lg:grid-cols-3 lg:px-8">
-          {FR_ARTICLES.map((article, i) => (
-            <FrCard key={article.slug} article={article} eager={i < 3} />
-          ))}
-        </div>
-      </section>
+      <PageContainer
+        as="section"
+        className="py-6 sm:py-8 lg:py-10"
+        innerClassName="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3"
+      >
+        {FR_ARTICLES.map((article, i) => (
+          <FrCard key={article.slug} article={article} eager={i < 3} />
+        ))}
+      </PageContainer>
 
       <FrArticlesCta />
       <Footer region="ca" now={now} />

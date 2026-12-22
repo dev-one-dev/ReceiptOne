@@ -116,11 +116,13 @@
   --radius-pill: 9999px;
 
   /* ── Container ─────────────────────────────────────────────────────
-     Kept at the existing 1200 / 760 rather than the reference's
-     1120 / 768 — no reason to reflow every section for 80px.       */
+     page: the box PageContainer centres inside the gutter. measure:
+     width of running text, just under 72ch of Inter Tight at 16px.
+     Fixed, not in ch: a ch width changes when the web font replaces
+     the fallback, which shifts the layout.                        */
 
   --container-page: 75rem; /* 1200 */
-  --container-prose: 47.5rem; /* 760  */
+  --container-measure: 41.5rem; /* 664, ~72ch */
 }
 
 /* ── Roles ────────────────────────────────────────────────────────────
@@ -178,6 +180,17 @@
     text-transform: uppercase;
     font-weight: var(--font-weight-normal);
     color: var(--eyebrow-color, var(--color-ink-60));
+  }
+}
+
+/* Long-form body inside a PageContainer: paragraphs and lists keep the
+   measure, left-aligned with the heading, while tables, callouts, cards and
+   images use the full container. In @layer components so a utility can opt a
+   list out (a card grid: max-w-none). */
+
+@layer components {
+  .page-prose :where(p, ul, ol, figcaption) {
+    max-width: var(--container-measure);
   }
 }
 

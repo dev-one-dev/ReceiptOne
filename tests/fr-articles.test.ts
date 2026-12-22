@@ -683,6 +683,6 @@ test("fr articles: the hero lists its 480, 672, 960 and 1280 px files in srcset 
       `${base}-480.webp 480w, ${base}-672.webp 672w, ${base}-960.webp 960w, ${a.image.path} 1280w`,
       `${a.slug} srcset`,
     );
-    assert.match(hero, /\ssizes="\(min-width: 1024px\) 760px, /, `${a.slug} sizes`);
+    assert.match(hero, /\ssizes="\(min-width: 1264px\) 1200px, /, `${a.slug} sizes`);
   }
 });

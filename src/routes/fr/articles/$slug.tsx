@@ -4,6 +4,7 @@ import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { CardImage, CategoryPill } from "@/components/site/ArticlesSection";
 import { ArticleBody } from "@/components/site/ArticleContent";
+import { PageContainer } from "@/components/site/PageContainer";
 import { CorrectionLine } from "@/components/site/CorrectionLine";
 import { FrArticlesCta } from "@/components/site/FrArticlesCta";
 import { getServerNow } from "@/lib/server-time.functions";
@@ -15,7 +16,7 @@ import {
   articleOgImage,
   readingMinutes,
   articleHeroSrcSet,
-  ARTICLE_HERO_SIZES,
+  ARTICLE_WIDE_HERO_SIZES,
 } from "@/lib/articles";
 import {
   FR_ARTICLE_BYLINE,
@@ -167,7 +168,7 @@ function FrArticlePage() {
     >
       <Header />
 
-      <div className="mx-auto max-w-[760px] px-4 pt-24 pb-4 sm:px-6 lg:px-0">
+      <PageContainer className="pt-24 pb-4">
         <nav
           aria-label="Fil d'Ariane"
           className="flex items-center gap-2 font-sans text-sm text-ink-60"
@@ -182,32 +183,32 @@ function FrArticlePage() {
           <span aria-hidden>/</span>
           <span className="truncate font-medium text-ink-80">{article.category}</span>
         </nav>
-      </div>
+      </PageContainer>
 
       <article>
-        <div className="mx-auto max-w-[760px] px-4 sm:px-6 lg:px-0">
+        <PageContainer>
           <div className="overflow-hidden rounded-card">
             <img
               src={article.image.path}
               srcSet={articleHeroSrcSet(article.image)}
-              sizes={ARTICLE_HERO_SIZES}
+              sizes={ARTICLE_WIDE_HERO_SIZES}
               alt={article.image.alt}
               width={article.image.width}
               height={article.image.height}
               loading="eager"
               decoding="async"
               fetchPriority="high"
-              className="aspect-video w-full object-cover"
+              className="aspect-video w-full object-cover lg:aspect-[21/9]"
             />
           </div>
-        </div>
+        </PageContainer>
 
-        <header className="mx-auto max-w-[760px] px-4 pb-6 pt-6 sm:px-6 lg:px-0">
+        <PageContainer as="header" className="pb-6 pt-6">
           <span className="inline-block rounded-pill bg-ember px-3 py-1 eyebrow text-ink">
             {article.category}
           </span>
           <h1 className="mt-4 text-ink">{title}</h1>
-          <p className="mt-4 font-sans text-lead text-ink-60">{article.excerpt}</p>
+          <p className="mt-4 max-w-measure font-sans text-lead text-ink-60">{article.excerpt}</p>
           <div className="mt-6 flex flex-wrap items-center gap-4 border-t border-hairline pt-6">
             <div className="flex size-10 shrink-0 items-center justify-center rounded-pill bg-[#fed7aa] font-display text-sm font-semibold text-[#9a3412]">
               R
@@ -222,9 +223,9 @@ function FrArticlePage() {
               <time dateTime={article.publishedAt}>{formatFrArticleDate(article.publishedAt)}</time>
             </div>
           </div>
-        </header>
+        </PageContainer>
 
-        <div className="mx-auto max-w-[760px] px-4 pb-10 sm:px-6 lg:px-0">
+        <PageContainer className="pb-10" innerClassName="page-prose">
           <ArticleBody article={article} lang="fr" />
           <CorrectionLine
             lang="fr"
@@ -232,9 +233,9 @@ function FrArticlePage() {
             path={`/fr/articles/${article.slug}`}
             className="mb-5"
           />
-        </div>
+        </PageContainer>
 
-        <div className="mx-auto max-w-[760px] px-4 pb-10 sm:px-6 lg:px-0">
+        <PageContainer className="pb-10">
           <div className="flex flex-wrap gap-2 border-t border-hairline pt-6">
             {article.tags.map((tag) => (
               <span
@@ -245,19 +246,19 @@ function FrArticlePage() {
               </span>
             ))}
           </div>
-        </div>
+        </PageContainer>
       </article>
 
       {related.length > 0 && (
         <section className="bg-white py-6 sm:py-8 lg:py-10">
-          <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
+          <PageContainer>
             <h2 className="text-h3 text-ink">Autres guides</h2>
             <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {related.map((rel) => (
                 <RelatedCard key={rel.slug} article={rel} />
               ))}
             </div>
-          </div>
+          </PageContainer>
         </section>
       )}
 

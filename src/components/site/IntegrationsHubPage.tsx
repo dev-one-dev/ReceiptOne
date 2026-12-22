@@ -2,6 +2,7 @@ import type { AppRoute } from "@/lib/routes";
 import { Link } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, CheckCircle2 } from "lucide-react";
 import { Header } from "@/components/site/Header";
+import { PageContainer } from "@/components/site/PageContainer";
 import { PrimaryCta } from "@/components/site/PrimaryCta";
 import { StickyMobileCta } from "@/components/site/StickyMobileCta";
 import { Footer } from "@/components/site/Footer";
@@ -77,34 +78,33 @@ export function IntegrationsHubPage({ lang, now }: { lang: Lang; now: string }) 
       <Header />
 
       {/* Breadcrumb + hero */}
-      <section className="mx-auto max-w-[1200px] px-4 pt-24 pb-4 sm:px-6 lg:px-8">
-        <div className="max-w-[760px]">
-          <nav
-            aria-label={lang === "fr" ? "Fil d'Ariane" : "Breadcrumb"}
-            className="mb-2 flex items-center gap-2 text-sm text-ink-60"
+      <PageContainer as="section" className="pt-24 pb-4">
+        <nav
+          aria-label={lang === "fr" ? "Fil d'Ariane" : "Breadcrumb"}
+          className="mb-2 flex items-center gap-2 text-sm text-ink-60"
+        >
+          <Link
+            to={t.breadcrumb.homePath as AppRoute}
+            className="inline-flex items-center gap-1.5 transition-colors duration-150 hover:text-ink"
           >
-            <Link
-              to={t.breadcrumb.homePath as AppRoute}
-              className="inline-flex items-center gap-1.5 transition-colors duration-150 hover:text-ink"
-            >
-              <ArrowLeft className="size-4" aria-hidden />
-              {t.breadcrumb.home}
-            </Link>
-            <span aria-hidden>/</span>
-            <span aria-current="page" className="truncate font-medium text-ink-80">
-              {t.breadcrumb.current}
-            </span>
-          </nav>
-          <p className="eyebrow mt-4">{t.eyebrow}</p>
-          <h1 className="mt-1 text-ink">{t.h1}</h1>
-          <p className="mt-3 text-lead text-ink-60">{t.lead}</p>
-        </div>
-      </section>
+            <ArrowLeft className="size-4" aria-hidden />
+            {t.breadcrumb.home}
+          </Link>
+          <span aria-hidden>/</span>
+          <span aria-current="page" className="truncate font-medium text-ink-80">
+            {t.breadcrumb.current}
+          </span>
+        </nav>
+        <p className="eyebrow mt-4">{t.eyebrow}</p>
+        <h1 className="mt-1 text-ink">{t.h1}</h1>
+        <p className="mt-3 max-w-measure text-lead text-ink-60">{t.lead}</p>
+      </PageContainer>
 
       {/* Accounting integrations */}
-      <section
+      <PageContainer
+        as="section"
         aria-labelledby="hub-accounting"
-        className="mx-auto max-w-[1200px] px-4 py-6 sm:px-6 sm:py-8 lg:px-8 lg:py-10"
+        className="py-6 sm:py-8 lg:py-10"
       >
         <SectionHeader id="hub-accounting" eyebrow={t.accounting.eyebrow} h2={t.accounting.h2} />
         <ul className="grid gap-3 md:grid-cols-3">
@@ -118,13 +118,10 @@ export function IntegrationsHubPage({ lang, now }: { lang: Lang; now: string }) 
             </li>
           ))}
         </ul>
-      </section>
+      </PageContainer>
 
       {/* Telegram */}
-      <section
-        aria-labelledby="hub-telegram"
-        className="mx-auto max-w-[1200px] px-4 py-6 sm:px-6 sm:py-8 lg:px-8 lg:py-10"
-      >
+      <PageContainer as="section" aria-labelledby="hub-telegram" className="py-6 sm:py-8 lg:py-10">
         <SectionHeader id="hub-telegram" eyebrow={t.telegram.eyebrow} h2={t.telegram.h2} />
         <div className={`flex flex-col gap-3 ${CARD} p-4 sm:p-5 md:flex-row md:gap-6`}>
           <div className="flex flex-col md:flex-1">
@@ -137,15 +134,12 @@ export function IntegrationsHubPage({ lang, now }: { lang: Lang; now: string }) 
             <Facts items={tg.facts} />
           </div>
         </div>
-      </section>
+      </PageContainer>
 
       {/* How sending works */}
-      <section
-        aria-labelledby="hub-how"
-        className="mx-auto max-w-[1200px] px-4 py-6 sm:px-6 sm:py-8 lg:px-8 lg:py-10"
-      >
+      <PageContainer as="section" aria-labelledby="hub-how" className="py-6 sm:py-8 lg:py-10">
         <SectionHeader id="hub-how" eyebrow={t.how.eyebrow} h2={t.how.h2} />
-        <ul className="max-w-[760px] space-y-3">
+        <ul className="max-w-measure space-y-3">
           {t.how.items.map((item) => (
             <li key={item} className="flex gap-3">
               <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-ink-40" aria-hidden />
@@ -153,13 +147,10 @@ export function IntegrationsHubPage({ lang, now }: { lang: Lang; now: string }) 
             </li>
           ))}
         </ul>
-      </section>
+      </PageContainer>
 
       {/* FAQ: the same strings as the FAQPage JSON-LD in the route head */}
-      <section
-        aria-labelledby="hub-faq"
-        className="mx-auto max-w-[1200px] px-4 py-6 sm:px-6 sm:py-8 lg:px-8 lg:py-10"
-      >
+      <PageContainer as="section" aria-labelledby="hub-faq" className="py-6 sm:py-8 lg:py-10">
         <SectionHeader id="hub-faq" eyebrow={t.faq.eyebrow} h2={t.faq.h2} />
         <div className="grid gap-3 md:grid-cols-2">
           {t.faq.items.map((item) => (
@@ -189,7 +180,7 @@ export function IntegrationsHubPage({ lang, now }: { lang: Lang; now: string }) 
             ))}
           </ul>
         </nav>
-      </section>
+      </PageContainer>
 
       <StickyMobileCta lang={lang} href={hubCtaHref(lang)} />
 

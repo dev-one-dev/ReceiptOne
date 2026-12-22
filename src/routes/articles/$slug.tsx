@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowRight, CheckCircle2, Clock } from "lucide-react";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { CardImage } from "@/components/site/ArticlesSection";
+import { PageContainer } from "@/components/site/PageContainer";
 import { CorrectionLine } from "@/components/site/CorrectionLine";
 import { getServerNow } from "@/lib/server-time.functions";
 import { pageSEO, breadcrumbJsonLd, faqJsonLd } from "@/lib/seo";
@@ -21,7 +22,7 @@ import {
   type Article,
   articleDisplayTitle,
   articleHeroSrcSet,
-  ARTICLE_HERO_SIZES,
+  ARTICLE_WIDE_HERO_SIZES,
 } from "@/lib/articles";
 
 export const Route = (createFileRoute as any)("/articles/$slug")({
@@ -402,7 +403,7 @@ function ArticleDetailPage() {
       <Header />
 
       {/* Back link + breadcrumb */}
-      <div className="mx-auto max-w-[760px] px-4 pt-24 pb-6 sm:px-6 lg:px-0">
+      <PageContainer className="pt-24 pb-6">
         <nav
           aria-label="breadcrumb"
           className="flex items-center gap-2 font-sans text-sm text-ink-60"
@@ -431,29 +432,30 @@ function ArticleDetailPage() {
             guide
           </p>
         )}
-      </div>
+      </PageContainer>
 
       <article>
-        {/* Hero image: the LCP element, so eager and high priority. */}
-        <div className="mx-auto max-w-[760px] px-4 sm:px-6 lg:px-0">
+        {/* Hero image: the LCP element, so eager and high priority. 21:9 from lg,
+            where 16:9 at 1200px would push the H1 below the fold. */}
+        <PageContainer>
           <div className="overflow-hidden rounded-card">
             <img
               src={article.image.path}
               srcSet={articleHeroSrcSet(article.image)}
-              sizes={ARTICLE_HERO_SIZES}
+              sizes={ARTICLE_WIDE_HERO_SIZES}
               alt={article.image.alt}
               width={article.image.width}
               height={article.image.height}
               loading="eager"
               decoding="async"
               fetchPriority="high"
-              className="aspect-video w-full object-cover"
+              className="aspect-video w-full object-cover lg:aspect-[21/9]"
             />
           </div>
-        </div>
+        </PageContainer>
 
         {/* Article header */}
-        <header className="mx-auto max-w-[760px] px-4 pb-8 pt-8 sm:px-6 lg:px-0">
+        <PageContainer as="header" className="pb-8 pt-8">
           {/* Category pill */}
           <span className="inline-block rounded-pill bg-ember px-3 py-1 eyebrow text-ink">
             {article.category}
@@ -463,7 +465,7 @@ function ArticleDetailPage() {
           <h1 className="mt-4 text-ink">{articleDisplayTitle(article)}</h1>
 
           {/* Excerpt / lead */}
-          <p className="mt-4 font-sans text-lead text-ink-60">{article.excerpt}</p>
+          <p className="mt-4 max-w-measure font-sans text-lead text-ink-60">{article.excerpt}</p>
 
           {/* Author + meta */}
           <div className="mt-6 flex flex-wrap items-center gap-4 border-t border-hairline pt-6">
@@ -484,10 +486,10 @@ function ArticleDetailPage() {
               <time dateTime={article.publishedAt}>{formatDate(article.publishedAt)}</time>
             </div>
           </div>
-        </header>
+        </PageContainer>
 
         {/* Article body */}
-        <div className="mx-auto max-w-[760px] px-4 pb-16 sm:px-6 lg:px-0">
+        <PageContainer className="pb-16" innerClassName="page-prose">
           <ArticleBody article={article} />
           <CorrectionLine
             lang="en"
@@ -495,10 +497,10 @@ function ArticleDetailPage() {
             path={`/articles/${article.slug}`}
             className="mb-5"
           />
-        </div>
+        </PageContainer>
 
         {/* Tags */}
-        <div className="mx-auto max-w-[760px] px-4 pb-16 sm:px-6 lg:px-0">
+        <PageContainer className="pb-16">
           <div className="flex flex-wrap gap-2 border-t border-hairline pt-8">
             {article.tags.map((tag) => (
               <span
@@ -509,20 +511,20 @@ function ArticleDetailPage() {
               </span>
             ))}
           </div>
-        </div>
+        </PageContainer>
       </article>
 
       {/* Related articles */}
       {related.length > 0 && (
         <section className="bg-white py-16 sm:py-20">
-          <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
+          <PageContainer>
             <h2 className="text-h3 text-ink">More guides</h2>
             <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {related.map((rel) => (
                 <RelatedCard key={rel.slug} article={rel} />
               ))}
             </div>
-          </div>
+          </PageContainer>
         </section>
       )}
 

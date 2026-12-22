@@ -61,11 +61,16 @@ export const articleHeroSrcSet = (image: Pick<ArticleImage, "path" | "width">) =
     `${image.path} ${image.width}w`,
   ].join(", ");
 
-/** The hero's rendered width on article pages: a max-w-[760px] box with
+/** The hero's rendered width on US article pages: a max-w-[760px] box with
  * px-4 (phones), sm:px-6 and lg:px-0, so 100vw - 32px below 640px,
  * 100vw - 48px up to 760px, 712px up to 1024px and 760px from lg up. */
 export const ARTICLE_HERO_SIZES =
   "(min-width: 1024px) 760px, (min-width: 760px) 712px, (min-width: 640px) calc(100vw - 48px), calc(100vw - 32px)";
+
+/** The same hero in the wide layout of /articles/* and /fr/articles/*: the
+ * PageContainer box, so 100vw minus its gutters (32, 48, 64px) up to 1200px. */
+export const ARTICLE_WIDE_HERO_SIZES =
+  "(min-width: 1264px) 1200px, (min-width: 1024px) calc(100vw - 64px), (min-width: 640px) calc(100vw - 48px), calc(100vw - 32px)";
 
 /** Absolute URL of the 1200x630 JPEG for og:image / twitter:image. */
 export const articleOgImage = (article: Article) =>

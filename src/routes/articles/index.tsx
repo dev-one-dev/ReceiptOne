@@ -3,6 +3,7 @@ import { ArrowRight } from "lucide-react";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { getServerNow } from "@/lib/server-time.functions";
+import { PageContainer } from "@/components/site/PageContainer";
 import { ArticlesHub, PartJumpLinks } from "@/components/site/ArticlesHub";
 import { pageSEO, breadcrumbJsonLd, SITE_URL, regionHreflang } from "@/lib/seo";
 import { hubArticleOrder, resolveArticleParts } from "@/lib/articles.parts";
@@ -82,22 +83,22 @@ function ArticlesIndexPage() {
       <Header />
 
       {/* Page hero */}
-      <section className="pt-24 pb-4 text-center">
-        <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
+      <section className="pt-24 pb-4">
+        <PageContainer>
           <p className="eyebrow">Knowledge Base</p>
 
           <h1 className="mt-3 text-ink">Tax guides for self-employed Canadians</h1>
 
-          <p className="mx-auto mt-4 max-w-xl font-sans text-body text-ink-60 sm:text-lead">
+          <p className="mt-4 max-w-measure font-sans text-body text-ink-60 sm:text-lead">
             CRA-ready tips on receipts, GST/HST, mileage and deductions for freelancers, contractors
             and drivers.
           </p>
 
           <PartJumpLinks parts={PARTS} />
-        </div>
+        </PageContainer>
       </section>
 
-      {/* Five parts: sticky contents sidebar on lg+, card grids on the right */}
+      {/* Five parts, each a card grid at the full container width */}
       <ArticlesHub parts={PARTS} />
 
       {/* CTA strip */}

@@ -53,7 +53,7 @@ await build({
       import { Route as CaArticle } from "@/routes/articles/$slug";
       import { Route as UsIndex } from "@/routes/us/articles/index";
       import { Route as UsArticle } from "@/routes/us/articles/$slug";
-      export { ARTICLES, articleHeroSrcSet, ARTICLE_HERO_SIZES, HERO_VARIANT_WIDTHS } from "@/lib/articles";
+      export { ARTICLES, articleHeroSrcSet, ARTICLE_HERO_SIZES, ARTICLE_WIDE_HERO_SIZES, HERO_VARIANT_WIDTHS } from "@/lib/articles";
       export { US_ARTICLES } from "@/lib/articles.us";
       export { ARTICLE_PARTS } from "@/lib/articles.parts";
 
@@ -113,6 +113,7 @@ const mod = (await import(pathToFileURL(OUT).href)) as {
   ARTICLE_PARTS: { links?: { href: string; image: { path: string; alt: string } }[] }[];
   articleHeroSrcSet: (image: { path: string; width: number }) => string;
   ARTICLE_HERO_SIZES: string;
+  ARTICLE_WIDE_HERO_SIZES: string;
   HERO_VARIANT_WIDTHS: readonly number[];
 };
 
@@ -346,7 +347,8 @@ test("article images: the /articles mileage template card shows its self-hosted 
 
 /* Responsive heroes (2026-12-20): every hero has 480, 672 and 960 px copies
  * beside the 1280 original (scripts/generate-hero-variants.mjs), and article
- * pages list all four in srcset with sizes matching the 760 px slot. The 1280
+ * pages list all four in srcset with sizes matching the slot: 1200 px on CA
+ * pages (PageContainer), 760 px on US ones. The 1280
  * file stays the src, so the og image and no-srcset clients are unchanged. */
 test("article images: every hero has its 480, 672 and 960 px copies at 16:9", async () => {
   assert.deepEqual([...mod.HERO_VARIANT_WIDTHS], [480, 672, 960]);
@@ -370,9 +372,9 @@ test("article images: CA and US article heroes carry srcset and sizes, src stays
     mod.articleHeroSrcSet({ path: "/articles/x.webp", width: 1280 }),
     "/articles/x-480.webp 480w, /articles/x-672.webp 672w, /articles/x-960.webp 960w, /articles/x.webp 1280w",
   );
-  const sizes = mod.ARTICLE_HERO_SIZES;
   for (const [path, page] of pages.filter(([p]) => /\/articles\/[a-z0-9-]+$/.test(p))) {
     const slug = path.split("/").pop()!;
+    const sizes = path.startsWith("/us/") ? mod.ARTICLE_HERO_SIZES : mod.ARTICLE_WIDE_HERO_SIZES;
     const hero = /<article[\s\S]*?(<img\s[^>]*>)/.exec(page.html)?.[1] ?? "";
     assert.match(hero, new RegExp(`\\ssrc="/articles/${slug}\\.webp"`), `${path} src`);
     const srcset = /\ssrcSet="([^"]*)"|\ssrcset="([^"]*)"/i.exec(hero);
