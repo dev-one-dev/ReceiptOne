@@ -48,7 +48,7 @@ const PRIORITY = {
  */
 export const PAGE_LASTMOD = {
   "/articles": "2026-11-16",
-  "/ca": "2026-12-21",
+  "/ca": "2026-12-22",
   "/ca/accountants": "2026-12-22",
   "/ca/drivers": "2026-11-16",
   "/ca/integrations": "2026-12-21",
@@ -59,7 +59,7 @@ export const PAGE_LASTMOD = {
   "/ca/tax-deadlines": "2026-11-16",
   "/contact": "2026-10-18",
   "/faq": "2026-12-21",
-  "/fr": "2026-12-21",
+  "/fr": "2026-12-22",
   "/fr/articles": "2026-12-22",
   "/fr/comptables": "2026-12-22",
   "/fr/contact": "2026-10-18",
