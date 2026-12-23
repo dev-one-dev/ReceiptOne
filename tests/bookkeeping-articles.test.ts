@@ -75,6 +75,9 @@ import { loadArticleRenderer, pageText, type Rendered } from "./lib/render-artic
  * t2125-form-guide-canada were retaken when each gained one link to the meals
  * and entertainment 50% rule guide (tests/meals-article.test.ts): verified by
  * removing both links, which restores both old hashes; heads unchanged.
+ * On 2026-12-23 the text and head hashes of mileage-deduction-canada-freelancers,
+ * mileage-tracking-apps-canada and t2125-form-guide-canada were retaken when each
+ * gained the 2027 automobile rates and limits and a new dateModified.
  */
 
 type Block =

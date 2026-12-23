@@ -5,26 +5,30 @@
  * number below was read on the canada.ca pages listed in its sources block on
  * December 19, 2026. The worked example is hypothetical and labelled that way.
  *
- * RATE YEAR: the SEO title says (2027), but on 2026-12-19 neither the
- * Department of Finance nor the CRA had published the 2027 automobile
- * allowance rates, so the article quotes the 2026 rates and says so.
- * TODO(2027 rates): when Finance announces the 2027 limits (usually in
- * December or January), update ALLOWANCE_RATES below, the text that names
- * "2026", the worked example, the sources and the CHECKED line, then update
- * the "UPDATE WHEN 2027 RATES ARE PUBLISHED" test in
- * tests/mileage-rate-article.test.ts.
+ * RATE YEAR: updated 2026-12-23 with the 2027 rates the Department of Finance
+ * announced on December 22, 2026. For the next year's rates (usually announced
+ * in December or January), add a year to ALLOWANCE_RATES and update the text
+ * that names "2027", the table, the FAQ, the sources and the CHECKED line,
+ * then tests/mileage-rate-article.test.ts and the French twin.
  */
 import type { Article } from "@/lib/articles";
 
-/** The year of the rates quoted below. 2026 until the 2027 rates are published. */
-export const ALLOWANCE_RATE_YEAR = 2026;
-
-/** Reasonable per-kilometre allowance rates for ALLOWANCE_RATE_YEAR (Income Tax
- * Regulations s. 7306), from the CRA allowances page and the Finance release of
- * January 14, 2026. */
+/** Reasonable per-kilometre allowance rates by the year the kilometres are
+ * driven (Income Tax Regulations s. 7306), from the Finance releases of
+ * December 22, 2026 (2027) and January 14, 2026 (2026, and the 2025 rates). */
 export const ALLOWANCE_RATES = {
-  provinces: { first5000: "73¢", after: "67¢" },
-  territories: { first5000: "77¢", after: "71¢" },
+  2027: {
+    provinces: { first5000: "77¢", after: "71¢" },
+    territories: { first5000: "81¢", after: "75¢" },
+  },
+  2026: {
+    provinces: { first5000: "73¢", after: "67¢" },
+    territories: { first5000: "77¢", after: "71¢" },
+  },
+  2025: {
+    provinces: { first5000: "72¢", after: "66¢" },
+    territories: { first5000: "76¢", after: "70¢" },
+  },
 } as const;
 
 const CRA = "https://www.canada.ca/en/revenue-agency";
@@ -32,7 +36,12 @@ const SOLE = `${CRA}/services/tax/businesses/topics/sole-proprietorships-partner
 const T2125 = `${SOLE}/report-business-income-expenses/completing-form-t2125`;
 
 const SRC = {
-  finance: {
+  finance2027: {
+    label:
+      "Department of Finance: Government Announces the 2027 Automobile Deduction Limits and Expense Benefit Rates for Businesses (December 22, 2026)",
+    href: "https://www.canada.ca/en/department-finance/news/2026/12/government-announces-the-2027-automobile-deduction-limits-and-expense-benefit-rates-for-businesses.html",
+  },
+  finance2026: {
     label:
       "Department of Finance: Government Announces the 2026 Automobile Deduction Limits and Expense Benefit Rates for Businesses (January 14, 2026)",
     href: "https://www.canada.ca/en/department-finance/news/2026/01/government-announces-the-2026-automobile-deduction-limits-and-expense-benefit-rates-for-businesses.html",
@@ -64,25 +73,27 @@ const SRC = {
 };
 
 const CHECKED =
-  "All read on canada.ca on December 19, 2026. The 2027 automobile allowance rates had not been published that day, so the rates above are the 2026 rates. This is general information, not tax advice.";
+  "The 2027 figures were read in the Department of Finance release on December 23, 2026; the other pages were read on canada.ca on December 19, 2026. This is general information, not tax advice.";
 
 const article = (slug: string) => `/articles/${slug}`;
-const P = ALLOWANCE_RATES.provinces;
-const T = ALLOWANCE_RATES.territories;
+const R = ALLOWANCE_RATES;
+const P = R[2027].provinces;
+const T = R[2027].territories;
 
 export const MILEAGE_RATE_ARTICLES: Article[] = [
   {
     slug: "cra-mileage-rate-canada",
-    title: "CRA Mileage Rate 2027: Per Km Rates and the Self-Employed",
+    title: "CRA Mileage Rate 2027: 77¢/km, Then 71¢ (Official)",
     // The one display title with a year: the H1 carries the primary keyword
     // "CRA mileage rate 2027" (SEO pass, 2026-12-19). See
     // tests/article-display-titles.test.ts.
     displayTitle: "CRA Mileage Rate 2027: What It Is and Who Can Use It",
     excerpt:
-      "CRA mileage rate 2027: not yet out. In 2026 it is 73¢/km for the first 5,000 km, 67¢ after. Why self-employed people claim actual vehicle costs instead.",
+      "CRA mileage rate 2027: 77¢/km for the first 5,000 km, then 71¢, for employer allowances. Self-employed people claim actual vehicle costs instead.",
     category: "Mileage & Auto",
     publishedAt: "2026-12-19",
-    updatedAt: "2026-12-19",
+    updatedAt: "2026-12-23",
+    updatedLabel: "Updated December 23, 2026",
     image: {
       path: "/articles/cra-mileage-rate-canada.webp",
       width: 1280,
@@ -105,7 +116,7 @@ export const MILEAGE_RATE_ARTICLES: Article[] = [
       "tax-deductions-rideshare-delivery-drivers-canada",
       "mileage-tracking-apps-canada",
     ],
-    quickAnswer: `The CRA mileage rate for 2027 had not been published as of December 19, 2026. The ${ALLOWANCE_RATE_YEAR} CRA per km rate is ${P.first5000} for the first 5,000 km and ${P.after} after that in the provinces, and ${T.first5000} and ${T.after} in the territories. It caps tax-free employer allowances; self-employed people claim actual vehicle costs instead.`,
+    quickAnswer: `The CRA mileage rate for 2027 is ${P.first5000} per km for the first 5,000 km and ${P.after} after that in the provinces, and ${T.first5000} and ${T.after} in the territories. The Department of Finance announced it on December 22, 2026; it takes effect January 1, 2027. It caps tax-free employer allowances; self-employed people claim actual vehicle costs.`,
     receiptOneHelps: {
       items: [
         "Turn on trip tracking and the app records your trips by GPS in the background; tag each one business or personal, and log personal trips too so your totals are complete.",
@@ -129,24 +140,54 @@ export const MILEAGE_RATE_ARTICLES: Article[] = [
       },
       {
         type: "p",
-        text: "As of December 19, 2026, neither the Department of Finance nor the CRA had published the automobile allowance rates for 2027. The figures below are the 2026 rates, announced by Finance on January 14, 2026 and listed on the CRA's allowances page. We will update this guide when the 2027 rates are announced.",
+        text: `For 2027, the rate is ${P.first5000} per kilometre for the first 5,000 km and ${P.after} for each additional kilometre in the provinces, and ${T.first5000} and ${T.after} in the territories. The Department of Finance announced these rates on December 22, 2026, and they take effect on January 1, 2027.`,
+        link: {
+          label: "Read the official announcement.",
+          href: SRC.finance2027.href,
+        },
+      },
+      {
+        type: "p",
+        text: `Kilometres driven in 2026 use the 2026 rates, ${R[2026].provinces.first5000} and ${R[2026].provinces.after} in the provinces, including in the return you file in spring 2027. The 2027 rates are only for kilometres driven on or after January 1, 2027.`,
       },
       {
         type: "table",
-        caption: "CRA per-kilometre allowance rates, 2026 (2027 not yet published)",
-        headers: ["Where", "First 5,000 km", "Each additional km"],
+        caption: "CRA per km rate for 2027, 2026 and 2025, by the year the kilometres are driven",
+        headers: ["Where and distance", "2027", "2026", "2025"],
         rows: [
-          ["Provinces", P.first5000, P.after],
-          ["Territories (Yukon, Northwest Territories, Nunavut)", T.first5000, T.after],
+          [
+            "Provinces, first 5,000 km",
+            P.first5000,
+            R[2026].provinces.first5000,
+            R[2025].provinces.first5000,
+          ],
+          [
+            "Provinces, each additional km",
+            P.after,
+            R[2026].provinces.after,
+            R[2025].provinces.after,
+          ],
+          [
+            "Territories, first 5,000 km",
+            T.first5000,
+            R[2026].territories.first5000,
+            R[2025].territories.first5000,
+          ],
+          [
+            "Territories, each additional km",
+            T.after,
+            R[2026].territories.after,
+            R[2025].territories.after,
+          ],
         ],
       },
       {
         type: "p",
-        text: "The territories get 4 cents more per kilometre at both tiers. Each 2026 figure is one cent higher than in 2025, when the rates were 72¢ and 66¢ in the provinces and 76¢ and 70¢ in the territories. The higher rate covers the first 5,000 kilometres driven, and the lower rate applies to each additional kilometre.",
+        text: "The territories (Yukon, the Northwest Territories and Nunavut) get 4 cents more per kilometre at both tiers. Each 2027 figure is 4 cents higher than in 2026. The higher rate covers the first 5,000 kilometres driven, and the lower rate applies to each additional kilometre.",
       },
       {
         type: "p",
-        text: "Two other numbers from the same Finance release are easy to confuse with the allowance rate. The operating expense benefit rate, 34 cents per kilometre for 2026 (31 cents for employees whose main job is selling or leasing automobiles), is used to work out an employee's taxable benefit when the employer pays the operating costs of a car it provides. It is not an allowance rate. The release also sets the vehicle limits that do apply to the self-employed: a $39,000 capital cost ceiling for Class 10.1 passenger vehicles acquired on or after January 1, 2026, $1,100 a month for deductible leasing costs and $350 a month for interest on new car loans.",
+        text: "Two other numbers from the same Finance release are easy to confuse with the allowance rate. The operating expense benefit rate, 36 cents per kilometre for 2027 (33 cents for employees whose main job is selling or leasing automobiles), up from 34 and 31 cents in 2026, is used to work out an employee's taxable benefit when the employer pays the operating costs of a car it provides. It is not an allowance rate. The release also sets the vehicle limits that do apply to the self-employed: the capital cost ceiling for Class 10.1 passenger vehicles rises to $40,000 before tax for vehicles acquired on or after January 1, 2027, from $39,000 in 2026. Three limits do not change: $61,000 before tax for Class 54 zero-emission passenger vehicles, $1,100 a month before tax for deductible leasing costs on new leases and $350 a month for interest on new car loans.",
       },
       {
         type: "h2",
@@ -182,7 +223,11 @@ export const MILEAGE_RATE_ARTICLES: Article[] = [
       },
       {
         type: "p",
-        text: "Generally, no. The prescribed rate is built around an employer paying an employee. A sole proprietor has no employer to pay them an allowance, so there is nothing for the rate to cap. The CRA's pages for sole proprietors set out a different method, and none of them gives a per-kilometre rate, so there is no CRA mileage rate for the self-employed to claim.",
+        text: "Generally, no. The prescribed rate is built around an employer paying an employee. A sole proprietor has no employer to pay them an allowance, so there is nothing for the rate to cap. The CRA's pages for sole proprietors set out a different method, and none of them gives a per-kilometre rate, so there is no CRA mileage rate for the self-employed to claim. You deduct actual costs, and a logbook shows the business share.",
+        link: {
+          label: "Start your logbook with our free mileage log template.",
+          href: "/ca/mileage-log-template",
+        },
       },
       {
         type: "p",
@@ -270,7 +315,7 @@ export const MILEAGE_RATE_ARTICLES: Article[] = [
       {
         type: "faq",
         q: "What is the CRA kilometre rate in the territories?",
-        a: "For 2026 it is 77 cents per kilometre for the first 5,000 km and 71 cents after that in Yukon, the Northwest Territories and Nunavut, 4 cents more than in the provinces. The 2027 rates had not been published as of December 19, 2026.",
+        a: "For 2027 it is 81 cents per kilometre for the first 5,000 km and 75 cents after that in Yukon, the Northwest Territories and Nunavut, 4 cents more than in the provinces. For kilometres driven in 2026 it is 77 and 71 cents.",
       },
       {
         type: "faq",
@@ -279,8 +324,8 @@ export const MILEAGE_RATE_ARTICLES: Article[] = [
       },
       {
         type: "faq",
-        q: "Is the 34-cent rate the same thing as the mileage rate?",
-        a: "No. The 34 cents per kilometre for 2026 is the operating expense benefit rate, used to value an employee's taxable benefit when the employer pays the running costs of a car it provides. The allowance rate is what an employer can pay per business kilometre for an employee's own car.",
+        q: "Is the 36-cent rate the same thing as the mileage rate?",
+        a: "No. The 36 cents per kilometre for 2027 (34 cents for 2026) is the operating expense benefit rate, used to value an employee's taxable benefit when the employer pays the running costs of a car it provides. The allowance rate is what an employer can pay per business kilometre for an employee's own car.",
       },
       {
         type: "faq",
@@ -295,7 +340,8 @@ export const MILEAGE_RATE_ARTICLES: Article[] = [
       {
         type: "sources",
         links: [
-          SRC.finance,
+          SRC.finance2027,
+          SRC.finance2026,
           SRC.allowances,
           SRC.line22900,
           SRC.t4002Expenses,

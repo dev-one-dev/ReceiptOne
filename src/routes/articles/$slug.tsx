@@ -490,6 +490,11 @@ function ArticleDetailPage() {
               <time dateTime={article.publishedAt}>{formatDate(article.publishedAt)}</time>
             </div>
           </div>
+          {article.updatedLabel && (
+            <p className="mt-3 font-sans text-sm text-ink-60">
+              <time dateTime={article.updatedAt}>{article.updatedLabel}</time>
+            </p>
+          )}
         </PageContainer>
 
         {/* Article body */}

@@ -29,6 +29,10 @@ const SRC = {
     label: "Accelerated investment incentive",
     href: `${CCA}/accelerated-investment-incentive.html`,
   },
+  autoLimits2027: {
+    label: "Finance: 2027 automobile limits",
+    href: `${FIN}/2026/12/government-announces-the-2027-automobile-deduction-limits-and-expense-benefit-rates-for-businesses.html`,
+  },
   autoLimits: {
     label:
       "Government Announces the 2026 Automobile Deduction Limits and Expense Benefit Rates for Businesses",
@@ -41,7 +45,7 @@ const SRC = {
 };
 
 const CHECKED =
-  "All read on canada.ca on December 19, 2026. Guide T4002 is the 2025 edition, the newest published; check the 2026 edition when it comes out. This is general information, not tax advice.";
+  "All read on canada.ca on December 19, 2026 (2027 limits: December 23, 2026). Guide T4002 is the 2025 edition, the newest published; check the 2026 edition when it comes out. This is general information, not tax advice.";
 
 const article = (slug: string) => `/articles/${slug}`;
 
@@ -54,7 +58,7 @@ export const CCA_ARTICLES: Article[] = [
       "Capital cost allowance for the self-employed in Canada: CCA classes and rates for laptops, phones and vehicles, the half-year rule, and T2125 line 9936.",
     category: "Tax Deductions",
     publishedAt: "2026-12-19",
-    updatedAt: "2026-12-19",
+    updatedAt: "2026-12-23",
     image: {
       path: "/articles/capital-cost-allowance-self-employed-canada.webp",
       width: 1280,
@@ -196,7 +200,11 @@ export const CCA_ARTICLES: Article[] = [
       },
       {
         type: "p",
-        text: "A car you use for business goes in Class 10 or Class 10.1. The Department of Finance raised the Class 10.1 ceiling from $38,000 to $39,000, before tax, for vehicles (new and used) acquired on or after January 1, 2026. A passenger vehicle that costs more goes in Class 10.1, and its capital cost is capped at the ceiling plus the GST/HST or PST on that amount. The Class 54 limit for zero-emission passenger vehicles stays at $61,000 before tax for 2026.",
+        text: "A car you use for business goes in Class 10 or Class 10.1. The Department of Finance raised the Class 10.1 ceiling from $38,000 to $39,000, before tax, for vehicles (new and used) acquired on or after January 1, 2026. A passenger vehicle that costs more goes in Class 10.1, and its capital cost is capped at the ceiling plus the GST/HST or PST on that amount. The Class 54 limit for zero-emission passenger vehicles stays at $61,000 before tax for 2026 and 2027. From January 1, 2027, the Class 10.1 ceiling is $40,000.",
+        link: {
+          label: "See the 2027 limits.",
+          href: article("cra-mileage-rate-canada"),
+        },
       },
       {
         type: "p",
@@ -298,7 +306,7 @@ export const CCA_ARTICLES: Article[] = [
       {
         type: "faq",
         q: "What is the Class 10.1 limit for a vehicle bought in 2026?",
-        a: "$39,000 before tax for passenger vehicles acquired on or after January 1, 2026, up from $38,000. The limit for zero-emission passenger vehicles in Class 54 stays at $61,000 before tax.",
+        a: "$39,000 before tax for passenger vehicles acquired in 2026, up from $38,000. From January 1, 2027, it is $40,000. The limit for zero-emission passenger vehicles in Class 54 stays at $61,000 before tax.",
       },
       {
         type: "sources",
@@ -307,6 +315,7 @@ export const CCA_ARTICLES: Article[] = [
           SRC.t4002Rates,
           SRC.classes,
           SRC.aii,
+          SRC.autoLimits2027,
           SRC.autoLimits,
           SRC.megaDeduction,
         ],

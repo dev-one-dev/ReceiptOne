@@ -12,13 +12,10 @@ import { loadArticleRenderer, pageText, type Rendered } from "./lib/render-artic
  * internal links that resolve, canada.ca-only sources with the disclaimer, no
  * banned wording, its own image files and credit. Placement: /articles Part 04,
  * one link each from the mileage pillar and the drivers guide, sitemap entry
- * dated 2026-12-19.
+ * dated 2026-12-23.
  *
- * The SEO title says (2027), but the 2027 rates were not published on
- * 2026-12-19, so the article quotes the 2026 rates and says so. The test
- * named "UPDATE WHEN 2027 RATES ARE PUBLISHED" pins that state; when the 2027
- * rates come out, update src/lib/articles.mileage-rate.ts (see its TODO) and
- * this test together.
+ * Updated 2026-12-23 with the 2027 rates announced on December 22, 2026; the
+ * test named "2027 RATES" pins them, with the 2026 rates for 2026 kilometres.
  */
 
 type Block =
@@ -78,10 +75,10 @@ test("mileage rate guide: CA-only Mileage & Auto article dated 2026-12-19, year 
   assert.equal(a.category, "Mileage & Auto");
   assert.equal(a.regions, undefined, "defaults to CA only");
   assert.equal(a.publishedAt, "2026-12-19");
-  assert.equal(a.updatedAt, "2026-12-19");
+  assert.equal(a.updatedAt, "2026-12-23");
   assert.ok(!mod.US_ARTICLES.some((u) => u.slug === SLUG), "not a US article");
   assert.ok(page.matched, "renders");
-  assert.equal(a.title, "CRA Mileage Rate 2027: Per Km Rates and the Self-Employed");
+  assert.equal(a.title, "CRA Mileage Rate 2027: 77¢/km, Then 71¢ (Official)");
   assert.ok(a.title.length <= 60, `title ${a.title.length} chars`);
   assert.ok(a.excerpt.length >= 120 && a.excerpt.length <= 155, `excerpt ${a.excerpt.length}`);
 });
@@ -94,12 +91,12 @@ test("mileage rate guide: primary keyword in title, H1, description, quick answe
   assert.match(unescape(pageText(h1)), KW);
   assert.equal(page.html.match(/<h1[\s>]/g)?.length, 1, "one H1");
   assert.match(a.excerpt, KW);
-  assert.match(a.excerpt, /73¢/, "description carries the rate figure");
+  assert.match(a.excerpt, /77¢/, "description carries the rate figure");
   const qa = a.quickAnswer ?? "";
   const words = qa.split(/\s+/).filter(Boolean).length;
   assert.ok(words >= 40 && words <= 60, `quick answer ${words} words`);
   assert.match(qa, /CRA mileage rate (for )?2027/i);
-  for (const fig of ["73¢", "67¢", "77¢", "71¢"]) assert.ok(qa.includes(fig), fig);
+  for (const fig of ["77¢", "71¢", "81¢", "75¢"]) assert.ok(qa.includes(fig), fig);
   assert.match(a.image.alt, /CRA mileage rate/);
   const h2s = a.body.filter((b) => b.type === "h2").map((b) => b.text ?? "");
   assert.deepEqual(h2s, [
@@ -113,39 +110,52 @@ test("mileage rate guide: primary keyword in title, H1, description, quick answe
   // The rates render as an HTML table: provinces vs territories, first 5,000 km vs after.
   const table = /<table[\s\S]*?<\/table>/.exec(html)?.[0] ?? "";
   for (const cell of [
-    "First 5,000 km",
-    "Each additional km",
-    "Provinces",
-    "Territories",
-    "73¢",
-    "67¢",
+    "Provinces, first 5,000 km",
+    "Provinces, each additional km",
+    "Territories, first 5,000 km",
+    "Territories, each additional km",
     "77¢",
     "71¢",
+    "81¢",
+    "75¢",
   ])
     assert.ok(unescape(table).includes(cell), cell);
 });
 
-test("mileage rate guide: UPDATE WHEN 2027 RATES ARE PUBLISHED (quotes the 2026 rates and says so)", () => {
+test("mileage rate guide: 2027 RATES (announced December 22, 2026), and 2026 rates for 2026 kilometres", () => {
   for (const re of [
-    /73¢/,
-    /67¢/,
-    /77¢/,
-    /71¢/,
-    /neither the Department of Finance nor the CRA had published the automobile allowance rates for 2027/,
-    /The figures below are the 2026 rates, announced by Finance on January 14, 2026/,
+    /For 2027, the rate is 77¢ per kilometre for the first 5,000 km and 71¢ for each additional kilometre in the provinces, and 81¢ and 75¢ in the territories/,
+    /announced these rates on December 22, 2026, and they take effect on January 1, 2027/,
+    /Kilometres driven in 2026 use the 2026 rates, 73¢ and 67¢ in the provinces, including in the return you file in spring 2027/,
+    /36 cents per kilometre for 2027 \(33 cents for employees/,
+    /\$40,000 before tax for vehicles acquired on or after January 1, 2027, from \$39,000 in 2026/,
     /5,000 × \$0\.73 \+ 5,000 × \$0\.67 = \$7,000/,
+    /Updated December 23, 2026/,
   ])
     assert.match(text, re, String(re));
-  assert.match(
-    a.quickAnswer ?? "",
-    /The CRA mileage rate for 2027 had not been published as of December 19, 2026/,
+  assert.doesNotMatch(`${text} ${a.excerpt}`, /not (yet )?(been )?published|not yet out/i);
+  const table = a.body.find((b) => b.type === "table") as Extract<Block, { type: "table" }>;
+  assert.deepEqual(table.headers.slice(1), ["2027", "2026", "2025"]);
+  assert.deepEqual(
+    table.rows.map((r) => r.slice(1)),
+    [
+      ["77¢", "73¢", "72¢"],
+      ["71¢", "67¢", "66¢"],
+      ["81¢", "77¢", "76¢"],
+      ["75¢", "71¢", "70¢"],
+    ],
   );
   const sources = a.body.find((b) => b.type === "sources") as Extract<Block, { type: "sources" }>;
-  assert.match(sources.checked, /the rates above are the 2026 rates/);
-  assert.ok(
-    sources.links.some((l) => l.href.includes("/department-finance/news/2026/01/")),
-    "cites the 2026 Finance release",
-  );
+  for (const month of ["2026/12", "2026/01"])
+    assert.ok(
+      sources.links.some((l) => l.href.includes(`/department-finance/news/${month}/`)),
+      `cites the ${month} Finance release`,
+    );
+  const art = (page.head.scripts ?? [])
+    .map((x) => JSON.parse(x.children))
+    .find((x) => x["@type"] === "Article");
+  assert.equal(art.datePublished, "2026-12-19");
+  assert.equal(art.dateModified, "2026-12-23");
 });
 
 test("mileage rate guide: 1,200-2,000 words", () => {
@@ -294,10 +304,10 @@ test("mileage rate guide: in /articles Part 04, linked once from the mileage pil
   }
 });
 
-test("mileage rate guide: sitemap lists it with lastmod 2026-12-19", () => {
+test("mileage rate guide: sitemap lists it with lastmod 2026-12-23", () => {
   const xml = readFileSync("public/sitemap.xml", "utf8");
   assert.match(
     xml,
-    new RegExp(`<loc>https://receipt-one\\.com${PATH}</loc><lastmod>2026-12-19</lastmod>`),
+    new RegExp(`<loc>https://receipt-one\\.com${PATH}</loc><lastmod>2026-12-23</lastmod>`),
   );
 });
