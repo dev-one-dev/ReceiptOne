@@ -147,7 +147,7 @@ function CanadaGuides() {
             row (cards 4 and 5 on lg, card 5 on sm) centres itself. */}
         <ul className="grid grid-cols-1 gap-3 sm:grid-cols-4 lg:grid-cols-6">
           {CA_ARTICLE_GUIDES.map((guide, i) => (
-            <li key={guide.slug} className={`sm:col-span-2${i === 3 ? " lg:col-start-2" : ""}`}>
+            <li key={guide.slug} className={`sm:col-span-2 ${i === 3 ? "lg:col-start-2" : ""}`}>
               <Link
                 to="/articles/$slug"
                 params={{ slug: guide.slug }}

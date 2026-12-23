@@ -121,9 +121,8 @@ export function AccountantsPage({ lang, now }: { lang: Lang; now: string }) {
         </div>
       }
       heroMedia={<HeroPhoto lang={lang} />}
-      // Accountants have free access: on /ca/accountants the phone bar repeats
-      // the hero's first action. /fr/comptables keeps the trial button.
-      stickyCta={lang === "en" ? { href: shareHref, label: t.heroShare } : undefined}
+      // Accountants have free access: the phone bar repeats the hero's first action.
+      stickyCta={{ href: shareHref, label: t.heroShare }}
     >
       <ShareWithClients lang={lang} />
     </IntegrationPage>

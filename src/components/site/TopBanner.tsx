@@ -76,14 +76,19 @@ export function TopBanner({
               where the column sets the hero's height (/ca, /fr), it sat on
               the hero's bottom edge. 48px under it; where the mascot is
               taller (/us) the hero does not grow. */}
-          <div className="flex flex-col items-center text-center lg:items-start lg:text-left xl:pb-12">
+          {/* max-sm:min-w-0 (/ca, /fr): on phones nothing can push it past the margins. */}
+          <div
+            className={`flex flex-col items-center text-center lg:items-start lg:text-left xl:pb-12 ${region === "us" ? "" : "max-sm:min-w-0"}`}
+          >
             {/* TODO(eyebrow): the hero has no label above the h1. Add
                 <p className="eyebrow"> with real copy -- deliberately not
                 invented here. */}
             {/* Announcement pill: present or absent at SSR, never reserved space */}
-            {announcement && <AnnouncementPill announcement={announcement} />}
+            {announcement && <AnnouncementPill announcement={announcement} narrow={fr} />}
             {/* H1 */}
-            <h1 className="text-ink">
+            {/* FR below 390px: "automatiquement." is 338px wide at 44px, more than
+                the 288-328px between the margins; the 36px step fits. */}
+            <h1 className={fr ? "text-ink max-[389px]:text-h2" : "text-ink"}>
               {region === "us" ? (
                 <>
                   Turn receipts into IRS-ready reports, automatically

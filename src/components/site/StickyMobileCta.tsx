@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { PrimaryCta } from "@/components/site/PrimaryCta";
+import { FR_CTA_NARROW, PrimaryCta } from "@/components/site/PrimaryCta";
 import type { Lang } from "@/lib/locales";
 import { ROUTES } from "@/lib/routes";
 
@@ -74,7 +74,10 @@ export function StickyMobileCta({
           visible ? "visible translate-y-0 opacity-100" : "invisible translate-y-full opacity-0"
         }`}
       >
-        <PrimaryCta href={href} className="sm:w-full">
+        <PrimaryCta
+          href={href}
+          className={lang === "fr" ? `sm:w-full ${FR_CTA_NARROW}` : "sm:w-full"}
+        >
           {label ?? t.cta}
         </PrimaryCta>
       </div>

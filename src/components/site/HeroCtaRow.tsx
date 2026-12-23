@@ -1,6 +1,6 @@
 import heroQr from "@/assets/app-qr-hero.svg";
 import { AppQrImage } from "@/components/site/AppQr";
-import { PrimaryCta } from "@/components/site/PrimaryCta";
+import { FR_CTA_NARROW, PrimaryCta } from "@/components/site/PrimaryCta";
 import { StoreBadge } from "@/components/site/StoreBadge";
 import { ROUTES } from "@/lib/routes";
 import type { Lang } from "@/lib/locales";
@@ -132,7 +132,9 @@ export function HeroCtaRow({
     >
       {/* Primary group */}
       <div data-hero-cta-primary className={noCardAlways ? c.primaryAlways : c.primary}>
-        <PrimaryCta href={ROUTES.signup}>{t.trial}</PrimaryCta>
+        <PrimaryCta href={ROUTES.signup} className={lang === "fr" ? FR_CTA_NARROW : undefined}>
+          {t.trial}
+        </PrimaryCta>
         <p className={noCardAlways ? "mt-2 text-sm text-ink-60" : c.line}>{t.noCard}</p>
       </div>
       {/* Secondary group: label above, QR + badges below. */}
