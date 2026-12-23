@@ -78,7 +78,7 @@ export function IntegrationsHubPage({ lang, now }: { lang: Lang; now: string }) 
       <Header />
 
       {/* Breadcrumb + hero */}
-      <PageContainer as="section" className="pt-24 pb-4">
+      <PageContainer as="section" className="pt-24 pb-4 lg:pt-28">
         <nav
           aria-label={lang === "fr" ? "Fil d'Ariane" : "Breadcrumb"}
           className="mb-2 flex items-center gap-2 text-sm text-ink-60"
@@ -98,6 +98,14 @@ export function IntegrationsHubPage({ lang, now }: { lang: Lang; now: string }) 
         <p className="eyebrow mt-4">{t.eyebrow}</p>
         <h1 className="mt-1 text-ink">{t.h1}</h1>
         <p className="mt-3 text-lead text-ink-60">{t.lead}</p>
+        {/* data-hero-cta: the sticky phone bar waits until this has scrolled off. */}
+        <div
+          data-hero-cta
+          data-cta-location="hero"
+          className="mt-4 flex flex-col gap-3 sm:flex-row sm:flex-wrap"
+        >
+          <PrimaryCta href={hubCtaHref(lang)}>{t.cta.button}</PrimaryCta>
+        </div>
       </PageContainer>
 
       {/* Accounting integrations */}

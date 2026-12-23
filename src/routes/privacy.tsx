@@ -160,7 +160,7 @@ function PrivacyPage() {
       header={
         <>
           <p className="text-sm font-medium text-muted-foreground">
-            Last updated: December 21, 2026
+            Last updated: December 22, 2026
           </p>
           <h1 className="mt-3 font-display text-4xl font-semibold tracking-normal sm:text-5xl">
             ReceiptOne — Privacy Policy
@@ -296,9 +296,9 @@ function PrivacyPage() {
           />
           <p>
             <strong>On our website (receipt-one.com) — cookies and similar technologies:</strong>{" "}
-            analytics cookies are used only if you accept them in our cookie banner. Until you
-            accept, nothing is sent to Google Analytics. You can change your choice at any time with
-            the &quot;Cookie settings&quot; link in the website footer or{" "}
+            analytics and campaign cookies are used only if you accept them in our cookie banner.
+            Until you accept, nothing is sent to Google Analytics. You can change your choice at any
+            time with the &quot;Cookie settings&quot; link in the website footer or{" "}
             <button
               type="button"
               onClick={openConsentSettings}
@@ -312,7 +312,7 @@ function PrivacyPage() {
           <BulletList
             items={[
               'An essential first-party cookie named "ro_consent", which stores your cookie choice ("granted" or "denied") for 12 months so we don\'t ask again on every visit.',
-              'An essential first-party cookie named "ro_attr", set only when you arrive from a link that carries ad campaign parameters (such as utm_source, utm_campaign, or click IDs like gclid), which stores those parameters, the page you landed on, and the time for 90 days, so we know which campaign brought a visitor and can credit it if you sign up.',
+              'A first-party cookie named "ro_attr", set only after you choose "Accept all" in our cookie banner, if you arrived from a link that carries ad campaign parameters (such as utm_source, utm_campaign, or click IDs like gclid), which stores those parameters, the page you landed on, and the time for 90 days, so we know which campaign brought a visitor and can credit it if you sign up. If you later decline, we remove this cookie.',
               'Google Analytics cookies named "_ga" and "_ga_<ID>", set only after you accept analytics cookies. Google Analytics (Google LLC) receives your IP address, browser and device information, the pages you view, and the buttons you click (such as sign-up or app-store links), and we use it to measure site visits. If you later decline, we remove these cookies and Google Analytics stops collecting.',
               "Google reCAPTCHA v3, through Firebase App Check, on every page to protect our contact form and services from automated abuse. reCAPTCHA collects your IP address, browser and device information, and interaction signals, and may set Google cookies.",
               "Google Fonts, which receives your IP address and browser information when the page loads its fonts.",

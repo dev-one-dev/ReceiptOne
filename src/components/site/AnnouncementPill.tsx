@@ -16,12 +16,19 @@ import type { Announcement } from "@/lib/roadmap";
  * none, a faint shadow, radius-card) otherwise beats utilities and would
  * square the pill off on focus.
  */
-export function AnnouncementPill({ announcement }: { announcement: Announcement }) {
+export function AnnouncementPill({
+  announcement,
+  narrow = false,
+}: {
+  announcement: Announcement;
+  /** 12px below 360px: the longer French titles then fit without truncating. */
+  narrow?: boolean;
+}) {
   return (
     <Link
       to={announcement.href}
       data-no-anim
-      className="group mb-4 inline-flex max-w-full items-center gap-2 rounded-pill border border-hairline bg-paper py-1 pl-1 pr-3 font-sans text-sm font-normal tracking-body text-ink hover:border-ink-20 focus-visible:rounded-pill! focus-visible:shadow-[0_0_0_2px_var(--color-paper),0_0_0_4px_var(--color-ink)]!"
+      className={`group mb-4 inline-flex max-w-full items-center gap-2 rounded-pill border border-hairline bg-paper py-1 pl-1 pr-3 font-sans text-sm font-normal tracking-body text-ink hover:border-ink-20 focus-visible:rounded-pill! focus-visible:shadow-[0_0_0_2px_var(--color-paper),0_0_0_4px_var(--color-ink)]! ${narrow ? "max-[359px]:text-label" : ""}`}
     >
       <span className="shrink-0 rounded-pill bg-ember-text px-2 py-0.5 text-label font-semibold text-paper">
         {announcement.label}

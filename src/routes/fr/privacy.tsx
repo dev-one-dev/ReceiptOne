@@ -164,7 +164,7 @@ function FrenchPrivacyPage() {
         <>
           <FrenchPrecedenceNote />
           <p className="text-sm font-medium text-muted-foreground">
-            Dernière mise à jour : 21 décembre 2026
+            Dernière mise à jour : 22 décembre 2026
           </p>
           <h1 className="mt-3 font-display text-4xl font-semibold tracking-normal sm:text-5xl">
             ReceiptOne — Politique de confidentialité
@@ -306,10 +306,10 @@ function FrenchPrivacyPage() {
             <strong>
               Sur notre site Web (receipt-one.com) — témoins et technologies semblables :
             </strong>{" "}
-            les témoins d’analyse ne sont utilisés que si vous les acceptez dans notre bandeau sur
-            les témoins. Tant que vous ne les avez pas acceptés, rien n’est transmis à Google
-            Analytics. Vous pouvez modifier votre choix en tout temps au moyen du lien « Paramètres
-            des témoins » dans le pied de page du site Web ou{" "}
+            les témoins d’analyse et de campagne ne sont utilisés que si vous les acceptez dans
+            notre bandeau sur les témoins. Tant que vous ne les avez pas acceptés, rien n’est
+            transmis à Google Analytics. Vous pouvez modifier votre choix en tout temps au moyen du
+            lien « Paramètres des témoins » dans le pied de page du site Web ou{" "}
             <button
               type="button"
               onClick={openConsentSettings}
@@ -323,7 +323,7 @@ function FrenchPrivacyPage() {
           <BulletList
             items={[
               "Un témoin interne essentiel nommé « ro_consent », qui conserve votre choix relatif aux témoins (« granted » [accepté] ou « denied » [refusé]) pendant 12 mois, afin que nous ne vous le redemandions pas à chaque visite.",
-              "Un témoin interne essentiel nommé « ro_attr », placé uniquement lorsque vous arrivez par un lien comportant des paramètres de campagne publicitaire (comme utm_source, utm_campaign ou des identifiants de clic comme gclid), qui conserve ces paramètres, la page sur laquelle vous êtes arrivé et l’heure pendant 90 jours, afin que nous sachions quelle campagne a amené un visiteur et puissions la créditer si vous vous inscrivez.",
+              "Un témoin interne nommé « ro_attr », placé uniquement après que vous avez choisi « Tout accepter » dans notre bandeau sur les témoins, si vous êtes arrivé par un lien comportant des paramètres de campagne publicitaire (comme utm_source, utm_campaign ou des identifiants de clic comme gclid), qui conserve ces paramètres, la page sur laquelle vous êtes arrivé et l’heure pendant 90 jours, afin que nous sachions quelle campagne a amené un visiteur et puissions la créditer si vous vous inscrivez. Si vous refusez par la suite, nous supprimons ce témoin.",
               "Des témoins de Google Analytics nommés « _ga » et « _ga_<ID> », placés uniquement après que vous avez accepté les témoins d’analyse. Google Analytics (Google LLC) reçoit votre adresse IP, des renseignements sur votre navigateur et votre appareil, les pages que vous consultez et les boutons sur lesquels vous cliquez (comme les liens d’inscription ou vers les magasins d’applications), et nous l’utilisons pour mesurer les visites du site. Si vous refusez par la suite, nous supprimons ces témoins et Google Analytics cesse la collecte.",
               "Google reCAPTCHA v3, par l’intermédiaire de Firebase App Check, sur chaque page, pour protéger notre formulaire de contact et nos services contre les abus automatisés. reCAPTCHA recueille votre adresse IP, des renseignements sur votre navigateur et votre appareil ainsi que des signaux d’interaction, et peut placer des témoins de Google.",
               "Google Fonts, qui reçoit votre adresse IP et des renseignements sur votre navigateur lorsque la page charge ses polices.",

@@ -7,8 +7,9 @@ import { Toaster } from "@/components/ui/sonner";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { NotFoundBeaver } from "@/components/site/NotFoundBeaver";
-import { langOf } from "@/lib/locales";
+import { isUsPath, langOf } from "@/lib/locales";
 import { captureAttribution } from "@/lib/attribution";
+import { getConsent } from "@/lib/consent";
 import { CookieConsent } from "@/components/site/CookieConsent";
 
 export function NotFoundComponent() {
@@ -84,9 +85,11 @@ export const Route = createRootRoute({
 
 function RootShell({ children }: { children: React.ReactNode }) {
   // /fr pages are Canadian French; everything else stays "en".
-  const lang = langOf(useLocation().pathname) === "fr" ? "fr-CA" : "en";
+  const { pathname } = useLocation();
+  const lang = langOf(pathname) === "fr" ? "fr-CA" : "en";
+  // data-region="us" scopes shared styles that differ on /us (styles.css).
   return (
-    <html lang={lang}>
+    <html lang={lang} data-region={isUsPath(pathname) ? "us" : undefined}>
       <head>
         <HeadContent />
       </head>
@@ -101,7 +104,7 @@ function RootShell({ children }: { children: React.ReactNode }) {
 function RootComponent() {
   // Effects never run during SSR/prerender; empty deps = initial load only.
   useEffect(() => {
-    captureAttribution();
+    captureAttribution(getConsent());
   }, []);
 
   // No AuthProvider here: nothing on the marketing site reads auth state, and

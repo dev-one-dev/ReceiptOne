@@ -115,6 +115,19 @@ function DescriptionText({ value }: { value: Description }) {
   );
 }
 
+/** "CRA-ready" never breaks at its hyphen; the text itself is unchanged. */
+function keepTogether(title: string): React.ReactNode {
+  const [before, after] = title.split("CRA-ready");
+  if (after === undefined) return title;
+  return (
+    <>
+      {before}
+      <span className="whitespace-nowrap">CRA-ready</span>
+      {after}
+    </>
+  );
+}
+
 export function HowItWorks({ region = "ca" }: { region?: Region }) {
   const fr = useLang() === "fr" && region === "ca";
   const steps = region === "us" ? US_STEPS : fr ? FR_STEPS : CA_STEPS;
@@ -162,7 +175,9 @@ export function HowItWorks({ region = "ca" }: { region?: Region }) {
                     0{i + 1}
                   </span>
                 </div>
-                <h3 className="mt-6 text-lead tracking-body text-ink">{step.title}</h3>
+                <h3 className="mt-6 text-lead tracking-body text-ink">
+                  {region === "us" ? step.title : keepTogether(step.title)}
+                </h3>
                 <p className="mt-3 text-body text-ink-60 sm:text-body">
                   <DescriptionText value={step.description} />
                 </p>

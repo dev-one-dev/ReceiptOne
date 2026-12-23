@@ -30,11 +30,14 @@ import {
 } from "@/lib/seo";
 import { priceSummary } from "@/lib/pricing";
 
-/** The landing FAQ: the first three answers, then the two groups (also the JSON-LD). */
+/** The landing FAQ: account answers, three general ones, then integrations (also the JSON-LD order). */
 const integrationsFaqGroup = { category: "Integrations", items: accountingFaqItems(faqItems) };
 const accountFaqGroup = { category: "Account & Data", items: accountFaqItems(faqItems) };
-const faqGroups = [integrationsFaqGroup, accountFaqGroup];
-const landingFaqs = [...landingFaqItems(faqItems), ...faqGroups.flatMap((g) => g.items)];
+const landingFaqs = [
+  ...accountFaqGroup.items,
+  ...landingFaqItems(faqItems),
+  ...integrationsFaqGroup.items,
+];
 
 export const Route = createFileRoute("/ca/")({
   // Roadmap data for the hero's "New · …" pill (server-rendered).
@@ -79,6 +82,7 @@ function CanadaPage() {
   return (
     <main
       data-interactive-page
+      data-balance-headings
       className="min-h-screen overflow-x-clip bg-paper font-sans text-ink antialiased"
     >
       <Header />
@@ -91,7 +95,7 @@ function CanadaPage() {
       <Trust region="ca" />
       <Pricing region="ca" />
       <CanadaGuides />
-      <Faq groups={faqGroups} />
+      <Faq firstGroup={accountFaqGroup} groups={[integrationsFaqGroup]} />
       <StickyMobileCta lang="en" />
       <Footer now={now} trademarks />
     </main>
@@ -135,11 +139,15 @@ function CanadaGuides() {
       <div className="mx-auto w-full max-w-[1200px]">
         <div className="mx-auto mb-4 max-w-2xl text-center">
           <p className="eyebrow">Guides</p>
-          <h2 className="mt-1 text-ink">Guides for self-employed Canadians</h2>
+          <h2 className="mt-1 text-ink">
+            Guides for <span className="whitespace-nowrap">self-employed</span> Canadians
+          </h2>
         </div>
-        <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {CA_ARTICLE_GUIDES.map((guide) => (
-            <li key={guide.slug}>
+        {/* Doubled columns, as in NotAll: each card spans two, so the short last
+            row (cards 4 and 5 on lg, card 5 on sm) centres itself. */}
+        <ul className="grid grid-cols-1 gap-3 sm:grid-cols-4 lg:grid-cols-6">
+          {CA_ARTICLE_GUIDES.map((guide, i) => (
+            <li key={guide.slug} className={`sm:col-span-2 ${i === 3 ? "lg:col-start-2" : ""}`}>
               <Link
                 to="/articles/$slug"
                 params={{ slug: guide.slug }}
@@ -151,7 +159,7 @@ function CanadaGuides() {
               </Link>
             </li>
           ))}
-          <li>
+          <li className="sm:col-span-2 sm:col-start-2 lg:col-start-auto">
             <Link to="/ca/mileage-log-template" data-no-anim className={guideCardClass}>
               Free CRA mileage log template
               <GuideArrow />

@@ -1,7 +1,8 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useLocation } from "@tanstack/react-router";
 import { Plus } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useLang } from "@/lib/use-lang";
+import { isUsPath } from "@/lib/locales";
 import { formatPrice, getPlan, TRIAL_DAYS } from "@/lib/pricing";
 import { FAQ_VIDEOS, FAQ_VIDEO_HEIGHT, FAQ_VIDEO_WIDTH, type FaqVideo } from "@/lib/faq-videos";
 
@@ -619,6 +620,7 @@ export function FaqAccordion({
   showVideos?: boolean;
 }) {
   const [open, setOpen] = useState<number | null>(null);
+  const us = isUsPath(useLocation().pathname);
 
   // A link to #<item id> opens that answer, on load and on in-page jumps.
   useEffect(() => {
@@ -676,6 +678,9 @@ export function FaqAccordion({
               </span>
             </button>
             <div
+              // Closed answers stay in the HTML but leave the tab order and
+              // the accessibility tree, so Tab never lands on a hidden link.
+              inert={!us && !isOpen}
               /*
                * Height animation via grid-template-rows (0fr → 1fr) is the most
                * performant collapse technique: it avoids height:auto transitions
@@ -781,22 +786,40 @@ export function accountFaqItems(items: QA[]): QA[] {
   );
 }
 
+type FaqGroup = { category: string; items: QA[] };
+
+function LabelledGroup({ group }: { group: FaqGroup }) {
+  return (
+    <>
+      <div className="mb-4 flex items-center gap-3">
+        <span className="inline-block rounded-pill bg-ink px-3 py-1 eyebrow text-paper">
+          {group.category}
+        </span>
+        <div className="h-px flex-1 bg-ink-05" aria-hidden />
+      </div>
+      <FaqAccordion items={group.items} showVideos={false} />
+    </>
+  );
+}
+
 /**
  * Landing-page FAQ section. Shows `limit` items (default FAQ_LANDING_LIMIT) with a link
- * to the full /faq help-center page, then any `groups` under their own label
- * (the Integrations and Account & Data answers on /ca and /fr). The page's FAQPage JSON-LD must
- * list the same questions.
+ * to the full /faq help-center page. `firstGroup` goes above them and `groups` below, each
+ * under its own label (Account & Data first and Integrations last on /ca and /fr). The page's
+ * FAQPage JSON-LD must list the same questions in the same order.
  */
 export function Faq({
   items = faqItems,
   limit = FAQ_LANDING_LIMIT,
   helpCenterPath = "/faq",
+  firstGroup,
   groups = [],
 }: {
   items?: QA[];
   limit?: number;
   helpCenterPath?: string;
-  groups?: { category: string; items: QA[] }[];
+  firstGroup?: FaqGroup;
+  groups?: FaqGroup[];
 } = {}) {
   const displayed = items.slice(0, limit);
   const fr = useLang() === "fr";
@@ -814,18 +837,20 @@ export function Faq({
         </h2>
       </div>
 
+      {firstGroup && (
+        <>
+          <LabelledGroup group={firstGroup} />
+          {/* A plain rule: the questions below are not part of that group. */}
+          <div className="my-6 h-px bg-ink-10" aria-hidden />
+        </>
+      )}
+
       {/* Accordion */}
       <FaqAccordion items={displayed} showVideos={false} />
 
       {groups.map((g) => (
         <div key={g.category} className="mt-6">
-          <div className="mb-4 flex items-center gap-3">
-            <span className="inline-block rounded-pill bg-ink px-3 py-1 eyebrow text-paper">
-              {g.category}
-            </span>
-            <div className="h-px flex-1 bg-ink-05" aria-hidden />
-          </div>
-          <FaqAccordion items={g.items} showVideos={false} />
+          <LabelledGroup group={g} />
         </div>
       ))}
 

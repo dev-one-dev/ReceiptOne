@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { PrimaryCta } from "@/components/site/PrimaryCta";
+import { FR_CTA_NARROW, PrimaryCta } from "@/components/site/PrimaryCta";
 import type { Lang } from "@/lib/locales";
 import { ROUTES } from "@/lib/routes";
 
@@ -27,7 +27,16 @@ const END = '[data-cta-location="final_cta"], footer[data-cta-location="footer"]
  * The :has() variant keeps it away while the cookie banner, which sits in the
  * same place, is open.
  */
-export function StickyMobileCta({ lang, href = ROUTES.signup }: { lang: Lang; href?: string }) {
+export function StickyMobileCta({
+  lang,
+  href = ROUTES.signup,
+  label,
+}: {
+  lang: Lang;
+  href?: string;
+  /** Replaces the trial label (and names the bar) when the bar links elsewhere. */
+  label?: string;
+}) {
   const [visible, setVisible] = useState(false);
   const t = COPY[lang];
 
@@ -37,17 +46,30 @@ export function StickyMobileCta({ lang, href = ROUTES.signup }: { lang: Lang; hr
     const ends = new Set<Element>(document.querySelectorAll(END));
     const endsOnScreen = new Set<Element>();
     let pastStart = false;
-    const observer = new IntersectionObserver((entries) => {
+    const update = () => setVisible(pastStart && endsOnScreen.size === 0);
+    // The tall bottom margin counts a button below the screen as in view, so a
+    // jump link that skips past it still reports it leaving off the top.
+    const startObserver = new IntersectionObserver(
+      (entries) => {
+        const e = entries[entries.length - 1];
+        pastStart = !e.isIntersecting && e.boundingClientRect.bottom <= 0;
+        update();
+      },
+      { rootMargin: "0px 0px 100000px 0px" },
+    );
+    const endObserver = new IntersectionObserver((entries) => {
       for (const e of entries) {
-        if (e.target === start) pastStart = !e.isIntersecting && e.boundingClientRect.bottom <= 0;
-        else if (e.isIntersecting) endsOnScreen.add(e.target);
+        if (e.isIntersecting) endsOnScreen.add(e.target);
         else endsOnScreen.delete(e.target);
       }
-      setVisible(pastStart && endsOnScreen.size === 0);
+      update();
     });
-    observer.observe(start);
-    ends.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+    startObserver.observe(start);
+    ends.forEach((el) => endObserver.observe(el));
+    return () => {
+      startObserver.disconnect();
+      endObserver.disconnect();
+    };
   }, []);
 
   return (
@@ -58,15 +80,18 @@ export function StickyMobileCta({ lang, href = ROUTES.signup }: { lang: Lang; hr
       />
       <div
         role="region"
-        aria-label={t.label}
+        aria-label={label ?? t.label}
         data-sticky-cta={visible ? "visible" : "hidden"}
         data-cta-location="sticky_mobile"
         className={`fixed inset-x-0 bottom-0 z-40 border-t border-hairline bg-paper px-4 pt-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))] transition-[opacity,translate,visibility] duration-200 motion-reduce:transition-none md:hidden print:hidden [body:has(#cookie-consent-title)_&]:hidden ${
           visible ? "visible translate-y-0 opacity-100" : "invisible translate-y-full opacity-0"
         }`}
       >
-        <PrimaryCta href={href} className="sm:w-full">
-          {t.cta}
+        <PrimaryCta
+          href={href}
+          className={lang === "fr" ? `sm:w-full ${FR_CTA_NARROW}` : "sm:w-full"}
+        >
+          {label ?? t.cta}
         </PrimaryCta>
       </div>
     </>

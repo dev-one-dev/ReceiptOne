@@ -13,6 +13,7 @@ import { cn } from "@/lib/utils";
 import {
   CA_FEATURES_FR,
   formatPrice,
+  formatPriceFr,
   getPlanFeatures,
   getPlans,
   TRIAL_DAYS,
@@ -104,6 +105,9 @@ export function Pricing({ region = "ca" }: { region?: Region }) {
   const features = fr ? CA_FEATURES_FR : getPlanFeatures(region);
   const planName = (p: Plan) => (fr ? PLAN_NAME_FR[p.id] : p.name);
   const planPeriod = (p: Plan) => (fr ? PLAN_PERIOD_FR[p.id] : p.period);
+  // "9,99 $ CA" on /fr, with spaces that never break.
+  const planPrice = (p: Plan) =>
+    fr ? formatPriceFr(p).replace(/ /g, "\u00a0") : formatPrice(p, p.price);
   const planImages = region === "us" ? US_PLAN_IMAGES : CA_PLAN_IMAGES;
 
   const [selectedId, setSelectedId] = useState<string>("month");
@@ -145,7 +149,12 @@ export function Pricing({ region = "ca" }: { region?: Region }) {
         >
           <TabsPrimitive.List
             aria-label={fr ? "Période de facturation" : "Billing period"}
-            className="flex items-center gap-1 rounded-pill border border-hairline bg-white p-1.5 shadow-[0_2px_12px_rgba(0,0,0,0.06)]"
+            // /ca and /fr below sm: three equal columns across the full width,
+            // so the longer French labels never run off a phone.
+            className={cn(
+              "flex items-center gap-1 rounded-pill border border-hairline bg-white p-1.5 shadow-[0_2px_12px_rgba(0,0,0,0.06)]",
+              region !== "us" && "max-sm:grid max-sm:w-full max-sm:grid-cols-3",
+            )}
           >
             {plans.map((plan) => {
               const isActive = plan.id === selectedId;
@@ -157,6 +166,10 @@ export function Pricing({ region = "ca" }: { region?: Region }) {
                   aria-controls={`${tabsId}-panel`}
                   className={cn(
                     "block rounded-pill px-5 py-2.5 font-sans text-sm font-semibold outline-none transition-colors sm:px-6",
+                    // Fixed 48px on phones: the saving sits on its own line.
+                    region !== "us" &&
+                      "max-sm:flex max-sm:h-12 max-sm:flex-col max-sm:items-center max-sm:justify-center max-sm:px-2 max-sm:py-0 max-sm:whitespace-nowrap",
+                    fr && "max-[389px]:text-label max-[359px]:px-1",
                     isActive ? "bg-ink text-paper" : "text-ink-60 hover:text-ink",
                   )}
                 >
@@ -167,9 +180,11 @@ export function Pricing({ region = "ca" }: { region?: Region }) {
                       text-label as a "conflicting" colour. */}
                   {plan.id === "year" && yearlySaving > 0 && (
                     <span
-                      className={`ml-1.5 text-label font-medium ${isActive ? "text-paper-60" : "text-ember-text"}`}
+                      className={`${region === "us" ? "ml-1.5" : "sm:ml-1.5"} ${fr ? "text-label max-[359px]:text-nav" : "text-label"} font-medium ${isActive ? "text-paper-60" : "text-ember-text"}`}
                     >
-                      {fr ? "Economisez " : "Save "}{yearlySaving}%
+                      {fr ? "Économisez " : "Save "}
+                      {yearlySaving}
+                      {fr ? "\u00a0%" : "%"}
                     </span>
                   )}
                 </TabsPrimitive.Trigger>
@@ -245,7 +260,7 @@ export function Pricing({ region = "ca" }: { region?: Region }) {
                     >
                       <div className="flex flex-wrap items-baseline gap-x-1.5 gap-y-0">
                         <span className="font-display text-h2 font-semibold tracking-display whitespace-nowrap text-ink">
-                          {formatPrice(plan, plan.price)}
+                          {planPrice(plan)}
                         </span>
                         <span className="font-sans text-body text-ink-60">{planPeriod(plan)}</span>
                       </div>
@@ -311,5 +326,3 @@ function CheckIcon() {
     </svg>
   );
 }
-
-
