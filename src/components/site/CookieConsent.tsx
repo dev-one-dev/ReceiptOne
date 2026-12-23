@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState, type Ref } from "react";
-import { Link, useLocation } from "@tanstack/react-router";
+import { useCallback, useEffect, useRef, useState, type Ref } from "react";
+import { Link, useLocation, useRouterState } from "@tanstack/react-router";
 import {
   OPEN_CONSENT_EVENT,
   deleteAnalyticsCookies,
@@ -8,6 +8,7 @@ import {
   type ConsentChoice,
 } from "@/lib/consent";
 import { getAnalytics } from "@/lib/analytics";
+import { deleteAttribution, storeAttribution } from "@/lib/attribution";
 import { useLang } from "@/lib/use-lang";
 import { isUsPath, type Lang } from "@/lib/locales";
 
@@ -22,40 +23,33 @@ type BannerCopy = {
 const COPY: Record<Lang, BannerCopy> = {
   en: {
     title: "We use a few cookies",
-    body: "Essential cookies keep the site working and remember which link brought you here. With your OK, Google Analytics cookies measure visits. Choose Essential only and no analytics code loads. See our",
+    body: "Essential cookies keep the site working. With your OK, Google Analytics cookies measure visits and our own cookie remembers which link brought you here. Choose Essential only and no analytics code loads. See our",
     link: "Cookie Policy",
     accept: "Accept all",
     essential: "Essential only",
   },
   fr: {
     title: "Nous utilisons quelques témoins",
-    body: "Les témoins essentiels font fonctionner le site et retiennent le lien qui vous a amené ici. Avec votre accord, les témoins de Google Analytics mesurent les visites. Choisissez Essentiels seulement et aucun code d'analyse n'est chargé. Consultez notre",
+    body: "Les témoins essentiels font fonctionner le site. Avec votre accord, les témoins de Google Analytics mesurent les visites et notre propre témoin retient le lien qui vous a amené ici. Choisissez Essentiels seulement et aucun code d'analyse n'est chargé. Consultez notre",
     link: "Politique relative aux témoins",
     accept: "Tout accepter",
     essential: "Essentiels seulement",
   },
 };
 
-type BannerLayout = Record<
-  "wrap" | "card" | "text" | "title" | "body" | "buttons" | "button",
-  string
->;
+type BannerLayout = Record<"wrap" | "card" | "title" | "body" | "buttons" | "button", string>;
 
 /**
- * Every page but /us. Phones: a compact bar on the bottom edge, the title set
- * into the text's first line, so the hero button stays clear of it at 360x740
- * on /ca, /fr and /ca/accountants (at most 135px there, 165px in French).
+ * Every page but /us. Phones: a compact bar on the bottom edge, shown once the
+ * hero button has scrolled away (see useBannerDue).
  * From sm: a 400px card in the bottom-right corner, away from the left-aligned
  * hero CTA. The two buttons share one row in equal columns, 44px tall.
  */
 const LAYOUT: BannerLayout = {
   wrap: "pointer-events-none fixed inset-x-0 bottom-0 z-[60] flex justify-end sm:p-6 print:hidden",
-  card: "pointer-events-auto flex w-full flex-col gap-1.5 border-t border-hairline bg-paper px-3 pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] shadow-[0_12px_40px_rgba(0,0,0,0.10)] sm:w-[400px] sm:gap-3 sm:rounded-card sm:border sm:p-4",
-  // text-label here too: the two inline paragraphs take this line height.
-  text: "min-w-0 text-label",
-  title:
-    "mr-1.5 inline font-display text-label font-semibold text-ink sm:mr-0 sm:block sm:text-body",
-  body: "inline font-sans text-label text-ink-80 sm:mt-1 sm:block sm:text-sm",
+  card: "pointer-events-auto flex w-full flex-col gap-3 border-t border-hairline bg-paper p-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] shadow-[0_12px_40px_rgba(0,0,0,0.10)] sm:w-[400px] sm:rounded-card sm:border sm:p-4",
+  title: "font-display text-body font-semibold text-ink",
+  body: "mt-1 font-sans text-label text-ink-80 sm:text-sm",
   buttons: "grid grid-cols-2 gap-2",
   button:
     "h-11 rounded-pill border border-ink px-1 font-display text-sm font-semibold whitespace-nowrap transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink",
@@ -65,7 +59,6 @@ const LAYOUT: BannerLayout = {
 const LAYOUT_US: BannerLayout = {
   wrap: "pointer-events-none fixed inset-x-0 bottom-0 z-[60] flex justify-center px-4 pb-4 sm:px-6 lg:px-8 print:hidden",
   card: "pointer-events-auto flex w-full max-w-[1200px] flex-col gap-3 rounded-card border border-hairline bg-paper p-4 shadow-[0_12px_40px_rgba(0,0,0,0.10)] sm:flex-row sm:items-center sm:justify-between sm:gap-6",
-  text: "min-w-0",
   title: "font-display text-body font-semibold text-ink",
   body: "mt-1 font-sans text-sm text-ink-80",
   buttons: "grid shrink-0 gap-2 sm:auto-cols-fr sm:grid-flow-col",
@@ -99,7 +92,7 @@ export function CookieConsentBanner({ lang, us = false, onChoose, firstButtonRef
       className={c.wrap}
     >
       <div className={c.card}>
-        <div className={c.text}>
+        <div className="min-w-0">
           <p id="cookie-consent-title" className={c.title}>
             {t.title}
           </p>
@@ -137,10 +130,57 @@ export function CookieConsentBanner({ lang, us = false, onChoose, firstButtonRef
   );
 }
 
+/** The hero's first button; the sticky phone bar waits for the same one. */
+const HERO_BUTTON = "[data-hero-cta] a[href]";
+
+/**
+ * Whether the banner may show yet. Phones (below sm), outside /us, on a page
+ * with a hero button: only once that button has scrolled off the top, so the
+ * banner never covers it. A button still below the screen does not count.
+ * Everywhere else: at once. Stays true from then on, across pages too.
+ */
+function useBannerDue(waiting: boolean, us: boolean): [boolean, () => void] {
+  const [due, setDue] = useState(false);
+  const show = useCallback(() => setDue(true), []);
+  // The page actually on screen: during a navigation, `location` is already
+  // the next page while the old one is still in the DOM.
+  const page = useRouterState({ select: (s) => s.resolvedLocation?.pathname });
+
+  useEffect(() => {
+    if (!waiting || due) return;
+    const phone = window.matchMedia("(width < 40rem)");
+    const button = document.querySelector(HERO_BUTTON);
+    if (us || !phone.matches || !button || typeof IntersectionObserver === "undefined") {
+      show();
+      return;
+    }
+    // The tall bottom margin counts a button below the screen as in view, so
+    // the only way out is off the top, even when a jump link skips past it.
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const e = entries[entries.length - 1];
+        // A button removed by a navigation reports an empty box: not a scroll.
+        if (e.target.isConnected && !e.isIntersecting && e.boundingClientRect.bottom <= 0) show();
+      },
+      { rootMargin: "0px 0px 100000px 0px" },
+    );
+    observer.observe(button);
+    // Rotated or resized past the breakpoint: the desktop card.
+    phone.addEventListener("change", show);
+    return () => {
+      observer.disconnect();
+      phone.removeEventListener("change", show);
+    };
+  }, [waiting, due, us, page, show]);
+
+  return [due, show];
+}
+
 /**
  * Consent banner + analytics wiring. Client-only: renders nothing until
- * mounted, then shows until ro_consent is set. Not a wall -- a strip pinned
- * to the bottom that leaves the page readable and usable.
+ * mounted, then (once due, see useBannerDue) shows until ro_consent is set.
+ * Not a wall -- a strip pinned to the bottom that leaves the page readable and
+ * usable.
  *
  * Also owns the delegated cta_click listener, which only reports once
  * consent is granted (see lib/analytics.ts).
@@ -149,6 +189,8 @@ export function CookieConsent() {
   const lang = useLang();
   const us = isUsPath(useLocation().pathname);
   const [open, setOpen] = useState(false);
+  const [due, showNow] = useBannerDue(open, us);
+  const visible = open && due;
   const focusOnOpen = useRef(false);
   const returnFocusTo = useRef<HTMLElement | null>(null);
   const firstButton = useRef<HTMLButtonElement>(null);
@@ -163,6 +205,7 @@ export function CookieConsent() {
         document.activeElement instanceof HTMLElement ? document.activeElement : null;
       focusOnOpen.current = true;
       setOpen(true);
+      showNow();
       // Already open: the effect below won't re-run, so focus here.
       firstButton.current?.focus();
     };
@@ -176,30 +219,32 @@ export function CookieConsent() {
       window.removeEventListener(OPEN_CONSENT_EVENT, onOpen);
       document.removeEventListener("click", onClick, true);
     };
-  }, []);
+  }, [showNow]);
 
   useEffect(() => {
-    if (open && focusOnOpen.current) {
+    if (visible && focusOnOpen.current) {
       focusOnOpen.current = false;
       firstButton.current?.focus();
     }
-  }, [open]);
+  }, [visible]);
 
   const choose = (choice: ConsentChoice) => {
     saveConsent(choice);
     const analytics = getAnalytics();
     if (choice === "granted") {
       analytics?.grant();
+      storeAttribution();
     } else {
       analytics?.deny();
       deleteAnalyticsCookies();
+      deleteAttribution();
     }
     setOpen(false);
     returnFocusTo.current?.focus();
     returnFocusTo.current = null;
   };
 
-  if (!open) return null;
+  if (!visible) return null;
 
   return <CookieConsentBanner lang={lang} us={us} onChoose={choose} firstButtonRef={firstButton} />;
 }

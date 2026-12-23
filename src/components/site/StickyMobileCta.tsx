@@ -46,17 +46,30 @@ export function StickyMobileCta({
     const ends = new Set<Element>(document.querySelectorAll(END));
     const endsOnScreen = new Set<Element>();
     let pastStart = false;
-    const observer = new IntersectionObserver((entries) => {
+    const update = () => setVisible(pastStart && endsOnScreen.size === 0);
+    // The tall bottom margin counts a button below the screen as in view, so a
+    // jump link that skips past it still reports it leaving off the top.
+    const startObserver = new IntersectionObserver(
+      (entries) => {
+        const e = entries[entries.length - 1];
+        pastStart = !e.isIntersecting && e.boundingClientRect.bottom <= 0;
+        update();
+      },
+      { rootMargin: "0px 0px 100000px 0px" },
+    );
+    const endObserver = new IntersectionObserver((entries) => {
       for (const e of entries) {
-        if (e.target === start) pastStart = !e.isIntersecting && e.boundingClientRect.bottom <= 0;
-        else if (e.isIntersecting) endsOnScreen.add(e.target);
+        if (e.isIntersecting) endsOnScreen.add(e.target);
         else endsOnScreen.delete(e.target);
       }
-      setVisible(pastStart && endsOnScreen.size === 0);
+      update();
     });
-    observer.observe(start);
-    ends.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+    startObserver.observe(start);
+    ends.forEach((el) => endObserver.observe(el));
+    return () => {
+      startObserver.disconnect();
+      endObserver.disconnect();
+    };
   }, []);
 
   return (

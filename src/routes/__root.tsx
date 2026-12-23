@@ -9,6 +9,7 @@ import { Footer } from "@/components/site/Footer";
 import { NotFoundBeaver } from "@/components/site/NotFoundBeaver";
 import { isUsPath, langOf } from "@/lib/locales";
 import { captureAttribution } from "@/lib/attribution";
+import { getConsent } from "@/lib/consent";
 import { CookieConsent } from "@/components/site/CookieConsent";
 
 export function NotFoundComponent() {
@@ -103,7 +104,7 @@ function RootShell({ children }: { children: React.ReactNode }) {
 function RootComponent() {
   // Effects never run during SSR/prerender; empty deps = initial load only.
   useEffect(() => {
-    captureAttribution();
+    captureAttribution(getConsent());
   }, []);
 
   // No AuthProvider here: nothing on the marketing site reads auth state, and
