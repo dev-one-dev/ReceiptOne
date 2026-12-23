@@ -331,6 +331,31 @@ function FrenchPrivacyPage() {
               "Le stockage local de votre navigateur, pour mémoriser vos préférences d’interface, comme les sections de nos pages juridiques que vous avez développées. Ces renseignements restent sur votre appareil.",
             ]}
           />
+          <p>
+            <strong>Dans notre application Web (app.receipt-one.com) — PostHog :</strong> uniquement
+            après que vous avez choisi « Tout accepter », ici ou dans l’application Web, nous
+            utilisons PostHog (PostHog, Inc.) pour savoir comment l’application Web est utilisée et
+            recevoir des rapports d’erreurs. PostHog reçoit un identifiant aléatoire ou, lorsque
+            vous êtes connecté, l’identifiant de votre compte ReceiptOne; le type de page que vous
+            ouvrez (par exemple, « reçus »), et non son adresse; les actions que vous effectuez,
+            comme vous inscrire, ajouter un reçu ou exporter un rapport; votre navigateur, votre
+            système d’exploitation et votre type d’appareil; ainsi que des détails techniques sur
+            les erreurs et la version de l’application, après suppression des courriels, des liens
+            et des nombres dans les messages d’erreur. PostHog ne reçoit ni le contenu de vos reçus,
+            ni les montants, ni votre adresse courriel. Votre adresse IP sert à transmettre les
+            données et n’est pas conservée avec elles. PostHog ne place aucun témoin dans votre
+            navigateur et conserve les données aux États-Unis. Pour retirer votre consentement,
+            choisissez « Essentiels seulement » dans l’application Web, sous Paramètres, «
+            Paramètres des témoins », ou{" "}
+            <button
+              type="button"
+              onClick={openConsentSettings}
+              className="font-medium text-foreground underline underline-offset-4"
+            >
+              ici
+            </button>
+            ; l’application Web cesse alors de transmettre des données à PostHog.
+          </p>
         </SubSection>
 
         <SubSection title="2.5 Autorisations de l’appareil">
@@ -665,6 +690,12 @@ function FrenchPrivacyPage() {
               "Google Analytics (Google LLC) — uniquement si vous acceptez les témoins d’analyse",
               "Votre adresse IP, des renseignements sur votre navigateur et votre appareil, les pages que vous consultez sur receipt-one.com, les boutons sur lesquels vous cliquez et les témoins de Google Analytics",
               "Mesure des visites du site Web et du rendement de nos publicités",
+              "États-Unis — à l’extérieur du Canada",
+            ],
+            [
+              "PostHog, Inc. — uniquement si vous acceptez les témoins d’analyse",
+              "Un identifiant aléatoire ou l’identifiant de votre compte, les types de pages que vous ouvrez et les actions que vous effectuez dans l’application Web, des renseignements sur votre navigateur et votre appareil, et des détails techniques sur les erreurs; aucun contenu de reçu, montant ni adresse courriel",
+              "Mesure de l’utilisation de l’application Web et réception de ses rapports d’erreurs",
               "États-Unis — à l’extérieur du Canada",
             ],
             [

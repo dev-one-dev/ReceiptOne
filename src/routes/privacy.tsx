@@ -320,6 +320,29 @@ function PrivacyPage() {
               "Local storage in your browser to remember interface preferences, such as which sections of our legal pages you expanded. This information stays on your device.",
             ]}
           />
+          <p>
+            <strong>In our web app (app.receipt-one.com) — PostHog:</strong> only after you choose
+            &quot;Accept all&quot;, here or in the web app, we use PostHog (PostHog, Inc.) to see
+            how the web app is used and to receive error reports. PostHog receives a random
+            identifier or, when you are signed in, your ReceiptOne account identifier; the type of
+            page you open (for example, &quot;receipts&quot;), not its address; actions you
+            complete, such as signing up, adding a receipt, or exporting a report; your browser,
+            operating system, and device type; and technical error details with the app version,
+            after emails, links, and numbers are removed from error messages. It does not receive
+            the contents of your receipts, amounts, or your email address. Your IP address is used
+            to deliver the data and is not stored with it. PostHog sets no cookies in your browser
+            and stores the data in the United States. To withdraw your consent, choose
+            &quot;Essential only&quot; in the web app under Settings, &quot;Cookie settings&quot;,
+            or{" "}
+            <button
+              type="button"
+              onClick={openConsentSettings}
+              className="font-medium text-foreground underline underline-offset-4"
+            >
+              here
+            </button>
+            ; the web app then stops sending data to PostHog.
+          </p>
         </SubSection>
 
         <SubSection title="2.5 Device Permissions">
@@ -627,6 +650,12 @@ function PrivacyPage() {
               "Google Analytics (Google LLC) — only if you accept analytics cookies",
               "Your IP address, browser and device information, the pages you view on receipt-one.com, the buttons you click, and Google Analytics cookies",
               "Measuring website visits and the performance of our ads",
+              "United States — outside Canada",
+            ],
+            [
+              "PostHog, Inc. — only if you accept analytics cookies",
+              "A random identifier or your account identifier, the types of pages you open and the actions you complete in the web app, browser and device information, and technical error details; no receipt contents, amounts, or email address",
+              "Measuring how the web app is used and receiving its error reports",
               "United States — outside Canada",
             ],
             [
