@@ -206,7 +206,12 @@ export function InfoCards({ region = "ca" }: { region?: "ca" | "us" }) {
         {/* Feature cards */}
         <div className="flex flex-col gap-6">
           {FEATURES.map((f, i) => (
-            <FeatureCard key={f.title} feature={f} imageFirst={i % 2 !== 0} />
+            <FeatureCard
+              key={f.title}
+              feature={f}
+              imageFirst={i % 2 !== 0}
+              compact={region !== "us"}
+            />
           ))}
         </div>
       </div>
@@ -221,14 +226,19 @@ export const CA_MILEAGE_FEATURE: Feature = CA_FEATURES.find((f) => f.label === "
 export function FeatureCard({
   feature: f,
   imageFirst = false,
+  compact = false,
 }: {
   feature: Feature;
   /** Puts the image on the left at lg and up (odd rows on the landing page). */
   imageFirst?: boolean;
+  /** Tighter padding and gap on phones (the /ca and /fr landing pages). */
+  compact?: boolean;
 }) {
   return (
-    <div className="rounded-card bg-white p-8 shadow-sm lg:p-12">
-      <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2">
+    <div className={`rounded-card bg-white ${compact ? "p-5 sm:p-8" : "p-8"} shadow-sm lg:p-12`}>
+      <div
+        className={`grid grid-cols-1 items-center ${compact ? "gap-6 sm:gap-12" : "gap-12"} lg:grid-cols-2`}
+      >
         {/* Text */}
         <div className="text-center lg:text-left">
           <p className="eyebrow text-ember-text">{f.label}</p>
@@ -242,12 +252,16 @@ export function FeatureCard({
             // 4:3 illustration (every CA/FR card) in the same lifted frame as
             // the /us phone images. 450px wide from sm, so 337.5px tall, a
             // little taller than a 300px phone image; below sm it fills the card,
-            // which is the viewport less 16px section and 32px card padding
-            // on each side.
+            // which is the viewport less 16px section and 32px (compact: 20px)
+            // card padding on each side.
             <MockupFrame
               src={f.img}
               srcSet={f.srcSet}
-              sizes={f.srcSet ? "(min-width: 640px) 450px, calc(100vw - 96px)" : undefined}
+              sizes={
+                f.srcSet
+                  ? `(min-width: 640px) 450px, calc(100vw - ${compact ? 72 : 96}px)`
+                  : undefined
+              }
               alt={f.alt}
               width={640}
               height={480}

@@ -5,6 +5,7 @@ import {
   CONSENT_MAX_AGE_SECONDS,
   buildAnalyticsCookieDeletions,
   buildConsentCookie,
+  buildConsentVersionCookie,
   isGoogleAnalyticsCookie,
   parseConsent,
   readCookie,
@@ -25,6 +26,15 @@ test("consent cookie: host-only on localhost and vercel previews", () => {
     assert.equal(cookie, "ro_consent=denied; Path=/; Max-Age=31536000; SameSite=Lax; Secure");
     assert.ok(!cookie.includes("Domain="));
   }
+});
+
+test("consent version cookie: beside the choice, same domain and lifetime", () => {
+  assert.equal(
+    buildConsentVersionCookie("receipt-one.com"),
+    "ro_consent_v=2; Domain=.receipt-one.com; Path=/; Max-Age=31536000; SameSite=Lax; Secure",
+  );
+  assert.equal(parseConsent("ro_consent_v=2"), null);
+  assert.equal(parseConsent("ro_consent_v=2; ro_consent=granted"), "granted");
 });
 
 test("consent cookie: one year", () => {

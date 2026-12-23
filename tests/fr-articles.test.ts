@@ -170,6 +170,15 @@ const frDate = (enSlug: string) =>
     : ADDED_2026_12_19.has(enSlug)
       ? "2026-12-19"
       : "2026-11-16";
+/** Updated with the 2027 automobile rates and limits (announced December 22, 2026). */
+const UPDATED_2026_12_23 = new Set([
+  "cra-mileage-rate-canada",
+  "mileage-deduction-canada-freelancers",
+  "t2125-form-guide-canada",
+  "capital-cost-allowance-self-employed-canada",
+]);
+const frUpdated = (enSlug: string) =>
+  UPDATED_2026_12_23.has(enSlug) ? "2026-12-23" : frDate(enSlug);
 /** French pages that translate an English, non-article page (internal links must use them). */
 const FR_TWINS: Record<string, string> = {
   "/ca": "/fr",
@@ -624,7 +633,7 @@ test("fr articles: displayTitle has no year; the SEO title carries it like the E
     const title = pages.get(a.slug)!.head.meta.find((m) => "title" in m)!.title;
     assert.equal(title, a.title);
     assert.equal(a.publishedAt, frDate(a.enSlug));
-    assert.equal(a.updatedAt, frDate(a.enSlug));
+    assert.equal(a.updatedAt, frUpdated(a.enSlug));
   }
 });
 
@@ -737,7 +746,7 @@ test("fr articles: sitemap lists the French pages with today's lastmod and their
   for (const a of mod.FR_ARTICLES) {
     const fr = entry(`/fr/articles/${a.slug}`);
     const enLine = entry(`/articles/${a.enSlug}`);
-    assert.ok(fr.includes(`<lastmod>${frDate(a.enSlug)}</lastmod>`), `${a.slug} lastmod`);
+    assert.ok(fr.includes(`<lastmod>${frUpdated(a.enSlug)}</lastmod>`), `${a.slug} lastmod`);
     for (const line of [fr, enLine]) {
       assert.ok(line.includes(`hreflang="en-CA" href="${ORIGIN}/articles/${a.enSlug}"`));
       assert.ok(line.includes(`hreflang="fr-CA" href="${ORIGIN}/fr/articles/${a.slug}"`));

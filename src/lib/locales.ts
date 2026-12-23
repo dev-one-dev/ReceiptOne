@@ -71,6 +71,11 @@ export const US_PAGES: Record<string, string> = {
   "/articles": "/us/articles",
 };
 
+/** /us and everything under it: the pages the CA/FR design changes leave alone. */
+export function isUsPath(pathname: string): boolean {
+  return pathname === "/us" || pathname.startsWith("/us/");
+}
+
 export function langOf(pathname: string): Lang {
   return pathname === "/fr" || pathname.startsWith("/fr/") ? "fr" : "en";
 }

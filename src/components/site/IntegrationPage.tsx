@@ -92,8 +92,9 @@ function Block({ block }: { block: IntegrationBlock }) {
  * src/lib/integration-page.ts). PageContainer width throughout, interior spacing.
  * `faqId` is the FAQ heading's id; `ctaHref` the trial link of the CTA;
  * `brand` the partner logo above the eyebrow. The accountants page uses the
- * same layout with `heroActions` under the lead, `heroMedia` below them and
- * `children` before the FAQ.
+ * same layout with `heroActions` under the lead, `heroMedia` below them,
+ * `children` before the FAQ and its own `stickyCta` on the phone bar (the trial
+ * link everywhere else).
  */
 export function IntegrationPage({
   lang,
@@ -104,6 +105,7 @@ export function IntegrationPage({
   brand,
   heroActions,
   heroMedia,
+  stickyCta,
   children,
 }: {
   lang: Lang;
@@ -114,6 +116,7 @@ export function IntegrationPage({
   brand?: Brand;
   heroActions?: React.ReactNode;
   heroMedia?: React.ReactNode;
+  stickyCta?: { href: string; label: string };
   children?: React.ReactNode;
 }) {
   return (
@@ -124,7 +127,7 @@ export function IntegrationPage({
       <Header />
 
       {/* Breadcrumb + hero */}
-      <PageContainer as="section" className="pt-24 pb-4">
+      <PageContainer as="section" className="pt-24 pb-4 lg:pt-28">
         <nav
           aria-label={lang === "fr" ? "Fil d'Ariane" : "Breadcrumb"}
           className="mb-2 flex items-center gap-2 text-sm text-ink-60"
@@ -220,7 +223,7 @@ export function IntegrationPage({
         </nav>
       </PageContainer>
 
-      <StickyMobileCta lang={lang} href={ctaHref} />
+      <StickyMobileCta lang={lang} href={stickyCta?.href ?? ctaHref} label={stickyCta?.label} />
 
       {/* CTA: dark strip */}
       <section data-cta-location="final_cta" className="w-full px-4 py-6 sm:px-6 sm:py-8 lg:px-8">

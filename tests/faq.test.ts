@@ -350,16 +350,18 @@ const PAGES = [
     path: "/ca",
     list: mod.faqItems,
     landing: true,
-    extra: [...ACCOUNTING_QS.en, ...landingAccountQs(mod.faqItems)],
+    first: landingAccountQs(mod.faqItems),
+    last: ACCOUNTING_QS.en,
   },
   {
     routeId: "/fr/",
     path: "/fr",
     list: mod.faqItemsFR,
     landing: true,
-    extra: [...ACCOUNTING_QS.fr, ...landingAccountQs(mod.faqItemsFR)],
+    first: landingAccountQs(mod.faqItemsFR),
+    last: ACCOUNTING_QS.fr,
   },
-  { routeId: "/us/", path: "/us", list: mod.faqItemsUS, landing: true, extra: [] as string[] },
+  { routeId: "/us/", path: "/us", list: mod.faqItemsUS, landing: true },
   { routeId: "/faq", path: "/faq", list: mod.faqItems, landing: false },
   { routeId: "/fr/faq", path: "/fr/faq", list: mod.faqItemsFR, landing: false },
   { routeId: "/us/faq", path: "/us/faq", list: mod.faqItemsUS, landing: false },
@@ -372,13 +374,20 @@ test("faq JSON-LD: landing pages list the visible questions, FAQ pages list them
     const visible = visibleQuestions(html);
     const ld = faqLd(p.routeId);
     if (p.landing) {
-      const extra = p.extra ?? [];
-      assert.equal(ld.length, 3 + extra.length, `${p.path} JSON-LD has the visible questions`);
+      const { first = [], last = [] } = p as { first?: string[]; last?: string[] };
       assert.deepEqual(
         visible,
-        [...p.list.slice(0, 3).map((x) => x.q), ...extra],
-        `${p.path} widget shows the first 3, then the two groups`,
+        [...first, ...p.list.slice(0, 3).map((x) => x.q), ...last],
+        `${p.path} widget: account answers, the first 3, then integrations`,
       );
+      assert.deepEqual(
+        ld.map((x) => x.name),
+        visible,
+        `${p.path} JSON-LD is in the visible order`,
+      );
+      // Closed answers are inert on /ca and /fr; /us keeps its markup.
+      const inert = html.split(/ inert(?:="")?[ >]/).length - 1;
+      assert.equal(inert, p.path === "/us" ? 0 : visible.length, `${p.path} inert answers`);
     } else {
       assert.equal(ld.length, p.list.length, `${p.path} JSON-LD has every question`);
     }

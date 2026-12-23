@@ -169,7 +169,7 @@ function FrenchPrivacyPage() {
         <>
           <FrenchPrecedenceNote />
           <p className="text-sm font-medium text-muted-foreground">
-            Dernière mise à jour : 22 décembre 2026
+            Dernière mise à jour : 23 décembre 2026
           </p>
           <h1 className="mt-3 font-display text-4xl font-semibold tracking-normal sm:text-5xl">
             ReceiptOne — Politique de confidentialité
@@ -319,10 +319,10 @@ function FrenchPrivacyPage() {
             <strong>
               Sur notre site Web (receipt-one.com) — témoins et technologies semblables :
             </strong>{" "}
-            les témoins d’analyse ne sont utilisés que si vous les acceptez dans notre bandeau sur
-            les témoins. Tant que vous ne les avez pas acceptés, rien n’est transmis à Google
-            Analytics. Vous pouvez modifier votre choix en tout temps au moyen du lien « Paramètres
-            des témoins » dans le pied de page du site Web ou{" "}
+            les témoins d’analyse et de campagne ne sont utilisés que si vous les acceptez dans
+            notre bandeau sur les témoins. Tant que vous ne les avez pas acceptés, rien n’est
+            transmis à Google Analytics. Vous pouvez modifier votre choix en tout temps au moyen du
+            lien « Paramètres des témoins » dans le pied de page du site Web ou{" "}
             <button
               type="button"
               onClick={openConsentSettings}
@@ -335,15 +335,40 @@ function FrenchPrivacyPage() {
           </p>
           <BulletList
             items={[
-              "Un témoin interne essentiel nommé « ro_consent », qui conserve votre choix relatif aux témoins (« granted » [accepté] ou « denied » [refusé]) pendant 12 mois, afin que nous ne vous le redemandions pas à chaque visite.",
-              "Un témoin interne essentiel nommé « ro_attr », placé uniquement lorsque vous arrivez par un lien comportant des paramètres de campagne publicitaire (comme utm_source, utm_campaign ou des identifiants de clic comme gclid), qui conserve ces paramètres, la page sur laquelle vous êtes arrivé et l’heure pendant 90 jours, afin que nous sachions quelle campagne a amené un visiteur et puissions la créditer si vous vous inscrivez.",
-              "Des témoins de Google Analytics nommés « _ga » et « _ga_<ID> », placés uniquement après que vous avez accepté les témoins d’analyse. Google Analytics (Google LLC) reçoit votre adresse IP, des renseignements sur votre navigateur et votre appareil, les pages que vous consultez et les boutons sur lesquels vous cliquez (comme les liens d’inscription ou vers les magasins d’applications), et nous l’utilisons pour mesurer les visites du site. Si vous refusez par la suite, nous supprimons ces témoins et Google Analytics cesse la collecte.",
+              "Un témoin interne essentiel nommé « ro_consent », qui conserve votre choix relatif aux témoins (« granted » [accepté] ou « denied » [refusé]), et son complément « ro_consent_v », qui conserve la version de l’avis sur les témoins auquel vous avez répondu, tous deux pendant 12 mois, afin que nous ne vous le redemandions pas à chaque visite.",
+              "Un témoin interne nommé « ro_attr », placé uniquement après que vous avez choisi « Tout accepter » dans notre bandeau sur les témoins, si vous êtes arrivé par un lien comportant des paramètres de campagne publicitaire (comme utm_source, utm_campaign ou des identifiants de clic comme gclid), qui conserve ces paramètres, la page sur laquelle vous êtes arrivé et l’heure pendant 90 jours, afin que nous sachions quelle campagne a amené un visiteur et puissions la créditer si vous vous inscrivez. Si vous refusez par la suite, nous supprimons ce témoin.",
+              "Des témoins de Google Analytics nommés « _ga » et « _ga_<ID> », placés uniquement après que vous avez accepté les témoins d’analyse. Google Analytics (Google LLC) reçoit votre adresse IP, des renseignements sur votre navigateur et votre appareil, les pages que vous consultez sur receipt-one.com et dans notre application Web, les boutons sur lesquels vous cliquez (comme les liens d’inscription ou vers les magasins d’applications) et le fait que vous vous inscrivez et de quelle façon, et nous l’utilisons pour mesurer les visites du site Web et de l’application Web. Si vous refusez par la suite, nous supprimons ces témoins et Google Analytics cesse la collecte.",
               "Google reCAPTCHA v3, par l’intermédiaire de Firebase App Check, sur chaque page, pour protéger notre formulaire de contact et nos services contre les abus automatisés. reCAPTCHA recueille votre adresse IP, des renseignements sur votre navigateur et votre appareil ainsi que des signaux d’interaction, et peut placer des témoins de Google.",
               "Google Fonts, qui reçoit votre adresse IP et des renseignements sur votre navigateur lorsque la page charge ses polices.",
               "Un témoin interne et une entrée de stockage local nommés « ro_referral », placés uniquement lorsque vous ouvrez un lien de parrainage (receipt-one.com/r/...), qui conservent le code de parrainage pendant 30 jours afin que le parrainage soit crédité si vous vous inscrivez plus tard.",
               "Le stockage local de votre navigateur, pour mémoriser vos préférences d’interface, comme les sections de nos pages juridiques que vous avez développées. Ces renseignements restent sur votre appareil.",
             ]}
           />
+          <p>
+            <strong>Dans notre application Web (app.receipt-one.com) — PostHog :</strong> uniquement
+            après que vous avez choisi « Tout accepter », ici ou dans l’application Web, nous
+            utilisons PostHog (PostHog, Inc.) pour savoir comment l’application Web est utilisée et
+            recevoir des rapports d’erreurs. PostHog reçoit un identifiant aléatoire ou, lorsque
+            vous êtes connecté, l’identifiant de votre compte ReceiptOne; le type de page que vous
+            ouvrez (par exemple, « reçus »), et non son adresse; les actions que vous effectuez,
+            comme vous inscrire, ajouter un reçu ou exporter un rapport; votre navigateur, votre
+            système d’exploitation et votre type d’appareil; ainsi que des détails techniques sur
+            les erreurs et la version de l’application, après suppression des courriels, des liens
+            et des nombres dans les messages d’erreur. PostHog ne reçoit ni le contenu de vos reçus,
+            ni les montants, ni votre adresse courriel. Votre adresse IP sert à transmettre les
+            données et n’est pas conservée avec elles. PostHog ne place aucun témoin dans votre
+            navigateur et conserve les données aux États-Unis. Pour retirer votre consentement,
+            choisissez « Essentiels seulement » dans l’application Web, sous Paramètres, «
+            Paramètres des témoins », ou{" "}
+            <button
+              type="button"
+              onClick={openConsentSettings}
+              className="font-medium text-foreground underline underline-offset-4"
+            >
+              ici
+            </button>
+            ; l’application Web cesse alors de transmettre des données à PostHog.
+          </p>
         </SubSection>
 
         <SubSection title="2.5 Autorisations de l’appareil">
@@ -720,8 +745,14 @@ function FrenchPrivacyPage() {
             ],
             [
               "Google Analytics (Google LLC) — uniquement si vous acceptez les témoins d’analyse",
-              "Votre adresse IP, des renseignements sur votre navigateur et votre appareil, les pages que vous consultez sur receipt-one.com, les boutons sur lesquels vous cliquez et les témoins de Google Analytics",
-              "Mesure des visites du site Web et du rendement de nos publicités",
+              "Votre adresse IP, des renseignements sur votre navigateur et votre appareil, les pages que vous consultez sur receipt-one.com et dans l’application Web ReceiptOne, les boutons sur lesquels vous cliquez, le fait que vous vous inscrivez et de quelle façon, et les témoins de Google Analytics",
+              "Mesure des visites du site Web et de l’application Web, et du rendement de nos publicités",
+              "États-Unis — à l’extérieur du Canada",
+            ],
+            [
+              "PostHog, Inc. — uniquement si vous acceptez les témoins d’analyse",
+              "Un identifiant aléatoire ou l’identifiant de votre compte, les types de pages que vous ouvrez et les actions que vous effectuez dans l’application Web, des renseignements sur votre navigateur et votre appareil, et des détails techniques sur les erreurs; aucun contenu de reçu, montant ni adresse courriel",
+              "Mesure de l’utilisation de l’application Web et réception de ses rapports d’erreurs",
               "États-Unis — à l’extérieur du Canada",
             ],
             [

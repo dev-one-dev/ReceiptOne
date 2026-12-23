@@ -24,11 +24,14 @@ import {
 } from "@/lib/seo";
 import { priceSummary } from "@/lib/pricing";
 
-/** The landing FAQ: the first three answers, then the two groups (also the JSON-LD). */
+/** The landing FAQ: account answers, three general ones, then integrations (also the JSON-LD order). */
 const integrationsFaqGroup = { category: "Intégrations", items: accountingFaqItems(faqItemsFR) };
 const accountFaqGroup = { category: "Compte et données", items: accountFaqItems(faqItemsFR) };
-const faqGroups = [integrationsFaqGroup, accountFaqGroup];
-const landingFaqs = [...landingFaqItems(faqItemsFR), ...faqGroups.flatMap((g) => g.items)];
+const landingFaqs = [
+  ...accountFaqGroup.items,
+  ...landingFaqItems(faqItemsFR),
+  ...integrationsFaqGroup.items,
+];
 
 /** French counterpart of /ca: the same Canadian sections, prices and stores, in fr-CA. */
 export const Route = createFileRoute("/fr/")({
@@ -79,6 +82,7 @@ function FrenchPage() {
   return (
     <main
       data-interactive-page
+      data-balance-headings
       className="min-h-screen overflow-x-clip bg-paper font-sans text-ink antialiased"
     >
       <Header />
@@ -90,7 +94,12 @@ function FrenchPage() {
       <Testimonials />
       <Trust region="ca" />
       <Pricing region="ca" />
-      <Faq items={faqItemsFR} helpCenterPath="/fr/faq" groups={faqGroups} />
+      <Faq
+        items={faqItemsFR}
+        helpCenterPath="/fr/faq"
+        firstGroup={accountFaqGroup}
+        groups={[integrationsFaqGroup]}
+      />
       <StickyMobileCta lang="fr" />
       <Footer now={now} trademarks />
     </main>

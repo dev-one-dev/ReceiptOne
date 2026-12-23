@@ -6,12 +6,19 @@
  * honour the same choice. Same domain rule as ro_attr: host-only on localhost
  * and *.vercel.app previews.
  *
+ * Beside it, ro_consent_v is the version of the banner that was answered.
+ * Version 2 names PostHog, which the web app uses; the web app does not take an
+ * "Accept all" without it as consent for PostHog and asks once more. This site
+ * only writes it. The web app keeps the same number (its src/lib/consent.ts).
+ *
  * Pure helpers take everything as arguments so they can be tested without a
  * browser; the client entry points never throw.
  */
 import { cookieDomainFor } from "./attribution.ts";
 
 export const CONSENT_COOKIE = "ro_consent";
+export const CONSENT_VERSION_COOKIE = "ro_consent_v";
+export const CONSENT_VERSION = 2;
 export const CONSENT_MAX_AGE_SECONDS = 60 * 60 * 24 * 365;
 
 export type ConsentChoice = "granted" | "denied";
@@ -39,10 +46,19 @@ export function parseConsent(cookieHeader: string): ConsentChoice | null {
 
 /** The full document.cookie assignment string for a choice. */
 export function buildConsentCookie(choice: ConsentChoice, hostname: string): string {
+  return buildSharedCookie(CONSENT_COOKIE, choice, hostname);
+}
+
+/** The full document.cookie assignment string for the version of the banner being answered. */
+export function buildConsentVersionCookie(hostname: string): string {
+  return buildSharedCookie(CONSENT_VERSION_COOKIE, String(CONSENT_VERSION), hostname);
+}
+
+function buildSharedCookie(name: string, value: string, hostname: string): string {
   const attributes = [`Path=/`, `Max-Age=${CONSENT_MAX_AGE_SECONDS}`, "SameSite=Lax", "Secure"];
   const domain = cookieDomainFor(hostname);
   if (domain) attributes.unshift(`Domain=${domain}`);
-  return [`${CONSENT_COOKIE}=${choice}`, ...attributes].join("; ");
+  return [`${name}=${value}`, ...attributes].join("; ");
 }
 
 /** Google Analytics cookies: _ga and _ga_<container>. */
@@ -90,6 +106,7 @@ export function getConsent(): ConsentChoice | null {
 export function saveConsent(choice: ConsentChoice): void {
   try {
     if (typeof document === "undefined") return;
+    document.cookie = buildConsentVersionCookie(window.location.hostname);
     document.cookie = buildConsentCookie(choice, window.location.hostname);
     window.dispatchEvent(new CustomEvent(CONSENT_CHANGED_EVENT, { detail: choice }));
   } catch {

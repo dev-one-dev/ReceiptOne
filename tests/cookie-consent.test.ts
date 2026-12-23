@@ -86,7 +86,7 @@ const CASES = {
   en: {
     path: "/ca",
     title: "We use a few cookies",
-    body: "Essential cookies keep the site working and remember which link brought you here. With your OK, Google Analytics cookies measure visits. Choose Essential only and no analytics code loads. See our Cookie Policy.",
+    body: "Essential cookies keep the site working. With your OK, Google Analytics cookies measure visits, PostHog measures how our web app is used and reports its errors, and our own cookie remembers which link brought you here. Choose Essential only and no analytics code loads. See our Cookie Policy.",
     link: "Cookie Policy",
     href: "/privacy#section-2-4",
     accept: "Accept all",
@@ -95,7 +95,7 @@ const CASES = {
   fr: {
     path: "/fr",
     title: "Nous utilisons quelques témoins",
-    body: "Les témoins essentiels font fonctionner le site et retiennent le lien qui vous a amené ici. Avec votre accord, les témoins de Google Analytics mesurent les visites. Choisissez Essentiels seulement et aucun code d'analyse n'est chargé. Consultez notre Politique relative aux témoins.",
+    body: "Les témoins essentiels font fonctionner le site. Avec votre accord, les témoins de Google Analytics mesurent les visites, PostHog mesure l'utilisation de notre application web et signale ses erreurs, et notre propre témoin retient le lien qui vous a amené ici. Choisissez Essentiels seulement et aucun code d'analyse n'est chargé. Consultez notre Politique relative aux témoins.",
     link: "Politique relative aux témoins",
     href: "/fr/privacy#section-2-4",
     accept: "Tout accepter",

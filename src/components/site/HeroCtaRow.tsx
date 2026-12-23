@@ -1,6 +1,6 @@
 import heroQr from "@/assets/app-qr-hero.svg";
 import { AppQrImage } from "@/components/site/AppQr";
-import { PrimaryCta } from "@/components/site/PrimaryCta";
+import { FR_CTA_NARROW, PrimaryCta } from "@/components/site/PrimaryCta";
 import { StoreBadge } from "@/components/site/StoreBadge";
 import { ROUTES } from "@/lib/routes";
 import type { Lang } from "@/lib/locales";
@@ -46,6 +46,8 @@ const BP: Record<
   {
     row: string;
     primary: string;
+    /** Replaces `primary` when the no-card line shows at every width. */
+    primaryAlways: string;
     line: string;
     label: string;
     secondary: string;
@@ -56,6 +58,7 @@ const BP: Record<
   lg: {
     row: "lg:grid lg:w-max lg:grid-cols-[auto_auto] lg:items-start lg:gap-y-2",
     primary: "contents lg:col-start-1 lg:row-start-2 lg:flex lg:flex-col",
+    primaryAlways: "flex flex-col text-center lg:col-start-1 lg:row-start-2 lg:text-left",
     line: "hidden text-sm text-ink-60 lg:mt-2 lg:block",
     label: "eyebrow hidden lg:col-start-2 lg:row-start-1 lg:block",
     secondary: "contents lg:col-start-2 lg:row-start-2 lg:flex lg:items-center lg:gap-3",
@@ -65,6 +68,7 @@ const BP: Record<
   xl: {
     row: "xl:grid xl:w-max xl:grid-cols-[auto_auto] xl:items-start xl:gap-y-2",
     primary: "contents xl:col-start-1 xl:row-start-2 xl:flex xl:flex-col",
+    primaryAlways: "flex flex-col text-center xl:col-start-1 xl:row-start-2 xl:text-left",
     line: "hidden text-sm text-ink-60 xl:mt-2 xl:block",
     label: "eyebrow hidden xl:col-start-2 xl:row-start-1 xl:block",
     secondary: "contents xl:col-start-2 xl:row-start-2 xl:flex xl:items-center xl:gap-3",
@@ -96,6 +100,7 @@ export function HeroCtaRow({
   gap = 56,
   className,
   badgeAlign,
+  noCardAlways = false,
 }: {
   /** The breakpoint the grid (and the QR) starts at. */
   from: Breakpoint;
@@ -112,18 +117,25 @@ export function HeroCtaRow({
   className: string;
   /** Where the badge strip left-aligns below the breakpoint, as before. */
   badgeAlign: "sm:justify-start" | "lg:justify-start";
+  /**
+   * Shows the no-card line below the breakpoint too, centred under the button
+   * (/ca and /fr). The two then form one column, top-aligned with the badges.
+   */
+  noCardAlways?: boolean;
 }) {
   const c = BP[from];
   const t = COPY[lang];
   return (
     <div
       data-hero-cta
-      className={`${className} flex w-full flex-col items-stretch gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center ${c.row} ${GAP[from][gap]}`}
+      className={`${className} flex w-full flex-col items-stretch gap-3 sm:w-auto sm:flex-row sm:flex-wrap ${noCardAlways ? "sm:items-start" : "sm:items-center"} ${c.row} ${GAP[from][gap]}`}
     >
       {/* Primary group */}
-      <div data-hero-cta-primary className={c.primary}>
-        <PrimaryCta href={ROUTES.signup}>{t.trial}</PrimaryCta>
-        <p className={c.line}>{t.noCard}</p>
+      <div data-hero-cta-primary className={noCardAlways ? c.primaryAlways : c.primary}>
+        <PrimaryCta href={ROUTES.signup} className={lang === "fr" ? FR_CTA_NARROW : undefined}>
+          {t.trial}
+        </PrimaryCta>
+        <p className={noCardAlways ? "mt-2 text-sm text-ink-60" : c.line}>{t.noCard}</p>
       </div>
       {/* Secondary group: label above, QR + badges below. */}
       <p className={c.label}>{t.orApp}</p>

@@ -91,6 +91,9 @@ export interface Article {
   publishedAt: string;
   /** Date of the article's last content change in this repo (YYYY-MM-DD). */
   updatedAt: string;
+  /** Optional visible line under the byline, e.g. "Updated December 23, 2026"
+   * (the date in `updatedAt`, in the article's language). */
+  updatedLabel?: string;
   /** Self-hosted photo (Pixabay licence; credits in docs/image-credits.md).
    * `path` is the 1280x720 WebP; articleCardImage() and articleOgImage()
    * give the 800x450 card and 1200x630 social versions beside it. */
@@ -1354,7 +1357,7 @@ export const ARTICLES: Article[] = [
       "How self-employed Canadians deduct vehicle costs for 2026: the CRA logbook, Chart A, interest and lease caps, CCA classes 10 and 10.1, and business use.",
     category: "Mileage & Auto",
     publishedAt: "2026-10-06",
-    updatedAt: "2026-11-07",
+    updatedAt: "2026-12-23",
     image: {
       path: "/articles/mileage-deduction-canada-freelancers.webp",
       width: 1280,
@@ -1406,6 +1409,10 @@ export const ARTICLES: Article[] = [
           "Deductible leasing costs: $1,100 per month before tax for new leases entered into on or after January 1, 2026 (unchanged)",
           "Deductible interest: $350 per month for new automobile loans entered into on or after January 1, 2026 (unchanged)",
         ],
+      },
+      {
+        type: "p",
+        text: "From January 1, 2027, the per-kilometre limits rise to 77¢ and 71¢ in the provinces and 81¢ and 75¢ in the territories, and the Class 10.1 ceiling rises to $40,000 before tax; the other three do not change.",
       },
       {
         type: "p",
@@ -1522,7 +1529,7 @@ export const ARTICLES: Article[] = [
       {
         type: "ul",
         items: [
-          "Capped cost: the capital cost is limited to the ceiling plus GST/HST or PST on it. The ceilings are $30,000 for vehicles acquired before 2022, $34,000 in 2022, $36,000 in 2023, $37,000 in 2024, $38,000 in 2025 and $39,000 from January 1, 2026.",
+          "Capped cost: the capital cost is limited to the ceiling plus GST/HST or PST on it. The ceilings are $30,000 for vehicles acquired before 2022, $34,000 in 2022, $36,000 in 2023, $37,000 in 2024, $38,000 in 2025, $39,000 in 2026 and $40,000 from January 1, 2027.",
           "One class per vehicle: each Class 10.1 vehicle is listed separately, not pooled.",
           "Year of sale: if you owned the vehicle at the end of the previous year, you may be able to claim 50% of the year's CCA in the year you sell it.",
           "No recapture or terminal loss: those rules do not apply to Class 10.1 passenger vehicles unless they were designated immediate expensing property.",
@@ -1713,6 +1720,10 @@ export const ARTICLES: Article[] = [
         type: "sources",
         links: [
           {
+            label: "2027 automobile limits",
+            href: "https://www.canada.ca/en/department-finance/news/2026/12/government-announces-the-2027-automobile-deduction-limits-and-expense-benefit-rates-for-businesses.html",
+          },
+          {
             label: "2026 automobile limits",
             href: "https://www.canada.ca/en/department-finance/news/2026/01/government-announces-the-2026-automobile-deduction-limits-and-expense-benefit-rates-for-businesses.html",
           },
@@ -1754,7 +1765,7 @@ export const ARTICLES: Article[] = [
           },
         ],
         checked:
-          "All read on canada.ca on October 6, 2026. Guide T4002 and Form T2125 are the 2025 editions, the newest published. This is general information, not tax advice.",
+          "All read on canada.ca on October 6, 2026, except the 2027 limits, read on December 23, 2026. Guide T4002 and Form T2125 are the 2025 editions, the newest published. This is general information, not tax advice.",
       },
     ],
   },
@@ -1767,7 +1778,7 @@ export const ARTICLES: Article[] = [
       "What self-employed Canadians need from a mileage app, five 2026 options compared: prices, free tiers, auto-tracking, and why 73¢/km isn't your deduction.",
     category: "Mileage & Auto",
     publishedAt: "2026-10-05",
-    updatedAt: "2026-11-07",
+    updatedAt: "2026-12-23",
     image: {
       path: "/articles/mileage-tracking-apps-canada.webp",
       width: 1280,
@@ -1809,7 +1820,11 @@ export const ARTICLES: Article[] = [
       },
       {
         type: "p",
-        text: "The per-kilometre figures quoted everywhere, 73 cents for the first 5,000 km and 67 cents after that in the provinces for 2026, are something else. The Department of Finance announcement of January 14, 2026 calls them \"the limit on the deduction of tax-exempt allowances paid by employers to employees who use their personal vehicle for business purposes.\" They cap what an employer can pay an employee tax-free. They are not a deduction method for someone filing a T2125.",
+        text: "The per-kilometre figures quoted everywhere, 73 cents for the first 5,000 km and 67 cents after that in the provinces for 2026, are something else. The Department of Finance announcement of January 14, 2026 calls them \"the limit on the deduction of tax-exempt allowances paid by employers to employees who use their personal vehicle for business purposes.\" They cap what an employer can pay an employee tax-free. They are not a deduction method for someone filing a T2125. For kilometres driven in 2027 they rise to 77 and 71 cents.",
+        link: {
+          label: "See the 2027 CRA mileage rate and vehicle limits.",
+          href: "/articles/cra-mileage-rate-canada",
+        },
       },
       {
         type: "callout",
@@ -2043,7 +2058,7 @@ export const ARTICLES: Article[] = [
       },
       {
         type: "callout",
-        text: "Sources, read on October 5, 2026: canada.ca motor vehicle expenses (canada.ca/en/revenue-agency/services/tax/businesses/small-businesses-self-employed-income/business-income-tax-reporting/business-expenses/motor-vehicle-expenses.html), motor vehicle records (canada.ca/en/revenue-agency/services/tax/businesses/topics/sole-proprietorships-partnerships/business-expenses/motor-vehicle-expenses/motor-vehicle-records.html), Guide T4002 chapter 3 (canada.ca/en/revenue-agency/services/forms-publications/publications/t4002/t4002-5.html), Department of Finance 2026 rates (canada.ca/en/department-finance/news/2026/01/government-announces-the-2026-automobile-deduction-limits-and-expense-benefit-rates-for-businesses.html). Vendors: mileiq.com/pricing, mileiq.com/mileage-guide/current-mileage-rates-for-canada-2026, everlance.com/pricing, everlance.com/business-mileage-hub/cra-mileage-rate, driversnote.ca, driversnote.ca/pricing, driversnote.ca/cra-mileage-guide, triplog.net/pricing, triplog.net/blog/how-to-claim-cra-approved-vehicle-expenses-in-canada, quickbooks.intuit.com/ca/online/lite, quickbooks.intuit.com/ca/mileage-tracker, and Intuit's Canadian help article on automatic mileage tracking. Tell us if a vendor has changed something and we'll update this page.",
+        text: "Sources, read on October 5, 2026: canada.ca motor vehicle expenses (canada.ca/en/revenue-agency/services/tax/businesses/small-businesses-self-employed-income/business-income-tax-reporting/business-expenses/motor-vehicle-expenses.html), motor vehicle records (canada.ca/en/revenue-agency/services/tax/businesses/topics/sole-proprietorships-partnerships/business-expenses/motor-vehicle-expenses/motor-vehicle-records.html), Guide T4002 chapter 3 (canada.ca/en/revenue-agency/services/forms-publications/publications/t4002/t4002-5.html), Department of Finance 2026 rates (canada.ca/en/department-finance/news/2026/01/government-announces-the-2026-automobile-deduction-limits-and-expense-benefit-rates-for-businesses.html) and, read on December 23, 2026, 2027 rates (canada.ca/en/department-finance/news/2026/12/government-announces-the-2027-automobile-deduction-limits-and-expense-benefit-rates-for-businesses.html). Vendors: mileiq.com/pricing, mileiq.com/mileage-guide/current-mileage-rates-for-canada-2026, everlance.com/pricing, everlance.com/business-mileage-hub/cra-mileage-rate, driversnote.ca, driversnote.ca/pricing, driversnote.ca/cra-mileage-guide, triplog.net/pricing, triplog.net/blog/how-to-claim-cra-approved-vehicle-expenses-in-canada, quickbooks.intuit.com/ca/online/lite, quickbooks.intuit.com/ca/mileage-tracker, and Intuit's Canadian help article on automatic mileage tracking. Tell us if a vendor has changed something and we'll update this page.",
       },
     ],
   },
@@ -2916,7 +2931,7 @@ export const ARTICLES: Article[] = [
       "A line-by-line guide to CRA Form T2125 for 2026: income, cost of goods sold, each expense line, business-use-of-home, CCA and the vehicle charts.",
     category: "Tax Fundamentals",
     publishedAt: "2026-10-05",
-    updatedAt: "2026-10-06",
+    updatedAt: "2026-12-23",
     image: {
       path: "/articles/t2125-form-guide-canada.webp",
       width: 1280,
@@ -3138,7 +3153,11 @@ export const ARTICLES: Article[] = [
       },
       {
         type: "p",
-        text: "Chart B caps passenger-vehicle loan interest at $350 a month for vehicles bought after 2023. Chart C caps lease costs. For 2026, Finance Canada raised the Class 10.1 ceiling to $39,000 before tax for vehicles bought on or after January 1, 2026. The zero-emission passenger vehicle ceiling stays at $61,000, leasing at $1,100 a month and interest at $350 a month. Keep a logbook with each trip's date, destination, purpose and kilometres, plus odometer readings at the start and end of the year.",
+        text: "Chart B caps passenger-vehicle loan interest at $350 a month for vehicles bought after 2023. Chart C caps lease costs. For 2026, Finance Canada raised the Class 10.1 ceiling to $39,000 before tax for vehicles bought on or after January 1, 2026. The zero-emission passenger vehicle ceiling stays at $61,000, leasing at $1,100 a month and interest at $350 a month. For vehicles bought on or after January 1, 2027, the Class 10.1 ceiling is $40,000; the other three do not change. Keep a logbook with each trip's date, destination, purpose and kilometres, plus odometer readings at the start and end of the year.",
+        link: {
+          label: "See the 2027 CRA mileage rate and vehicle limits.",
+          href: "/articles/cra-mileage-rate-canada",
+        },
       },
       {
         type: "h2",
@@ -3196,7 +3215,7 @@ export const ARTICLES: Article[] = [
       },
       {
         type: "p",
-        text: "Read on October 5, 2026: Guide T4002, 2025 edition (canada.ca/en/revenue-agency/services/forms-publications/publications/t4002.html); Form T2125, 2025 (canada.ca/en/revenue-agency/services/forms-publications/forms/t2125.html); Finance Canada, 2026 automobile deduction limits, January 14, 2026 (canada.ca/en/department-finance/news/2026/01/government-announces-the-2026-automobile-deduction-limits-and-expense-benefit-rates-for-businesses.html). This is general information, not tax advice.",
+        text: "Read on October 5, 2026: Guide T4002, 2025 edition (canada.ca/en/revenue-agency/services/forms-publications/publications/t4002.html); Form T2125, 2025 (canada.ca/en/revenue-agency/services/forms-publications/forms/t2125.html); Finance Canada, 2026 automobile deduction limits, January 14, 2026 (canada.ca/en/department-finance/news/2026/01/government-announces-the-2026-automobile-deduction-limits-and-expense-benefit-rates-for-businesses.html). Read on December 23, 2026: Finance Canada, 2027 automobile deduction limits, December 22, 2026 (canada.ca/en/department-finance/news/2026/12/government-announces-the-2027-automobile-deduction-limits-and-expense-benefit-rates-for-businesses.html). This is general information, not tax advice.",
       },
     ],
   },

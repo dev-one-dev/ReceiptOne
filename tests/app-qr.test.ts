@@ -267,6 +267,8 @@ for (const [path, qrFrom, trial] of [
   ["/us", "xl", "Start 7-day free trial"],
   ["/ca/drivers", "lg", "Start 7-day free trial"],
 ] as const) {
+  // The landing heroes of /ca and /fr show the no-card line on phones too.
+  const noCardAlways = path === "/ca" || path === "/fr";
   const noCard = path === "/fr" ? "Aucune carte de crédit requise" : "No credit card required";
   test(`hero: ${path} has one trial button, one set of badges, and the hero QR from ${qrFrom}`, async () => {
     const html = await mod.render(path);
@@ -311,7 +313,7 @@ for (const [path, qrFrom, trial] of [
     assert.ok(hero.startsWith('<section data-cta-location="hero"'));
   });
 
-  test(`hero: ${path} no-card line, in its language, only from ${qrFrom}`, async () => {
+  test(`hero: ${path} no-card line, in its language${path === "/us" || path === "/ca/drivers" ? `, only from ${qrFrom}` : ", at every width"}`, async () => {
     const row = heroOf(await mod.render(path));
     const lines = [...row.matchAll(/<p class="([^"]*)">([^<]*)<\/p>/g)].filter((m) =>
       /carte|card/i.test(m[2]),
@@ -321,8 +323,11 @@ for (const [path, qrFrom, trial] of [
     const other = path === "/fr" ? "No credit card required" : "Aucune carte de crédit requise";
     assert.ok(!row.includes(other), "not the other language");
     const classes = lines[0][1].split(/\s+/);
-    assert.ok(classes.includes("hidden"), "hidden below " + qrFrom);
-    assert.ok(classes.includes(`${qrFrom}:block`), "shown from " + qrFrom);
+    if (noCardAlways) assert.ok(!classes.some((c) => /hidden|block/.test(c)), "never hidden");
+    else {
+      assert.ok(classes.includes("hidden"), "hidden below " + qrFrom);
+      assert.ok(classes.includes(`${qrFrom}:block`), "shown from " + qrFrom);
+    }
     assert.ok(!classes.some((c) => /^(sm|md|lg|xl):block$/.test(c) && c !== `${qrFrom}:block`));
     assert.ok(
       classes.includes("text-ink-60") && !classes.some((c) => /ember/.test(c)),
@@ -375,9 +380,13 @@ for (const [path, qrFrom, trial] of [
       hero,
       /<div data-hero-cta-primary="[^"]*" class="([^"]*)"><a href="[^"]*\/signup"/,
     );
-    shownOnlyFrom(primary, "flex");
-    for (const c of [`${bp}:col-start-1`, `${bp}:row-start-2`, `${bp}:flex-col`])
-      assert.ok(primary.includes(c), c);
+    if (noCardAlways) {
+      for (const c of ["flex", "flex-col", "text-center"]) assert.ok(primary.includes(c), c);
+    } else {
+      shownOnlyFrom(primary, "flex");
+      assert.ok(primary.includes(`${bp}:flex-col`));
+    }
+    for (const c of [`${bp}:col-start-1`, `${bp}:row-start-2`]) assert.ok(primary.includes(c), c);
     // Secondary group: QR then badges, column 2, row 2 (same row as the
     // button, so its top edge is the QR's), centred on the QR.
     const secondary = classesOf(hero, /<div data-hero-cta-secondary="[^"]*" class="([^"]*)"><img/);
@@ -433,7 +442,7 @@ for (const [path, qrFrom, trial] of [
       "sm:w-auto",
       "sm:flex-row",
       "sm:flex-wrap",
-      "sm:items-center",
+      noCardAlways ? "sm:items-start" : "sm:items-center",
     ]);
     // The badge strip: same classes as before below the breakpoint.
     const badges = classesOf(hero, /<div class="([^"]*)"><span class="sr-only">/);
@@ -448,7 +457,7 @@ for (const [path, qrFrom, trial] of [
     // Everything new is display:none (line, label, QR) or display:contents
     // (the two group wrappers) below the breakpoint.
     const hiddenBelow = [
-      /<p class="([^"]*)">(?:No credit|Aucune carte)/,
+      ...(noCardAlways ? [] : [/<p class="([^"]*)">(?:No credit|Aucune carte)/]),
       /<p class="(eyebrow[^"]*)">/,
       /<img[^>]*alt="QR code[^"]*"[^>]*class="([^"]*)"/,
     ];
@@ -463,7 +472,7 @@ for (const [path, qrFrom, trial] of [
       );
     }
     for (const re of [
-      /<div data-hero-cta-primary="[^"]*" class="([^"]*)"/,
+      ...(noCardAlways ? [] : [/<div data-hero-cta-primary="[^"]*" class="([^"]*)"/]),
       /<div data-hero-cta-secondary="[^"]*" class="([^"]*)"/,
     ])
       assert.equal(classesOf(hero, re)[0], "contents", re.source);

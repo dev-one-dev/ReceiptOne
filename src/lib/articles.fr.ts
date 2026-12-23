@@ -10,7 +10,7 @@
  *
  * Text is written with plain spaces. frenchTypography() then adds the
  * non-breaking spaces French typesetting needs: between digit groups
- * (1 500), before $, % and km, before a colon, and inside « ». Question marks
+ * (1 500), before $, %, ¢ and km, before a colon, and inside « ». Question marks
  * take no space, as on the rest of the French site.
  */
 import type { Article, ContentBlock } from "@/lib/articles";
@@ -32,7 +32,7 @@ export function frenchTypography(text: string): string {
     out = out.replace(/(\d) (\d{3})(?!\d)/g, `$1${NBSP}$2`);
   }
   return out
-    .replace(/(\d) (\$|%|km\b)/g, `$1${NBSP}$2`)
+    .replace(/(\d) (\$|%|¢|km\b)/g, `$1${NBSP}$2`)
     .replace(/ :/g, `${NBSP}:`)
     .replace(/« /g, `«${NBSP}`)
     .replace(/ »/g, `${NBSP}»`);
@@ -133,6 +133,8 @@ const DISCLAIMER =
   "Ces renseignements sont d'ordre général et ne constituent pas des conseils fiscaux.";
 const FIN_AUTO_2026_FR =
   "https://www.canada.ca/fr/ministere-finances/nouvelles/2026/01/le-gouvernement-annonce-les-plafonds-de-deduction-des-frais-dautomobile-et-les-taux-des-avantages-relatifs-a-lutilisation-dune-automobile-pour-les-.html";
+const FIN_AUTO_2027_FR =
+  "https://www.canada.ca/fr/ministere-finances/nouvelles/2026/12/le-gouvernement-annonce-les-plafonds-de-deduction-des-frais-dautomobile-et-les-taux-des-avantages-relatifs-a-lutilisation-dune-automobile-pour-les-.html";
 const GST_FR = `${CANADA_FR}/impot/entreprises/sujets/tps-tvh-entreprises`;
 const SOLE_PROP_FR = `${CANADA_FR}/impot/entreprises/sujets/entreprise-individuelle-societe-personnes`;
 const VEHICLE_FR = `${SOLE_PROP_FR}/depenses-entreprise/depenses-relatives-vehicules-a-moteur`;
@@ -155,7 +157,7 @@ export const FR_ARTICLES: FrArticle[] = [
       "Le formulaire T2125 de l'ARC ligne par ligne pour 2026 : revenus, coût des marchandises vendues, dépenses, frais de résidence, DPA et véhicules.",
     category: "Notions fiscales de base",
     publishedAt: "2026-11-16",
-    updatedAt: "2026-11-16",
+    updatedAt: "2026-12-23",
     image: {
       path: "/articles/t2125-form-guide-canada.webp",
       width: 1280,
@@ -360,7 +362,11 @@ export const FR_ARTICLES: FrArticle[] = [
       },
       {
         type: "p",
-        text: "Le tableau B plafonne les intérêts sur un prêt pour une voiture de tourisme à 350 $ par mois pour les véhicules achetés après 2023. Le tableau C plafonne les frais de location. Pour 2026, le ministère des Finances Canada a porté le plafond de la catégorie 10.1 à 39 000 $ avant taxes pour les véhicules achetés le 1er janvier 2026 ou après. Le plafond des voitures de tourisme zéro émission reste à 61 000 $, celui des frais de location, à 1 100 $ par mois, et celui des intérêts, à 350 $ par mois. Tenez un registre qui indique la date, la destination, le but et le nombre de kilomètres de chaque déplacement, plus les relevés du compteur kilométrique au début et à la fin de l'année.",
+        text: "Le tableau B plafonne les intérêts sur un prêt pour une voiture de tourisme à 350 $ par mois pour les véhicules achetés après 2023. Le tableau C plafonne les frais de location. Pour 2026, le ministère des Finances Canada a porté le plafond de la catégorie 10.1 à 39 000 $ avant taxes pour les véhicules achetés le 1er janvier 2026 ou après. Le plafond des voitures de tourisme zéro émission reste à 61 000 $, celui des frais de location, à 1 100 $ par mois, et celui des intérêts, à 350 $ par mois. Pour les véhicules achetés le 1er janvier 2027 ou après, le plafond de la catégorie 10.1 est de 40 000 $; les trois autres ne changent pas. Tenez un registre qui indique la date, la destination, le but et le nombre de kilomètres de chaque déplacement, plus les relevés du compteur kilométrique au début et à la fin de l'année.",
+        link: {
+          label: "Voyez le taux kilométrique de l'ARC et les plafonds pour 2027.",
+          href: frArticle("cra-mileage-rate-canada"),
+        },
       },
       { type: "h2", text: "Erreurs fréquentes" },
       {
@@ -419,11 +425,16 @@ export const FR_ARTICLES: FrArticle[] = [
           },
           {
             label:
+              "Ministère des Finances Canada, plafonds de déduction des frais d'automobile pour 2027 (22 décembre 2026)",
+            href: FIN_AUTO_2027_FR,
+          },
+          {
+            label:
               "Ministère des Finances Canada, plafonds de déduction des frais d'automobile pour 2026 (14 janvier 2026)",
             href: "https://www.canada.ca/fr/ministere-finances/nouvelles/2026/01/le-gouvernement-annonce-les-plafonds-de-deduction-des-frais-dautomobile-et-les-taux-des-avantages-relatifs-a-lutilisation-dune-automobile-pour-les-.html",
           },
         ],
-        checked: `Pages françaises de canada.ca consultées le 16 novembre 2026; le formulaire T2125 et le guide T4002 les plus récents sont toujours les éditions 2025. ${DISCLAIMER}`,
+        checked: `Pages françaises de canada.ca consultées le 16 novembre 2026 (plafonds de 2027 : le 23 décembre 2026); le formulaire T2125 et le guide T4002 les plus récents sont toujours les éditions 2025. ${DISCLAIMER}`,
       },
     ],
   }),
@@ -1051,7 +1062,7 @@ export const FR_ARTICLES: FrArticle[] = [
       "Déduction pour amortissement du travailleur autonome : catégories et taux de DPA pour l'ordinateur, le cellulaire et l'auto, demi-année et ligne 9936.",
     category: "Déductions fiscales",
     publishedAt: "2026-12-19",
-    updatedAt: "2026-12-19",
+    updatedAt: "2026-12-23",
     image: {
       path: "/articles/capital-cost-allowance-self-employed-canada.webp",
       width: 1280,
@@ -1193,7 +1204,11 @@ export const FR_ARTICLES: FrArticle[] = [
       },
       {
         type: "p",
-        text: "Une voiture que vous utilisez pour l'entreprise va dans la catégorie 10 ou la catégorie 10.1. Le ministère des Finances a fait passer le plafond de la catégorie 10.1 de 38 000 $ à 39 000 $, avant taxes, pour les véhicules (neufs et d'occasion) acquis le 1er janvier 2026 ou après. Une voiture de tourisme qui coûte plus cher va dans la catégorie 10.1, et son coût en capital est plafonné à ce montant plus la TPS/TVH ou la TVP sur ce montant. Le plafond de la catégorie 54 pour les voitures de tourisme zéro émission reste à 61 000 $ avant taxes pour 2026.",
+        text: "Une voiture que vous utilisez pour l'entreprise va dans la catégorie 10 ou la catégorie 10.1. Le ministère des Finances a fait passer le plafond de la catégorie 10.1 de 38 000 $ à 39 000 $, avant taxes, pour les véhicules (neufs et d'occasion) acquis le 1er janvier 2026 ou après. Une voiture de tourisme qui coûte plus cher va dans la catégorie 10.1, et son coût en capital est plafonné à ce montant plus la TPS/TVH ou la TVP sur ce montant. Le plafond de la catégorie 54 pour les voitures de tourisme zéro émission reste à 61 000 $ avant taxes pour 2026 et 2027. À compter du 1er janvier 2027, le plafond de la catégorie 10.1 est de 40 000 $.",
+        link: {
+          label: "Voyez le taux kilométrique de l'ARC et les plafonds pour 2027.",
+          href: frArticle("cra-mileage-rate-canada"),
+        },
       },
       {
         type: "p",
@@ -1292,7 +1307,7 @@ export const FR_ARTICLES: FrArticle[] = [
       {
         type: "faq",
         q: "Quel est le plafond de la catégorie 10.1 pour un véhicule acheté en 2026?",
-        a: "39 000 $ avant taxes pour les voitures de tourisme acquises le 1er janvier 2026 ou après, contre 38 000 $ auparavant. Le plafond des voitures de tourisme zéro émission de la catégorie 54 reste à 61 000 $ avant taxes.",
+        a: "39 000 $ avant taxes pour les voitures de tourisme acquises en 2026, contre 38 000 $ auparavant. À compter du 1er janvier 2027, il est de 40 000 $. Le plafond des voitures de tourisme zéro émission de la catégorie 54 reste à 61 000 $ avant taxes.",
       },
       {
         type: "sources",
@@ -1314,6 +1329,10 @@ export const FR_ARTICLES: FrArticle[] = [
             href: `${SOLE_PROP_FR}/declarer-vos-revenus-depenses-entreprise/reclamer-deduction-amortissement/incitatif-investissement-accelere.html`,
           },
           {
+            label: "Plafonds de 2027 pour les automobiles (ministère des Finances)",
+            href: FIN_AUTO_2027_FR,
+          },
+          {
             label: "Plafonds de 2026 pour les automobiles (ministère des Finances)",
             href: FIN_AUTO_2026_FR,
           },
@@ -1323,7 +1342,7 @@ export const FR_ARTICLES: FrArticle[] = [
             href: "https://www.canada.ca/fr/ministere-finances/nouvelles/2026/09/le-gouvernement-du-canada-presente-la-nouvelle-megadeduction-a-la-productivite-pour-consolider-la-position-du-canada-comme-pays-le-plus-concurrenti.html",
           },
         ],
-        checked: `Pages françaises de canada.ca consultées le 19 décembre 2026. Le guide T4002 le plus récent est l'édition 2025; consultez l'édition 2026 lorsqu'elle sera publiée. ${DISCLAIMER}`,
+        checked: `Pages françaises de canada.ca consultées le 19 décembre 2026 (plafonds de 2027 : le 23 décembre 2026). Le guide T4002 le plus récent est l'édition 2025; consultez l'édition 2026 lorsqu'elle sera publiée. ${DISCLAIMER}`,
       },
     ],
   }),
@@ -2222,7 +2241,7 @@ export const FR_ARTICLES: FrArticle[] = [
       "Déduire vos frais de véhicule en 2026 : registre de l'ARC, tableau A, plafonds d'intérêts et de location, DPA 10 et 10.1 et utilisation pour l'entreprise.",
     category: "Kilométrage et automobile",
     publishedAt: "2026-11-16",
-    updatedAt: "2026-11-16",
+    updatedAt: "2026-12-23",
     image: {
       path: "/articles/mileage-deduction-canada-freelancers.webp",
       width: 1280,
@@ -2269,6 +2288,10 @@ export const FR_ARTICLES: FrArticle[] = [
           "Frais de location déductibles : 1 100 $ par mois avant taxes pour les nouveaux baux conclus le 1er janvier 2026 ou après (inchangé)",
           "Intérêts déductibles : 350 $ par mois pour les nouveaux prêts automobiles conclus le 1er janvier 2026 ou après (inchangé)",
         ],
+      },
+      {
+        type: "p",
+        text: "À compter du 1er janvier 2027, les plafonds par kilomètre passent à 77 cents et 71 cents dans les provinces et à 81 cents et 75 cents dans les territoires, et le plafond de la catégorie 10.1 passe à 40 000 $ avant taxes; les trois autres ne changent pas.",
       },
       {
         type: "p",
@@ -2367,7 +2390,7 @@ export const FR_ARTICLES: FrArticle[] = [
       {
         type: "ul",
         items: [
-          "Coût plafonné : le coût en capital est limité au plafond plus la TPS/TVH ou la TVP sur ce montant. Les plafonds sont de 30 000 $ pour les véhicules acquis avant 2022, de 34 000 $ en 2022, de 36 000 $ en 2023, de 37 000 $ en 2024, de 38 000 $ en 2025 et de 39 000 $ à compter du 1er janvier 2026.",
+          "Coût plafonné : le coût en capital est limité au plafond plus la TPS/TVH ou la TVP sur ce montant. Les plafonds sont de 30 000 $ pour les véhicules acquis avant 2022, de 34 000 $ en 2022, de 36 000 $ en 2023, de 37 000 $ en 2024, de 38 000 $ en 2025, de 39 000 $ en 2026 et de 40 000 $ à compter du 1er janvier 2027.",
           "Une catégorie par véhicule : chaque véhicule de la catégorie 10.1 est inscrit séparément, et non regroupé.",
           "Année de la vente : si vous possédiez le véhicule à la fin de l'année précédente, vous pourriez demander 50 % de la DPA de l'année au cours de l'année où vous le vendez.",
           "Ni récupération ni perte finale : ces règles ne s'appliquent pas aux voitures de tourisme de la catégorie 10.1, sauf si elles étaient des biens relatifs à la passation en charges immédiate désignés.",
@@ -2538,6 +2561,10 @@ export const FR_ARTICLES: FrArticle[] = [
         type: "sources",
         links: [
           {
+            label: "Plafonds de 2027 pour les automobiles",
+            href: FIN_AUTO_2027_FR,
+          },
+          {
             label: "Plafonds de 2026 pour les automobiles",
             href: "https://www.canada.ca/fr/ministere-finances/nouvelles/2026/01/le-gouvernement-annonce-les-plafonds-de-deduction-des-frais-dautomobile-et-les-taux-des-avantages-relatifs-a-lutilisation-dune-automobile-pour-les-.html",
           },
@@ -2569,7 +2596,7 @@ export const FR_ARTICLES: FrArticle[] = [
             href: `${CANADA_FR}/formulaires-publications/publications/it521r/archivee-frais-vehicule-a-moteur-deduits-travailleurs-independants.html`,
           },
         ],
-        checked: `Pages françaises de canada.ca consultées le 16 novembre 2026. Le guide T4002 et le formulaire T2125 les plus récents sont les éditions 2025. ${DISCLAIMER}`,
+        checked: `Pages françaises de canada.ca consultées le 16 novembre 2026 (plafonds de 2027 : le 23 décembre 2026). Le guide T4002 et le formulaire T2125 les plus récents sont les éditions 2025. ${DISCLAIMER}`,
       },
     ],
   }),
@@ -2579,15 +2606,16 @@ export const FR_ARTICLES: FrArticle[] = [
   /* ------------------------------------------------------------------ */
   fr({
     enSlug: "cra-mileage-rate-canada",
-    title: "Taux kilométrique ARC 2027 et travailleurs autonomes",
+    title: "Taux kilométrique ARC 2027 : 77 ¢/km, puis 71 ¢",
     // Like its English twin, the one French display title with a year: the H1
     // carries the primary keyword "taux kilométrique ARC 2027".
     displayTitle: "Taux kilométrique ARC 2027 : ce que c'est et qui peut l'utiliser",
     excerpt:
-      "Taux kilométrique ARC 2027 : pas encore publié. En 2026, 73 cents par km pour les 5 000 premiers km, puis 67 cents. Ce que déduit le travailleur autonome.",
+      "Taux kilométrique ARC 2027 : 77 ¢/km jusqu'à 5 000 km, puis 71 ¢, pour les allocations d'employeur. Le travailleur autonome déduit ses frais réels.",
     category: "Kilométrage et automobile",
     publishedAt: "2026-12-19",
-    updatedAt: "2026-12-19",
+    updatedAt: "2026-12-23",
+    updatedLabel: "Mis à jour le 23 décembre 2026",
     image: {
       path: "/articles/cra-mileage-rate-canada.webp",
       width: 1280,
@@ -2610,7 +2638,7 @@ export const FR_ARTICLES: FrArticle[] = [
       "deductions-travailleurs-autonomes-canada",
     ],
     quickAnswer:
-      "Le taux kilométrique ARC 2027 n'était pas encore publié au 19 décembre 2026. En 2026, il est de 73 cents par kilomètre pour les 5 000 premiers kilomètres, puis de 67 cents (77 et 71 cents dans les territoires). Il plafonne les allocations non imposables versées par un employeur; le travailleur autonome déduit plutôt ses frais réels de véhicule.",
+      "Le taux kilométrique ARC 2027 est de 77 cents par kilomètre pour les 5 000 premiers kilomètres, puis de 71 cents, dans les provinces (81 et 75 cents dans les territoires). Le ministère des Finances l'a annoncé le 22 décembre 2026; il entre en vigueur le 1er janvier 2027. Il plafonne les allocations non imposables versées par un employeur; le travailleur autonome déduit plutôt ses frais réels de véhicule.",
     receiptOneHelps: {
       items: [
         "Activez le suivi des trajets et l'application enregistre vos trajets par GPS, en arrière-plan; indiquez si chacun est professionnel ou personnel, et inscrivez aussi vos trajets personnels pour que vos totaux soient complets.",
@@ -2634,24 +2662,32 @@ export const FR_ARTICLES: FrArticle[] = [
       },
       {
         type: "p",
-        text: "Au 19 décembre 2026, ni le ministère des Finances ni l'ARC n'avaient publié les taux des allocations pour automobile de 2027. Les chiffres ci-dessous sont les taux de 2026, annoncés par le ministère des Finances le 14 janvier 2026 et indiqués sur la page de l'ARC sur les allocations. Nous mettrons ce guide à jour lorsque les taux de 2027 seront annoncés.",
+        text: "Pour 2027, le taux est de 77 cents par kilomètre pour les 5 000 premiers kilomètres et de 71 cents par kilomètre supplémentaire dans les provinces, et de 81 cents et 75 cents dans les territoires. Le ministère des Finances a annoncé ces taux le 22 décembre 2026, et ils entrent en vigueur le 1er janvier 2027.",
+        link: { label: "Lisez l'annonce officielle.", href: FIN_AUTO_2027_FR },
+      },
+      {
+        type: "p",
+        text: "Les kilomètres parcourus en 2026 suivent les taux de 2026, soit 73 cents et 67 cents dans les provinces, y compris dans la déclaration que vous produirez au printemps 2027. Les taux de 2027 ne visent que les kilomètres parcourus à compter du 1er janvier 2027.",
       },
       {
         type: "table",
-        caption: "Taux des allocations par kilomètre de l'ARC, 2026 (2027 pas encore publié)",
-        headers: ["Lieu", "5 000 premiers km", "Chaque km supplémentaire"],
+        caption:
+          "Allocation automobile 2027, 2026 et 2025 : taux par kilomètre de l'ARC, selon l'année où les kilomètres sont parcourus",
+        headers: ["Lieu et distance", "2027", "2026", "2025"],
         rows: [
-          ["Provinces", "73 cents", "67 cents"],
-          ["Territoires (Yukon, Territoires du Nord-Ouest, Nunavut)", "77 cents", "71 cents"],
+          ["Provinces, 5 000 premiers km", "77 cents", "73 cents", "72 cents"],
+          ["Provinces, chaque km supplémentaire", "71 cents", "67 cents", "66 cents"],
+          ["Territoires, 5 000 premiers km", "81 cents", "77 cents", "76 cents"],
+          ["Territoires, chaque km supplémentaire", "75 cents", "71 cents", "70 cents"],
         ],
       },
       {
         type: "p",
-        text: "Les territoires obtiennent 4 cents de plus par kilomètre aux deux paliers. Chaque montant de 2026 dépasse d'un cent celui de 2025, quand les taux étaient de 72 cents et 66 cents dans les provinces et de 76 cents et 70 cents dans les territoires. Le taux plus élevé couvre les 5 000 premiers kilomètres parcourus, et le taux plus bas s'applique à chaque kilomètre supplémentaire.",
+        text: "Les territoires (Yukon, Territoires du Nord-Ouest et Nunavut) obtiennent 4 cents de plus par kilomètre aux deux paliers. Chaque montant de 2027 dépasse de 4 cents celui de 2026. Le taux plus élevé couvre les 5 000 premiers kilomètres parcourus, et le taux plus bas s'applique à chaque kilomètre supplémentaire.",
       },
       {
         type: "p",
-        text: "Deux autres chiffres du même communiqué du ministère des Finances se confondent facilement avec le taux des allocations. Le taux des avantages relatifs aux frais de fonctionnement, 34 cents par kilomètre pour 2026 (31 cents pour les employés dont l'emploi principal consiste à vendre ou à louer des automobiles), sert à calculer l'avantage imposable d'un employé lorsque l'employeur paie les frais de fonctionnement d'une voiture qu'il fournit. Ce n'est pas un taux d'allocation. Le communiqué fixe aussi les plafonds qui s'appliquent bel et bien aux travailleurs autonomes : un plafond du coût en capital de 39 000 $ pour les voitures de tourisme de la catégorie 10.1 acquises le 1er janvier 2026 ou après, 1 100 $ par mois pour les frais de location déductibles et 350 $ par mois pour les intérêts sur les nouveaux prêts automobiles.",
+        text: "Deux autres chiffres du même communiqué du ministère des Finances se confondent facilement avec le taux des allocations. Le taux des avantages relatifs aux frais de fonctionnement, 36 cents par kilomètre pour 2027 (33 cents pour les employés dont l'emploi principal consiste à vendre ou à louer des automobiles), contre 34 et 31 cents en 2026, sert à calculer l'avantage imposable d'un employé lorsque l'employeur paie les frais de fonctionnement d'une voiture qu'il fournit. Ce n'est pas un taux d'allocation. Le communiqué fixe aussi les plafonds qui s'appliquent bel et bien aux travailleurs autonomes : le plafond du coût en capital des voitures de tourisme de la catégorie 10.1 passe à 40 000 $ avant taxes pour les véhicules acquis le 1er janvier 2027 ou après, contre 39 000 $ en 2026. Trois plafonds ne changent pas : 61 000 $ avant taxes pour les voitures de tourisme zéro émission de la catégorie 54, 1 100 $ par mois avant taxes pour les frais de location déductibles des nouveaux baux et 350 $ par mois pour les intérêts sur les nouveaux prêts automobiles.",
       },
       {
         type: "h2",
@@ -2687,7 +2723,11 @@ export const FR_ARTICLES: FrArticle[] = [
       },
       {
         type: "p",
-        text: "En général, non. Le taux prescrit repose sur un employeur qui paie un employé. Un propriétaire unique n'a pas d'employeur pour lui verser une allocation; le taux n'a donc rien à plafonner. Les pages de l'ARC pour les propriétaires uniques prévoient une autre méthode, et aucune ne donne de taux par kilomètre : il n'existe donc pas de taux kilométrique de l'ARC que le travailleur autonome puisse déduire.",
+        text: "En général, non. Le taux prescrit repose sur un employeur qui paie un employé. Un propriétaire unique n'a pas d'employeur pour lui verser une allocation; le taux n'a donc rien à plafonner. Les pages de l'ARC pour les propriétaires uniques prévoient une autre méthode, et aucune ne donne de taux par kilomètre : il n'existe donc pas de taux kilométrique de l'ARC que le travailleur autonome puisse déduire. Vous déduisez vos frais réels, et un registre établit la part d'entreprise.",
+        link: {
+          label: "Commencez votre registre avec notre modèle gratuit de registre de kilométrage.",
+          href: "/fr/modele-registre-kilometrage",
+        },
       },
       {
         type: "p",
@@ -2773,7 +2813,7 @@ export const FR_ARTICLES: FrArticle[] = [
       {
         type: "faq",
         q: "Quel est le taux kilométrique de l'ARC dans les territoires?",
-        a: "Pour 2026, il est de 77 cents par kilomètre pour les 5 000 premiers kilomètres et de 71 cents ensuite au Yukon, dans les Territoires du Nord-Ouest et au Nunavut, soit 4 cents de plus que dans les provinces. Les taux de 2027 n'avaient pas été publiés au 19 décembre 2026.",
+        a: "Pour 2027, il est de 81 cents par kilomètre pour les 5 000 premiers kilomètres et de 75 cents ensuite au Yukon, dans les Territoires du Nord-Ouest et au Nunavut, soit 4 cents de plus que dans les provinces. Pour les kilomètres parcourus en 2026, il est de 77 et 71 cents.",
       },
       {
         type: "faq",
@@ -2782,8 +2822,8 @@ export const FR_ARTICLES: FrArticle[] = [
       },
       {
         type: "faq",
-        q: "Le taux de 34 cents est-il la même chose que le taux kilométrique?",
-        a: "Non. Les 34 cents par kilomètre pour 2026 sont le taux des avantages relatifs aux frais de fonctionnement, qui sert à évaluer l'avantage imposable d'un employé lorsque l'employeur paie les frais de fonctionnement d'une voiture qu'il fournit. Le taux d'allocation est ce qu'un employeur peut verser par kilomètre d'affaires pour la voiture personnelle d'un employé.",
+        q: "Le taux de 36 cents est-il la même chose que le taux kilométrique?",
+        a: "Non. Les 36 cents par kilomètre pour 2027 (34 cents pour 2026) sont le taux des avantages relatifs aux frais de fonctionnement, qui sert à évaluer l'avantage imposable d'un employé lorsque l'employeur paie les frais de fonctionnement d'une voiture qu'il fournit. Le taux d'allocation est ce qu'un employeur peut verser par kilomètre d'affaires pour la voiture personnelle d'un employé.",
       },
       {
         type: "faq",
@@ -2798,6 +2838,11 @@ export const FR_ARTICLES: FrArticle[] = [
       {
         type: "sources",
         links: [
+          {
+            label:
+              "Ministère des Finances : plafonds et taux de 2027 pour les automobiles (22 décembre 2026)",
+            href: FIN_AUTO_2027_FR,
+          },
           {
             label:
               "Ministère des Finances : plafonds de 2026 pour les automobiles (14 janvier 2026)",
@@ -2826,7 +2871,7 @@ export const FR_ARTICLES: FrArticle[] = [
             href: `${VEHICLE_FR}/registres-vehicules-a-moteur.html`,
           },
         ],
-        checked: `Pages françaises de canada.ca consultées le 19 décembre 2026. Les taux des allocations pour automobile de 2027 n'avaient pas été publiés ce jour-là; les taux ci-dessus sont donc ceux de 2026. ${DISCLAIMER}`,
+        checked: `Chiffres de 2027 lus dans le communiqué du ministère des Finances le 23 décembre 2026; autres pages françaises de canada.ca consultées le 19 décembre 2026. ${DISCLAIMER}`,
       },
     ],
   }),

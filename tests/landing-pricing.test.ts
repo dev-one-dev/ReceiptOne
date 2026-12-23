@@ -131,7 +131,14 @@ test("landing pricing: no app-store subscription paragraph on /ca, /fr, /us", ()
     const pricing = section(p.html, "pricing");
     // The rest of the section is still there.
     assert.ok(pricing.includes(p.lang === "fr" ? "Tarifs" : "Pricing"), `${p.path} eyebrow`);
-    assert.ok(/(CAD |\$)\d/.test(pricing), `${p.path} shows prices`);
+    assert.ok(
+      (p.lang === "fr" ? /9,99\u00a0\$\u00a0CA/ : /(CAD |\$)\d/).test(pricing),
+      `${p.path} shows prices in its own format`,
+    );
+    if (p.lang === "fr") {
+      assert.ok(pricing.includes("Économisez 17\u00a0%"), "accented, no-break space before %");
+      assert.ok(!/CAD \d/.test(pricing), "/fr has no English price format");
+    }
     for (const phrase of [
       "To keep adding receipts after the trial",
       "To keep scanning receipts after the trial",
@@ -235,6 +242,8 @@ test("landing pricing: GST/HST worksheet and tax calendar close the CA list, abs
         assert.ok(!pricing.includes(f), `/us pricing has no "${f}"`);
       continue;
     }
+    const tax = p.lang === "fr" ? "TPS / TVH / TVP / TVQ" : "GST / HST / PST / QST";
+    assert.ok(pricing.includes(tax), `${p.path} lists the Quebec tax`);
     const [worksheet, calendar] = NEW[p.lang as "en" | "fr"];
     const home = p.lang === "fr" ? "Dépenses de bureau à domicile" : "Home office expenses";
     // Existing items keep their order; the two new ones follow home office.

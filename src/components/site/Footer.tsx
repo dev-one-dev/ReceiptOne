@@ -161,6 +161,8 @@ export function Footer({ region = "ca", now, trademarks = false }: FooterProps) 
   const { pathname } = useLocation();
   const lang: Lang = useLang() === "fr" && region === "ca" ? "fr" : "en";
   const t = FOOTER_COPY[lang];
+  // Taller tap targets on phones (/us keeps its own spacing).
+  const tap = region === "us" ? "" : "max-sm:inline-block max-sm:py-1";
   const home = region === "us" ? "/us" : lang === "fr" ? "/fr" : "/ca";
   const tagline =
     region === "us"
@@ -251,7 +253,7 @@ export function Footer({ region = "ca", now, trademarks = false }: FooterProps) 
                         href={isHashLink && region === "ca" ? `${home}${href}` : href}
                         hrefLang={en ? "en" : undefined}
                         onClick={isHashLink ? scrollToSection(href.slice(1)) : undefined}
-                        className="font-sans text-sm text-paper-60 transition-colors hover:text-paper"
+                        className={`font-sans text-sm text-paper-60 transition-colors hover:text-paper ${tap}`}
                       >
                         {label}
                         {en && EN_ONLY}
@@ -270,7 +272,7 @@ export function Footer({ region = "ca", now, trademarks = false }: FooterProps) 
                   <li key={label}>
                     <a
                       href={href}
-                      className="font-sans text-sm text-paper-60 transition-colors hover:text-paper"
+                      className={`font-sans text-sm text-paper-60 transition-colors hover:text-paper ${tap}`}
                     >
                       {label}
                     </a>
@@ -288,7 +290,7 @@ export function Footer({ region = "ca", now, trademarks = false }: FooterProps) 
                     <Link
                       to={href}
                       hrefLang={en ? "en" : undefined}
-                      className="font-sans text-sm text-paper-60 transition-colors hover:text-paper"
+                      className={`font-sans text-sm text-paper-60 transition-colors hover:text-paper ${tap}`}
                     >
                       {label}
                       {en && EN_ONLY}
@@ -300,7 +302,7 @@ export function Footer({ region = "ca", now, trademarks = false }: FooterProps) 
                   <button
                     type="button"
                     onClick={openConsentSettings}
-                    className="text-left font-sans text-sm text-paper-60 transition-colors hover:text-paper"
+                    className={`text-left font-sans text-sm text-paper-60 transition-colors hover:text-paper ${tap}`}
                   >
                     {t.cookieSettings}
                   </button>
@@ -343,7 +345,7 @@ export function Footer({ region = "ca", now, trademarks = false }: FooterProps) 
                 key={label}
                 to={href}
                 hrefLang={en ? "en" : undefined}
-                className="font-sans text-sm text-paper-60 transition-colors hover:text-paper-80"
+                className={`font-sans text-sm text-paper-60 transition-colors hover:text-paper-80 ${tap}`}
               >
                 {label}
                 {en && EN_ONLY}

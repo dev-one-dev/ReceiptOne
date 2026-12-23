@@ -223,6 +223,11 @@ function FrArticlePage() {
               <time dateTime={article.publishedAt}>{formatFrArticleDate(article.publishedAt)}</time>
             </div>
           </div>
+          {article.updatedLabel && (
+            <p className="mt-3 font-sans text-sm text-ink-60">
+              <time dateTime={article.updatedAt}>{article.updatedLabel}</time>
+            </p>
+          )}
         </PageContainer>
 
         <PageContainer className="pb-10">

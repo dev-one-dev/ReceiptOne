@@ -23,6 +23,12 @@ const SURFACE: Record<Surface, string> = {
   void: "bg-paper text-ink",
 };
 
+/**
+ * For the French trial label, 262px wide at 16px: below 360px it takes the 14px
+ * step and tighter padding, so it stays on one line inside the page margins.
+ */
+export const FR_CTA_NARROW = "max-[359px]:px-3 max-[359px]:text-sm";
+
 export function PrimaryCta({
   href,
   surface = "paper",

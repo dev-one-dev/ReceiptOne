@@ -1,10 +1,14 @@
 /**
  * Ad attribution capture.
  *
- * On the first client load, reads click IDs and UTM params from the URL and
- * stores them in a first-party cookie (ro_attr) that app.receipt-one.com can
- * read at sign-up. A visit without any of these params leaves an existing
- * cookie alone, so the last non-direct touch wins. No third-party tags.
+ * On the first client load, reads click IDs and UTM params from the URL. They
+ * are stored in a first-party cookie (ro_attr) that app.receipt-one.com can
+ * read at sign-up, but only with consent: until the visitor chooses "Accept
+ * all" they stay in this module's memory, which survives client-side
+ * navigation and nothing else. Declining, or having no stored "Accept all",
+ * removes the cookie. For a visitor who accepted, a visit without any of these
+ * params leaves an existing cookie alone, so the last non-direct touch wins.
+ * No third-party tags.
  *
  * The pure helpers (buildAttributionCookie etc.) take everything as
  * arguments so they can be tested without a browser.
@@ -108,14 +112,51 @@ export function buildAttributionCookie(input: {
   return cookie;
 }
 
-/** Client-only entry point. Safe to call anywhere; never throws. */
-export function captureAttribution(): void {
+/** Expiry strings for ro_attr: host-only, and on the shared parent domain. */
+export function buildAttributionDeletions(hostname: string): string[] {
+  const domain = cookieDomainFor(hostname);
+  return [undefined, domain]
+    .filter((d, i) => i === 0 || d)
+    .map((d) =>
+      [`${ATTRIBUTION_COOKIE}=`, ...(d ? [`Domain=${d}`] : []), "Path=/", "Max-Age=0"].join("; "),
+    );
+}
+
+/* Client entry points: safe to call anywhere, never throw. */
+
+/** This page load's landing URL and time. Memory only, never browser storage. */
+let landing: { search: string; pathname: string; now: Date } | null = null;
+
+/** Once per page load, with the stored cookie choice (null: none yet). */
+export function captureAttribution(consent: "granted" | "denied" | null): void {
+  if (typeof window === "undefined") return;
+  landing = {
+    search: window.location.search,
+    pathname: window.location.pathname,
+    now: new Date(),
+  };
+  if (consent === "granted") storeAttribution();
+  else deleteAttribution();
+}
+
+/** On "Accept all": writes ro_attr from memory, if the landing URL had params. */
+export function storeAttribution(): void {
   try {
-    if (typeof window === "undefined" || typeof document === "undefined") return;
-    const { search, pathname, hostname } = window.location;
-    const cookie = buildAttributionCookie({ search, pathname, hostname, now: new Date() });
+    if (!landing) return;
+    const cookie = buildAttributionCookie({ ...landing, hostname: window.location.hostname });
     if (cookie) document.cookie = cookie;
   } catch {
     // Attribution is best-effort; never break the page over it.
+  }
+}
+
+/** On decline or withdrawal, and on any load without a stored "Accept all". */
+export function deleteAttribution(): void {
+  try {
+    for (const cookie of buildAttributionDeletions(window.location.hostname)) {
+      document.cookie = cookie;
+    }
+  } catch {
+    // Best effort.
   }
 }

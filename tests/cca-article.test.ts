@@ -76,7 +76,7 @@ test("CCA guide: CA-only Tax Deductions article dated 2026-12-19, year only in t
   assert.equal(a.category, "Tax Deductions");
   assert.equal(a.regions, undefined, "defaults to CA only");
   assert.equal(a.publishedAt, "2026-12-19");
-  assert.equal(a.updatedAt, "2026-12-19");
+  assert.equal(a.updatedAt, "2026-12-23");
   assert.ok(!mod.US_ARTICLES.some((u) => u.slug === SLUG), "not a US article");
   assert.ok(page.matched, "renders");
   assert.equal(a.title, "Capital Cost Allowance When Self-Employed in Canada (2026)");
@@ -135,6 +135,7 @@ test("CCA guide: classes, rates, ceilings and rules as read on canada.ca", () =>
     /deduct their cost over a period of several years/,
     /\$39,000 before tax if acquired in 2026, \$38,000 if acquired in 2025/,
     /\$61,000 plus sales taxes/,
+    /From January 1, 2027, the Class 10\.1 ceiling is \$40,000/,
     /Class 12 specifically excludes electronic communication devices and electronic data processing equipment/,
     /list each Class 10\.1 vehicle separately/,
     /only on one-half of your net additions to a class/,
@@ -185,7 +186,7 @@ test("CCA guide: 5 FAQ items, FAQPage JSON-LD matches the visible text; Article 
   for (const { q, a: answer } of faq) assert.ok(text.includes(`${q} ${answer}`), q);
   const art = ld.find((j) => j["@type"] === "Article");
   assert.equal(art.datePublished, "2026-12-19");
-  assert.equal(art.dateModified, "2026-12-19");
+  assert.equal(art.dateModified, "2026-12-23");
   assert.equal(art.headline, a.title);
   const crumbs = ld.find((j) => j["@type"] === "BreadcrumbList");
   assert.equal(crumbs.itemListElement.at(-1).item, `https://receipt-one.com${PATH}`);
@@ -271,11 +272,11 @@ test("CCA guide: in /articles Part 01, linked once from the T2125 and phone guid
   }
 });
 
-test("CCA guide: sitemap lists it with lastmod 2026-12-19", () => {
+test("CCA guide: sitemap lists it with lastmod 2026-12-23", () => {
   const xml = readFileSync("public/sitemap.xml", "utf8");
   assert.match(
     xml,
-    new RegExp(`<loc>https://receipt-one\\.com${PATH}</loc><lastmod>2026-12-19</lastmod>`),
+    new RegExp(`<loc>https://receipt-one\\.com${PATH}</loc><lastmod>2026-12-23</lastmod>`),
   );
 });
 
