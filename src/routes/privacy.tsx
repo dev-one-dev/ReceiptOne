@@ -460,13 +460,28 @@ function PrivacyPage() {
             find receipts and invoices.
           </p>
           <p>
-            <strong>What we keep:</strong> the receipts and invoices we find, with their
-            attachments, in your ReceiptOne account until you delete them. An email that our filters
-            pick out as a possible receipt is kept for up to 7 days, even if it turns out not to be
-            a receipt, so that it can be read again at your request; after that, for emails that are
-            not receipts we keep no subject, address, or text. Emails that the filters set aside are
-            not saved at all. For 90 days we keep a technical record of the messages we processed
-            (date, score, result), so that a message is not processed twice.
+            <strong>What we keep:</strong> from a connected mailbox we keep the items below, each
+            for the time shown.
+          </p>
+          <BulletList
+            items={[
+              "The receipts and invoices we find. Each document (an attachment, or the text of the email saved as a PDF) is placed in your review queue with the details and the text read from it, its file name, and the sender, subject, and date of the email. It stays there until you save it as a receipt or delete it; a receipt you save stays in your account until you delete it.",
+              'A full copy of each email that our filters pick out as a possible receipt, whether or not it turns out to be a receipt. For 7 days the copy can be read again at your request. A clean-up that runs once a day then deletes it, so it is gone 7 to 8 days after the email was picked, or as soon as you disconnect the mailbox. An email larger than 25 MB, or one that was already seen, is not copied, read, or logged; only the technical record and the "seen before" record, described below, are kept for it.',
+              "A log entry for each picked email: the sender's name and address (for a forwarded message, also the original sender's), the subject, the date, the size of the email, the names, types, and sizes of its attachments, your mailbox's address, the message's identifier, the result of the sender authenticity check, the filter's score, the AI model's verdict, and what became of the email. If the email is judged not to be a receipt (or repeats a message already handled, or has no document we can read), the log entry is deleted 7 days after that decision. In every other case (a receipt was found, or the email could not be read or was refused: for example a processing error, no room left in your storage, a sender you blocked, or a failed sender check), the log entry is kept for up to 90 days from the day the email was picked.",
+              "A technical record of each picked message, with no sender, subject, or text: the message's date, the filter's score and the names of the filter rules it matched, the result, your answer if you tell us that a document is or is not a receipt, and, while a message waits its turn to be read or could not be fetched, the identifier your mail service gives it. Kept for 90 days, or until you disconnect the mailbox.",
+              "A \"seen before\" record, so that the same message is not read twice, including when it also reaches us through your ReceiptOne receipt address. It holds no sender, subject, or text: only fingerprints (one-way codes that cannot be turned back into the original) calculated from the message's identifier and from its sender's address, subject, and date, and the time the record was made. Kept for 775 days (about 25 months).",
+              "A record of each scan: when it ran, how it ended, and how many emails were looked at, set aside, picked, and found to be receipts. Kept for 90 days, or until you disconnect the mailbox.",
+              "While the mailbox is connected: its address, your settings for it, running totals of the emails looked at, picked, and found, the place where the next scan continues, and, for the day of its latest scan, how many emails were picked per sender domain, with the domain stored only as a fingerprint.",
+              "Sender rules you create (an address or a domain to block or to always import), until you delete them, and a note that your account has connected a mailbox, with the date, until your account is deleted.",
+            ]}
+          />
+          <p>
+            Emails that the filters set aside are not saved: we record no sender, subject, text, or
+            identifier of them, and only count them in the scan&apos;s totals. Deletion at the end
+            of a period above is automatic but not instant: it usually completes within a day after
+            the period ends. Deleting your ReceiptOne account deletes everything listed above
+            (Section 8.5); the counters that enforce our daily limits on emails read for your
+            account hold numbers only and are kept as that section describes.
           </p>
           <p>
             <strong>How it is processed:</strong> automated filters and an AI model running on
@@ -481,9 +496,12 @@ function PrivacyPage() {
           <p>
             <strong>Disconnecting:</strong> you can disconnect a mailbox at any time in the
             ReceiptOne web application. ReceiptOne then stops reading it and deletes its access
-            keys, its scan records, and any emails from it that are still being kept. Receipts
-            already found stay in your account. You can also remove ReceiptOne&apos;s permission in
-            your Google or Microsoft account.
+            keys, its address and settings, the copies of emails from it that are still being kept,
+            the technical records of its messages, and the records of its scans. Receipts already
+            found stay in your account. The log entries and the &quot;seen before&quot; records
+            described above are not deleted when you disconnect: they are deleted when their time
+            runs out, or when you delete your account. Your sender rules stay until you delete them.
+            You can also remove ReceiptOne&apos;s permission in your Google or Microsoft account.
           </p>
           <p>
             ReceiptOne&apos;s use and transfer to any other app of information received from Google

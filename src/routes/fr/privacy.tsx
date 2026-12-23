@@ -489,14 +489,30 @@ function FrenchPrivacyPage() {
             choisissez, et uniquement pour trouver des reçus et des factures.
           </p>
           <p>
-            <strong>Ce que nous conservons :</strong> les reçus et les factures trouvés, avec leurs
-            pièces jointes, dans votre compte ReceiptOne jusqu’à ce que vous les supprimiez. Un
-            courriel que nos filtres retiennent comme reçu possible est conservé pendant 7 jours au
-            plus, même s’il s’avère ne pas être un reçu, afin qu’il puisse être relu à votre
-            demande; par la suite, pour les courriels qui ne sont pas des reçus, nous ne conservons
-            ni objet, ni adresse, ni texte. Les courriels que les filtres écartent ne sont pas
-            enregistrés du tout. Pendant 90 jours, nous gardons une trace technique des messages
-            traités (date, pointage, résultat) afin qu’un message ne soit pas traité deux fois.
+            <strong>Ce que nous conservons :</strong> d’un compte de courriel connecté, nous
+            conservons les éléments ci-dessous, chacun pendant la durée indiquée.
+          </p>
+          <BulletList
+            items={[
+              "Les reçus et les factures trouvés. Chaque document (une pièce jointe, ou le texte du courriel enregistré en PDF) est placé dans votre file de vérification avec les renseignements et le texte qui y ont été lus, son nom de fichier, ainsi que l’expéditeur, l’objet et la date du courriel. Il y reste jusqu’à ce que vous l’enregistriez comme reçu ou le supprimiez; un reçu que vous enregistrez reste dans votre compte jusqu’à ce que vous le supprimiez.",
+              "Une copie complète de chaque courriel que nos filtres retiennent comme reçu possible, qu’il s’avère être un reçu ou non. Pendant 7 jours, la copie peut être relue à votre demande. Un nettoyage exécuté une fois par jour la supprime ensuite : elle disparaît donc de 7 à 8 jours après que le courriel a été retenu, ou dès que vous déconnectez le compte de courriel. Un courriel de plus de 25 Mo, ou un courriel déjà vu, n’est ni copié, ni lu, ni inscrit au journal; seuls la trace technique et l’enregistrement « déjà vu », décrits ci-dessous, sont conservés à son sujet.",
+              "Une entrée de journal pour chaque courriel retenu : le nom et l’adresse de l’expéditeur (pour un message transféré, aussi ceux de l’expéditeur d’origine), l’objet, la date, la taille du courriel, les noms, les types et les tailles de ses pièces jointes, l’adresse de votre compte de courriel, l’identifiant du message, le résultat de la vérification de l’authenticité de l’expéditeur, le pointage du filtre, le verdict du modèle d’IA et ce qu’il est advenu du courriel. Si le courriel est jugé ne pas être un reçu (ou répète un message déjà traité, ou ne contient aucun document que nous pouvons lire), l’entrée de journal est supprimée 7 jours après cette décision. Dans tous les autres cas (un reçu a été trouvé, ou le courriel n’a pas pu être lu ou a été refusé : par exemple une erreur de traitement, un espace de stockage plein, un expéditeur que vous avez bloqué ou un échec de la vérification de l’expéditeur), l’entrée de journal est conservée jusqu’à 90 jours à compter du jour où le courriel a été retenu.",
+              "Une trace technique de chaque message retenu, sans expéditeur, ni objet, ni texte : la date du message, le pointage du filtre et le nom des règles de filtrage qu’il a déclenchées, le résultat, votre réponse si vous nous indiquez qu’un document est ou n’est pas un reçu et, tant qu’un message attend son tour d’être lu ou n’a pas pu être récupéré, l’identifiant que lui donne votre service de courriel. Conservée 90 jours, ou jusqu’à ce que vous déconnectiez le compte de courriel.",
+              "Un enregistrement « déjà vu », pour qu’un même message ne soit pas lu deux fois, y compris s’il nous parvient aussi par votre adresse de reçus ReceiptOne. Il ne contient ni expéditeur, ni objet, ni texte : seulement des empreintes (des codes à sens unique, qui ne permettent pas de retrouver l’original) calculées à partir de l’identifiant du message et à partir de l’adresse de son expéditeur, de son objet et de sa date, ainsi que le moment où l’enregistrement a été créé. Conservé 775 jours (environ 25 mois).",
+              "Un relevé de chaque analyse : le moment où elle a eu lieu, la façon dont elle s’est terminée et le nombre de courriels examinés, écartés, retenus et reconnus comme reçus. Conservé 90 jours, ou jusqu’à ce que vous déconnectiez le compte de courriel.",
+              "Tant que le compte de courriel est connecté : son adresse, vos paramètres pour ce compte, le total cumulé des courriels examinés, retenus et trouvés, l’endroit où la prochaine analyse reprendra et, pour le jour de sa dernière analyse, le nombre de courriels retenus par domaine d’expéditeur, le domaine n’étant conservé que sous forme d’empreinte.",
+              "Les règles d’expéditeur que vous créez (une adresse ou un domaine à bloquer ou à toujours importer), jusqu’à ce que vous les supprimiez, et une note indiquant que votre compte a connecté un compte de courriel, avec la date, jusqu’à la suppression de votre compte.",
+            ]}
+          />
+          <p>
+            Les courriels que les filtres écartent ne sont pas enregistrés : nous n’en notons ni
+            l’expéditeur, ni l’objet, ni le texte, ni l’identifiant, et nous ne faisons que les
+            compter dans les totaux de l’analyse. La suppression à la fin d’une durée indiquée
+            ci-dessus est automatique, mais pas instantanée : elle est habituellement terminée dans
+            la journée qui suit la fin de cette durée. La suppression de votre compte ReceiptOne
+            supprime tout ce qui est énuméré ci-dessus (section 8.5); les compteurs qui appliquent
+            nos limites quotidiennes de courriels lus pour votre compte ne contiennent que des
+            nombres et sont conservés comme le décrit cette section.
           </p>
           <p>
             <strong>Comment c’est traité :</strong> des filtres automatisés et un modèle d’IA
@@ -512,9 +528,14 @@ function FrenchPrivacyPage() {
           <p>
             <strong>Déconnexion :</strong> vous pouvez déconnecter un compte de courriel en tout
             temps dans l’application Web ReceiptOne. ReceiptOne cesse alors de le lire et supprime
-            ses clés d’accès, ses journaux d’analyse et les courriels qui en proviennent et qui sont
-            encore conservés. Les reçus déjà trouvés restent dans votre compte. Vous pouvez aussi
-            retirer l’autorisation de ReceiptOne dans votre compte Google ou Microsoft.
+            ses clés d’accès, son adresse et ses paramètres, les copies de courriels qui en
+            proviennent et qui sont encore conservées, les traces techniques de ses messages et les
+            relevés de ses analyses. Les reçus déjà trouvés restent dans votre compte. Les entrées
+            de journal et les enregistrements « déjà vu » décrits ci-dessus ne sont pas supprimés à
+            la déconnexion : ils le sont à la fin de leur durée de conservation, ou lorsque vous
+            supprimez votre compte. Vos règles d’expéditeur restent jusqu’à ce que vous les
+            supprimiez. Vous pouvez aussi retirer l’autorisation de ReceiptOne dans votre compte
+            Google ou Microsoft.
           </p>
           <p>
             L’utilisation par ReceiptOne des informations reçues des API Google, et leur transfert à
