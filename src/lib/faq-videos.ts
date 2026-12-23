@@ -20,6 +20,8 @@ export type FaqVideo = {
   description: string;
   /** Whole seconds. */
   duration: number;
+  /** Upload date, for a clip re-recorded after FAQ_VIDEO_UPLOAD_DATE. */
+  uploadDate?: string;
   /** BCP 47 language of the clip's on-screen text, when not English. */
   inLanguage?: string;
 };
@@ -27,16 +29,30 @@ export type FaqVideo = {
 /** Every clip is 1280×720. */
 export const FAQ_VIDEO_WIDTH = 1280;
 export const FAQ_VIDEO_HEIGHT = 720;
-/** Shown in each clip's VideoObject JSON-LD. */
+/** Shown in each clip's VideoObject JSON-LD, unless the clip has its own uploadDate. */
 export const FAQ_VIDEO_UPLOAD_DATE = "2026-11-15";
 
-const clip = (id: string, title: string, description: string, duration: number): FaqVideo => ({
+/**
+ * A clip recorded again gets a new file name, so browsers don't show the
+ * cached one, and its own upload date.
+ */
+type Rerecorded = { file: string; uploadDate: string };
+const UPLOAD_RECEIPT: Rerecorded = { file: "upload-receipt-2026-12", uploadDate: "2026-12-23" };
+
+const clip = (
+  id: string,
+  title: string,
+  description: string,
+  duration: number,
+  again?: Rerecorded,
+): FaqVideo => ({
   id,
-  src: `/videos/faq/${id}.mp4`,
-  poster: `/videos/faq/${id}-poster.jpg`,
+  src: `/videos/faq/${again?.file ?? id}.mp4`,
+  poster: `/videos/faq/${again?.file ?? id}-poster.jpg`,
   title,
   description,
   duration,
+  ...(again ? { uploadDate: again.uploadDate } : {}),
 });
 
 export const FAQ_VIDEOS = {
@@ -50,7 +66,8 @@ export const FAQ_VIDEOS = {
     "upload-receipt",
     "Upload a receipt photo",
     "Upload a receipt photo: Add receipt → Choose from file, the AI fills in merchant, date, total and tax, then save. Bulk Upload reads several files dropped at once.",
-    38,
+    42,
+    UPLOAD_RECEIPT,
   ),
   "telegram-connect": clip(
     "telegram-connect",
@@ -90,13 +107,20 @@ export const FAQ_VIDEOS = {
   ),
 } satisfies Record<string, FaqVideo>;
 
-const clipFR = (id: string, title: string, description: string, duration: number): FaqVideo => ({
+const clipFR = (
+  id: string,
+  title: string,
+  description: string,
+  duration: number,
+  again?: Rerecorded,
+): FaqVideo => ({
   id,
-  src: `/videos/faq/fr/${id}.mp4`,
-  poster: `/videos/faq/fr/${id}-poster.jpg`,
+  src: `/videos/faq/fr/${again?.file ?? id}.mp4`,
+  poster: `/videos/faq/fr/${again?.file ?? id}-poster.jpg`,
   title,
   description,
   duration,
+  ...(again ? { uploadDate: again.uploadDate } : {}),
   inLanguage: "fr-CA",
 });
 
@@ -118,7 +142,8 @@ export const FAQ_VIDEOS_FR = {
     "upload-receipt",
     "Téléverser la photo d’un reçu",
     "Téléversez la photo d’un reçu : Ajouter un reçu → Choisir un fichier, l’IA remplit le commerçant, la date, le total et les taxes, puis enregistrez. Téléversement groupé lit plusieurs fichiers déposés en une fois.",
-    42,
+    41,
+    UPLOAD_RECEIPT,
   ),
   "telegram-connect": clipFR(
     "telegram-connect",

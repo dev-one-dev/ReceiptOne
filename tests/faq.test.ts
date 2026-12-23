@@ -526,7 +526,7 @@ test("faq videos: VideoObject JSON-LD matches the embedded clips", () => {
       assert.equal(o.description, v.description);
       assert.equal(o.thumbnailUrl, `https://receipt-one.com${v.poster}`);
       assert.equal(o.contentUrl, `https://receipt-one.com${v.src}`);
-      assert.equal(o.uploadDate, "2026-11-15");
+      assert.equal(o.uploadDate, id === "upload-receipt" ? "2026-12-23" : "2026-11-15");
       assert.equal(o.duration, mod.isoDuration(v.duration));
       assert.match(o.duration, /^PT\d+S$/);
       if (isFr(routeId)) {
@@ -543,7 +543,7 @@ test("faq videos: French clips only on /fr/faq", async () => {
   // Titles and durations from the recorder's faq-clips-fr.json.
   const META: Record<string, [string, number]> = {
     "add-receipt-manual": ["Ajouter un reçu manuellement", 28],
-    "upload-receipt": ["Téléverser la photo d’un reçu", 42],
+    "upload-receipt": ["Téléverser la photo d’un reçu", 41],
     "telegram-connect": ["Connecter Telegram", 17],
     "add-trip": ["Enregistrer un trajet", 39],
     "home-office": ["Calculer la déduction pour bureau à domicile", 40],
@@ -556,8 +556,10 @@ test("faq videos: French clips only on /fr/faq", async () => {
     const v = mod.FAQ_VIDEOS_FR[id];
     assert.equal(v.title, title);
     assert.equal(v.duration, duration);
-    assert.equal(v.src, `/videos/faq/fr/${id}.mp4`);
-    assert.equal(v.poster, `/videos/faq/fr/${id}-poster.jpg`);
+    // Re-recorded clips have a new file name.
+    const file = id === "upload-receipt" ? "upload-receipt-2026-12" : id;
+    assert.equal(v.src, `/videos/faq/fr/${file}.mp4`);
+    assert.equal(v.poster, `/videos/faq/fr/${file}-poster.jpg`);
     assert.ok(!/flout|rien d.autre/i.test(v.description), `${id} has no recording note`);
   }
   // No English page references the French files, in its head or its HTML.

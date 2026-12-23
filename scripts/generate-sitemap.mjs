@@ -58,13 +58,13 @@ export const PAGE_LASTMOD = {
   "/ca/mileage-log-template": "2026-11-16",
   "/ca/tax-deadlines": "2026-11-16",
   "/contact": "2026-10-18",
-  "/faq": "2026-12-21",
+  "/faq": "2026-12-23",
   "/fr": "2026-12-22",
   "/fr/articles": "2026-12-22",
   "/fr/comptables": "2026-12-22",
   "/fr/contact": "2026-10-18",
   "/fr/echeances-fiscales": "2026-11-14",
-  "/fr/faq": "2026-12-21",
+  "/fr/faq": "2026-12-23",
   "/fr/integrations": "2026-12-21",
   "/fr/integrations/freshbooks": "2026-12-21",
   "/fr/integrations/quickbooks": "2026-12-21",
@@ -79,7 +79,7 @@ export const PAGE_LASTMOD = {
   "/us": "2026-11-14",
   "/us/articles": "2026-11-14",
   "/us/contact": "2026-10-18",
-  "/us/faq": "2026-12-21",
+  "/us/faq": "2026-12-23",
 };
 
 /**

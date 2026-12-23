@@ -251,7 +251,7 @@ export function faqVideosJsonLd(items: { videos?: FaqVideo[] }[]) {
     description: v.description,
     thumbnailUrl: url(v.poster),
     contentUrl: url(v.src),
-    uploadDate: FAQ_VIDEO_UPLOAD_DATE,
+    uploadDate: v.uploadDate ?? FAQ_VIDEO_UPLOAD_DATE,
     duration: isoDuration(v.duration),
     ...(v.inLanguage ? { inLanguage: v.inLanguage } : {}),
   }));
