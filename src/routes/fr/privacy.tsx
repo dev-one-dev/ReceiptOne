@@ -164,7 +164,7 @@ function FrenchPrivacyPage() {
         <>
           <FrenchPrecedenceNote />
           <p className="text-sm font-medium text-muted-foreground">
-            Dernière mise à jour : 22 décembre 2026
+            Dernière mise à jour : 23 décembre 2026
           </p>
           <h1 className="mt-3 font-display text-4xl font-semibold tracking-normal sm:text-5xl">
             ReceiptOne — Politique de confidentialité
@@ -322,9 +322,9 @@ function FrenchPrivacyPage() {
           </p>
           <BulletList
             items={[
-              "Un témoin interne essentiel nommé « ro_consent », qui conserve votre choix relatif aux témoins (« granted » [accepté] ou « denied » [refusé]) pendant 12 mois, afin que nous ne vous le redemandions pas à chaque visite.",
+              "Un témoin interne essentiel nommé « ro_consent », qui conserve votre choix relatif aux témoins (« granted » [accepté] ou « denied » [refusé]), et son complément « ro_consent_v », qui conserve la version de l’avis sur les témoins auquel vous avez répondu, tous deux pendant 12 mois, afin que nous ne vous le redemandions pas à chaque visite.",
               "Un témoin interne nommé « ro_attr », placé uniquement après que vous avez choisi « Tout accepter » dans notre bandeau sur les témoins, si vous êtes arrivé par un lien comportant des paramètres de campagne publicitaire (comme utm_source, utm_campaign ou des identifiants de clic comme gclid), qui conserve ces paramètres, la page sur laquelle vous êtes arrivé et l’heure pendant 90 jours, afin que nous sachions quelle campagne a amené un visiteur et puissions la créditer si vous vous inscrivez. Si vous refusez par la suite, nous supprimons ce témoin.",
-              "Des témoins de Google Analytics nommés « _ga » et « _ga_<ID> », placés uniquement après que vous avez accepté les témoins d’analyse. Google Analytics (Google LLC) reçoit votre adresse IP, des renseignements sur votre navigateur et votre appareil, les pages que vous consultez et les boutons sur lesquels vous cliquez (comme les liens d’inscription ou vers les magasins d’applications), et nous l’utilisons pour mesurer les visites du site. Si vous refusez par la suite, nous supprimons ces témoins et Google Analytics cesse la collecte.",
+              "Des témoins de Google Analytics nommés « _ga » et « _ga_<ID> », placés uniquement après que vous avez accepté les témoins d’analyse. Google Analytics (Google LLC) reçoit votre adresse IP, des renseignements sur votre navigateur et votre appareil, les pages que vous consultez sur receipt-one.com et dans notre application Web, les boutons sur lesquels vous cliquez (comme les liens d’inscription ou vers les magasins d’applications) et le fait que vous vous inscrivez et de quelle façon, et nous l’utilisons pour mesurer les visites du site Web et de l’application Web. Si vous refusez par la suite, nous supprimons ces témoins et Google Analytics cesse la collecte.",
               "Google reCAPTCHA v3, par l’intermédiaire de Firebase App Check, sur chaque page, pour protéger notre formulaire de contact et nos services contre les abus automatisés. reCAPTCHA recueille votre adresse IP, des renseignements sur votre navigateur et votre appareil ainsi que des signaux d’interaction, et peut placer des témoins de Google.",
               "Google Fonts, qui reçoit votre adresse IP et des renseignements sur votre navigateur lorsque la page charge ses polices.",
               "Un témoin interne et une entrée de stockage local nommés « ro_referral », placés uniquement lorsque vous ouvrez un lien de parrainage (receipt-one.com/r/...), qui conservent le code de parrainage pendant 30 jours afin que le parrainage soit crédité si vous vous inscrivez plus tard.",
@@ -688,8 +688,8 @@ function FrenchPrivacyPage() {
             ],
             [
               "Google Analytics (Google LLC) — uniquement si vous acceptez les témoins d’analyse",
-              "Votre adresse IP, des renseignements sur votre navigateur et votre appareil, les pages que vous consultez sur receipt-one.com, les boutons sur lesquels vous cliquez et les témoins de Google Analytics",
-              "Mesure des visites du site Web et du rendement de nos publicités",
+              "Votre adresse IP, des renseignements sur votre navigateur et votre appareil, les pages que vous consultez sur receipt-one.com et dans l’application Web ReceiptOne, les boutons sur lesquels vous cliquez, le fait que vous vous inscrivez et de quelle façon, et les témoins de Google Analytics",
+              "Mesure des visites du site Web et de l’application Web, et du rendement de nos publicités",
               "États-Unis — à l’extérieur du Canada",
             ],
             [

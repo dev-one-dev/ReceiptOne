@@ -23,14 +23,14 @@ type BannerCopy = {
 const COPY: Record<Lang, BannerCopy> = {
   en: {
     title: "We use a few cookies",
-    body: "Essential cookies keep the site working. With your OK, Google Analytics cookies measure visits and our own cookie remembers which link brought you here. Choose Essential only and no analytics code loads. See our",
+    body: "Essential cookies keep the site working. With your OK, Google Analytics cookies measure visits, PostHog measures how our web app is used and reports its errors, and our own cookie remembers which link brought you here. Choose Essential only and no analytics code loads. See our",
     link: "Cookie Policy",
     accept: "Accept all",
     essential: "Essential only",
   },
   fr: {
     title: "Nous utilisons quelques témoins",
-    body: "Les témoins essentiels font fonctionner le site. Avec votre accord, les témoins de Google Analytics mesurent les visites et notre propre témoin retient le lien qui vous a amené ici. Choisissez Essentiels seulement et aucun code d'analyse n'est chargé. Consultez notre",
+    body: "Les témoins essentiels font fonctionner le site. Avec votre accord, les témoins de Google Analytics mesurent les visites, PostHog mesure l'utilisation de notre application web et signale ses erreurs, et notre propre témoin retient le lien qui vous a amené ici. Choisissez Essentiels seulement et aucun code d'analyse n'est chargé. Consultez notre",
     link: "Politique relative aux témoins",
     accept: "Tout accepter",
     essential: "Essentiels seulement",

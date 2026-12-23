@@ -160,7 +160,7 @@ function PrivacyPage() {
       header={
         <>
           <p className="text-sm font-medium text-muted-foreground">
-            Last updated: December 22, 2026
+            Last updated: December 23, 2026
           </p>
           <h1 className="mt-3 font-display text-4xl font-semibold tracking-normal sm:text-5xl">
             ReceiptOne — Privacy Policy
@@ -311,9 +311,9 @@ function PrivacyPage() {
           </p>
           <BulletList
             items={[
-              'An essential first-party cookie named "ro_consent", which stores your cookie choice ("granted" or "denied") for 12 months so we don\'t ask again on every visit.',
+              'An essential first-party cookie named "ro_consent", which stores your cookie choice ("granted" or "denied"), and its companion "ro_consent_v", which stores the version of the cookie notice you answered, both for 12 months so we don\'t ask again on every visit.',
               'A first-party cookie named "ro_attr", set only after you choose "Accept all" in our cookie banner, if you arrived from a link that carries ad campaign parameters (such as utm_source, utm_campaign, or click IDs like gclid), which stores those parameters, the page you landed on, and the time for 90 days, so we know which campaign brought a visitor and can credit it if you sign up. If you later decline, we remove this cookie.',
-              'Google Analytics cookies named "_ga" and "_ga_<ID>", set only after you accept analytics cookies. Google Analytics (Google LLC) receives your IP address, browser and device information, the pages you view, and the buttons you click (such as sign-up or app-store links), and we use it to measure site visits. If you later decline, we remove these cookies and Google Analytics stops collecting.',
+              'Google Analytics cookies named "_ga" and "_ga_<ID>", set only after you accept analytics cookies. Google Analytics (Google LLC) receives your IP address, browser and device information, the pages you view on receipt-one.com and in our web app, the buttons you click (such as sign-up or app-store links), and whether and how you sign up, and we use it to measure visits to the website and the web app. If you later decline, we remove these cookies and Google Analytics stops collecting.',
               "Google reCAPTCHA v3, through Firebase App Check, on every page to protect our contact form and services from automated abuse. reCAPTCHA collects your IP address, browser and device information, and interaction signals, and may set Google cookies.",
               "Google Fonts, which receives your IP address and browser information when the page loads its fonts.",
               'A first-party cookie and local storage entry named "ro_referral", set only when you open a referral link (receipt-one.com/r/...), which stores the referral code for 30 days so a referral is credited if you sign up later.',
@@ -648,8 +648,8 @@ function PrivacyPage() {
             ],
             [
               "Google Analytics (Google LLC) — only if you accept analytics cookies",
-              "Your IP address, browser and device information, the pages you view on receipt-one.com, the buttons you click, and Google Analytics cookies",
-              "Measuring website visits and the performance of our ads",
+              "Your IP address, browser and device information, the pages you view on receipt-one.com and in the ReceiptOne web app, the buttons you click, whether and how you sign up, and Google Analytics cookies",
+              "Measuring visits to our website and web app and the performance of our ads",
               "United States — outside Canada",
             ],
             [
