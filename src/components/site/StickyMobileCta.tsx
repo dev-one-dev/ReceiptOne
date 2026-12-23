@@ -27,7 +27,16 @@ const END = '[data-cta-location="final_cta"], footer[data-cta-location="footer"]
  * The :has() variant keeps it away while the cookie banner, which sits in the
  * same place, is open.
  */
-export function StickyMobileCta({ lang, href = ROUTES.signup }: { lang: Lang; href?: string }) {
+export function StickyMobileCta({
+  lang,
+  href = ROUTES.signup,
+  label,
+}: {
+  lang: Lang;
+  href?: string;
+  /** Replaces the trial label (and names the bar) when the bar links elsewhere. */
+  label?: string;
+}) {
   const [visible, setVisible] = useState(false);
   const t = COPY[lang];
 
@@ -58,7 +67,7 @@ export function StickyMobileCta({ lang, href = ROUTES.signup }: { lang: Lang; hr
       />
       <div
         role="region"
-        aria-label={t.label}
+        aria-label={label ?? t.label}
         data-sticky-cta={visible ? "visible" : "hidden"}
         data-cta-location="sticky_mobile"
         className={`fixed inset-x-0 bottom-0 z-40 border-t border-hairline bg-paper px-4 pt-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))] transition-[opacity,translate,visibility] duration-200 motion-reduce:transition-none md:hidden print:hidden [body:has(#cookie-consent-title)_&]:hidden ${
@@ -66,7 +75,7 @@ export function StickyMobileCta({ lang, href = ROUTES.signup }: { lang: Lang; hr
         }`}
       >
         <PrimaryCta href={href} className="sm:w-full">
-          {t.cta}
+          {label ?? t.cta}
         </PrimaryCta>
       </div>
     </>

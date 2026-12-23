@@ -100,6 +100,7 @@ function HeroPhoto({ lang }: { lang: Lang }) {
 /** /ca/accountants and /fr/comptables, on the integration pages' layout. */
 export function AccountantsPage({ lang, now }: { lang: Lang; now: string }) {
   const t = SHARE_COPY[lang];
+  const shareHref = `${ACCOUNTANTS_PATHS[lang]}#${SHARE_ID[lang]}`;
   return (
     <IntegrationPage
       lang={lang}
@@ -113,15 +114,16 @@ export function AccountantsPage({ lang, now }: { lang: Lang; now: string }) {
           data-cta-location="hero"
           className="mt-4 flex flex-col gap-3 sm:flex-row sm:flex-wrap"
         >
-          <PrimaryCta href={`${ACCOUNTANTS_PATHS[lang]}#${SHARE_ID[lang]}`}>
-            {t.heroShare}
-          </PrimaryCta>
+          <PrimaryCta href={shareHref}>{t.heroShare}</PrimaryCta>
           <a href={accountantsCtaHref(lang)} className={SECONDARY}>
             {t.heroTrial}
           </a>
         </div>
       }
       heroMedia={<HeroPhoto lang={lang} />}
+      // Accountants have free access: on /ca/accountants the phone bar repeats
+      // the hero's first action. /fr/comptables keeps the trial button.
+      stickyCta={lang === "en" ? { href: shareHref, label: t.heroShare } : undefined}
     >
       <ShareWithClients lang={lang} />
     </IntegrationPage>

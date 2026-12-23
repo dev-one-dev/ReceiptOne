@@ -7,7 +7,7 @@ import { Toaster } from "@/components/ui/sonner";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { NotFoundBeaver } from "@/components/site/NotFoundBeaver";
-import { langOf } from "@/lib/locales";
+import { isUsPath, langOf } from "@/lib/locales";
 import { captureAttribution } from "@/lib/attribution";
 import { CookieConsent } from "@/components/site/CookieConsent";
 
@@ -84,9 +84,11 @@ export const Route = createRootRoute({
 
 function RootShell({ children }: { children: React.ReactNode }) {
   // /fr pages are Canadian French; everything else stays "en".
-  const lang = langOf(useLocation().pathname) === "fr" ? "fr-CA" : "en";
+  const { pathname } = useLocation();
+  const lang = langOf(pathname) === "fr" ? "fr-CA" : "en";
+  // data-region="us" scopes shared styles that differ on /us (styles.css).
   return (
-    <html lang={lang}>
+    <html lang={lang} data-region={isUsPath(pathname) ? "us" : undefined}>
       <head>
         <HeadContent />
       </head>

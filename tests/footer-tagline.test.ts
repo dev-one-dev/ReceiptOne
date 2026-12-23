@@ -18,7 +18,7 @@ test("footer tagline: same colour token as the column links", () => {
   // Every link / button in the three nav columns.
   const links = [
     ...SRC.matchAll(
-      /className="((?:text-left )?font-sans text-sm text-paper-\d+ transition-colors hover:text-paper)"/g,
+      /className=\{`((?:text-left )?font-sans text-sm text-paper-\d+ transition-colors hover:text-paper)\$\{tap\}`\}/g,
     ),
   ].map((m) => m[1]);
   assert.ok(links.length >= 4, `column link items found (${links.length})`);

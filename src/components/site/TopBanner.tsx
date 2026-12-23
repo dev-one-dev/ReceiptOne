@@ -17,6 +17,14 @@ const POSTER_SIZE = {
 
 const MASCOT_FILTER = { filter: "brightness(1.15) contrast(1.08)" };
 
+/** The visitor asked for less motion or less data. Browser only. */
+function prefersStill(): boolean {
+  const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+  return (
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches || connection?.saveData === true
+  );
+}
+
 /** True once the window `load` event has fired (immediately if it already has). */
 function useWindowLoaded(): boolean {
   const [loaded, setLoaded] = useState(false);
@@ -50,7 +58,11 @@ export function TopBanner({
       : fr
         ? "Mascotte castor portant une casquette canadienne et lisant un reçu"
         : "Beaver mascot wearing a Canadian cap, reading a receipt";
-  const videoReady = useWindowLoaded();
+  const loaded = useWindowLoaded();
+  // /ca and /fr keep the poster, and never request the video, for visitors who
+  // prefer less motion or data. `loaded` is false on the server and in the
+  // first client render, so this is only read after hydration.
+  const videoReady = loaded && (region === "us" || !prefersStill());
   const [videoPlaying, setVideoPlaying] = useState(false);
   return (
     <section
@@ -124,6 +136,7 @@ export function TopBanner({
               gap={fr ? 52 : 56}
               className="relative z-10 mt-6"
               badgeAlign="lg:justify-start"
+              noCardAlways={region !== "us"}
             />
           </div>
 

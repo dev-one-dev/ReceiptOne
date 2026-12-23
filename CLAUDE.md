@@ -82,6 +82,10 @@ The goal is a compact, information-dense layout — not an airy marketing scroll
 pt-24 pb-4          ← top clears the fixed header; minimal bottom air
 ```
 
+Exception: the integration, accountants and integrations hub templates
+(`IntegrationPage`, `IntegrationsHubPage`) add `lg:pt-28`. From `lg` the fixed
+header is 92px tall, so `pt-24` left the breadcrumb 4px below it.
+
 Breadcrumb below the eyebrow label: `mb-2`
 
 ### Section wrapper

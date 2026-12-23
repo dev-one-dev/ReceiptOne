@@ -251,11 +251,22 @@ test("accountants: links out, share block, both CTAs and the sticky bar", async 
     assert.ok(html.includes(`>${ORIGIN}${p.home}</p>`), "the link to copy is shown");
     assert.ok(
       (html.match(/\/signup\?utm_source=landing&amp;utm_medium=accountants-page/g) ?? []).length >=
-        3,
+        2,
     );
     assert.equal(html.split("data-sticky-cta").length - 1, 1);
     for (const [, id] of html.matchAll(new RegExp(`href="${p.path}#([^"]+)"`, "g")))
       assert.ok(html.includes(`id="${id}"`), `#${id}`);
+    // /ca/accountants: the phone bar repeats the hero's first action, not the
+    // trial. /fr/comptables keeps the trial.
+    if (p.lang === "fr") {
+      assert.match(html.slice(html.indexOf("data-sticky-cta")), /<a href="[^"]*\/signup/);
+      continue;
+    }
+    const bar = html.slice(html.indexOf("data-sticky-cta"));
+    const heroLabel = /data-hero-cta[^>]*><a href="[^"]*#[^"]*"[^>]*>([^<]*)</.exec(html)?.[1];
+    const barLink = /<a href="([^"]*)"[^>]*>([^<]*)</.exec(bar)!;
+    assert.match(barLink[1], new RegExp(`^${p.path}#`));
+    assert.equal(barLink[2], heroLabel);
   }
 });
 

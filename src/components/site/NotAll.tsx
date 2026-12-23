@@ -144,7 +144,11 @@ export function NotAll({ region = "ca" }: { region?: "ca" | "us" }) {
             sizes itself). Columns are doubled (4 on sm, 6 on lg) with each
             card spanning two, so the incomplete last row can still centre
             itself: card 4 starts at column 2 on lg, card 5 at column 2 on sm. */}
-        <div className="grid grid-cols-1 auto-rows-fr items-stretch gap-4 sm:grid-cols-4 lg:grid-cols-6">
+        {/* /ca and /fr on phones: one column, so each card takes its own
+            height, with smaller mascots. */}
+        <div
+          className={`grid grid-cols-1 ${region === "us" ? "auto-rows-fr" : "auto-rows-auto sm:auto-rows-fr"} items-stretch gap-4 sm:grid-cols-4 lg:grid-cols-6`}
+        >
           {FEATURES.map((f, i) => (
             <div
               key={f.title}
@@ -164,7 +168,9 @@ export function NotAll({ region = "ca" }: { region?: "ca" | "us" }) {
                 {/* Fixed-height mascot box, identical on all five cards; the
                     image fills it bottom-aligned so shorter artwork never
                     shortens the card. */}
-                <div className="mt-auto flex h-48 items-end justify-center px-6 pt-2 sm:h-52">
+                <div
+                  className={`mt-auto flex ${region === "us" ? "h-48" : "h-32"} items-end justify-center px-6 pt-2 sm:h-52`}
+                >
                   <img
                     src={f.img}
                     alt={f.alt}
