@@ -43,7 +43,7 @@ const mod = await loadArticleRenderer<{
   articleFaq: (a: ArticleLike) => { q: string; a: string }[];
   articleWordCount: (a: ArticleLike) => number;
   articleDisplayTitle: (a: ArticleLike) => string;
-}>("us-guides-test");
+}>("us-guides-test", { fullUsSite: true });
 
 /** The first three rewritten guides (ea7a5c5), which link each other. */
 const FIRST_GUIDES = [

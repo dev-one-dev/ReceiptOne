@@ -5,6 +5,7 @@
  * structure renders the same way. Used by /us/articles/$slug and, with
  * lang="fr", by /fr/articles/$slug.
  */
+import type { ReactNode } from "react";
 import { CheckCircle2 } from "lucide-react";
 import { FAQ_HEADING, type Article, type ContentBlock } from "@/lib/articles";
 import type { Lang } from "@/lib/locales";
@@ -191,9 +192,11 @@ function QuickAnswer({ text, lang }: { text: string; lang: Lang }) {
 function ReceiptOneHelps({
   helps,
   lang,
+  cta,
 }: {
   helps: NonNullable<Article["receiptOneHelps"]>;
   lang: Lang;
+  cta?: ReactNode;
 }) {
   return (
     <aside
@@ -213,15 +216,17 @@ function ReceiptOneHelps({
               </li>
             ))}
           </ul>
-          <p className="mt-4 font-sans text-body">
-            <a
-              href={helps.link.href}
-              data-no-anim
-              className="font-medium text-ink underline underline-offset-2 hover:text-ink-80"
-            >
-              {helps.link.label}
-            </a>
-          </p>
+          {cta ?? (
+            <p className="mt-4 font-sans text-body">
+              <a
+                href={helps.link.href}
+                data-no-anim
+                className="font-medium text-ink underline underline-offset-2 hover:text-ink-80"
+              >
+                {helps.link.label}
+              </a>
+            </p>
+          )}
         </div>
       </div>
     </aside>
@@ -229,7 +234,16 @@ function ReceiptOneHelps({
 }
 
 /** Body blocks, with the optional helps box inserted before the FAQ heading (or at the end). */
-export function ArticleBody({ article, lang = "en" }: { article: Article; lang?: Lang }) {
+export function ArticleBody({
+  article,
+  lang = "en",
+  helpsCta,
+}: {
+  article: Article;
+  lang?: Lang;
+  /** Replaces the helps box's closing link (the US guides, while /us is on hold). */
+  helpsCta?: ReactNode;
+}) {
   const heading = ARTICLE_LABELS[lang].faqHeading;
   const faqAt = article.body.findIndex((b) => b.type === "h2" && b.text === heading);
   const split = faqAt === -1 ? article.body.length : faqAt;
@@ -237,7 +251,9 @@ export function ArticleBody({ article, lang = "en" }: { article: Article; lang?:
     <>
       {article.quickAnswer && <QuickAnswer text={article.quickAnswer} lang={lang} />}
       {article.body.slice(0, split).map((block, i) => renderBlock(block, i, lang))}
-      {article.receiptOneHelps && <ReceiptOneHelps helps={article.receiptOneHelps} lang={lang} />}
+      {article.receiptOneHelps && (
+        <ReceiptOneHelps helps={article.receiptOneHelps} lang={lang} cta={helpsCta} />
+      )}
       {article.body.slice(split).map((block, i) => renderBlock(block, split + i, lang))}
     </>
   );

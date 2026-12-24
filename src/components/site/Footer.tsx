@@ -9,6 +9,7 @@ import { AppQr } from "@/components/site/AppQr";
 import { useLang } from "@/lib/use-lang";
 import type { Lang } from "@/lib/locales";
 import { openConsentSettings } from "@/lib/consent";
+import { US_COMING_SOON, US_SITE_ENABLED } from "@/lib/us-site";
 import { FOOTER_GRID_LG, TaxDeadlines } from "@/components/site/TaxDeadlines";
 
 /**
@@ -68,6 +69,12 @@ function productLinks(region: "ca" | "us", lang: Lang): FooterLink[] {
       { label: "Articles", href: "/fr/articles" },
       { label: "Centre d'aide", href: "/fr/faq" },
       { label: "Nous joindre", href: "/fr/contact" },
+    ];
+  if (region === "us" && !US_SITE_ENABLED)
+    return [
+      { label: "Articles", href: "/us/articles" },
+      { label: "Help Center", href: "/faq" },
+      { label: "Contact", href: "/contact" },
     ];
   const prefix = region === "us" ? "/us" : "";
   return [
@@ -161,11 +168,17 @@ export function Footer({ region = "ca", now, trademarks = false }: FooterProps) 
   const { pathname } = useLocation();
   const lang: Lang = useLang() === "fr" && region === "ca" ? "fr" : "en";
   const t = FOOTER_COPY[lang];
+  // The US site is on hold: no sign-up, store badges or QR code (src/lib/us-site.ts).
+  const onHold = region === "us" && !US_SITE_ENABLED;
+  const accountLinks = onHold
+    ? ACCOUNT_LINKS[lang].filter(({ href }) => href !== ROUTES.signup)
+    : ACCOUNT_LINKS[lang];
   // Taller tap targets on phones (/us keeps its own spacing).
   const tap = region === "us" ? "" : "max-sm:inline-block max-sm:py-1";
   const home = region === "us" ? "/us" : lang === "fr" ? "/fr" : "/ca";
-  const tagline =
-    region === "us"
+  const tagline = onHold
+    ? US_COMING_SOON
+    : region === "us"
       ? "Snap a receipt, get an IRS-ready report. For US freelancers and contractors who'd rather work than do paperwork."
       : lang === "fr"
         ? "Un reçu photographié, un rapport prêt pour l'ARC. Pour les travailleurs autonomes et les contractuels du Canada qui préfèrent travailler plutôt que remplir des papiers."
@@ -233,7 +246,7 @@ export function Footer({ region = "ca", now, trademarks = false }: FooterProps) 
 
             {/* App download (QR + store badges), lg and up only; stays inside
                 the brand column. */}
-            <AppQr lang={lang} region={region} variant="dark" className="mt-4" />
+            {!onHold && <AppQr lang={lang} region={region} variant="dark" className="mt-4" />}
           </div>
 
           {/* Nav columns: 3 across below lg. At lg, a subgrid on columns 2-6 with
@@ -268,7 +281,7 @@ export function Footer({ region = "ca", now, trademarks = false }: FooterProps) 
             <div className="lg:col-start-3">
               <p className="eyebrow">{t.account}</p>
               <ul className="mt-2 space-y-1.5">
-                {ACCOUNT_LINKS[lang].map(({ label, href }) => (
+                {accountLinks.map(({ label, href }) => (
                   <li key={label}>
                     <a
                       href={href}
@@ -317,10 +330,12 @@ export function Footer({ region = "ca", now, trademarks = false }: FooterProps) 
 
         {/* Store badges below lg — one row, left-aligned. At lg and up the
             badges live in the brand column's app block (AppQr) instead. */}
-        <div className="mt-6 flex items-center gap-2 lg:hidden">
-          <StoreBadge platform="apple" region={region} variant="dark" size="sm" />
-          <StoreBadge platform="google" region={region} variant="dark" size="sm" />
-        </div>
+        {!onHold && (
+          <div className="mt-6 flex items-center gap-2 lg:hidden">
+            <StoreBadge platform="apple" region={region} variant="dark" size="sm" />
+            <StoreBadge platform="google" region={region} variant="dark" size="sm" />
+          </div>
+        )}
 
         {/* Oversized wordmark — decorative; the logo above is the accessible name.
             The logo's own lettering at 100% of the content box, so it spans the

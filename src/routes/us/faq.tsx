@@ -1,11 +1,16 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, redirect } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { FaqAccordion, CATEGORIZED_FAQ_US, faqItemsUS } from "@/components/site/Faq";
 import { pageSEO, breadcrumbJsonLd, faqJsonLd, faqVideosJsonLd, regionHreflang } from "@/lib/seo";
+import { US_SITE_ENABLED } from "@/lib/us-site";
 
 export const Route = (createFileRoute as any)("/us/faq")({
+  // On hold: middleware.ts redirects requests; this covers in-app navigation.
+  beforeLoad: () => {
+    if (!US_SITE_ENABLED) throw redirect({ to: "/faq", statusCode: 307 });
+  },
   head: () => {
     const seo = pageSEO({
       path: "/us/faq",

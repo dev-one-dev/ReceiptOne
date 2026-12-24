@@ -7,11 +7,16 @@ import { loadTs } from "../scripts/lib/load-ts.mjs";
  * (302, it depends on the visitor), every other redirect stays permanent (301).
  */
 
-const { middleware, appUrl } = (await loadTs(`
+const { middleware, appUrl, US_SITE_ENABLED } = (await loadTs(`
   import middleware from "./middleware";
   export { appUrl } from "@/lib/external";
+  export { US_SITE_ENABLED } from "@/lib/us-site";
   export { middleware };
-`)) as { middleware: (r: Request) => Response; appUrl: (p: string) => string };
+`)) as {
+  middleware: (r: Request) => Response;
+  appUrl: (p: string) => string;
+  US_SITE_ENABLED: boolean;
+};
 
 const ORIGIN = "https://receipt-one.com";
 const VARY = "Accept-Language, X-Vercel-IP-Country";
@@ -22,7 +27,13 @@ function root(headers: Record<string, string>) {
 
 test("middleware: / is a 302 geo redirect, Location and Vary unchanged", () => {
   const cases: [Record<string, string>, string][] = [
-    [{ "x-vercel-ip-country": "US" }, "/us"],
+    // /us only while the US site is on (src/lib/us-site.ts).
+    [{ "x-vercel-ip-country": "US" }, US_SITE_ENABLED ? "/us" : "/ca"],
+    [{ "x-vercel-ip-country": "US", "accept-language": "fr" }, US_SITE_ENABLED ? "/us" : "/ca"],
+    [
+      { "x-vercel-ip-country": "US", cookie: "region=us; ro_region=us; country=US" },
+      US_SITE_ENABLED ? "/us" : "/ca",
+    ],
     [{ "x-vercel-ip-country": "CA", "accept-language": "fr-CA,fr;q=0.9,en;q=0.8" }, "/fr"],
     [{ "x-vercel-ip-country": "CA", "accept-language": "en-CA,fr;q=0.9" }, "/ca"],
     [{ "x-vercel-ip-country": "FR", "accept-language": "fr" }, "/ca"],
@@ -33,6 +44,22 @@ test("middleware: / is a 302 geo redirect, Location and Vary unchanged", () => {
     assert.equal(res.status, 302, JSON.stringify(headers));
     assert.equal(res.headers.get("location"), `${ORIGIN}${path}`, JSON.stringify(headers));
     assert.equal(res.headers.get("vary"), VARY);
+  }
+});
+
+test("middleware: /us/faq and /us/contact are 307s to the shared pages while /us is on hold", () => {
+  for (const [path, to] of [
+    ["/us/faq", "/faq"],
+    ["/us/faq/", "/faq"],
+    ["/us/contact?utm_source=x", "/contact?utm_source=x"],
+  ]) {
+    const res = middleware(new Request(`${ORIGIN}${path}`)) as Response | undefined;
+    if (US_SITE_ENABLED) {
+      assert.equal(res, undefined, `${path} is served`);
+      continue;
+    }
+    assert.equal(res?.status, 307, path);
+    assert.equal(res?.headers.get("location"), `${ORIGIN}${to}`, path);
   }
 });
 

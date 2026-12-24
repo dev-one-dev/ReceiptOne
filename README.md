@@ -30,7 +30,7 @@ See [CHANGELOG.md](./CHANGELOG.md) for what changed in September 2026.
 This repository is the public-facing landing site for ReceiptOne. It serves two regional storefronts:
 
 - `/ca` — Canada (beaver mascot, CAD pricing, CRA tax context)
-- `/us` — United States (eagle mascot, USD pricing, IRS tax context)
+- `/us` — United States (eagle mascot, USD pricing, IRS tax context). On hold as "Coming soon" while `US_SITE_ENABLED` in `src/lib/us-site.ts` is `false`; to bring it back, set it to `true`, run `npm run sitemap && npm run llms`, and push
 
 The site includes:
 - Regional landing pages with hero video, feature highlights, pricing, and FAQ
@@ -135,7 +135,7 @@ figma-craft-39/
 
 | Route | Description |
 |---|---|
-| `/` | Geo redirect (301): US visitors to `/us`, everyone else to `/ca` (canonical) |
+| `/` | Geo redirect (302): French-speaking visitors in Canada to `/fr`, US visitors to `/us` (only while the US site is on), everyone else to `/ca` (canonical) |
 | `/ca`, `/us` | Regional landing pages |
 | `/articles`, `/articles/:slug`, `/us/articles/...` | Articles |
 | `/faq`, `/us/faq` | FAQ pages |
@@ -337,7 +337,7 @@ run:
 
 ```bash
 npm run indexnow                       # every URL in public/sitemap.xml
-npm run indexnow -- https://receipt-one.com/us/faq   # or only specific URLs
+npm run indexnow -- https://receipt-one.com/faq   # or only specific URLs
 ```
 
 This pings IndexNow (Bing, Yandex and the other participating engines) at

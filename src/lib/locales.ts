@@ -8,6 +8,8 @@
  * Only list genuine equivalents. A Canadian page with no French version
  * (most articles, for now) is simply absent from FRENCH_PAGES.
  */
+import { US_SITE_ENABLED } from "@/lib/us-site";
+
 export type Lang = "en" | "fr";
 
 /**
@@ -63,11 +65,13 @@ export const FRENCH_PAGES: Record<string, string> = {
   ),
 };
 
-/** Canadian English page -> its US equivalent. */
+/**
+ * Canadian English page -> its US equivalent. While the US site is on hold
+ * (src/lib/us-site.ts) only the guides count: /us is a noindexed holding page
+ * and the other two redirect, so no page may name them as an alternate.
+ */
 export const US_PAGES: Record<string, string> = {
-  "/ca": "/us",
-  "/faq": "/us/faq",
-  "/contact": "/us/contact",
+  ...(US_SITE_ENABLED ? { "/ca": "/us", "/faq": "/us/faq", "/contact": "/us/contact" } : {}),
   "/articles": "/us/articles",
 };
 

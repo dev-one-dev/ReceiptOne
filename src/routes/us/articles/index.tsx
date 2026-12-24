@@ -6,6 +6,8 @@ import { ArticlesSection } from "@/components/site/ArticlesSection";
 import { pageSEO, breadcrumbJsonLd, SITE_URL, regionHreflang } from "@/lib/seo";
 import { US_ARTICLES, US_ARTICLES_INDEX_INDEXABLE } from "@/lib/articles.us";
 import { NOINDEX_FOLLOW } from "@/lib/articles";
+import { UsComingSoonBlock } from "@/components/site/UsComingSoon";
+import { US_SITE_ENABLED } from "@/lib/us-site";
 
 export const Route = (createFileRoute as any)("/us/articles/")({
   head: () => {
@@ -93,7 +95,7 @@ function USArticlesIndexPage() {
         region="us"
       />
 
-      <CtaBanner />
+      {US_SITE_ENABLED ? <CtaBanner /> : <UsComingSoonBlock />}
 
       <Footer region="us" />
     </main>

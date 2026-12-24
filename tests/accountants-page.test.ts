@@ -4,6 +4,8 @@ import { mkdirSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { build, type Plugin } from "esbuild";
+// @ts-expect-error -- plain .mjs build script, no type declarations
+import { PAGE_LASTMOD } from "../scripts/generate-sitemap.mjs";
 
 /**
  * /ca/accountants and /fr/comptables: title, H1, meta, hreflang pair, schema
@@ -84,7 +86,8 @@ await build({
     resolveDir: process.cwd(),
     loader: "tsx",
   },
-  alias: { "@": resolve("src") },
+  // The full US pages, also while /us is on hold (src/lib/us-site.ts).
+  alias: { "@/lib/us-site": resolve("tests/lib/us-site-on.ts"), "@": resolve("src") },
   plugins: [rawImports],
   bundle: true,
   packages: "external",
@@ -293,5 +296,6 @@ test("accountants: in the sitemap with alternates; /us/faq lastmod follows its c
     assert.ok(entry(p.path).includes(`hreflang="en-CA" href="${ORIGIN}/ca/accountants"`));
     assert.ok(entry(p.path).includes(`hreflang="fr-CA" href="${ORIGIN}/fr/comptables"`));
   }
-  assert.ok(entry("/us/faq").includes("<lastmod>2026-12-21</lastmod>"));
+  // Read from the script: /us/faq leaves the sitemap while the US site is on hold.
+  assert.ok(PAGE_LASTMOD["/us/faq"] >= "2026-12-21");
 });

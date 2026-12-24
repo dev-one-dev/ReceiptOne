@@ -10,26 +10,35 @@ import { loadTs } from "../scripts/lib/load-ts.mjs";
  * the sitemap, never disallowed in robots.txt.
  */
 
-const { appLinkPlatform, appLinkTarget, middleware, matcher, APP_STORE_URL, PLAY_STORE_URL } =
-  (await loadTs(`
+const {
+  appLinkPlatform,
+  appLinkTarget,
+  middleware,
+  matcher,
+  APP_STORE_URL,
+  PLAY_STORE_URL,
+  US_SITE_ENABLED,
+} = (await loadTs(`
     import middleware, { config } from "./middleware";
     export { appLinkPlatform, appLinkTarget } from "@/lib/app-link";
     export { APP_STORE_URL, PLAY_STORE_URL } from "@/lib/stores";
+    export { US_SITE_ENABLED } from "@/lib/us-site";
     export const matcher = config.matcher;
     export { middleware };
   `)) as {
-    appLinkPlatform: (ua: string | null) => "ios" | "android" | "other";
-    appLinkTarget: (o: {
-      userAgent: string | null;
-      search: string;
-      country: string | null;
-      origin: string;
-    }) => string;
-    middleware: (r: Request) => Response;
-    matcher: string[];
-    APP_STORE_URL: { ca: string; us: string };
-    PLAY_STORE_URL: string;
-  };
+  appLinkPlatform: (ua: string | null) => "ios" | "android" | "other";
+  appLinkTarget: (o: {
+    userAgent: string | null;
+    search: string;
+    country: string | null;
+    origin: string;
+  }) => string;
+  middleware: (r: Request) => Response;
+  matcher: string[];
+  US_SITE_ENABLED: boolean;
+  APP_STORE_URL: { ca: string; us: string };
+  PLAY_STORE_URL: string;
+};
 
 const UA = {
   iphone:
@@ -108,7 +117,9 @@ test("app link: Android -> Google Play with the UTMs in referrer", () => {
 test("app link: everything else -> pricing, query string kept", () => {
   assert.equal(target(UA.windows), `${ORIGIN}/ca${QR_QUERY}#pricing`);
   assert.equal(target(UA.mac, QR_QUERY, "CA"), `${ORIGIN}/ca${QR_QUERY}#pricing`);
-  assert.equal(target(UA.mac, QR_QUERY, "US"), `${ORIGIN}/us${QR_QUERY}#pricing`);
+  // US visitors get /us only while the US site is on (src/lib/us-site.ts).
+  const us = US_SITE_ENABLED ? "/us" : "/ca";
+  assert.equal(target(UA.mac, QR_QUERY, "US"), `${ORIGIN}${us}${QR_QUERY}#pricing`);
   assert.equal(target(null, ""), `${ORIGIN}/ca#pricing`);
 });
 

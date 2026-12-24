@@ -23,6 +23,8 @@ import {
 } from "@/lib/articles";
 import { articleHreflang, getHelpCenterArticle, getHelpCenterRelated } from "@/lib/help-center";
 import { US_ARTICLES } from "@/lib/articles.us";
+import { UsComingSoonBlock, UsComingSoonNote } from "@/components/site/UsComingSoon";
+import { US_SITE_ENABLED } from "@/lib/us-site";
 
 export const Route = (createFileRoute as any)("/us/articles/$slug")({
   // Unknown slug -> notFound(), which SSR answers with a real 404 status.
@@ -274,7 +276,10 @@ function USArticleDetailPage() {
 
         {/* Article body */}
         <div className="mx-auto max-w-[760px] px-4 pb-16 sm:px-6 lg:px-0">
-          <ArticleBody article={article} />
+          <ArticleBody
+            article={article}
+            helpsCta={US_SITE_ENABLED ? undefined : <UsComingSoonNote className="mt-4" />}
+          />
           <CorrectionLine
             lang="en"
             title={articleDisplayTitle(article)}
@@ -312,7 +317,8 @@ function USArticleDetailPage() {
         </section>
       )}
 
-      <CtaBanner />
+      {/* On hold: the note sits in the "How ReceiptOne helps" box, once per guide. */}
+      {US_SITE_ENABLED ? <CtaBanner /> : !article.receiptOneHelps && <UsComingSoonBlock />}
       <Footer region="us" />
     </main>
   );

@@ -1,4 +1,5 @@
 import { APP_STORE_URL, PLAY_STORE_URL } from "./stores";
+import { US_SITE_ENABLED } from "./us-site";
 
 /**
  * The smart app link, /app (printed on the QR code). One URL for CA, FR and US
@@ -34,8 +35,8 @@ const APPLE_CT_MAX = 40;
  *   <utm_source>-<utm_medium>. Truncated to Apple's 40 characters.
  * - Android: the Play listing, with the UTMs URL-encoded into `referrer`
  *   (what the Play Console's acquisition report reads).
- * - Anything else: /us#pricing for US visitors, /ca#pricing otherwise, with
- *   the query string kept so the site's own attribution sees the UTMs.
+ * - Anything else: /us#pricing for US visitors (only while the US site is
+ *   enabled, src/lib/us-site.ts), /ca#pricing otherwise, with the query string kept so the site's own attribution sees the UTMs.
  */
 export function appLinkTarget({
   userAgent,
@@ -77,7 +78,7 @@ export function appLinkTarget({
       return url.toString();
     }
     default: {
-      const url = new URL(isUs ? "/us" : "/ca", origin);
+      const url = new URL(US_SITE_ENABLED && isUs ? "/us" : "/ca", origin);
       url.search = params.toString();
       url.hash = "pricing";
       return url.toString();

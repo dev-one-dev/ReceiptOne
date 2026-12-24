@@ -88,8 +88,9 @@ test("noindex: no CA article or the CA articles index carries a robots meta", as
 
 test("noindex: no other route emits noindex", () => {
   // Allowed: the US article routes (flag-driven), the article 404 branches,
-  // and the /r referral redirect.
+  // the /r referral redirect, and /us while it is on hold (tests/us-on-hold.test.ts).
   const allowed = new Set([
+    "src/routes/us/index.tsx",
     "src/routes/us/articles/$slug.tsx",
     "src/routes/us/articles/index.tsx",
     "src/routes/articles/$slug.tsx",

@@ -11,6 +11,9 @@
  * articles whose `indexable` is false, and /us/articles while
  * US_ARTICLES_INDEX_INDEXABLE is false (both in src/lib/articles.us.ts).
  *
+ * While US_SITE_ENABLED (src/lib/us-site.ts) is false, /us, /us/faq and
+ * /us/contact are left out too: a noindexed holding page and two redirects.
+ *
  * Every other page's lastmod is the explicit date in PAGE_LASTMOD below. The
  * output depends only on source, never on the clock or on git, so a build
  * reproduces the committed sitemap byte for byte (Vercel clones are shallow,
@@ -84,7 +87,7 @@ export const PAGE_LASTMOD = {
 
 /**
  * Routes excluded from the sitemap.
- * "/" is a geo redirect (301 to /ca or /us), never a canonical page.
+ * "/" is a geo redirect (302 to /ca, /fr or /us), never a canonical page.
  */
 const EXCLUDE = new Set(["/"]);
 
@@ -140,12 +143,16 @@ export async function generateSitemap() {
     import { isArticleIndexable } from "@/lib/articles";
     import { US_ARTICLES, US_ARTICLES_INDEX_INDEXABLE } from "@/lib/articles.us";
     import { FR_ARTICLES } from "@/lib/articles.fr";
+    import { US_SITE_ENABLED } from "@/lib/us-site";
     const dated = (list) =>
       list.filter(isArticleIndexable).map((a) => [a.slug, a.updatedAt || a.publishedAt]);
     export const ca = dated(ARTICLES);
     export const us = dated(US_ARTICLES);
     export const fr = dated(FR_ARTICLES);
-    export const noindexPages = US_ARTICLES_INDEX_INDEXABLE ? [] : ["/us/articles"];
+    export const noindexPages = [
+      ...(US_ARTICLES_INDEX_INDEXABLE ? [] : ["/us/articles"]),
+      ...(US_SITE_ENABLED ? [] : ["/us", "/us/faq", "/us/contact"]),
+    ];
   `);
   const noindex = new Set(articles.noindexPages);
   const { alternatesOf } = await loadTs(`

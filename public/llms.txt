@@ -1,6 +1,6 @@
 # ReceiptOne
 
-> ReceiptOne is a receipt, expense and mileage tracker for freelancers, contractors and small businesses in Canada and the United States. Scan a receipt and it reads the merchant, date, total and tax amounts; log trips for mileage; and export PDF and CSV expense reports for your accountant or your own filing.
+> ReceiptOne is a receipt, expense and mileage tracker for freelancers, contractors and small businesses in Canada. A US version is coming soon. Scan a receipt and it reads the merchant, date, total and tax amounts; log trips for mileage; and export PDF and CSV expense reports for your accountant or your own filing.
 
 ReceiptOne organizes records; it is not a tax filing service and does not calculate tax refunds. Subscriptions are bought in the mobile app through the App Store or Google Play and can be cancelled there at any time.
 
@@ -12,9 +12,7 @@ ReceiptOne organizes records; it is not a tax filing service and does not calcul
 
 ## United States
 
-- [Landing page](https://receipt-one.com/us): sales tax tracking and IRS-ready expense reports.
-- Prices: Weekly USD 2.99 per week; Monthly USD 7.99 per month; Yearly USD 79.99 per year. All plans include a 7-day free trial and the same features.
-- Included: Unlimited receipt scanning, Forward e-mail receipts, Expense & mileage tracking, Sales tax tracking, IRS-ready expense reports, Multi-device sync, In-app support, iOS, Android and web apps, Telegram bot for quick reports, Home office expenses.
+- ReceiptOne for the US is coming soon. ReceiptOne is available in Canada today.
 
 ## Canada (French)
 
@@ -27,7 +25,6 @@ ReceiptOne organizes records; it is not a tax filing service and does not calcul
 ## Apps
 
 - [App Store (Canada)](https://apps.apple.com/ca/app/receiptone-expense-tracker/id6755740822)
-- [App Store (United States)](https://apps.apple.com/us/app/receiptone-expense-tracker/id6755740822)
 - [Google Play](https://play.google.com/store/apps/details?id=com.appfyl.checkapp)
 
 ## Docs
@@ -36,6 +33,4 @@ ReceiptOne organizes records; it is not a tax filing service and does not calcul
 - [Tax guides for US freelancers](https://receipt-one.com/us/articles): IRS expense rules, Schedule C, mileage and deductions
 - [For accountants (Canada)](https://receipt-one.com/ca/accountants): free, read-only access to clients' reports and receipts
 - [Help Center (Canada)](https://receipt-one.com/faq): frequently asked questions
-- [Help Center (US)](https://receipt-one.com/us/faq): frequently asked questions
 - [Contact (Canada)](https://receipt-one.com/contact)
-- [Contact (US)](https://receipt-one.com/us/contact)

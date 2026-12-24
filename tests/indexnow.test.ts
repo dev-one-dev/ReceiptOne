@@ -33,7 +33,7 @@ test("indexnow: every sitemap <loc>, nothing else, in order", () => {
   const urls = sitemapUrls(sitemap);
   assert.ok(urls.length > 40);
   assert.deepEqual(urls, locs);
-  assert.ok(urls.includes("https://receipt-one.com/us/faq"));
+  assert.ok(urls.includes("https://receipt-one.com/us/articles"));
   assert.ok(!urls.some((u: string) => u.includes("hreflang") || u.includes("<")));
 });
 

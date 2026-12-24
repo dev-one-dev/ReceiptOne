@@ -4,6 +4,7 @@ import logoMark from "@/assets/figma/logo-mark.svg";
 import logoWordmark from "@/assets/figma/logo-wordmark.svg";
 import { ROUTES, type AppRoute } from "@/lib/routes";
 import { FRENCH_PAGES, US_PAGES, canadianPageOf, langOf, type Lang } from "@/lib/locales";
+import { US_SITE_ENABLED } from "@/lib/us-site";
 
 /** Header copy. French follows the portal's own labels (authPage, nav). */
 const COPY: Record<Lang, Record<string, string>> = {
@@ -18,6 +19,8 @@ const COPY: Record<Lang, Record<string, string>> = {
     changeRegion: "Change region",
     canada: "Canada",
     usa: "USA",
+    comingSoon: "Coming soon",
+    articles: "Articles",
     openMenu: "Open menu",
     closeMenu: "Close menu",
     primary: "Primary",
@@ -35,6 +38,8 @@ const COPY: Record<Lang, Record<string, string>> = {
     changeRegion: "Changer de région",
     canada: "Canada",
     usa: "États-Unis",
+    comingSoon: "Bientôt",
+    articles: "Articles",
     openMenu: "Ouvrir le menu",
     closeMenu: "Fermer le menu",
     primary: "Navigation principale",
@@ -66,6 +71,9 @@ export function Header() {
   const navigate = useNavigate();
   const isUS = location.pathname.startsWith("/us");
   const current: "ca" | "us" = isUS ? "us" : "ca";
+  // The US site is on hold (src/lib/us-site.ts): US pages keep only Articles
+  // and Log in, with no landing sections to link to and no trial button.
+  const onHold = isUS && !US_SITE_ENABLED;
   const lang = langOf(location.pathname);
   const t = COPY[lang];
   const home: AppRoute = isUS ? "/us" : lang === "fr" ? "/fr" : "/ca";
@@ -241,15 +249,30 @@ export function Header() {
             <FlagCanada className="size-6 shrink-0 sm:size-7" />
             <span>{t.canada}</span>
           </button>
-          <button
-            role="menuitem"
-            type="button"
-            onClick={() => select("us")}
-            className="flex w-full items-center gap-2.5 px-4 py-2.5 text-left text-body font-medium hover:bg-ink-05"
-          >
-            <FlagUSA className="size-6 shrink-0 sm:size-7" />
-            <span>{t.usa}</span>
-          </button>
+          {US_SITE_ENABLED ? (
+            <button
+              role="menuitem"
+              type="button"
+              onClick={() => select("us")}
+              className="flex w-full items-center gap-2.5 px-4 py-2.5 text-left text-body font-medium hover:bg-ink-05"
+            >
+              <FlagUSA className="size-6 shrink-0 sm:size-7" />
+              <span>{t.usa}</span>
+            </button>
+          ) : (
+            // Shown, not offered: no handler and no tab stop.
+            <div
+              role="menuitem"
+              aria-disabled="true"
+              className="flex w-full cursor-default items-center gap-2.5 px-4 py-2.5 text-left text-body font-medium whitespace-nowrap text-ink-60"
+            >
+              <FlagUSA className="size-6 shrink-0 opacity-60 grayscale sm:size-7" />
+              <span>{t.usa}</span>
+              <span className="ml-auto rounded-pill bg-ink-05 px-2 py-0.5 font-mono text-nav font-normal uppercase tracking-mono">
+                {t.comingSoon}
+              </span>
+            </div>
+          )}
         </div>
       )}
     </div>
@@ -323,7 +346,13 @@ export function Header() {
 
           <div className="hidden flex-1 items-center justify-center gap-3 lg:flex">
             <ul className="flex items-center gap-3 font-sans text-body font-medium text-ink">
-              {isUS ? (
+              {onHold ? (
+                <li>
+                  <a href="/us/articles" data-no-anim className={desktopNavClass}>
+                    {t.articles}
+                  </a>
+                </li>
+              ) : isUS ? (
                 <>
                   <li>
                     <button
@@ -384,12 +413,14 @@ export function Header() {
               >
                 {t.login}
               </a>
-              <a
-                href={ROUTES.signup}
-                className={`shrink-0 whitespace-nowrap rounded-pill bg-ink px-3 py-2 font-display text-body font-semibold text-paper transition-opacity hover:opacity-90${compactLg}`}
-              >
-                {t.join}
-              </a>
+              {!onHold && (
+                <a
+                  href={ROUTES.signup}
+                  className={`shrink-0 whitespace-nowrap rounded-pill bg-ink px-3 py-2 font-display text-body font-semibold text-paper transition-opacity hover:opacity-90${compactLg}`}
+                >
+                  {t.join}
+                </a>
+              )}
             </div>
 
             <button
@@ -416,7 +447,11 @@ export function Header() {
             className="absolute left-0 right-0 top-full z-40 mt-2 rounded-card border border-hairline bg-white/95 p-3 shadow-[0_16px_48px_rgba(0,0,0,0.12)] backdrop-blur-xl lg:hidden"
           >
             <div className="flex flex-col gap-0.5 border-b border-hairline pb-2">
-              {isUS ? (
+              {onHold ? (
+                <a href="/us/articles" data-no-anim className={mobileNavBtnClass}>
+                  {t.articles}
+                </a>
+              ) : isUS ? (
                 <>
                   <button
                     type="button"
@@ -451,13 +486,15 @@ export function Header() {
               >
                 {t.login}
               </a>
-              <a
-                href={ROUTES.signup}
-                onClick={() => setMobileNavOpen(false)}
-                className="block w-full rounded-pill bg-ink py-3 text-center font-display text-body font-semibold text-paper transition-opacity hover:opacity-90"
-              >
-                {t.join}
-              </a>
+              {!onHold && (
+                <a
+                  href={ROUTES.signup}
+                  onClick={() => setMobileNavOpen(false)}
+                  className="block w-full rounded-pill bg-ink py-3 text-center font-display text-body font-semibold text-paper transition-opacity hover:opacity-90"
+                >
+                  {t.join}
+                </a>
+              )}
             </div>
           </div>
         )}
@@ -547,10 +584,12 @@ function LogoWordmark({ compact = false }: { compact?: boolean }) {
   );
 }
 
+// rounded-pill on both flags: the clipPath id repeats across the header's hidden
+// desktop copy, and a clipPath in a display:none copy does not clip on phones.
 function FlagCanada({ className }: { className?: string }) {
   return (
     <svg
-      className={className}
+      className={`rounded-pill ${className ?? ""}`}
       viewBox="0 0 24 24"
       xmlns="http://www.w3.org/2000/svg"
       aria-label="Canada"
@@ -577,7 +616,7 @@ function FlagCanada({ className }: { className?: string }) {
 function FlagUSA({ className }: { className?: string }) {
   return (
     <svg
-      className={className}
+      className={`rounded-pill ${className ?? ""}`}
       viewBox="0 0 24 24"
       xmlns="http://www.w3.org/2000/svg"
       aria-label="USA"

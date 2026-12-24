@@ -1,5 +1,6 @@
 import { APP_URL, appUrl } from "./src/lib/external";
 import { appLinkResponse } from "./src/lib/app-link";
+import { US_SITE_ENABLED } from "./src/lib/us-site";
 
 export const config = {
   matcher: [
@@ -11,6 +12,8 @@ export const config = {
     "/dashboard/:path*",
     "/helpdesk",
     "/helpdesk/:path*",
+    "/us/faq",
+    "/us/contact",
     "/articles/how-long-keep-receipts-canada",
     "/articles/cra-receipt-rules-canadian-freelancer",
     "/articles/cra-acceptable-receipt-requirements",
@@ -76,7 +79,14 @@ const MERGED_ARTICLES: Record<string, string> = {
     "/us/articles/self-employed-tax-deductions-us",
 };
 
-export default function middleware(request: Request) {
+/** While the US site is on hold, its help pages send visitors to the shared ones. */
+const US_ON_HOLD: Record<string, string> = {
+  "/us/faq": "/faq",
+  "/us/contact": "/contact",
+};
+
+/** Returns nothing to let the request through to the site. */
+export default function middleware(request: Request): Response | undefined {
   const url = new URL(request.url);
   const { pathname } = url;
 
@@ -106,8 +116,17 @@ export default function middleware(request: Request) {
     return Response.redirect(url.toString(), 301);
   }
 
+  // On hold: temporary, so nothing remembers it once the US site is back.
+  const usHelpPage = US_ON_HOLD[pathname.replace(/\/$/, "")];
+  if (usHelpPage) {
+    if (US_SITE_ENABLED) return undefined;
+    url.pathname = usHelpPage;
+    return Response.redirect(url.toString(), 307);
+  }
+
   // The bare root is never a page of its own. /ca is the canonical version
-  // (and the hreflang x-default); US visitors go to /us, and Canadian
+  // (and the hreflang x-default); US visitors go to /us (only while
+  // the US site is enabled, src/lib/us-site.ts), and Canadian
   // visitors whose browser prefers French go to /fr. Country alone never
   // picks French: a Canadian with an English (or any non-French) browser
   // still lands on /ca. Temporary (302), because the target depends on the
@@ -117,7 +136,7 @@ export default function middleware(request: Request) {
   const country = request.headers.get("x-vercel-ip-country");
   const prefersFrench =
     country === "CA" && preferredLanguage(request.headers.get("accept-language")) === "fr";
-  url.pathname = country === "US" ? "/us" : prefersFrench ? "/fr" : "/ca";
+  url.pathname = US_SITE_ENABLED && country === "US" ? "/us" : prefersFrench ? "/fr" : "/ca";
   return new Response(null, {
     status: 302,
     headers: { Location: url.toString(), Vary: "Accept-Language, X-Vercel-IP-Country" },

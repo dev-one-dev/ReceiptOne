@@ -1,10 +1,15 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { ContactForm } from "@/components/site/ContactForm";
 import { pageSEO, breadcrumbJsonLd, regionHreflang } from "@/lib/seo";
+import { US_SITE_ENABLED } from "@/lib/us-site";
 
 export const Route = (createFileRoute as any)("/us/contact")({
+  // On hold: middleware.ts redirects requests; this covers in-app navigation.
+  beforeLoad: () => {
+    if (!US_SITE_ENABLED) throw redirect({ to: "/contact", statusCode: 307 });
+  },
   head: () => {
     const seo = pageSEO({
       path: "/us/contact",

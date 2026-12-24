@@ -7,6 +7,8 @@ import { build, type Plugin } from "esbuild";
  * Server-renders the CA and US article routes through TanStack Router, the
  * same way tests/article-images.test.ts does, for tests that read the HTML and
  * head of article pages. `name` keeps each test's bundle in its own file.
+ * `fullUsSite` renders the US pages as they are with US_SITE_ENABLED on, whatever
+ * the switch in src/lib/us-site.ts says.
  */
 
 export type Head = {
@@ -32,7 +34,10 @@ const rawImports: Plugin = {
   },
 };
 
-export async function loadArticleRenderer<T extends Record<string, unknown>>(name: string) {
+export async function loadArticleRenderer<T extends Record<string, unknown>>(
+  name: string,
+  { fullUsSite = false }: { fullUsSite?: boolean } = {},
+) {
   const dir = resolve("node_modules/.cache", name);
   const out = resolve(dir, "render.mjs");
   mkdirSync(dir, { recursive: true });
@@ -81,7 +86,10 @@ export async function loadArticleRenderer<T extends Record<string, unknown>>(nam
       resolveDir: process.cwd(),
       loader: "tsx",
     },
-    alias: { "@": resolve("src") },
+    alias: {
+      ...(fullUsSite ? { "@/lib/us-site": resolve("tests/lib/us-site-on.ts") } : {}),
+      "@": resolve("src"),
+    },
     plugins: [rawImports],
     bundle: true,
     packages: "external",

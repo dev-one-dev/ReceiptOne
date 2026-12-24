@@ -39,7 +39,8 @@ await build({
     resolveDir: process.cwd(),
     loader: "tsx",
   },
-  alias: { "@": resolve("src") },
+  // The full US pages, also while /us is on hold (src/lib/us-site.ts).
+  alias: { "@/lib/us-site": resolve("tests/lib/us-site-on.ts"), "@": resolve("src") },
   bundle: true,
   packages: "external",
   jsx: "automatic",

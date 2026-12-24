@@ -19,16 +19,32 @@ import {
   faqJsonLd,
 } from "@/lib/seo";
 import { priceSummary } from "@/lib/pricing";
+import { UsComingSoonPage } from "@/components/site/UsComingSoon";
+import { US_SITE_ENABLED } from "@/lib/us-site";
+
+/** The holding page's head: self canonical, noindex, no hreflang, no JSON-LD of its own. */
+function comingSoonHead() {
+  const seo = pageSEO({
+    path: "/us",
+    title: "ReceiptOne for the US: Coming Soon",
+    description:
+      "A US version of ReceiptOne is on the way. The receipt and mileage tracker is available in Canada today.",
+  });
+  return {
+    meta: [...seo.meta, { name: "robots", content: "noindex, follow" }],
+    links: seo.links,
+  };
+}
 
 export const Route = (createFileRoute as any)("/us/")({
   // Roadmap data for the hero pill. On /us it only shows for an item whose
   // region is not Canada-specific; items carry no region today, so none shows.
-  loader: () => getRoadmap(),
+  loader: () => (US_SITE_ENABLED ? getRoadmap() : null),
   staleTime: ROADMAP_STALE_TIME_MS,
-  headers: ({ loaderData }: { loaderData?: RoadmapData | null }) => ({
-    "Cache-Control": roadmapCacheControl(loaderData),
-  }),
+  headers: ({ loaderData }: { loaderData?: RoadmapData | null }) =>
+    US_SITE_ENABLED ? { "Cache-Control": roadmapCacheControl(loaderData) } : {},
   head: () => {
+    if (!US_SITE_ENABLED) return comingSoonHead();
     const seo = pageSEO({
       path: "/us",
       title: "IRS-Ready Receipt & Mileage Tracker for Americans | ReceiptOne",
@@ -59,7 +75,7 @@ export const Route = (createFileRoute as any)("/us/")({
       ],
     };
   },
-  component: USAPage,
+  component: US_SITE_ENABLED ? USAPage : UsComingSoonPage,
 });
 
 function USAPage() {
