@@ -61,9 +61,9 @@ const IMAGES = [
   "src/assets/figma/mileage-auto/Graphic-Small.webp",
   "src/assets/figma/mileage-auto/Graphic-Small2.webp",
   "src/assets/figma/mileage-auto/Graphic-Small3.webp",
-  "src/assets/figma/mileage-auto/US/2.webp",
-  "src/assets/figma/mileage-auto/US/3-removebg-preview.webp",
-  "src/assets/figma/mileage-auto/US/1.webp",
+  "src/assets/figma/mileage-auto/US/pricing-eagle-week-608.webp",
+  "src/assets/figma/mileage-auto/US/pricing-eagle-month-608.webp",
+  "src/assets/figma/mileage-auto/US/pricing-eagle-year-608.webp",
 ];
 
 test("pricing mascot: every mascot image is no taller than the layout assumes", async () => {
@@ -131,7 +131,7 @@ test("pricing mascot: below sm, the list and divider use the full width", () => 
 type Fit = { left: number; right: number; max: number };
 const MD = {
   // itemR: widest list line but the last; lastR: last item; ctaR: trial button; badgesR.
-  ca: { files: IMAGES.slice(0, 3), minH: 696, itemR: 251, lastR: 402, ctaR: 244, badgesR: 298 },
+  ca: { files: IMAGES.slice(0, 3), minH: 696, itemR: 251, lastR: 332, ctaR: 244, badgesR: 298 },
   fr: { files: IMAGES.slice(0, 3), minH: 696, itemR: 325, lastR: 323, ctaR: 363, badgesR: 317 },
   us: { files: IMAGES.slice(3), minH: 606, itemR: 244, lastR: 198, ctaR: 244, badgesR: 298 },
 } as const;
@@ -198,9 +198,25 @@ test("pricing mascot: from md, sized from the card and never touching the text",
           else if (up >= 160 && up <= 180) textRight = text.lastR;
           else if (up > 180) textRight = text.itemR;
           const gap = imgLeft + l * w - textRight;
-          assert.ok(gap >= 5, `${variant} ${file} card ${card}: ${gap.toFixed(1)}px from the text`);
+          assert.ok(
+            gap >= (variant === "ca" && i === 1 ? 16 : 5),
+            `${variant} ${file} card ${card}: ${gap.toFixed(1)}px from the text`,
+          );
         });
       }
     }
+  }
+});
+
+test("pricing mascot: every US srcset file has its stated width, one shape, under 150 KB", async () => {
+  const files = [...SRC.matchAll(/@\/(assets\/\S+pricing-eagle-\w+-(\d+)\.webp)/g)];
+  assert.equal(files.length, 9);
+  for (const [, path, w] of files) {
+    const buf = readFileSync(`src/${path}`);
+    const { width, height, hasAlpha } = await sharp(buf).metadata();
+    assert.equal(width, Number(w), path);
+    assert.ok(Math.abs(height! / width! - 840 / 912) < 0.001, `${path} keeps the 912x840 shape`);
+    assert.ok(hasAlpha, `${path} is transparent`);
+    assert.ok(buf.length < 150 * 1024, `${path}: ${buf.length} bytes`);
   }
 });

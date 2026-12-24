@@ -64,6 +64,15 @@ export const CA_FEATURES = [
   "Home office expenses",
   "GST/HST return worksheet",
   "Tax deadline calendar",
+  "Sync with QuickBooks, Xero and FreshBooks",
+];
+
+/**
+ * CA_FEATURES as the JSON-LD `featureList` words it: the last item keeps its
+ * longer name there, so shortening it on the card left the schema unchanged.
+ */
+export const CA_FEATURES_SCHEMA = [
+  ...CA_FEATURES.slice(0, -1),
   "Accounting sync with QuickBooks, Xero and FreshBooks",
 ];
 

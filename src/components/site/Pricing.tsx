@@ -3,9 +3,15 @@ import * as TabsPrimitive from "@radix-ui/react-tabs";
 import caWeeklyImg from "@/assets/figma/mileage-auto/Graphic-Small.webp";
 import caMonthlyImg from "@/assets/figma/mileage-auto/Graphic-Small2.webp";
 import caAnnualImg from "@/assets/figma/mileage-auto/Graphic-Small3.webp";
-import usWeeklyImg from "@/assets/figma/mileage-auto/US/2.webp";
-import usMonthlyImg from "@/assets/figma/mileage-auto/US/3-removebg-preview.webp";
-import usAnnualImg from "@/assets/figma/mileage-auto/US/1.webp";
+import usEagleWeek304 from "@/assets/figma/mileage-auto/US/pricing-eagle-week-304.webp";
+import usEagleWeek608 from "@/assets/figma/mileage-auto/US/pricing-eagle-week-608.webp";
+import usEagleWeek1216 from "@/assets/figma/mileage-auto/US/pricing-eagle-week-1216.webp";
+import usEagleMonth304 from "@/assets/figma/mileage-auto/US/pricing-eagle-month-304.webp";
+import usEagleMonth608 from "@/assets/figma/mileage-auto/US/pricing-eagle-month-608.webp";
+import usEagleMonth874 from "@/assets/figma/mileage-auto/US/pricing-eagle-month-874.webp";
+import usEagleYear304 from "@/assets/figma/mileage-auto/US/pricing-eagle-year-304.webp";
+import usEagleYear608 from "@/assets/figma/mileage-auto/US/pricing-eagle-year-608.webp";
+import usEagleYear1216 from "@/assets/figma/mileage-auto/US/pricing-eagle-year-1216.webp";
 import { StoreBadge } from "@/components/site/StoreBadge";
 import { PrimaryCta } from "@/components/site/PrimaryCta";
 import { ROUTES } from "@/lib/routes";
@@ -37,17 +43,35 @@ function usePlatform(): Platform {
   return platform;
 }
 
-const CA_PLAN_IMAGES: Record<string, string> = {
-  week: caWeeklyImg,
-  month: caMonthlyImg,
-  year: caAnnualImg,
+type PlanImage = { src: string; srcSet?: string };
+
+/** 912x840, the largest beaver art there is. */
+const CA_PLAN_IMAGES: Record<Plan["id"], PlanImage> = {
+  week: { src: caWeeklyImg },
+  month: { src: caMonthlyImg },
+  year: { src: caAnnualImg },
 };
 
-const US_PLAN_IMAGES: Record<string, string> = {
-  week: usWeeklyImg,
-  month: usMonthlyImg,
-  year: usAnnualImg,
+/**
+ * Cut from the originals embedded in pricing-us.svg, same framing as 912x840.
+ * Monthly stops at 874px, its original's own size.
+ */
+const US_PLAN_IMAGES: Record<Plan["id"], PlanImage> = {
+  week: {
+    src: usEagleWeek608,
+    srcSet: `${usEagleWeek304} 304w, ${usEagleWeek608} 608w, ${usEagleWeek1216} 1216w`,
+  },
+  month: {
+    src: usEagleMonth608,
+    srcSet: `${usEagleMonth304} 304w, ${usEagleMonth608} 608w, ${usEagleMonth874} 874w`,
+  },
+  year: {
+    src: usEagleYear608,
+    srcSet: `${usEagleYear304} 304w, ${usEagleYear608} 608w, ${usEagleYear1216} 1216w`,
+  },
 };
+/** Rendered widths: ~520px from md, 30rem from sm, 5.5rem on phones. */
+const MASCOT_SIZES = "(min-width: 768px) 520px, (min-width: 640px) 480px, 88px";
 
 /**
  * Mascot geometry from md up, per image. Each one is anchored to the card's
@@ -72,13 +96,13 @@ type MascotLayout = {
   fit: Record<Plan["id"], MascotFit>;
 };
 const MASCOT_LAYOUT: Record<"ca" | "fr" | "us", MascotLayout> = {
-  // Widest: "Accounting sync with QuickBooks, Xero and FreshBooks", ends at 401px.
+  // Widest: "Sync with QuickBooks, Xero and FreshBooks", ends at 331px.
   ca: {
-    textCut: 341,
+    textCut: 280,
     fit: {
-      week: { left: 0.21, right: 0.82, max: 78 },
-      month: { left: 0.065, right: 0.795, max: 78 },
-      year: { left: 0.2, right: 0.82, max: 78 },
+      week: { left: 0.16, right: 0.82, max: 78 },
+      month: { left: 0.075, right: 0.795, max: 78 },
+      year: { left: 0.17, right: 0.82, max: 78 },
     },
   },
   // Widest: the trial button, ends at 362px.
@@ -143,6 +167,15 @@ function yearlySavingPercent(monthly: Plan, yearly: Plan): number {
   return Math.round((1 - parseFloat(yearly.price) / monthlyBasisPerYear(monthly)) * 100);
 }
 
+/**
+ * The French trial label is 262px wide at 16px, too wide for the card's text
+ * column on phones. Below 430px the button reaches 16px into the card's 28px
+ * padding on each side; below 375px the label also drops to 15px. Narrower
+ * than 360px it wraps, and the button grows with it (min 44px).
+ */
+const FR_CARD_CTA =
+  "max-sm:h-auto max-sm:min-h-11 max-sm:py-2.5 max-[429px]:-mx-4 max-[429px]:w-auto max-[389px]:px-3.5 max-[374px]:px-4 max-[374px]:text-[15px]";
+
 function StoreCTA({ region }: { region: Region }) {
   const platform = usePlatform();
   const fr = useLang() === "fr" && region === "ca";
@@ -151,7 +184,7 @@ function StoreCTA({ region }: { region: Region }) {
   // badges sit under the button, so the row stays clear of the mascot.
   return (
     <div className="flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center md:flex-col md:flex-nowrap md:items-start">
-      <PrimaryCta href={ROUTES.signup}>
+      <PrimaryCta href={ROUTES.signup} className={fr ? FR_CARD_CTA : undefined}>
         {fr
           ? `Commencer l'essai gratuit de ${TRIAL_DAYS} jours`
           : `Start ${TRIAL_DAYS}-day free trial`}
@@ -279,12 +312,16 @@ export function Pricing({ region = "ca" }: { region?: Region }) {
           {plans.map((plan) => (
             <img
               key={plan.id}
-              src={planImages[plan.id]}
+              // srcSet and sizes come first: React sets attributes in order, and
+              // src alone would start fetching the fallback.
+              sizes={planImages[plan.id].srcSet ? MASCOT_SIZES : undefined}
+              srcSet={planImages[plan.id].srcSet}
+              src={planImages[plan.id].src}
               alt=""
               aria-hidden
               loading="lazy"
               decoding="async"
-              // Plan art is 912x840 (US monthly 520x479, same ratio); h-auto
+              // Plan art is 912x840 (US: other sizes, same ratio); h-auto
               // keeps the CSS width in charge, as before.
               width={912}
               height={840}
