@@ -192,11 +192,9 @@ function QuickAnswer({ text, lang }: { text: string; lang: Lang }) {
 function ReceiptOneHelps({
   helps,
   lang,
-  cta,
 }: {
   helps: NonNullable<Article["receiptOneHelps"]>;
   lang: Lang;
-  cta?: ReactNode;
 }) {
   return (
     <aside
@@ -216,17 +214,15 @@ function ReceiptOneHelps({
               </li>
             ))}
           </ul>
-          {cta ?? (
-            <p className="mt-4 font-sans text-body">
-              <a
-                href={helps.link.href}
-                data-no-anim
-                className="font-medium text-ink underline underline-offset-2 hover:text-ink-80"
-              >
-                {helps.link.label}
-              </a>
-            </p>
-          )}
+          <p className="mt-4 font-sans text-body">
+            <a
+              href={helps.link.href}
+              data-no-anim
+              className="font-medium text-ink underline underline-offset-2 hover:text-ink-80"
+            >
+              {helps.link.label}
+            </a>
+          </p>
         </div>
       </div>
     </aside>
@@ -237,12 +233,12 @@ function ReceiptOneHelps({
 export function ArticleBody({
   article,
   lang = "en",
-  helpsCta,
+  helpsReplacement,
 }: {
   article: Article;
   lang?: Lang;
-  /** Replaces the helps box's closing link (the US guides, while /us is on hold). */
-  helpsCta?: ReactNode;
+  /** Shown instead of the whole helps box (the US guides, while /us is on hold). */
+  helpsReplacement?: ReactNode;
 }) {
   const heading = ARTICLE_LABELS[lang].faqHeading;
   const faqAt = article.body.findIndex((b) => b.type === "h2" && b.text === heading);
@@ -251,9 +247,8 @@ export function ArticleBody({
     <>
       {article.quickAnswer && <QuickAnswer text={article.quickAnswer} lang={lang} />}
       {article.body.slice(0, split).map((block, i) => renderBlock(block, i, lang))}
-      {article.receiptOneHelps && (
-        <ReceiptOneHelps helps={article.receiptOneHelps} lang={lang} cta={helpsCta} />
-      )}
+      {article.receiptOneHelps &&
+        (helpsReplacement ?? <ReceiptOneHelps helps={article.receiptOneHelps} lang={lang} />)}
       {article.body.slice(split).map((block, i) => renderBlock(block, split + i, lang))}
     </>
   );

@@ -97,7 +97,7 @@ const mod = (await import(pathToFileURL(OUT).href)) as {
 
 test("us on hold: /us is the holding page, with nothing that sells", { skip }, async () => {
   // Inlined images are base64 here, which can spell anything.
-  const html = (await mod.render()).replace(/src="data:[^"]*"/g, "");
+  const html = (await mod.render()).replace(/src(?:Set)?="data:[^"]*"/g, "");
   const text = pageText(html);
   assert.match(html, /<h1[^>]*>ReceiptOne for the US is coming soon\.<\/h1>/);
   assert.ok(
@@ -156,7 +156,9 @@ test("us on hold: llms.txt has no US prices, claims or retired links", { skip },
   assert.doesNotMatch(llms, /USD|IRS-ready|apple\.com\/us\/|\/us\)|\/us\/(faq|contact)/);
 });
 
-const articles = await loadArticleRenderer<{ US_ARTICLES: { slug: string }[] }>("us-on-hold-art");
+const articles = await loadArticleRenderer<{
+  US_ARTICLES: { slug: string; receiptOneHelps?: { items: string[] } }[];
+}>("us-on-hold-art");
 
 test("us on hold: guides carry one note linking to /ca and no US promotion", { skip }, async () => {
   const pages: [string, string][] = [
@@ -166,11 +168,17 @@ test("us on hold: guides carry one note linking to /ca and no US promotion", { s
     const path = `/us/articles/${slug}`;
     pages.push([path, (await articles.render("/us/articles/$slug", path, { slug })).html]);
   }
+  // The box's bullets stay in articles.us.ts, but on no page while on hold.
+  const bullets = articles.US_ARTICLES.flatMap((a) => a.receiptOneHelps?.items ?? []);
+  assert.ok(bullets.length > 0);
   for (const [path, raw] of pages) {
-    const html = raw.replace(/src="data:[^"]*"/g, "");
+    const text = pageText(raw);
+    const html = raw.replace(/src(?:Set)?="data:[^"]*"/g, "");
     assert.equal(html.split("data-us-coming-soon").length - 1, 1, `${path} has one note`);
     assert.match(html, /href="\/ca"[^>]*>See the Canadian version</, path);
     assert.equal(PROMO.exec(html)?.[0], undefined, path);
+    assert.doesNotMatch(html, /data-receiptone-helps|How ReceiptOne helps/, path);
+    for (const item of bullets) assert.ok(!text.includes(item), `${path}: ${item}`);
     assert.doesNotMatch(html, />See pricing|>See how ReceiptOne works/, path);
   }
 });

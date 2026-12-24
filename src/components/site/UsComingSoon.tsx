@@ -1,4 +1,5 @@
-import eaglePoster from "@/assets/figma/hero-eagle-poster.png";
+import eagle560 from "@/assets/figma/us-eagle-soon-560.webp";
+import eagle1000 from "@/assets/figma/us-eagle-soon-1000.webp";
 import { Footer } from "@/components/site/Footer";
 import { Header } from "@/components/site/Header";
 import { PrimaryCta } from "@/components/site/PrimaryCta";
@@ -34,15 +35,25 @@ export function UsComingSoonPage() {
               </a>
             </div>
           </div>
-          {/* The file has wide empty margins either side of the eagle: cropped by the box. */}
-          <img
-            src={eaglePoster}
-            alt="Eagle mascot wearing a USA cap, reading a receipt"
-            width={1200}
-            height={672}
-            fetchPriority="high"
-            className="mx-auto aspect-[4/5] w-full max-w-[280px] object-cover sm:max-w-[340px] lg:max-w-[460px]"
-          />
+          <div className="pointer-events-none relative flex items-center justify-center">
+            {/* The full US hero's radial glow (TopBanner). */}
+            <div
+              className="absolute inset-0 scale-110 rounded-pill bg-ember/[0.08] blur-[80px]"
+              aria-hidden
+            />
+            {/* First frame of the full US hero's video (hero-eagle-hq.mp4), on
+                pure white: multiply drops the white and keeps the soft shadow. */}
+            <img
+              src={eagle560}
+              srcSet={`${eagle560} 560w, ${eagle1000} 1000w`}
+              sizes="(min-width: 1024px) 520px, (min-width: 640px) 340px, 280px"
+              alt="Eagle mascot wearing a USA cap, reading a receipt"
+              width={1000}
+              height={1000}
+              fetchPriority="high"
+              className="relative h-auto w-full max-w-[280px] mix-blend-multiply sm:max-w-[340px] lg:max-w-[520px]"
+            />
+          </div>
         </div>
       </section>
       <Footer region="us" />
@@ -51,7 +62,7 @@ export function UsComingSoonPage() {
 }
 
 /** The holding line with its link, in place of a US guide's call to action. */
-export function UsComingSoonNote({ className = "" }: { className?: string }) {
+function UsComingSoonNote({ className = "" }: { className?: string }) {
   return (
     <p data-us-coming-soon className={`font-sans text-body text-ink-80 ${className}`.trim()}>
       {US_COMING_SOON}{" "}
@@ -66,11 +77,22 @@ export function UsComingSoonNote({ className = "" }: { className?: string }) {
   );
 }
 
-/** The note as a small card of its own, for a page with no other call-to-action block. */
+const CARD = "rounded-card border border-hairline bg-white p-4 text-center sm:p-5";
+
+/** In a US guide's body, where the "How ReceiptOne helps" box goes. */
+export function UsComingSoonCard() {
+  return (
+    <aside className="mb-5 mt-10">
+      <UsComingSoonNote className={CARD} />
+    </aside>
+  );
+}
+
+/** The same card as a page section, for a page without that box. */
 export function UsComingSoonBlock() {
   return (
     <aside className="px-4 pb-6 sm:px-6 sm:pb-8 lg:px-8 lg:pb-10">
-      <UsComingSoonNote className="mx-auto max-w-[760px] rounded-card border border-hairline bg-white p-4 text-center sm:p-5" />
+      <UsComingSoonNote className={`mx-auto max-w-[760px] ${CARD}`} />
     </aside>
   );
 }
