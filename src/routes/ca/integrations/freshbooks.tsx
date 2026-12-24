@@ -1,6 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { HeroPhoto } from "@/components/site/HeroPhoto";
 import { IntegrationPage } from "@/components/site/IntegrationPage";
 import { freshbooksHead } from "@/lib/integration-heads";
+import { FRESHBOOKS_PHOTO } from "@/lib/integration-photos";
 import { FRESHBOOKS_COPY, freshbooksCtaHref } from "@/lib/freshbooks-page";
 import { getServerNow } from "@/lib/server-time.functions";
 
@@ -20,6 +22,7 @@ function Page() {
       faqId="freshbooks-faq"
       ctaHref={freshbooksCtaHref("en")}
       brand="freshbooks"
+      heroMedia={<HeroPhoto photo={FRESHBOOKS_PHOTO.photo} alt={FRESHBOOKS_PHOTO.alt.en} />}
     />
   );
 }

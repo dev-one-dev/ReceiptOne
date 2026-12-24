@@ -14,6 +14,7 @@ import {
   ACCOUNTANTS_UPDATED,
 } from "@/lib/accountants-page";
 import { ACCOUNTANTS_PHOTO } from "@/lib/accountants-photo";
+import { FRESHBOOKS_PHOTO, XERO_PHOTO } from "@/lib/integration-photos";
 import { HUB_COPY, HUB_PATHS, HUB_SEO, HUB_UPDATED } from "@/lib/integrations-hub";
 
 /** <head> of the Xero, FreshBooks, hub and accountants pages (see integrationHead). */
@@ -25,6 +26,7 @@ export const xeroHead = (lang: Lang) =>
     updated: XERO_UPDATED,
     breadcrumb: XERO_COPY[lang].breadcrumb,
     faq: XERO_COPY[lang].faq.items,
+    image: XERO_PHOTO.photo,
   });
 
 export const freshbooksHead = (lang: Lang) =>
@@ -35,6 +37,7 @@ export const freshbooksHead = (lang: Lang) =>
     updated: FRESHBOOKS_UPDATED,
     breadcrumb: FRESHBOOKS_COPY[lang].breadcrumb,
     faq: FRESHBOOKS_COPY[lang].faq.items,
+    image: FRESHBOOKS_PHOTO.photo,
   });
 
 export const hubHead = (lang: Lang) =>

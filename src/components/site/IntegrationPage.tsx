@@ -91,8 +91,8 @@ function Block({ block }: { block: IntegrationBlock }) {
  * and the FAQPage JSON-LD come from the same IntegrationCopy (see
  * src/lib/integration-page.ts). PageContainer width throughout, interior spacing.
  * `faqId` is the FAQ heading's id; `ctaHref` the trial link of the CTA;
- * `brand` the partner logo above the eyebrow. The accountants page uses the
- * same layout with `heroActions` under the lead, `heroMedia` below them,
+ * `brand` the partner logo above the eyebrow; `heroMedia` the HeroPhoto under
+ * the lead. The accountants page uses the same layout with `heroActions` between them,
  * `children` before the FAQ and its own `stickyCta` on the phone bar (the trial
  * link everywhere else).
  */

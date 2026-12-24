@@ -25,7 +25,7 @@ import {
  */
 
 /** Content date: WebPage dateModified and the sitemap lastmod. */
-export const FRESHBOOKS_UPDATED = "2026-12-21";
+export const FRESHBOOKS_UPDATED = "2026-12-23";
 
 export const FRESHBOOKS_PATHS: Record<Lang, string> = {
   en: "/ca/integrations/freshbooks",

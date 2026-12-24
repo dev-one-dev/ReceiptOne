@@ -24,7 +24,7 @@ import {
  */
 
 /** Content date: WebPage dateModified and the sitemap lastmod. */
-export const XERO_UPDATED = "2026-12-21";
+export const XERO_UPDATED = "2026-12-23";
 
 export const XERO_PATHS: Record<Lang, string> = {
   en: "/ca/integrations/xero",

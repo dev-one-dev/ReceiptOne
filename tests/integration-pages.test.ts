@@ -376,12 +376,13 @@ test("sticky CTA: once on CA/FR landing and integration pages, below md only, ne
   assert.ok(!us.includes("sticky"), "/us has no bar");
 });
 
-test("integration pages: in the sitemap with lastmod 2026-12-21 and alternates", () => {
+test("integration pages: in the sitemap with their lastmod and alternates", () => {
   const xml = readFileSync("public/sitemap.xml", "utf8");
   for (const p of PAGES) {
     const entry = xml.match(new RegExp(`<url><loc>${ORIGIN}${p.path}</loc>[\\s\\S]*?</url>`))?.[0];
     assert.ok(entry, `${p.path} in sitemap`);
-    assert.ok(entry.includes("<lastmod>2026-12-21</lastmod>"), `${p.path} lastmod`);
+    const lastmod = p.app ? "2026-12-23" : "2026-12-21";
+    assert.ok(entry.includes(`<lastmod>${lastmod}</lastmod>`), `${p.path} lastmod`);
     const en = twin(p.path);
     for (const [lang, href] of [
       ["en-CA", en],
@@ -389,5 +390,32 @@ test("integration pages: in the sitemap with lastmod 2026-12-21 and alternates",
       ["x-default", en],
     ])
       assert.ok(entry.includes(`hreflang="${lang}" href="${ORIGIN}${href}"`), `${p.path} ${lang}`);
+  }
+});
+
+test("integration pages: hero photo is eager, sized, described and the schema's primary image", async () => {
+  const ALT = {
+    xero: { en: "Woman in an apron ", fr: "Femme en tablier " },
+    freshbooks: { en: "Smiling man ", fr: "Homme souriant " },
+  };
+  for (const p of PAGES.filter((x) => x.app)) {
+    const { html } = await mod.render(p.path, p.path);
+    const imgs = [...html.matchAll(/<img[^>]*fetchPriority="high"[^>]*>/gi)].map((m) => m[0]);
+    assert.equal(imgs.length, 1, p.path);
+    const [img] = imgs;
+    assert.match(img, /loading="eager"/);
+    assert.match(img, / 800w, .* 1600w"/);
+    assert.match(img, /sizes="/);
+    assert.match(img, /width="1600" height="900"/);
+    const alt = decode(img.match(/alt="([^"]*)"/)![1]);
+    assert.ok(alt.startsWith(ALT[p.app!][p.lang]), `${p.path} alt "${alt}"`);
+    assert.doesNotMatch(alt, /QuickBooks|Xero|FreshBooks|ReceiptOne/i);
+    const page = mod
+      .head(p.path)
+      .scripts.map((s) => JSON.parse(s.children))
+      .find((n) => n["@type"] === "WebPage");
+    const { url, ...image } = page.primaryImageOfPage;
+    assert.deepEqual(image, { "@type": "ImageObject", width: 1600, height: 900 });
+    assert.ok(url.startsWith(`${ORIGIN}/`));
   }
 });

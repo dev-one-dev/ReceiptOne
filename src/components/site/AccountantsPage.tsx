@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Check, Copy } from "lucide-react";
+import { HeroPhoto } from "@/components/site/HeroPhoto";
 import { IntegrationPage } from "@/components/site/IntegrationPage";
 import { PageContainer } from "@/components/site/PageContainer";
 import { PrimaryCta } from "@/components/site/PrimaryCta";
@@ -11,11 +12,7 @@ import {
   accountantsCtaHref,
   shareMailto,
 } from "@/lib/accountants-page";
-import {
-  ACCOUNTANTS_PHOTO,
-  ACCOUNTANTS_PHOTO_ALT,
-  ACCOUNTANTS_PHOTO_SIZES,
-} from "@/lib/accountants-photo";
+import { ACCOUNTANTS_PHOTO, ACCOUNTANTS_PHOTO_ALT } from "@/lib/accountants-photo";
 import type { Lang } from "@/lib/locales";
 
 /** PrimaryCta's quiet peer: same height and radius, outlined. */
@@ -78,25 +75,6 @@ function ShareWithClients({ lang }: { lang: Lang }) {
   );
 }
 
-/**
- * The hero photo: the full container width, rounded, no shadow (as in articles).
- * In the first screen on most viewports, so eager and high priority; width and
- * height reserve its box.
- */
-function HeroPhoto({ lang }: { lang: Lang }) {
-  return (
-    <img
-      {...ACCOUNTANTS_PHOTO}
-      sizes={ACCOUNTANTS_PHOTO_SIZES}
-      alt={ACCOUNTANTS_PHOTO_ALT[lang]}
-      loading="eager"
-      decoding="async"
-      fetchPriority="high"
-      className="mt-6 h-auto w-full rounded-card"
-    />
-  );
-}
-
 /** /ca/accountants and /fr/comptables, on the integration pages' layout. */
 export function AccountantsPage({ lang, now }: { lang: Lang; now: string }) {
   const t = SHARE_COPY[lang];
@@ -120,7 +98,7 @@ export function AccountantsPage({ lang, now }: { lang: Lang; now: string }) {
           </a>
         </div>
       }
-      heroMedia={<HeroPhoto lang={lang} />}
+      heroMedia={<HeroPhoto photo={ACCOUNTANTS_PHOTO} alt={ACCOUNTANTS_PHOTO_ALT[lang]} />}
       // Accountants have free access: the phone bar repeats the hero's first action.
       stickyCta={{ href: shareHref, label: t.heroShare }}
     >

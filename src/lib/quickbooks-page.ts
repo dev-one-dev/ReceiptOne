@@ -24,7 +24,7 @@ import { TRIAL_DAYS } from "@/lib/pricing";
  */
 
 /** Content date: WebPage dateModified and the sitemap lastmod. */
-export const QBO_UPDATED = "2026-12-21";
+export const QBO_UPDATED = "2026-12-23";
 
 export const QBO_PATHS: Record<Lang, string> = {
   en: "/ca/integrations/quickbooks",

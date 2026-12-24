@@ -10,7 +10,7 @@ import { build, type Plugin } from "esbuild";
  * render, carry the agreed title, H1 and meta description, emit the EN/FR
  * hreflang pair with x-default, WebPage + BreadcrumbList + FAQPage JSON-LD
  * (the WebPage about the SoftwareApplication of /ca or /fr by @id), are in
- * the sitemap with lastmod 2026-12-21, and are linked from the landing card,
+ * the sitemap with lastmod 2026-12-23, and are linked from the landing card,
  * the FAQ answer, the QuickBooks guide and the footer. /us gets none of it.
  */
 
@@ -284,12 +284,12 @@ test("qbo page: linked from the landing card, the footer, the FAQ answer and the
   assert.ok(articles.includes('href: "/ca/integrations/quickbooks"'), "QuickBooks guide links");
 });
 
-test("qbo page: both pages in the sitemap with lastmod 2026-12-21 and the hreflang pair", () => {
+test("qbo page: both pages in the sitemap with lastmod 2026-12-23 and the hreflang pair", () => {
   const xml = readFileSync("public/sitemap.xml", "utf8");
   for (const p of PAGES) {
     const entry = xml.match(new RegExp(`<url><loc>${ORIGIN}${p.path}</loc>[\\s\\S]*?</url>`))?.[0];
     assert.ok(entry, `${p.path} in sitemap`);
-    assert.ok(entry.includes("<lastmod>2026-12-21</lastmod>"), `${p.path} lastmod`);
+    assert.ok(entry.includes("<lastmod>2026-12-23</lastmod>"), `${p.path} lastmod`);
     for (const [lang, href] of [
       ["en-CA", "/ca/integrations/quickbooks"],
       ["fr-CA", "/fr/integrations/quickbooks"],
@@ -313,4 +313,27 @@ test("landing meta descriptions name the integrations, keep the price and stay <
   const fr = desc("/fr/");
   assert.match(fr, /QuickBooks, Xero ou FreshBooks\. 9,99 \$ CA\/mois, 7 jours gratuits\.$/);
   for (const d of [ca, fr]) assert.ok(d.length <= 160, `${d.length} <= 160`);
+});
+
+test("qbo page: hero photo is eager, sized, described and the schema's primary image", async () => {
+  for (const p of PAGES) {
+    const { html } = await mod.render(p.path, p.path);
+    const imgs = [...html.matchAll(/<img[^>]*fetchPriority="high"[^>]*>/gi)].map((m) => m[0]);
+    assert.equal(imgs.length, 1, p.path);
+    const [img] = imgs;
+    assert.match(img, /loading="eager"/);
+    assert.match(img, / 800w, .* 1600w"/);
+    assert.match(img, /sizes="/);
+    assert.match(img, /width="1600" height="900"/);
+    const alt = decode(img.match(/alt="([^"]*)"/)![1]);
+    assert.ok(alt.startsWith(p.lang === "fr" ? "Menuisier " : "Joiner "), `${p.path} alt "${alt}"`);
+    assert.doesNotMatch(alt, /QuickBooks|Xero|FreshBooks|ReceiptOne/i);
+    const page = mod
+      .head(p.path)
+      .scripts.map((s) => JSON.parse(s.children))
+      .find((n) => n["@type"] === "WebPage");
+    const { url, ...image } = page.primaryImageOfPage;
+    assert.deepEqual(image, { "@type": "ImageObject", width: 1600, height: 900 });
+    assert.ok(url.startsWith(`${ORIGIN}/`));
+  }
 });

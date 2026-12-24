@@ -1,4 +1,6 @@
+import { HeroPhoto } from "@/components/site/HeroPhoto";
 import { IntegrationPage } from "@/components/site/IntegrationPage";
+import { QBO_PHOTO } from "@/lib/integration-photos";
 import type { Lang } from "@/lib/locales";
 import { QBO_COPY, qboCtaHref } from "@/lib/quickbooks-page";
 
@@ -12,6 +14,7 @@ export function QuickBooksIntegrationPage({ lang, now }: { lang: Lang; now: stri
       faqId="qbo-faq"
       ctaHref={qboCtaHref(lang)}
       brand="quickbooks"
+      heroMedia={<HeroPhoto photo={QBO_PHOTO.photo} alt={QBO_PHOTO.alt[lang]} />}
     />
   );
 }
