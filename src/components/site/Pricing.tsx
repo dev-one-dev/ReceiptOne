@@ -1,4 +1,4 @@
-import { useId, useLayoutEffect, useState } from "react";
+import { useId, useLayoutEffect, useState, type CSSProperties } from "react";
 import * as TabsPrimitive from "@radix-ui/react-tabs";
 import caWeeklyImg from "@/assets/figma/mileage-auto/Graphic-Small.webp";
 import caMonthlyImg from "@/assets/figma/mileage-auto/Graphic-Small2.webp";
@@ -50,6 +50,70 @@ const US_PLAN_IMAGES: Record<string, string> = {
 };
 
 /**
+ * Mascot geometry from md up, per image. Each one is anchored to the card's
+ * bottom-right corner and sized relative to the card, so it follows the list if
+ * items are added or removed.
+ *
+ * - `left` / `right`: the part of the image's width that must fit beside the
+ *   text. `left` is the animal's leftmost edge at the height of the widest text
+ *   (last list item, button, badges); past `right` only the shoulder or empty
+ *   margin is cropped by the card, never the face, cap or raised hand.
+ * - `max`: height cap, % of the card (the animal fills 91-95% of the image).
+ *
+ * tests/pricing-mascot.test.ts checks these against the images' pixels.
+ */
+type MascotFit = { left: number; right: number; max: number };
+type MascotLayout = {
+  /**
+   * Width the text keeps, from the card's inner edge: the widest line plus a
+   * 12px gap, minus the card's 2 x 36px padding (100cqw is its content box).
+   */
+  textCut: number;
+  fit: Record<Plan["id"], MascotFit>;
+};
+const MASCOT_LAYOUT: Record<"ca" | "fr" | "us", MascotLayout> = {
+  // Widest: "Accounting sync with QuickBooks, Xero and FreshBooks", ends at 401px.
+  ca: {
+    textCut: 341,
+    fit: {
+      week: { left: 0.21, right: 0.82, max: 78 },
+      month: { left: 0.065, right: 0.795, max: 78 },
+      year: { left: 0.2, right: 0.82, max: 78 },
+    },
+  },
+  // Widest: the trial button, ends at 362px.
+  fr: {
+    textCut: 302,
+    fit: {
+      week: { left: 0.16, right: 0.82, max: 78 },
+      month: { left: 0.085, right: 0.795, max: 78 },
+      year: { left: 0.17, right: 0.82, max: 78 },
+    },
+  },
+  // Widest: the two store badges, end at 297px.
+  us: {
+    textCut: 237,
+    fit: {
+      week: { left: 0.11, right: 0.88, max: 78 },
+      month: { left: 0.07, right: 1, max: 78 },
+      year: { left: 0, right: 0.79, max: 78 },
+    },
+  },
+};
+/** Image height per unit of width (912x840). */
+const MASCOT_RATIO = 840 / 912;
+
+function mascotStyle(variant: keyof typeof MASCOT_LAYOUT, id: Plan["id"]): CSSProperties {
+  const { textCut, fit } = MASCOT_LAYOUT[variant];
+  const { left, right, max } = fit[id];
+  const perPx = (MASCOT_RATIO / (right - left)).toFixed(3);
+  return {
+    "--mascot-h": `min(${max}%, calc((100cqw - ${textCut}px) * ${perPx}))`,
+    "--mascot-shift": `${((1 - right) * 100).toFixed(1)}%`,
+  } as CSSProperties;
+}
+
+/**
  * French display labels for the Canadian plans. Only names, periods and the
  * feature list are translated here; prices, currency and the plan data in
  * src/lib/pricing.ts are untouched. "TPS / TVH / TVP" and "ARC" follow the
@@ -83,9 +147,10 @@ function StoreCTA({ region }: { region: Region }) {
   const platform = usePlatform();
   const fr = useLang() === "fr" && region === "ca";
 
-  // One 44px row on desktop (12px gaps); stacked, button first, on mobile.
+  // Stacked, button first, on mobile; one wrapping row from sm; from md the
+  // badges sit under the button, so the row stays clear of the mascot.
   return (
-    <div className="flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+    <div className="flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center md:flex-col md:flex-nowrap md:items-start">
       <PrimaryCta href={ROUTES.signup}>
         {fr
           ? `Commencer l'essai gratuit de ${TRIAL_DAYS} jours`
@@ -198,13 +263,13 @@ export function Pricing({ region = "ca" }: { region?: Region }) {
           id={`${tabsId}-panel`}
           role="tabpanel"
           aria-labelledby={`${tabsId}-tab-${selectedId}`}
-          className="relative mx-auto mt-8 w-full max-w-xl overflow-hidden rounded-card border border-hairline bg-white p-7 shadow-[0_2px_12px_rgba(0,0,0,0.06)] sm:p-9"
+          className="relative mx-auto mt-8 w-full max-w-xl overflow-hidden rounded-card border border-hairline bg-white p-7 shadow-[0_2px_12px_rgba(0,0,0,0.06)] sm:p-9 md:max-w-[780px] md:[container-type:inline-size]"
         >
           {/*
            * Peek-a-boo asset — z-0, sits behind the z-10 content layer.
            * From sm: anchored to bottom-right; overflow-hidden on the card
-           * crops it. Below sm: a small 88px avatar in the top-right corner,
-           * beside the plan title and price, whose block reserves pr-12 for it
+           * crops it. From md: sized from the card (see mascotStyle).
+           * Below sm: a small 88px avatar in the top-right corner, beside the plan title and price, whose block reserves pr-12 for it
            * (see below). The 12px overhang only crops the images' white margin.
            * All three mascots are stacked in the same spot and crossfaded via
            * opacity (see the price block below for why: a key-remount fade-in
@@ -223,8 +288,9 @@ export function Pricing({ region = "ca" }: { region?: Region }) {
               // keeps the CSS width in charge, as before.
               width={912}
               height={840}
+              style={mascotStyle(fr ? "fr" : region, plan.id)}
               className={cn(
-                "pointer-events-none absolute top-6 -right-3 z-0 h-auto w-[5.5rem] select-none object-contain transition-opacity duration-300 sm:top-auto sm:bottom-0 sm:-right-40 sm:w-[30rem]",
+                "pointer-events-none absolute top-6 -right-3 z-0 h-auto w-[5.5rem] select-none object-contain transition-opacity duration-300 sm:top-auto sm:bottom-0 sm:-right-40 sm:w-[30rem] md:right-0 md:h-(--mascot-h) md:w-auto md:translate-x-(--mascot-shift)",
                 plan.id === selectedId ? "opacity-100" : "opacity-0",
               )}
             />
@@ -270,16 +336,18 @@ export function Pricing({ region = "ca" }: { region?: Region }) {
               </div>
             </div>
 
-            {/* Divider — from sm, max-w-[60%] keeps it in the text column, away
-                from the peeking animal image; below sm the mascot is above it. */}
-            <div className="my-6 h-px bg-ink-05 sm:max-w-[60%]" />
+            {/* Divider — from sm, max-w-[60%] (from md, the list's width) keeps
+                it in the text column, away from the peeking animal image; below sm
+                the mascot is above it. */}
+            <div className="my-6 h-px bg-ink-05 sm:max-w-[60%] md:max-w-[24rem]" />
 
-            {/* Features — identical regardless of the selected period. From sm the
+            {/* Features — identical regardless of the selected period. From md
+                every item fits on one line in a 384px column. From sm to md the
                 mascot's box (480px wide, -right-40) starts 254px in from the card's
                 inner edge and spans almost the whole list, so the list stops short
                 of it: 502px of content - 284px, with 2px of slack. Below sm the
                 mascot sits above the divider, so the list uses the full width. */}
-            <ul className="flex flex-col gap-2.5 sm:max-w-[calc(100%-286px)]">
+            <ul className="flex flex-col gap-2.5 sm:max-w-[calc(100%-286px)] md:max-w-[24rem]">
               {features.map((f) => (
                 <li key={f} className="flex items-start gap-2.5">
                   <span

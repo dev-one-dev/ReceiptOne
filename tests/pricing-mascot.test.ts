@@ -44,7 +44,7 @@ const SM_OVERHANG = pick(/sm:-right-(\d+)/) * 4;
 const SM_W = pick(/sm:w-\[(\d+)rem\]/) * REM;
 assert.match(mascotClass!, /\bsm:top-auto sm:bottom-0\b/, "from sm the mascot is bottom-anchored");
 
-// The card: max-w-xl (576px) with a 1px border, p-7 / sm:p-9.
+// The card below md: max-w-xl (576px) with a 1px border, p-7 / sm:p-9.
 const CARD_MAX = 576;
 assert.match(SRC, /relative mx-auto mt-8 w-full max-w-xl overflow-hidden rounded-card border/);
 const PAD = num(/max-w-xl[^"]*\sp-(\d+)\s/, "card padding") * 4;
@@ -74,7 +74,7 @@ test("pricing mascot: every mascot image is no taller than the layout assumes", 
   }
 });
 
-test("pricing mascot: from sm, the feature list ends before the mascot's left edge", () => {
+test("pricing mascot: from sm to md, the feature list ends before the mascot's left edge", () => {
   // From sm (640px) the card is at its 576px max (640 - 2 * 24px page padding).
   const inner = CARD_MAX - 2;
   const imgW = Math.min(SM_W, inner); // img max-width: 100%
@@ -112,7 +112,95 @@ test("pricing mascot: below sm, a small avatar beside the title and price", () =
 });
 
 test("pricing mascot: below sm, the list and divider use the full width", () => {
-  assert.match(SRC, /<ul className="flex flex-col gap-2\.5 sm:max-w-\[calc\(100%-\d+px\)\]">/);
-  assert.match(SRC, /<div className="my-6 h-px bg-ink-05 sm:max-w-\[60%\]" \/>/);
+  assert.match(
+    SRC,
+    /<ul className="flex flex-col gap-2\.5 sm:max-w-\[calc\(100%-\d+px\)\] md:max-w-\[24rem\]">/,
+  );
+  assert.match(SRC, /<div className="my-6 h-px bg-ink-05 sm:max-w-\[60%\] md:max-w-\[24rem\]" \/>/);
   assert.doesNotMatch(SRC, /MASCOT_SPACER/, "no spacer under the list");
+});
+
+/**
+ * From md: the image is `min(max%, (100cqw - textCut) * ratio / (right - left))`
+ * tall, on the card's bottom edge, shifted right by (1 - right) of its width.
+ * The text boxes below were measured in a headless browser (2026-12-23, /ca, /fr,
+ * /us at 768-1440). Their distance from the card's bottom edge does not depend on
+ * the number of items, so a longer list keeps passing; a wider line needs a new
+ * `textCut` and a new measurement here.
+ */
+type Fit = { left: number; right: number; max: number };
+const MD = {
+  // itemR: widest list line but the last; lastR: last item; ctaR: trial button; badgesR.
+  ca: { files: IMAGES.slice(0, 3), minH: 696, itemR: 251, lastR: 402, ctaR: 244, badgesR: 298 },
+  fr: { files: IMAGES.slice(0, 3), minH: 696, itemR: 325, lastR: 323, ctaR: 363, badgesR: 317 },
+  us: { files: IMAGES.slice(3), minH: 606, itemR: 244, lastR: 198, ctaR: 244, badgesR: 298 },
+} as const;
+
+function layoutOf(variant: string): { textCut: number; fits: Fit[] } {
+  const block = new RegExp(
+    `\\n  ${variant}: \\{\\s*textCut: (\\d+),\\s*fit: \\{([\\s\\S]*?)\\n    \\},`,
+  ).exec(SRC);
+  assert.ok(block, `${variant} in MASCOT_LAYOUT`);
+  const fits = ["week", "month", "year"].map((id) => {
+    const m = new RegExp(`${id}: \\{ left: ([\\d.]+), right: ([\\d.]+), max: (\\d+) \\}`).exec(
+      block[2],
+    );
+    assert.ok(m, `${variant}.${id}`);
+    return { left: Number(m[1]), right: Number(m[2]), max: Number(m[3]) };
+  });
+  return { textCut: Number(block[1]), fits };
+}
+
+test("pricing mascot: from md, sized from the card and never touching the text", async () => {
+  assert.match(SRC, /md:max-w-\[780px\] md:\[container-type:inline-size\]/);
+  assert.match(
+    mascotClass!,
+    /md:right-0 md:h-\(--mascot-h\) md:w-auto md:translate-x-\(--mascot-shift\)/,
+  );
+  const ratio = 840 / 912;
+  for (const [variant, text] of Object.entries(MD)) {
+    const { textCut, fits } = layoutOf(variant);
+    for (const [i, file] of text.files.entries()) {
+      const { left, right, max } = fits[i];
+      const { data, info } = await sharp(file)
+        .ensureAlpha()
+        .raw()
+        .toBuffer({ resolveWithObject: true });
+      // The animal's left and right edge per pixel row; near-white is the card.
+      const rows = Array.from({ length: info.height }, (_, y) => {
+        let l = Infinity;
+        let r = -Infinity;
+        for (let x = 0; x < info.width; x++) {
+          const o = (y * info.width + x) * 4;
+          if (data[o + 3] <= 24 || Math.min(data[o], data[o + 1], data[o + 2]) > 240) continue;
+          l = Math.min(l, x / info.width);
+          r = Math.max(r, x / info.width);
+        }
+        return { l, r };
+      });
+      for (const { r } of rows.slice(0, info.height / 2)) {
+        assert.ok(r <= right, `${variant} ${file}: cap, face or hand cropped at ${r}`);
+      }
+      // Card widths from 720px (768 viewport) to the full 780px.
+      for (let card = 720; card <= 780; card += 5) {
+        const h = Math.min(
+          ((text.minH + 9) * max) / 100,
+          ((card - 2 - 2 * SM_PAD - textCut) * ratio) / (right - left),
+        );
+        const w = h / ratio;
+        const imgLeft = card - 1 - right * w;
+        rows.forEach(({ l }, y) => {
+          if (l === Infinity) return;
+          const up = h * (1 - y / info.height); // px above the card's bottom edge
+          let textRight = 0;
+          if (up >= 36 && up <= 80) textRight = text.badgesR;
+          else if (up >= 92 && up <= 136) textRight = text.ctaR;
+          else if (up >= 160 && up <= 180) textRight = text.lastR;
+          else if (up > 180) textRight = text.itemR;
+          const gap = imgLeft + l * w - textRight;
+          assert.ok(gap >= 5, `${variant} ${file} card ${card}: ${gap.toFixed(1)}px from the text`);
+        });
+      }
+    }
+  }
 });
