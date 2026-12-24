@@ -157,8 +157,25 @@ test("tax-deadlines page: years in the rules and FAQ are computed, not hardcoded
   // A year later every example moves on by one year.
   const later = text((await render("/ca/tax-deadlines", "2027-11-14T18:00:00Z")).html);
   assert.ok(later.includes("Your 2027 income tax balance owing is due April 30, 2028."));
-  for (const f of ["src/lib/tax-deadlines.ts", "src/lib/tax-deadlines-page.ts"])
-    assert.ok(!/\b20[2-9]\d\b/.test(readFileSync(f, "utf8").replace(/\/\*[\s\S]*?\*\//g, "")), f);
+  // PROPOSED_MAY_15 is the exception: the proposal's own years are fixed.
+  for (const f of ["src/lib/tax-deadlines.ts", "src/lib/tax-deadlines-page.ts"]) {
+    const src = readFileSync(f, "utf8")
+      .replace(/\/\*[\s\S]*?\*\//g, "")
+      .replace(/export const PROPOSED_MAY_15[\s\S]*?\r?\n\};/, "");
+    assert.ok(!/\b20[2-9]\d\b/.test(src), f);
+  }
+});
+
+test("tax-deadlines page: the proposed May 15 notice renders once, before the calendar", () => {
+  for (const [lang, label] of [
+    ["en", "Proposed, not law yet"],
+    ["fr", "Proposition, pas encore une loi"],
+  ] as const) {
+    const { html } = pages[lang];
+    assert.equal(html.split('id="proposed-change"').length, 2, lang);
+    assert.ok(html.indexOf('id="proposed-change"') < html.indexOf('id="next-12-months"'), lang);
+    assert.ok(text(html).includes(label), lang);
+  }
 });
 
 test("tax-deadlines page: FAQPage JSON-LD parses and matches the visible FAQ exactly", () => {
@@ -166,7 +183,7 @@ test("tax-deadlines page: FAQPage JSON-LD parses and matches the visible FAQ exa
     const faq = jsonLd(p.head, "FAQPage");
     assert.ok(faq, `${lang} has FAQPage JSON-LD`);
     assert.equal(faq["@context"], "https://schema.org");
-    assert.ok(faq.mainEntity.length >= 4 && faq.mainEntity.length <= 5);
+    assert.ok(faq.mainEntity.length >= 4 && faq.mainEntity.length <= 6);
     const visible = text(p.html);
     for (const q of faq.mainEntity) {
       assert.equal(q["@type"], "Question");
@@ -249,11 +266,10 @@ test("tax-deadlines page: pair registered for hreflang and the sitemap; no /us p
   const locales = readFileSync("src/lib/locales.ts", "utf8");
   assert.ok(locales.includes('"/ca/tax-deadlines": "/fr/echeances-fiscales"'));
   const sitemap = readFileSync("public/sitemap.xml", "utf8");
-  // 2026-11-16: the English page gained one link to the sales tax by province
-  // guide (tests/sales-tax-article.test.ts); the French page is unchanged.
-  assert.ok(sitemap.includes(`<loc>${ORIGIN}/ca/tax-deadlines</loc><lastmod>2026-11-16</lastmod>`));
+  // 2026-12-24: both pages gained the proposed May 15 deadline notice.
+  assert.ok(sitemap.includes(`<loc>${ORIGIN}/ca/tax-deadlines</loc><lastmod>2026-12-24</lastmod>`));
   assert.ok(
-    sitemap.includes(`<loc>${ORIGIN}/fr/echeances-fiscales</loc><lastmod>2026-11-14</lastmod>`),
+    sitemap.includes(`<loc>${ORIGIN}/fr/echeances-fiscales</loc><lastmod>2026-12-24</lastmod>`),
   );
   const tree = readFileSync("src/routeTree.gen.ts", "utf8");
   assert.ok(!tree.includes("'/us/tax-deadlines'"));

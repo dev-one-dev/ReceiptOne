@@ -3,6 +3,7 @@ import { Header } from "@/components/site/Header";
 import { PrimaryCta } from "@/components/site/PrimaryCta";
 import { Footer } from "@/components/site/Footer";
 import { CorrectionLine } from "@/components/site/CorrectionLine";
+import { ProposedChangeNotice } from "@/components/site/ProposedChangeNotice";
 import type { Lang } from "@/lib/locales";
 import {
   CRA_TIME_ZONE,
@@ -45,6 +46,13 @@ export function TaxDeadlinesPage({ lang, now }: { lang: Lang; now: string }) {
           </div>
         </div>
       </section>
+
+      {/* Proposed May 15 deadline: not law, so kept apart from the calendar rows */}
+      <div className="w-full px-4 pt-2 sm:px-6 lg:px-8">
+        <div className="mx-auto w-full max-w-[1200px]">
+          <ProposedChangeNotice notice={t.proposed} newTab={t.newTab} />
+        </div>
+      </div>
 
       {/* Next 12 months */}
       <section aria-labelledby="next-12-months" className={SECTION}>

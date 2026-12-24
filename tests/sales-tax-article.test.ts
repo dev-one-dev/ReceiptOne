@@ -278,9 +278,9 @@ test("sales tax guide: in /articles Part 01, linked once from the GST/HST guide 
   assert.match(card, /<Link\s+to="\/articles\/\$slug"\s+params=\{\{ slug: block\.link\.slug \}\}/);
 });
 
-test("sales tax guide: sitemap lists it, /articles, the GST/HST guide and /ca/tax-deadlines at 2026-11-16", () => {
+test("sales tax guide: sitemap lists it, /articles and the GST/HST guide at 2026-11-16", () => {
   const xml = readFileSync("public/sitemap.xml", "utf8");
-  for (const path of [PATH, "/articles", "/articles/track-gst-hst-business-expenses", "/ca/tax-deadlines"])
+  for (const path of [PATH, "/articles", "/articles/track-gst-hst-business-expenses"])
     assert.match(
       xml,
       new RegExp(`<loc>https://receipt-one\\.com${path}</loc><lastmod>2026-11-16</lastmod>`),

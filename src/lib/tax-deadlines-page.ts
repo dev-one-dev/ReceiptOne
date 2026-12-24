@@ -2,6 +2,7 @@
  * Copy for the tax-deadlines page (/ca/tax-deadlines, /fr/echeances-fiscales).
  * Every year in it is computed from "today" (src/lib/tax-deadlines.ts), and
  * every statement comes from the CRA rules listed there -- nothing else.
+ * The one exception is PROPOSED_MAY_15: a proposal with fixed years.
  * The FAQ strings feed both the visible FAQ and the FAQPage JSON-LD, so the
  * two can never differ.
  *
@@ -65,6 +66,57 @@ export const SOURCES: Record<Lang, { label: string; url: string }[]> = {
   ],
 };
 
+export interface ProposedChange {
+  label: string;
+  heading: string;
+  text: string;
+  current: string;
+  link: { label: string; url: string };
+  /** Last item of the visible FAQ and of the FAQPage JSON-LD. */
+  faq: { q: string; a: string };
+}
+
+/**
+ * Budget 2026 proposal: one May 15 filing and balance-due date for individuals,
+ * for the 2027 and later tax years. Its years are fixed on purpose: they belong
+ * to the proposal, not to "today". Review when it becomes law or is dropped,
+ * and at the latest after June 15, 2027, when the 2026 return is no longer due.
+ * Sources: the release linked below and
+ * https://budget.canada.ca/2026/report-rapport/tm-mf-en.html
+ */
+export const PROPOSED_MAY_15: Record<Lang, ProposedChange> = {
+  en: {
+    label: "Proposed, not law yet",
+    heading: "Will the tax deadline move to May 15?",
+    text: "The federal government proposes one date, May 15, for individuals to both file their income tax return and pay any balance owing. That includes self-employed people, who now pay by April 30 and file by June 15. It would start with the 2027 tax year, so the first May 15 deadline would be in 2028.",
+    current:
+      "Nothing changes for your 2026 return: pay by April 30, 2027 and file by June 15, 2027 if you are self-employed.",
+    link: {
+      label: "Read the Department of Finance release (December 22, 2026)",
+      url: "https://www.canada.ca/en/department-finance/news/2026/12/government-consults-canadians-on-budget-2026-tax-measures.html",
+    },
+    faq: {
+      q: "Is there a new May 15 tax deadline in Canada?",
+      a: "Not yet: the federal government proposes May 15 as the single date for individuals to file their income tax return and pay any balance owing, starting with the 2027 tax year, so the first May 15 deadline would be in 2028. It is not law yet, and your 2026 return keeps the current dates: pay by April 30, 2027 and file by June 15, 2027 if you are self-employed.",
+    },
+  },
+  fr: {
+    label: "Proposition, pas encore une loi",
+    heading: "La date limite d'impôt passera-t-elle au 15 mai?",
+    text: "Le gouvernement fédéral propose une seule date, le 15 mai, pour que les particuliers produisent leur déclaration de revenus et paient leur solde. Cela comprend les travailleurs autonomes, qui paient actuellement au plus tard le 30 avril et produisent leur déclaration au plus tard le 15 juin. La mesure s'appliquerait à compter de l'année d'imposition 2027; la première échéance du 15 mai serait donc en 2028.",
+    current:
+      "Rien ne change pour votre déclaration de 2026 : payez au plus tard le 30 avril 2027 et produisez-la au plus tard le 15 juin 2027 si vous êtes travailleur autonome.",
+    link: {
+      label: "Lire le communiqué du ministère des Finances (22 décembre 2026)",
+      url: "https://www.canada.ca/fr/ministere-finances/nouvelles/2026/12/le-gouvernement-consulte-la-population-canadienne-sur-les-mesures-fiscales-du-budget-de-2026.html",
+    },
+    faq: {
+      q: "Y a-t-il une nouvelle date limite d'impôt le 15 mai au Canada?",
+      a: "Pas encore : le gouvernement fédéral propose le 15 mai comme date unique pour que les particuliers produisent leur déclaration de revenus et paient leur solde, à compter de l'année d'imposition 2027; la première échéance du 15 mai serait donc en 2028. Ce n'est pas encore une loi, et votre déclaration de 2026 garde les dates actuelles : payez au plus tard le 30 avril 2027 et produisez-la au plus tard le 15 juin 2027 si vous êtes travailleur autonome.",
+    },
+  },
+};
+
 /** The trial CTA, with the site's UTM pattern (see RoadmapPage's IDEAS_URL). */
 export function ctaHref(lang: Lang): string {
   return `${appUrl("/signup")}?utm_source=landing&utm_medium=tax-deadlines&utm_campaign=tax-deadlines&utm_content=${lang}`;
@@ -74,6 +126,7 @@ export interface PageCopy {
   eyebrow: string;
   h1: string;
   lead: string;
+  proposed: ProposedChange;
   next12: { eyebrow: string; h2: string; date: string; what: string; who: string };
   rules: {
     eyebrow: string;
@@ -110,6 +163,7 @@ export function taxDeadlinesCopy(lang: Lang, today: string): PageCopy {
       eyebrow: "Échéances fiscales",
       h1: "Les échéances fiscales des travailleurs autonomes au Canada",
       lead: "Toutes les dates limites de l'ARC des 12 prochains mois : acomptes provisionnels, solde du 30 avril, déclaration du 15 juin et TPS/TVH. Les dates sont calculées à partir des règles de l'ARC et reportées au lundi lorsqu'elles tombent une fin de semaine.",
+      proposed: PROPOSED_MAY_15.fr,
       next12: {
         eyebrow: "Calendrier",
         h2: "Les 12 prochains mois",
@@ -187,6 +241,7 @@ export function taxDeadlinesCopy(lang: Lang, today: string): PageCopy {
             q: "Que se passe-t-il si une date limite tombe une fin de semaine?",
             a: "Si une date d'échéance tombe un samedi ou un dimanche, votre paiement ou votre déclaration est à temps si l'ARC le reçoit au plus tard le lundi suivant.",
           },
+          PROPOSED_MAY_15.fr.faq,
         ],
       },
       cta: {
@@ -212,6 +267,7 @@ export function taxDeadlinesCopy(lang: Lang, today: string): PageCopy {
     eyebrow: "Tax deadlines",
     h1: "Tax deadlines for self-employed Canadians",
     lead: "Every CRA due date for the next 12 months: income tax instalments, the April 30 balance, the June 15 return and GST/HST. Dates are computed from the CRA's rules and move to Monday when they fall on a weekend.",
+    proposed: PROPOSED_MAY_15.en,
     next12: {
       eyebrow: "Calendar",
       h2: "Next 12 months",
@@ -292,6 +348,7 @@ export function taxDeadlinesCopy(lang: Lang, today: string): PageCopy {
           q: "What if a deadline falls on a weekend?",
           a: "If a due date falls on a Saturday or Sunday, your payment or return is on time if the CRA receives it by the following Monday.",
         },
+        PROPOSED_MAY_15.en.faq,
       ],
     },
     cta: {
