@@ -793,7 +793,9 @@ function FrenchPrivacyPage() {
           Nous demandons à tous les fournisseurs de services de traiter les renseignements
           personnels pour notre compte et à des fins limitées liées à la fourniture et au soutien
           des Services, sous réserve des contrats applicables, des obligations de confidentialité et
-          des exigences de sécurité.
+          des exigences de sécurité. Nous exigeons que ces fournisseurs accordent à vos
+          renseignements personnels une protection identique ou équivalente à celle que prévoit la
+          présente politique de confidentialité.
         </p>
         <h3 className="font-display text-lg font-semibold text-foreground">
           Services que vous choisissez de connecter

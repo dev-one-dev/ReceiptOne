@@ -143,3 +143,15 @@ test("privacy 9.3: the switch in the app is one of the ways to withdraw consent"
     /En désactivant « Lecture des reçus par l’IA » dans les Paramètres de l’application mobile/,
   );
 });
+
+// App Store guideline 5.1.1(i) asks the policy to confirm it; the owner agreed to the promise on 2026-12-26.
+test("privacy 5: every service provider must give the same or equal protection", () => {
+  assert.match(
+    EN,
+    /We require these service providers to give your personal information the same or equal protection as stated in this Privacy Policy\./,
+  );
+  assert.match(
+    FR,
+    /Nous exigeons que ces fournisseurs accordent à vos renseignements personnels une protection identique ou équivalente à celle que prévoit la présente politique de confidentialité\./,
+  );
+});

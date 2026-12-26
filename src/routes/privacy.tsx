@@ -753,7 +753,9 @@ function PrivacyPage() {
         <p>
           We instruct all service providers to process personal information on our behalf and for
           limited purposes related to providing and supporting the Services, subject to applicable
-          contracts, confidentiality obligations, and security requirements.
+          contracts, confidentiality obligations, and security requirements. We require these
+          service providers to give your personal information the same or equal protection as stated
+          in this Privacy Policy.
         </p>
         <h3 className="font-display text-lg font-semibold text-foreground">
           Services you choose to connect
