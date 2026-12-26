@@ -158,7 +158,7 @@ const accountQAs: QA[] = [
   {
     id: ACCOUNT_FAQ_IDS.dataLocation,
     q: "Is my receipt data stored in Canada?",
-    a: "No. ReceiptOne stores your data in the United States, on Google Cloud and Firebase. Your account, receipt and mileage records are in Iowa and South Carolina, your receipt images and PDFs are in Cloud Storage in the United States, and processing runs in Iowa. You can download your reports and receipt files to keep your own copy.",
+    a: "No. ReceiptOne stores your data in the United States, on Google Cloud and Firebase: your account, receipt and mileage records in Iowa and South Carolina, your receipt images and PDFs in Cloud Storage. Our servers run in Iowa. Google's AI, which reads your receipts, may use other Google regions. You can download your reports and receipt files.",
     link: { to: "/privacy#section-6", label: "Data locations in our Privacy Policy" },
   },
   {

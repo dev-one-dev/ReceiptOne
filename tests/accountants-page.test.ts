@@ -292,7 +292,7 @@ test("accountants: in the sitemap with alternates; /us/faq lastmod follows its c
   const entry = (path: string) =>
     xml.match(new RegExp(`<url><loc>${ORIGIN}${path}</loc>[\\s\\S]*?</url>`))?.[0] ?? "";
   for (const p of PAGES) {
-    assert.ok(entry(p.path).includes("<lastmod>2026-12-22</lastmod>"), p.path);
+    assert.ok(entry(p.path).includes("<lastmod>2026-12-26</lastmod>"), p.path);
     assert.ok(entry(p.path).includes(`hreflang="en-CA" href="${ORIGIN}/ca/accountants"`));
     assert.ok(entry(p.path).includes(`hreflang="fr-CA" href="${ORIGIN}/fr/comptables"`));
   }

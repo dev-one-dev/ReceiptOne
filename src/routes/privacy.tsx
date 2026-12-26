@@ -89,7 +89,7 @@ const PRIVACY_SUMMARY: SummaryItem[] = [
   },
   {
     title: "AI processing",
-    body: "OCR and AI-assisted features extract and classify data on your behalf. You can review and correct outputs.",
+    body: "OCR and AI-assisted features, run on Google's AI services, extract and classify data on your behalf. You can review and correct outputs. From version 1.0.3, the mobile app asks for your permission before it sends a receipt to these services.",
   },
   {
     title: "Sharing",
@@ -165,7 +165,7 @@ function PrivacyPage() {
       header={
         <>
           <p className="text-sm font-medium text-muted-foreground">
-            Last updated: December 23, 2026
+            Last updated: December 26, 2026
           </p>
           <h1 className="mt-3 font-display text-4xl font-semibold tracking-normal sm:text-5xl">
             ReceiptOne — Privacy Policy
@@ -238,6 +238,7 @@ function PrivacyPage() {
               "App preferences and settings",
               "Country, province/state, and other configuration data relevant to tax logic and reporting",
               "Support requests and communications you send to us",
+              "Your conversations with the AI assistant, in the web app or through the Telegram bot",
             ]}
           />
         </SubSection>
@@ -576,8 +577,27 @@ function PrivacyPage() {
             "Suggest merchant or expense categories",
             "Apply country-specific tax logic rules and calculation support",
             "Assist with recognition, normalization, and organization of uploaded content",
+            "Answer the questions you ask the AI assistant",
+            "Sort support requests by topic, so that the right person answers",
           ]}
         />
+        <p>
+          <strong>Who does the AI processing:</strong> Google, on our behalf, with its Gemini models
+          (Vertex AI) and its Cloud Vision API. Section 5 lists what each of these two services
+          receives. Google does not use this content to train its AI models.
+        </p>
+        <p>
+          <strong>Your permission in the mobile app:</strong> starting with version 1.0.3, the
+          ReceiptOne mobile app asks for your permission before it first sends a receipt or a PDF
+          bank statement to Google&apos;s AI services. You can withdraw it at any time in the
+          app&apos;s Settings, under &quot;AI receipt reading&quot;: the app then stops sending your
+          receipts and statements to these services. Receipts by email, a connected mailbox, and the
+          Telegram bot are paused or disconnected on their own pages, and the web application is not
+          affected by this setting. You can always add receipts by hand. Regardless of this setting,
+          Google&apos;s AI services receive the name of a merchant that is new to ReceiptOne, with
+          your country, to find the merchant&apos;s category and logo, and your support requests, to
+          sort them by topic.
+        </p>
         <p>
           <strong>Limitations of AI processing:</strong>
         </p>
@@ -635,21 +655,15 @@ function PrivacyPage() {
             ],
             [
               "Google Vertex AI — Gemini (Google LLC)",
-              "Receipt images and PDFs and the text read from them; emails with receipts and their attachments (sent to your ReceiptOne receipt address or found in a mailbox you connected); PDF bank statements you upload; for the AI assistant, your questions and the expense records needed to answer them",
-              "Receipt recognition and data extraction, deciding whether an email is a receipt, reading PDF bank statements, category suggestions, and the in-app AI assistant",
+              "Receipt images and PDFs, the text read from them, and the names of your own categories; emails that reach your ReceiptOne receipt address and emails that our filters pick out in a mailbox you connected, with their sender, subject, text, and attachments; PDF bank statements you upload; for the AI assistant, your questions and its earlier answers in the conversation, which can include information from your records, such as amounts, merchant names, categories, and mileage totals; the subject, category, and message of your support requests, including messages sent through our contact form; and the name of a merchant that is new to ReceiptOne, with your country",
+              "Receipt recognition and data extraction, deciding whether an email is a receipt, reading PDF bank statements, category suggestions, the AI assistant, sorting support requests by topic, and finding a merchant's category and website (for its logo)",
               "Google's global endpoint, which may route requests to any Google region, including the United States — outside Canada",
             ],
             [
               "Google Cloud Vision API (Google LLC)",
-              "Receipt images and PDF documents scanned in the mobile app",
+              "Receipt images and PDF documents from the mobile or web app, from emails that reach your ReceiptOne receipt address or that our filters pick out in a mailbox you connected, and from the Telegram bot",
               "Extracting text (OCR) from receipt images and PDF documents",
               "Google's global endpoint, which may route requests to any Google region, including the United States — outside Canada",
-            ],
-            [
-              "OpenAI, LLC",
-              "Merchant names and text read from receipts; if configured as a fallback, receipt content and assistant questions",
-              "Identifying merchants in the mobile app, and backup provider for receipt recognition and the AI assistant",
-              "United States — outside Canada",
             ],
             [
               "Google Maps Platform (Google LLC)",
@@ -837,7 +851,8 @@ function PrivacyPage() {
         </p>
         <p>
           <strong>For residents of Quebec:</strong> your personal information is communicated
-          outside Quebec, to the United States, for the purposes described in this Privacy Policy.
+          outside Quebec, to the United States and to the other places shown in the table in Section
+          5, for the purposes described in this Privacy Policy.
         </p>
         <p>
           <strong>Legal implications:</strong> As a result, personal information may be subject to
@@ -888,6 +903,7 @@ function PrivacyPage() {
               "Support communications",
               "Reasonable period to manage support history, disputes, and service quality",
             ],
+            ["AI assistant conversations", "Until your account is deleted"],
             [
               "Logs, security records, analytics, diagnostics",
               "Limited period necessary for troubleshooting, fraud prevention, security, and performance monitoring",
@@ -904,11 +920,11 @@ function PrivacyPage() {
         />
         <p>
           <strong>Important note regarding service provider caching:</strong> Despite deletion from
-          our active systems, our service providers (including Google Cloud, OpenAI, and Mailgun)
-          may retain hashed, logged, or cached copies of data for a limited period (typically up to
-          30 days) for security, abuse prevention, and fraud detection purposes. This is permitted
-          under their respective terms of service and applicable law. After such period, residual
-          copies are deleted or rendered unreadable.
+          our active systems, our service providers (including Google Cloud and Mailgun) may retain
+          hashed, logged, or cached copies of data for a limited period (typically up to 30 days)
+          for security, abuse prevention, and fraud detection purposes. This is permitted under
+          their respective terms of service and applicable law. After such period, residual copies
+          are deleted or rendered unreadable.
         </p>
       </Section>
 
@@ -1144,9 +1160,10 @@ function PrivacyPage() {
             ]}
           />
           <p>
-            You may withdraw express consent at any time by contacting us. If you withdraw consent
-            for processing that is necessary to provide the Services, some features or the Services
-            themselves may no longer be available.
+            You may withdraw express consent at any time by contacting us or in one of the other
+            ways listed in Section 9.3. If you withdraw consent for processing that is necessary to
+            provide the Services, some features or the Services themselves may no longer be
+            available.
           </p>
         </SubSection>
 
@@ -1156,6 +1173,7 @@ function PrivacyPage() {
             items={[
               "Deleting specific content (receipts, expenses, documents)",
               "Disabling optional device permissions",
+              'Turning off "AI receipt reading" in the Settings of the mobile app, from version 1.0.3 (see Section 4)',
               "Deleting your account",
               "Contacting us directly",
             ]}

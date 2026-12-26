@@ -92,7 +92,7 @@ const PRIVACY_SUMMARY: SummaryItem[] = [
   },
   {
     title: "Traitement par l’IA",
-    body: "Les fonctions de ROC et d’assistance par l’IA extraient et classent les données pour vous. Vous pouvez vérifier et corriger les résultats.",
+    body: "Les fonctions de ROC et d’assistance par l’IA, qui reposent sur les services d’IA de Google, extraient et classent les données pour vous. Vous pouvez vérifier et corriger les résultats. À partir de la version 1.0.3, l’application mobile vous demande votre autorisation avant d’envoyer un reçu à ces services.",
   },
   {
     title: "Communication",
@@ -169,7 +169,7 @@ function FrenchPrivacyPage() {
         <>
           <FrenchPrecedenceNote />
           <p className="text-sm font-medium text-muted-foreground">
-            Dernière mise à jour : 23 décembre 2026
+            Dernière mise à jour : 26 décembre 2026
           </p>
           <h1 className="mt-3 font-display text-4xl font-semibold tracking-normal sm:text-5xl">
             ReceiptOne — Politique de confidentialité
@@ -245,6 +245,7 @@ function FrenchPrivacyPage() {
               "Préférences et paramètres de l’application",
               "Pays, province ou État, et autres données de configuration utiles à la logique fiscale et aux rapports",
               "Demandes de soutien et communications que vous nous envoyez",
+              "Vos conversations avec l’assistant IA, dans l’application Web ou au moyen du robot Telegram",
             ]}
           />
         </SubSection>
@@ -613,8 +614,28 @@ function FrenchPrivacyPage() {
             "Suggérer des catégories de commerçants ou de dépenses",
             "Appliquer des règles de logique fiscale propres à chaque pays et fournir une aide au calcul",
             "Faciliter la reconnaissance, la normalisation et l’organisation du contenu téléversé",
+            "Répondre aux questions que vous posez à l’assistant IA",
+            "Classer les demandes de soutien par sujet, afin que la bonne personne y réponde",
           ]}
         />
+        <p>
+          <strong>Qui effectue le traitement par l’IA :</strong> Google, pour notre compte, avec ses
+          modèles Gemini (Vertex AI) et son API Cloud Vision. La section 5 précise ce que chacun de
+          ces deux services reçoit. Google n’utilise pas ce contenu pour entraîner ses modèles d’IA.
+        </p>
+        <p>
+          <strong>Votre autorisation dans l’application mobile :</strong> à partir de la version
+          1.0.3, l’application mobile ReceiptOne vous demande votre autorisation avant d’envoyer un
+          premier reçu ou un premier relevé bancaire PDF aux services d’IA de Google. Vous pouvez la
+          retirer en tout temps dans les Paramètres de l’application, sous « Lecture des reçus par
+          l’IA » : l’application cesse alors d’envoyer vos reçus et vos relevés à ces services. Les
+          reçus par courriel, un compte de courriel connecté et le robot Telegram se suspendent ou
+          se déconnectent sur leur propre page, et ce réglage ne touche pas l’application Web. Vous
+          pouvez toujours ajouter des reçus à la main. Quel que soit ce réglage, les services d’IA
+          de Google reçoivent le nom d’un commerçant encore inconnu de ReceiptOne, avec votre pays,
+          pour trouver la catégorie et le logo de ce commerçant, ainsi que vos demandes de soutien,
+          pour les classer par sujet.
+        </p>
         <p>
           <strong>Limites du traitement par l’IA :</strong>
         </p>
@@ -673,21 +694,15 @@ function FrenchPrivacyPage() {
             ],
             [
               "Google Vertex AI — Gemini (Google LLC)",
-              "Images et PDF de reçus et le texte qui en est extrait; courriels contenant des reçus et leurs pièces jointes (envoyés à votre adresse de reçus ReceiptOne ou trouvés dans un compte de courriel que vous avez connecté); relevés bancaires PDF que vous téléversez; pour l’assistant IA, vos questions et les registres de dépenses nécessaires pour y répondre",
-              "Reconnaissance des reçus et extraction des données, vérification qu’un courriel est bien un reçu, lecture des relevés bancaires PDF, suggestions de catégories, et assistant IA intégré à l’application",
+              "Images et PDF de reçus, le texte qui en est extrait et les noms de vos propres catégories; courriels reçus à votre adresse de reçus ReceiptOne et courriels que nos filtres retiennent dans un compte de courriel que vous avez connecté, avec leur expéditeur, leur objet, leur texte et leurs pièces jointes; relevés bancaires PDF que vous téléversez; pour l’assistant IA, vos questions et ses réponses précédentes dans la conversation, qui peuvent contenir des renseignements tirés de vos registres, comme des montants, des noms de commerçants, des catégories et des totaux de kilométrage; l’objet, la catégorie et le message de vos demandes de soutien, y compris les messages envoyés au moyen de notre formulaire de contact; et le nom d’un commerçant encore inconnu de ReceiptOne, avec votre pays",
+              "Reconnaissance des reçus et extraction des données, vérification qu’un courriel est bien un reçu, lecture des relevés bancaires PDF, suggestions de catégories, assistant IA, classement des demandes de soutien par sujet, et recherche de la catégorie et du site Web d’un commerçant (pour son logo)",
               "Point de terminaison mondial de Google, qui peut acheminer les requêtes vers n’importe quelle région Google, y compris les États-Unis — à l’extérieur du Canada",
             ],
             [
               "Google Cloud Vision API (Google LLC)",
-              "Images de reçus et documents PDF numérisés dans l’application mobile",
+              "Images de reçus et documents PDF provenant de l’application mobile ou Web, des courriels qui arrivent à votre adresse de reçus ReceiptOne ou que nos filtres retiennent dans un compte de courriel que vous avez connecté, et du robot Telegram",
               "Extraction du texte (ROC) des images de reçus et des documents PDF",
               "Point de terminaison mondial de Google, qui peut acheminer les requêtes vers n’importe quelle région Google, y compris les États-Unis — à l’extérieur du Canada",
-            ],
-            [
-              "OpenAI, LLC",
-              "Noms de commerçants et texte extrait des reçus; s’il est configuré comme solution de rechange, contenu des reçus et questions posées à l’assistant",
-              "Identification des commerçants dans l’application mobile, et fournisseur de relève pour la reconnaissance des reçus et l’assistant IA",
-              "États-Unis — à l’extérieur du Canada",
             ],
             [
               "Google Maps Platform (Google LLC)",
@@ -882,8 +897,9 @@ function FrenchPrivacyPage() {
         </p>
         <p>
           <strong>Pour les résidents du Québec :</strong> vos renseignements personnels sont
-          communiqués à l’extérieur du Québec, aux États-Unis, aux fins décrites dans la présente
-          politique de confidentialité.
+          communiqués à l’extérieur du Québec, aux États-Unis et dans les autres lieux indiqués dans
+          le tableau de la section 5, aux fins décrites dans la présente politique de
+          confidentialité.
         </p>
         <p>
           <strong>Conséquences juridiques :</strong> Par conséquent, les renseignements personnels
@@ -935,6 +951,7 @@ function FrenchPrivacyPage() {
               "Communications avec le soutien",
               "Période raisonnable pour gérer l’historique du soutien, les différends et la qualité du service",
             ],
+            ["Conversations avec l’assistant IA", "Jusqu’à ce que votre compte soit supprimé"],
             [
               "Journaux, registres de sécurité, analyses, diagnostics",
               "Période limitée nécessaire au dépannage, à la prévention de la fraude, à la sécurité et à la surveillance du rendement",
@@ -954,11 +971,11 @@ function FrenchPrivacyPage() {
             Remarque importante concernant la mise en cache par les fournisseurs de services :
           </strong>{" "}
           Malgré la suppression de nos systèmes actifs, nos fournisseurs de services (y compris
-          Google Cloud, OpenAI et Mailgun) peuvent conserver des copies hachées, journalisées ou
-          mises en cache des données pendant une période limitée (généralement jusqu’à 30 jours) à
-          des fins de sécurité, de prévention des abus et de détection de la fraude. Cela est permis
-          par leurs conditions de service respectives et par la loi applicable. Après cette période,
-          les copies résiduelles sont supprimées ou rendues illisibles.
+          Google Cloud et Mailgun) peuvent conserver des copies hachées, journalisées ou mises en
+          cache des données pendant une période limitée (généralement jusqu’à 30 jours) à des fins
+          de sécurité, de prévention des abus et de détection de la fraude. Cela est permis par
+          leurs conditions de service respectives et par la loi applicable. Après cette période, les
+          copies résiduelles sont supprimées ou rendues illisibles.
         </p>
       </Section>
 
@@ -1211,10 +1228,10 @@ function FrenchPrivacyPage() {
             ]}
           />
           <p>
-            Vous pouvez retirer votre consentement exprès en tout temps en communiquant avec nous.
-            Si vous retirez votre consentement à un traitement nécessaire à la fourniture des
-            Services, certaines fonctions, ou les Services eux-mêmes, pourraient ne plus être
-            disponibles.
+            Vous pouvez retirer votre consentement exprès en tout temps en communiquant avec nous ou
+            de l’une des autres façons énumérées à la section 9.3. Si vous retirez votre
+            consentement à un traitement nécessaire à la fourniture des Services, certaines
+            fonctions, ou les Services eux-mêmes, pourraient ne plus être disponibles.
           </p>
         </SubSection>
 
@@ -1224,6 +1241,7 @@ function FrenchPrivacyPage() {
             items={[
               "En supprimant un contenu précis (reçus, dépenses, documents)",
               "En désactivant les autorisations facultatives de l’appareil",
+              "En désactivant « Lecture des reçus par l’IA » dans les Paramètres de l’application mobile, à partir de la version 1.0.3 (voir la section 4)",
               "En supprimant votre compte",
               "En communiquant directement avec nous",
             ]}

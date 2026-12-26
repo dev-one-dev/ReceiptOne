@@ -202,7 +202,7 @@ export const faqItemsFR: QA[] = [
   {
     id: ACCOUNT_FAQ_IDS.dataLocation,
     q: "Mes reçus sont-ils stockés au Canada?",
-    a: "Non. ReceiptOne stocke vos données aux États-Unis, sur Google Cloud et Firebase. Vos dossiers sont en Iowa et en Caroline du Sud, vos images et PDF de reçus dans Cloud Storage aux États-Unis, et le traitement se fait en Iowa. Vous pouvez télécharger vos rapports et vos fichiers de reçus pour en garder une copie.",
+    a: "Non. ReceiptOne stocke vos données aux États-Unis, sur Google Cloud et Firebase : vos dossiers en Iowa et en Caroline du Sud, vos images et PDF de reçus dans Cloud Storage. Nos serveurs sont en Iowa. L'IA de Google, qui lit vos reçus, peut utiliser d'autres régions de Google. Vous pouvez télécharger vos rapports et vos fichiers de reçus.",
     link: {
       to: "/fr/privacy#section-6",
       label: "Lieux de stockage dans notre politique de confidentialité",

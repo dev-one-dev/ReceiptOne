@@ -318,7 +318,7 @@ const EN: IntegrationCopy = {
       },
       {
         q: "Where is my clients' data stored?",
-        a: "In the United States, on Google Cloud and Firebase. Account, receipt and mileage records are in Iowa and South Carolina, receipt images and PDFs are in Cloud Storage in the United States, and processing runs in Iowa.",
+        a: "In the United States, on Google Cloud and Firebase. Account, receipt and mileage records are in Iowa and South Carolina, receipt images and PDFs are in Cloud Storage in the United States, and our servers run in Iowa. Google's AI, which reads the receipts, may use other Google regions.",
       },
     ],
   },
@@ -521,7 +521,7 @@ const FR: IntegrationCopy = {
       },
       {
         q: "Où sont stockées les données de mes clients?",
-        a: "Aux États-Unis, sur Google Cloud et Firebase. Les dossiers de compte, de reçus et de kilométrage sont en Iowa et en Caroline du Sud, les images et PDF de reçus dans Cloud Storage aux États-Unis, et le traitement se fait en Iowa.",
+        a: "Aux États-Unis, sur Google Cloud et Firebase. Les dossiers de compte, de reçus et de kilométrage sont en Iowa et en Caroline du Sud, les images et PDF de reçus dans Cloud Storage aux États-Unis, et nos serveurs sont en Iowa. L'IA de Google, qui lit les reçus, peut utiliser d'autres régions de Google.",
       },
     ],
   },
