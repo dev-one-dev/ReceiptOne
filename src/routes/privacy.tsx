@@ -93,7 +93,7 @@ const PRIVACY_SUMMARY: SummaryItem[] = [
   },
   {
     title: "Sharing",
-    body: "Limited to the service providers listed in Section 5 (hosting, AI processing, maps, subscriptions, email, messaging), most of them in the United States, the services you choose to connect (Plaid, QuickBooks, Xero, FreshBooks, SnapTrade), an accountant you invite, and legal/compliance disclosures when required.",
+    body: "Limited to the service providers listed in Section 5 (hosting, AI processing, maps, subscriptions, email, messaging), most of them in the United States, the services you choose to connect (Plaid, QuickBooks, Xero, FreshBooks, SnapTrade), web addresses you add as webhooks, an accountant you invite, and legal/compliance disclosures when required.",
   },
   {
     title: "Account deletion",
@@ -514,6 +514,14 @@ function PrivacyPage() {
             models.
           </p>
           <p>
+            <strong>Webhooks:</strong> if you add a webhook in the web app, documents found in your
+            mailbox are among those it can send to the web address you enter (see
+            &quot;Webhooks&quot; in Section 5). The sender&apos;s address, the message&apos;s
+            identifier, and your mailbox&apos;s address are sent only if you turn on that option for
+            the webhook. If you turn on file links and a receipt was the text of an email, the
+            linked file also shows that text and its sender.
+          </p>
+          <p>
             <strong>Access keys:</strong> the keys that let us read your mailbox are stored
             encrypted on our servers and never reach your browser or phone.
           </p>
@@ -554,6 +562,7 @@ function PrivacyPage() {
             "To generate reports, exports, and user-requested outputs",
             "To sync data across devices and supported platforms",
             "To send your receipts to, and import records from, the bank, accounting, and investment services you choose to connect",
+            "To send your receipt data to the web addresses you add as webhooks",
             "To communicate with you about service-related notices, support, updates, and security matters",
             "To detect, investigate, prevent, or respond to fraud, abuse, security incidents, or technical issues",
             "To comply with legal obligations, enforce agreements, and protect rights, safety, and property",
@@ -631,6 +640,7 @@ function PrivacyPage() {
             "Subscription management providers and app store platforms",
             "Email, messaging, and customer communication providers",
             'Bank, accounting, and investment services that you choose to connect to your account (see "Services you choose to connect" below)',
+            'Web addresses that you add as webhooks (see "Webhooks" below)',
             "An accountant or bookkeeper you invite to your account, for the data you choose to give them access to (you can revoke this access at any time)",
             "Professional advisors, auditors, insurers, and legal compliance providers where reasonably necessary",
             "Government authorities, courts, regulators, law enforcement, or other third parties where required by law or legal process",
@@ -821,6 +831,25 @@ function PrivacyPage() {
           ReceiptOne account until you delete them, and when you disconnect a bank or a broker you
           can choose to delete what was imported from it.
         </p>
+        <h3 className="font-display text-lg font-semibold text-foreground">Webhooks</h3>
+        <p>
+          In the web app you can add a webhook: a web address to which ReceiptOne sends your receipt
+          data automatically, for example to your own server or to an automation tool such as Zapier
+          or Make. You enter the address yourself, so please use only an address you control or
+          trust. Whoever runs it receives the data and handles it under their own terms, and it may
+          be outside Canada. We do not check who they are.
+        </p>
+        <BulletList
+          items={[
+            "What is sent, for the events you choose: when a document arrives in your review queue, and when a receipt is saved, changed, sent to your accounting software, or deleted: its merchant, date, amounts, taxes, currency, category, business or personal tag, payment method, document number, your note, status, how and when it was added, and its identifiers and links in ReceiptOne and in your accounting software; and your ReceiptOne account identifier and email address. This includes documents found in a connected mailbox: what is sent then says that they came from a mailbox and, while they wait in your review queue, gives the date of the email.",
+            "Sent only if you turn it on for the webhook: a link to the receipt's file that works for 1 hour (if the receipt was the text of an email, the file shows that text and its sender); and, for receipts found in a connected mailbox, the sender's address, the message's identifier, and your mailbox's address.",
+            "What we keep: the address, your choices for it, an encrypted key that signs each request, and a log of what was sent and how the address answered. A log entry is deleted after 30 days, or when you delete the webhook. We also keep counters, how many of your webhooks are on and how many requests were sent on the last day of use, until you delete your account.",
+          ]}
+        />
+        <p>
+          You can disable or delete a webhook at any time, also after your trial or subscription has
+          ended. Sending then stops. We cannot delete what the address has already received.
+        </p>
         <p>
           <strong>Corporate transactions:</strong> We may also disclose personal information in
           connection with a merger, financing, acquisition, reorganization, sale of assets,
@@ -901,6 +930,8 @@ function PrivacyPage() {
               "Connections to the services you choose to connect (Section 5) and their access keys",
               "Until you disconnect the service or your account is deleted; a bank or brokerage connection is also closed 30 days after your trial or subscription ends",
             ],
+            ["Webhooks and their signing keys", "Until you delete the webhook or your account"],
+            ["Webhook delivery log", "30 days, or until you delete the webhook or your account"],
             [
               "Support communications",
               "Reasonable period to manage support history, disputes, and service quality",
@@ -1093,6 +1124,7 @@ function PrivacyPage() {
               "Reports and the files generated for them, home office records, tax years, and GST/HST returns",
               "Your receipt email inbox, the emails received there, and the receipts waiting for review",
               "Bank statements and bank transactions, investment records, and your connections to bank, accounting, investment, and mailbox services, with their access keys (what you already sent to QuickBooks, Xero, or FreshBooks stays in your books there)",
+              "Your webhooks, their signing keys, and their delivery log (what a web address has already received stays there)",
               "Support requests and their attachments, AI assistant conversations, notifications, and activity logs linked to your account",
               "Your subscription status records and the Telegram bot link, if any",
             ]}

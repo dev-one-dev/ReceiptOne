@@ -96,7 +96,7 @@ const PRIVACY_SUMMARY: SummaryItem[] = [
   },
   {
     title: "Communication",
-    body: "Limitée aux fournisseurs de services énumérés à la section 5 (hébergement, traitement par l’IA, cartographie, abonnements, courriel, messagerie), situés pour la plupart aux États-Unis, aux services que vous choisissez de connecter (Plaid, QuickBooks, Xero, FreshBooks, SnapTrade), à un comptable que vous invitez, ainsi qu’aux communications exigées par la loi ou à des fins de conformité.",
+    body: "Limitée aux fournisseurs de services énumérés à la section 5 (hébergement, traitement par l’IA, cartographie, abonnements, courriel, messagerie), situés pour la plupart aux États-Unis, aux services que vous choisissez de connecter (Plaid, QuickBooks, Xero, FreshBooks, SnapTrade), aux adresses Web que vous ajoutez comme webhooks, à un comptable que vous invitez, ainsi qu’aux communications exigées par la loi ou à des fins de conformité.",
   },
   {
     title: "Suppression du compte",
@@ -547,6 +547,15 @@ function FrenchPrivacyPage() {
             la publicité ou utilisé pour entraîner des modèles d’IA.
           </p>
           <p>
+            <strong>Webhooks :</strong> si vous ajoutez un webhook dans l’application Web, les
+            documents trouvés dans votre compte de courriel font partie de ceux qu’il peut envoyer à
+            l’adresse Web que vous entrez (voir « Webhooks » à la section 5). L’adresse de
+            l’expéditeur, l’identifiant du message et l’adresse de votre compte de courriel ne sont
+            envoyés que si vous activez cette option pour le webhook. Si vous activez les liens des
+            fichiers et qu’un reçu était le texte d’un courriel, le fichier montre aussi ce texte et
+            son expéditeur.
+          </p>
+          <p>
             <strong>Clés d’accès :</strong> les clés qui nous permettent de lire votre compte de
             courriel sont conservées chiffrées sur nos serveurs et n’atteignent jamais votre
             navigateur ni votre téléphone.
@@ -590,6 +599,7 @@ function FrenchPrivacyPage() {
             "Produire des rapports, des exportations et les résultats que vous demandez",
             "Synchroniser les données entre les appareils et les plateformes prises en charge",
             "Envoyer vos reçus aux services bancaires, comptables et de placement que vous choisissez de connecter, et importer des registres à partir de ces services",
+            "Envoyer les données de vos reçus aux adresses Web que vous ajoutez comme webhooks",
             "Communiquer avec vous au sujet des avis liés au service, du soutien, des mises à jour et des questions de sécurité",
             "Détecter, examiner et prévenir la fraude, les abus, les incidents de sécurité ou les problèmes techniques, ou y répondre",
             "Respecter nos obligations légales, faire respecter nos ententes et protéger les droits, la sécurité et les biens",
@@ -669,6 +679,7 @@ function FrenchPrivacyPage() {
             "Fournisseurs de services de gestion des abonnements et plateformes de magasins d’applications",
             "Fournisseurs de services de courriel, de messagerie et de communication avec la clientèle",
             "Services bancaires, comptables et de placement que vous choisissez de connecter à votre compte (voir « Services que vous choisissez de connecter » ci-dessous)",
+            "Adresses Web que vous ajoutez comme webhooks (voir « Webhooks » ci-dessous)",
             "Un comptable ou un teneur de livres que vous invitez à accéder à votre compte, pour les données auxquelles vous choisissez de lui donner accès (vous pouvez révoquer cet accès en tout temps)",
             "Conseillers professionnels, vérificateurs, assureurs et fournisseurs de services de conformité juridique, lorsque cela est raisonnablement nécessaire",
             "Autorités gouvernementales, tribunaux, organismes de réglementation, forces de l’ordre ou autres tiers, lorsque la loi ou une procédure judiciaire l’exige",
@@ -865,6 +876,27 @@ function FrenchPrivacyPage() {
           compte ReceiptOne jusqu’à ce que vous les supprimiez et, lorsque vous déconnectez une
           banque ou un courtier, vous pouvez choisir de supprimer ce qui en a été importé.
         </p>
+        <h3 className="font-display text-lg font-semibold text-foreground">Webhooks</h3>
+        <p>
+          Dans l’application Web, vous pouvez ajouter un webhook : une adresse Web à laquelle
+          ReceiptOne envoie automatiquement les données de vos reçus, par exemple votre propre
+          serveur ou un outil d’automatisation comme Zapier ou Make. Vous entrez l’adresse vous-même
+          : n’utilisez qu’une adresse que vous contrôlez ou à laquelle vous faites confiance. La
+          personne ou l’entreprise qui l’exploite reçoit les données et les traite selon ses propres
+          conditions, possiblement à l’extérieur du Canada. Nous ne vérifions pas son identité.
+        </p>
+        <BulletList
+          items={[
+            "Ce qui est envoyé, pour les événements que vous choisissez : lorsqu’un document arrive dans votre file de vérification et lorsqu’un reçu est enregistré, modifié, envoyé à votre logiciel comptable ou supprimé : son commerçant, sa date, ses montants, ses taxes, sa devise, sa catégorie, son étiquette (entreprise ou personnel), son mode de paiement, son numéro de document, votre note, son statut, la façon dont il a été ajouté et à quel moment, ainsi que ses identifiants et ses liens dans ReceiptOne et dans votre logiciel comptable; et votre identifiant de compte ReceiptOne et votre adresse courriel. Cela comprend les documents trouvés dans un compte de courriel connecté : l’envoi indique alors qu’ils viennent d’un compte de courriel et, tant qu’ils attendent dans votre file de vérification, donne la date du courriel.",
+            "Ce qui est envoyé seulement si vous l’activez pour le webhook : un lien vers le fichier du reçu, valable 1 heure (si le reçu était le texte d’un courriel, le fichier montre ce texte et son expéditeur); et, pour les reçus trouvés dans un compte de courriel connecté, l’adresse de l’expéditeur, l’identifiant du message et l’adresse de votre compte de courriel.",
+            "Ce que nous conservons : l’adresse, vos choix pour celle-ci, une clé chiffrée qui signe chaque requête et un journal de ce qui a été envoyé et de la réponse de l’adresse. Une entrée du journal est supprimée après 30 jours, ou lorsque vous supprimez le webhook. Nous conservons aussi des compteurs, soit le nombre de vos webhooks activés et le nombre de requêtes envoyées le dernier jour d’utilisation, jusqu’à la suppression de votre compte.",
+          ]}
+        />
+        <p>
+          Vous pouvez désactiver ou supprimer un webhook en tout temps, même après la fin de votre
+          essai ou de votre abonnement. L’envoi cesse alors. Nous ne pouvons pas supprimer ce que
+          l’adresse a déjà reçu.
+        </p>
         <p>
           <strong>Opérations d’entreprise :</strong> Nous pouvons aussi communiquer des
           renseignements personnels dans le cadre d’une fusion, d’un financement, d’une acquisition,
@@ -948,6 +980,14 @@ function FrenchPrivacyPage() {
             [
               "Connexions aux services que vous choisissez de connecter (section 5) et leurs clés d’accès",
               "Jusqu’à ce que vous déconnectiez le service ou que votre compte soit supprimé; une connexion bancaire ou de courtage est aussi fermée 30 jours après la fin de votre essai ou de votre abonnement",
+            ],
+            [
+              "Webhooks et leurs clés de signature",
+              "Jusqu’à ce que vous supprimiez le webhook ou votre compte",
+            ],
+            [
+              "Journal de livraison des webhooks",
+              "30 jours, ou jusqu’à ce que vous supprimiez le webhook ou votre compte",
             ],
             [
               "Communications avec le soutien",
@@ -1156,6 +1196,7 @@ function FrenchPrivacyPage() {
               "Les rapports et les fichiers produits pour ceux-ci, les registres de bureau à domicile, les années d’imposition et les déclarations de TPS/TVH",
               "Votre boîte de réception de reçus par courriel, les courriels qui y ont été reçus et les reçus en attente de vérification",
               "Les relevés et les opérations bancaires, les registres de placement et vos connexions aux services bancaires, comptables, de placement et de courriel, avec leurs clés d’accès (ce que vous avez déjà envoyé à QuickBooks, à Xero ou à FreshBooks reste dans vos livres à cet endroit)",
+              "Vos webhooks, leurs clés de signature et leur journal de livraison (ce qu’une adresse Web a déjà reçu y reste)",
               "Les demandes de soutien et leurs pièces jointes, les conversations avec l’assistant IA, les notifications et les journaux d’activité liés à votre compte",
               "Les registres de l’état de votre abonnement et le lien avec le robot Telegram, s’il y a lieu",
             ]}
