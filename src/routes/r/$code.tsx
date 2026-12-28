@@ -5,13 +5,13 @@ import { appUrl, SITE_URL } from "@/lib/external";
 /**
  * Referral landing: /r/:code
  *
- * Persists the code on this origin (localStorage + a 30-day cookie) and
+ * Persists the code in a 30-day cookie and
  * forwards to the web app's signup with ?ref= so attribution survives even
  * if the visitor comes back later without the link. The cookie is scoped to
  * the site's registrable domain when we're on it, so app.receipt-one.com
  * can read it too; on previews / localhost it stays host-only.
  */
-const REFERRAL_KEY = "ro_referral";
+const REFERRAL_COOKIE = "ro_referral";
 const COOKIE_MAX_AGE_SECONDS = 60 * 60 * 24 * 30;
 
 function signupUrl(code: string): string {
@@ -19,18 +19,11 @@ function signupUrl(code: string): string {
 }
 
 function persistReferral(code: string) {
-  try {
-    window.localStorage.setItem(REFERRAL_KEY, code);
-  } catch {
-    // Storage can be unavailable (private mode, blocked) -- the cookie and
-    // the ?ref= query still carry the code.
-  }
-
   const siteHost = new URL(SITE_URL).hostname;
   const host = window.location.hostname;
   const onSiteDomain = host === siteHost || host.endsWith(`.${siteHost}`);
   const parts = [
-    `${REFERRAL_KEY}=${encodeURIComponent(code)}`,
+    `${REFERRAL_COOKIE}=${encodeURIComponent(code)}`,
     `Max-Age=${COOKIE_MAX_AGE_SECONDS}`,
     "Path=/",
     "SameSite=Lax",

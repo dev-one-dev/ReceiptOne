@@ -114,6 +114,36 @@ export function saveConsent(choice: ConsentChoice): void {
   }
 }
 
+/**
+ * Runs `listener` when the choice was changed in another tab or in the web app.
+ * Checked each time this page is looked at again: tab, window or back button.
+ * Returns the unsubscribe.
+ */
+export function onConsentChangedElsewhere(
+  listener: (choice: ConsentChoice | null) => void,
+): () => void {
+  let seen = getConsent();
+  const own = () => {
+    seen = getConsent();
+  };
+  const check = () => {
+    const now = getConsent();
+    if (now === seen) return;
+    seen = now;
+    listener(now);
+  };
+  window.addEventListener(CONSENT_CHANGED_EVENT, own);
+  window.addEventListener("focus", check);
+  window.addEventListener("pageshow", check);
+  document.addEventListener("visibilitychange", check);
+  return () => {
+    window.removeEventListener(CONSENT_CHANGED_EVENT, own);
+    window.removeEventListener("focus", check);
+    window.removeEventListener("pageshow", check);
+    document.removeEventListener("visibilitychange", check);
+  };
+}
+
 export function deleteAnalyticsCookies(): void {
   try {
     if (typeof document === "undefined") return;

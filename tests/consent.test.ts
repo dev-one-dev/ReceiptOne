@@ -2,11 +2,13 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 
 import {
+  CONSENT_CHANGED_EVENT,
   CONSENT_MAX_AGE_SECONDS,
   buildAnalyticsCookieDeletions,
   buildConsentCookie,
   buildConsentVersionCookie,
   isGoogleAnalyticsCookie,
+  onConsentChangedElsewhere,
   parseConsent,
   readCookie,
 } from "../src/lib/consent.ts";
@@ -85,4 +87,32 @@ test("analytics cookie deletion on localhost is host-only, and never touches our
     "_ga=; Path=/; Max-Age=0",
   ]);
   assert.deepEqual(buildAnalyticsCookieDeletions("ro_consent=granted", "receipt-one.com"), []);
+});
+
+test("a choice made in another tab or in the web app is noticed when the page is looked at again", () => {
+  const g = globalThis as Record<string, unknown>;
+  const win = new EventTarget();
+  const doc = Object.assign(new EventTarget(), { cookie: "ro_consent=granted" });
+  const before = { window: g.window, document: g.document };
+  Object.assign(g, { window: win, document: doc });
+  try {
+    const seen: unknown[] = [];
+    const stop = onConsentChangedElsewhere((choice) => seen.push(choice));
+    win.dispatchEvent(new Event("focus"));
+    assert.deepEqual(seen, [], "nothing changed");
+    doc.cookie = "ro_consent=denied";
+    doc.dispatchEvent(new Event("visibilitychange"));
+    win.dispatchEvent(new Event("focus"));
+    assert.deepEqual(seen, ["denied"], "reported once");
+    doc.cookie = "ro_consent=granted";
+    win.dispatchEvent(new Event(CONSENT_CHANGED_EVENT));
+    win.dispatchEvent(new Event("pageshow"));
+    assert.deepEqual(seen, ["denied"], "this page's own choice is not reported");
+    stop();
+    doc.cookie = "";
+    win.dispatchEvent(new Event("focus"));
+    assert.deepEqual(seen, ["denied"]);
+  } finally {
+    Object.assign(g, before);
+  }
 });

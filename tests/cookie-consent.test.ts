@@ -85,8 +85,10 @@ const text = (html: string) =>
 const CASES = {
   en: {
     path: "/ca",
-    title: "We use a few cookies",
-    body: "Essential cookies keep the site working. With your OK, Google Analytics cookies measure visits, PostHog measures how our web app is used and reports its errors, and our own cookie remembers which link brought you here. Choose Essential only and no analytics code loads. See our Cookie Policy.",
+    title: "Cookies on ReceiptOne",
+    body: "Essential cookies make ReceiptOne work. With your OK, we also use Google Analytics and PostHog to see what is useful and fix errors, and one cookie that remembers which campaign link brought you here.",
+    choice:
+      "If you choose Essential only, none of that loads and everything works the same. You can change your choice any time in Cookie settings. See our Cookie Policy.",
     link: "Cookie Policy",
     href: "/privacy#section-2-4",
     accept: "Accept all",
@@ -94,8 +96,10 @@ const CASES = {
   },
   fr: {
     path: "/fr",
-    title: "Nous utilisons quelques témoins",
-    body: "Les témoins essentiels font fonctionner le site. Avec votre accord, les témoins de Google Analytics mesurent les visites, PostHog mesure l'utilisation de notre application web et signale ses erreurs, et notre propre témoin retient le lien qui vous a amené ici. Choisissez Essentiels seulement et aucun code d'analyse n'est chargé. Consultez notre Politique relative aux témoins.",
+    title: "Les témoins sur ReceiptOne",
+    body: "Les témoins essentiels font fonctionner ReceiptOne. Avec votre accord, nous utilisons aussi Google Analytics et PostHog pour voir ce qui est utile et corriger les erreurs, ainsi qu’un témoin qui retient le lien de campagne qui vous a amené ici.",
+    choice:
+      "Si vous choisissez Essentiels seulement, rien de tout cela n’est chargé et tout fonctionne de la même façon. Vous pouvez modifier votre choix en tout temps dans les Paramètres des témoins. Consultez notre Politique relative aux témoins.",
     link: "Politique relative aux témoins",
     href: "/fr/privacy#section-2-4",
     accept: "Tout accepter",
@@ -110,6 +114,8 @@ for (const [lang, c] of Object.entries(CASES) as [keyof typeof CASES, (typeof CA
   test(`cookie banner (${lang}): title and body`, () => {
     assert.ok(plain.includes(c.title), `title missing: ${plain}`);
     assert.ok(plain.includes(c.body), `body missing: ${plain}`);
+    assert.ok(plain.includes(c.choice), `second paragraph missing: ${plain}`);
+    assert.match(html, /<div role="dialog"[^>]*data-nosnippet/, "kept out of search snippets");
     assert.match(html, /aria-labelledby="cookie-consent-title"/);
     assert.match(html, /aria-describedby="cookie-consent-text"/);
   });

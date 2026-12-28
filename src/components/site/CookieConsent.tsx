@@ -4,6 +4,7 @@ import {
   OPEN_CONSENT_EVENT,
   deleteAnalyticsCookies,
   getConsent,
+  onConsentChangedElsewhere,
   saveConsent,
   type ConsentChoice,
 } from "@/lib/consent";
@@ -14,23 +15,31 @@ import { isUsPath, type Lang } from "@/lib/locales";
 
 type BannerCopy = {
   title: string;
+  /** First paragraph: what is used, and for what. */
   body: string;
+  /** Second paragraph, up to the policy link. */
+  choice: string;
   link: string;
   accept: string;
   essential: string;
 };
 
+/** Word for word the web app's banner (its cookies.en.json / cookies.fr.json): change both. */
 const COPY: Record<Lang, BannerCopy> = {
   en: {
-    title: "We use a few cookies",
-    body: "Essential cookies keep the site working. With your OK, Google Analytics cookies measure visits, PostHog measures how our web app is used and reports its errors, and our own cookie remembers which link brought you here. Choose Essential only and no analytics code loads. See our",
+    title: "Cookies on ReceiptOne",
+    body: "Essential cookies make ReceiptOne work. With your OK, we also use Google Analytics and PostHog to see what is useful and fix errors, and one cookie that remembers which campaign link brought you here.",
+    choice:
+      "If you choose Essential only, none of that loads and everything works the same. You can change your choice any time in Cookie settings. See our",
     link: "Cookie Policy",
     accept: "Accept all",
     essential: "Essential only",
   },
   fr: {
-    title: "Nous utilisons quelques témoins",
-    body: "Les témoins essentiels font fonctionner le site. Avec votre accord, les témoins de Google Analytics mesurent les visites, PostHog mesure l'utilisation de notre application web et signale ses erreurs, et notre propre témoin retient le lien qui vous a amené ici. Choisissez Essentiels seulement et aucun code d'analyse n'est chargé. Consultez notre",
+    title: "Les témoins sur ReceiptOne",
+    body: "Les témoins essentiels font fonctionner ReceiptOne. Avec votre accord, nous utilisons aussi Google Analytics et PostHog pour voir ce qui est utile et corriger les erreurs, ainsi qu’un témoin qui retient le lien de campagne qui vous a amené ici.",
+    choice:
+      "Si vous choisissez Essentiels seulement, rien de tout cela n’est chargé et tout fonctionne de la même façon. Vous pouvez modifier votre choix en tout temps dans les Paramètres des témoins. Consultez notre",
     link: "Politique relative aux témoins",
     accept: "Tout accepter",
     essential: "Essentiels seulement",
@@ -55,15 +64,18 @@ const LAYOUT: BannerLayout = {
     "h-11 rounded-pill border border-ink px-1 font-display text-sm font-semibold whitespace-nowrap transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink",
 };
 
-/** /us keeps its full-width strip: buttons stacked on phones, in a row from sm. */
+/**
+ * /us keeps its full-width strip from sm. Phones get the compact bar of the
+ * other pages: a taller one covers the page's only button.
+ */
 const LAYOUT_US: BannerLayout = {
-  wrap: "pointer-events-none fixed inset-x-0 bottom-0 z-[60] flex justify-center px-4 pb-4 sm:px-6 lg:px-8 print:hidden",
-  card: "pointer-events-auto flex w-full max-w-[1200px] flex-col gap-3 rounded-card border border-hairline bg-paper p-4 shadow-[0_12px_40px_rgba(0,0,0,0.10)] sm:flex-row sm:items-center sm:justify-between sm:gap-6",
+  wrap: "pointer-events-none fixed inset-x-0 bottom-0 z-[60] flex justify-center sm:px-6 sm:pb-4 lg:px-8 print:hidden",
+  card: "pointer-events-auto flex w-full max-w-[1200px] flex-col gap-3 border-t border-hairline bg-paper p-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] shadow-[0_12px_40px_rgba(0,0,0,0.10)] sm:flex-row sm:rounded-card sm:border sm:p-4 sm:items-center sm:justify-between sm:gap-6",
   title: "font-display text-body font-semibold text-ink",
-  body: "mt-1 font-sans text-sm text-ink-80",
-  buttons: "grid shrink-0 gap-2 sm:auto-cols-fr sm:grid-flow-col",
+  body: "mt-1 font-sans text-label text-ink-80 sm:text-sm",
+  buttons: "grid shrink-0 grid-cols-2 gap-2",
   button:
-    "rounded-pill border border-ink px-4 py-2 font-display text-sm font-semibold transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember",
+    "h-11 rounded-pill border border-ink px-4 font-display text-sm font-semibold whitespace-nowrap transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember",
 };
 
 // Same size on purpose: equal prominence. Accept all is filled, Essential only
@@ -90,23 +102,28 @@ export function CookieConsentBanner({ lang, us = false, onChoose, firstButtonRef
       aria-labelledby="cookie-consent-title"
       aria-describedby="cookie-consent-text"
       className={c.wrap}
+      // Never a search result's description: Google renders the page, banner included.
+      data-nosnippet
     >
       <div className={c.card}>
         <div className="min-w-0">
           <p id="cookie-consent-title" className={c.title}>
             {t.title}
           </p>
-          <p id="cookie-consent-text" className={c.body}>
-            {t.body}{" "}
-            <Link
-              to={lang === "fr" ? "/fr/privacy" : "/privacy"}
-              hash="section-2-4"
-              className="text-ink underline underline-offset-4"
-            >
-              {t.link}
-            </Link>
-            .
-          </p>
+          <div id="cookie-consent-text" className={c.body}>
+            <p>{t.body}</p>
+            <p className="mt-1.5">
+              {t.choice}{" "}
+              <Link
+                to={lang === "fr" ? "/fr/privacy" : "/privacy"}
+                hash="section-2-4"
+                className="text-ink underline underline-offset-4"
+              >
+                {t.link}
+              </Link>
+              .
+            </p>
+          </div>
         </div>
         <div className={c.buttons}>
           <button
@@ -176,11 +193,27 @@ function useBannerDue(waiting: boolean, us: boolean): [boolean, () => void] {
   return [due, show];
 }
 
+/** Starts or stops everything optional. No choice yet counts as "Essential only". */
+function applyConsent(choice: ConsentChoice | null): void {
+  const analytics = getAnalytics();
+  if (choice === "granted") {
+    analytics?.grant();
+    storeAttribution();
+  } else {
+    analytics?.deny();
+    deleteAnalyticsCookies();
+    deleteAttribution();
+  }
+}
+
 /**
  * Consent banner + analytics wiring. Client-only: renders nothing until
  * mounted, then (once due, see useBannerDue) shows until ro_consent is set.
  * Not a wall -- a strip pinned to the bottom that leaves the page readable and
  * usable.
+ *
+ * A choice made in another tab, or in the web app, applies here as soon as this
+ * page is looked at again.
  *
  * Also owns the delegated cta_click listener, which only reports once
  * consent is granted (see lib/analytics.ts).
@@ -197,8 +230,13 @@ export function CookieConsent() {
 
   useEffect(() => {
     const choice = getConsent();
-    if (choice === "granted") getAnalytics()?.grant();
-    else if (choice === null) setOpen(true);
+    applyConsent(choice);
+    if (choice === null) setOpen(true);
+
+    const unfollow = onConsentChangedElsewhere((next) => {
+      applyConsent(next);
+      setOpen(next === null);
+    });
 
     const onOpen = () => {
       returnFocusTo.current =
@@ -216,6 +254,7 @@ export function CookieConsent() {
     window.addEventListener(OPEN_CONSENT_EVENT, onOpen);
     document.addEventListener("click", onClick, true);
     return () => {
+      unfollow();
       window.removeEventListener(OPEN_CONSENT_EVENT, onOpen);
       document.removeEventListener("click", onClick, true);
     };
@@ -230,15 +269,7 @@ export function CookieConsent() {
 
   const choose = (choice: ConsentChoice) => {
     saveConsent(choice);
-    const analytics = getAnalytics();
-    if (choice === "granted") {
-      analytics?.grant();
-      storeAttribution();
-    } else {
-      analytics?.deny();
-      deleteAnalyticsCookies();
-      deleteAttribution();
-    }
+    applyConsent(choice);
     setOpen(false);
     returnFocusTo.current?.focus();
     returnFocusTo.current = null;
