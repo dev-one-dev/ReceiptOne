@@ -313,6 +313,7 @@ function FrenchPrivacyPage() {
               "Adresse IP et position approximative déduite de l’adresse IP",
               "Données d’utilisation, d’interaction et d’activité des fonctions",
               "Diagnostics et renseignements sur le rendement (comme le temps de démarrage de l’application, la latence du réseau et le modèle de l’appareil) recueillis au moyen de Firebase Performance Monitoring, et identifiants d’instance de l’application utilisés par Firebase Performance Monitoring et Remote Config",
+              "Un jeton de notification, si votre version de l’application mobile peut afficher les alertes de dépenses sur votre téléphone : un identifiant de l’application sur votre appareil, créé par Firebase Cloud Messaging (Google) et, sur un iPhone ou un iPad, par le service Apple Push Notification. L’application peut en obtenir un auprès de ces services à chaque ouverture, même avant que vous vous connectiez sur un iPhone ou un iPad. Lorsque vous êtes connecté, nous le conservons avec l’identifiant de votre compte, votre plateforme (iOS ou Android), la version de l’application et la date à laquelle l’application l’a transmis pour la dernière fois, et nous l’utilisons uniquement pour envoyer des alertes de dépenses à votre appareil",
               "Rapports de plantage qu’Apple ou Google peuvent nous fournir par l’intermédiaire de leurs consoles pour développeurs (nous n’utilisons ni trousse SDK distincte de rapports de plantage ni trousses SDK publicitaires)",
               "Renseignements de sécurité et journaux nécessaires pour détecter les utilisations abusives, la fraude ou les erreurs de service",
             ]}
@@ -423,6 +424,13 @@ function FrenchPrivacyPage() {
           <p>
             Vous pouvez révoquer les autorisations de l’appareil dans les paramètres de votre
             appareil. Dans ce cas, certaines fonctions pourraient être limitées ou non disponibles.
+          </p>
+          <p>
+            Si vous refusez ou désactivez les notifications de l’application seulement dans les
+            paramètres de votre appareil, les alertes de dépenses sont toujours envoyées à votre
+            appareil, qui ne les affiche pas. Pour ne plus les y envoyer, désactivez les
+            notifications sur votre téléphone dans les réglages des alertes de dépenses, dans
+            l’application mobile ou l’application Web.
           </p>
         </SubSection>
 
@@ -575,6 +583,13 @@ function FrenchPrivacyPage() {
             la copie montre aussi ce texte ainsi que l’objet, l’expéditeur et la date du courriel.
           </p>
           <p>
+            <strong>Alertes de dépenses :</strong> les reçus trouvés dans votre compte de courriel
+            sont vérifiés comme les autres. Une alerte au sujet de l’un d’eux que nous envoyons sur
+            votre téléphone, par courriel ou par Telegram indique seulement de quel type d’alerte il
+            s’agit, sans le commerçant, le montant ni la date. Vous ne voyez les détails que dans
+            ReceiptOne.
+          </p>
+          <p>
             <strong>Clés d’accès :</strong> les clés qui nous permettent de lire votre compte de
             courriel sont conservées chiffrées sur nos serveurs et n’atteignent jamais votre
             navigateur ni votre téléphone.
@@ -616,6 +631,7 @@ function FrenchPrivacyPage() {
             "Traiter les images de reçus et les documents au moyen de la ROC et d’outils assistés par l’IA",
             "Organiser, classer et résumer les dépenses et les registres fiscaux",
             "Produire des rapports, des exportations et les résultats que vous demandez",
+            "Vérifier vos reçus pour y repérer les doublons possibles, les montants manquants, les hausses de prix et les éléments en attente, et vous envoyer des alertes de dépenses à leur sujet dans les Services, sur votre téléphone, par courriel ou par Telegram",
             "Synchroniser les données entre les appareils et les plateformes prises en charge",
             "Envoyer vos reçus aux services bancaires, comptables et de placement que vous choisissez de connecter, et importer des registres à partir de ces services",
             "Copier les fichiers de vos reçus dans le dossier Google Drive ou Dropbox que vous choisissez",
@@ -718,10 +734,10 @@ function FrenchPrivacyPage() {
           headers={["Fournisseur", "Renseignements reçus", "Fin", "Lieu de traitement"]}
           rows={[
             [
-              "Google Cloud / Firebase (Google LLC) : Authentication, Cloud Firestore, Cloud Storage, Cloud Functions, Remote Config, Performance Monitoring",
-              "Renseignements de compte (nom, courriel, identifiants de connexion), reçus et documents téléversés, registres de dépenses, de kilométrage, de localisation des trajets et de bureau à domicile, demandes de soutien, identifiants d’instance de l’application, données de rendement de l’application et journaux de service",
-              "Hébergement, connexion, stockage de la base de données et des fichiers, traitement côté serveur, configuration de l’application, surveillance du rendement et journalisation",
-              "États-Unis — à l’extérieur du Canada. Cloud Firestore : multirégion nam5 (Iowa et Caroline du Sud). Cloud Functions : us-central1 (Iowa). Cloud Storage : États-Unis.",
+              "Google Cloud / Firebase (Google LLC) : Authentication, Cloud Firestore, Cloud Storage, Cloud Functions, Cloud Messaging, Remote Config, Performance Monitoring",
+              "Renseignements de compte (nom, courriel, identifiants de connexion), reçus et documents téléversés, registres de dépenses, de kilométrage, de localisation des trajets et de bureau à domicile, demandes de soutien, identifiants d’instance de l’application, jetons de notification et alertes de dépenses envoyées à votre téléphone (leur texte peut nommer le commerçant et les montants), données de rendement de l’application et journaux de service",
+              "Hébergement, connexion, stockage de la base de données et des fichiers, traitement côté serveur, alertes sur votre téléphone, configuration de l’application, surveillance du rendement et journalisation",
+              "États-Unis — à l’extérieur du Canada. Cloud Firestore : multirégion nam5 (Iowa et Caroline du Sud). Cloud Functions : us-central1 (Iowa). Cloud Storage : États-Unis. Cloud Messaging : infrastructure mondiale de Google, possiblement dans d’autres pays.",
             ],
             [
               "Google Vertex AI — Gemini (Google LLC)",
@@ -748,6 +764,12 @@ function FrenchPrivacyPage() {
               "Systèmes d’Apple et de Google — possiblement à l’extérieur du Canada",
             ],
             [
+              "Service Apple Push Notification (Apple Inc.) — uniquement si vous utilisez l’application mobile sur un iPhone ou un iPad",
+              "Le jeton de notification de votre iPhone ou iPad et les alertes de dépenses qui lui sont envoyées : leur texte, qui peut nommer le commerçant et les montants, et les identifiants qui permettent d’ouvrir l’alerte dans l’application",
+              "Livraison des alertes de dépenses à votre iPhone ou iPad",
+              "Systèmes d’Apple — possiblement à l’extérieur du Canada",
+            ],
+            [
               "RevenueCat, Inc.",
               "Votre identifiant de compte, les identifiants d’opération des magasins d’applications, le forfait, l’état du renouvellement et de l’abonnement, et le pays",
               "Gestion des abonnements et de l’accès aux fonctions payantes",
@@ -761,14 +783,14 @@ function FrenchPrivacyPage() {
             ],
             [
               "Telegram (Telegram Messenger Inc.) — uniquement si vous connectez le robot ReceiptOne",
-              "Vos identifiants d’utilisateur et de conversation Telegram, les photos de reçus, fichiers et messages que vous envoyez au robot, et nos réponses",
-              "Réception de reçus et de messages de soutien par Telegram",
+              "Vos identifiants d’utilisateur et de conversation Telegram, les photos de reçus, fichiers et messages que vous envoyez au robot, nos réponses et les alertes de dépenses que nous vous envoyons, dont le texte peut nommer le commerçant et les montants",
+              "Réception de reçus et de messages de soutien, et envoi d’alertes de dépenses, par Telegram",
               "Centres de données de Telegram situés dans plusieurs pays — à l’extérieur du Canada",
             ],
             [
               "Resend (Plus Five Five, Inc.)",
               "Votre adresse courriel et votre nom, le contenu des messages et tout rapport que vous choisissez d’envoyer par courriel",
-              "Envoi de courriels de service, comme les avis relatifs à l’essai et au compte, les invitations de comptables, les réponses du soutien et les rapports que vous choisissez d’envoyer par courriel",
+              "Envoi de courriels de service, comme les avis relatifs à l’essai et au compte, les alertes de dépenses, les invitations de comptables, les réponses du soutien et les rapports que vous choisissez d’envoyer par courriel",
               "États-Unis — à l’extérieur du Canada",
             ],
             [
@@ -1063,6 +1085,18 @@ function FrenchPrivacyPage() {
               "Communications avec le soutien",
               "Période raisonnable pour gérer l’historique du soutien, les différends et la qualité du service",
             ],
+            [
+              "Jeton de notification de l’application mobile",
+              "Jusqu’à ce que vous vous déconnectiez de l’application sur cet appareil pendant qu’il est en ligne ou que votre compte soit supprimé; sinon, 270 jours après la dernière ouverture de l’application",
+            ],
+            [
+              "Alertes de dépenses",
+              "Jusqu’à 400 jours pour l’alerte; son avis dans vos notifications ReceiptOne reste jusqu’à ce que votre compte soit supprimé, même si vous le fermez. Les deux conservent le commerçant et le montant, et l’alerte aussi la date, même si vous supprimez le reçu",
+            ],
+            [
+              "Hausses de prix repérées dans vos paiements récurrents",
+              "Jusqu’à 800 jours, ou jusqu’à ce que votre compte soit supprimé",
+            ],
             ["Conversations avec l’assistant IA", "Jusqu’à ce que votre compte soit supprimé"],
             [
               "Journaux, registres de sécurité, analyses, diagnostics",
@@ -1356,6 +1390,7 @@ function FrenchPrivacyPage() {
               "En déconnectant un compte de courriel ou un autre service que vous avez connecté (voir les sections 2.8 et 5)",
               "En désactivant les autorisations facultatives de l’appareil",
               "En désactivant « Lecture des reçus par l’IA » dans les Paramètres de l’application mobile, à partir de la version 1.0.3 (voir la section 4)",
+              "En désactivant les alertes de dépenses sur votre téléphone, par courriel ou par Telegram dans les réglages des alertes de dépenses",
               "En supprimant votre compte",
               "En communiquant directement avec nous",
             ]}

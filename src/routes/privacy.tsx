@@ -305,6 +305,7 @@ function PrivacyPage() {
               "IP address and approximate location derived from IP address",
               "Usage, interaction, and feature activity data",
               "Diagnostics and performance information (such as app start time, network latency, and device model) collected through Firebase Performance Monitoring, and app instance identifiers used by Firebase Performance Monitoring and Remote Config",
+              "A push token, if your version of the mobile app can show expense alerts on your phone: an identifier of the app on your device, created by Firebase Cloud Messaging (Google) and, on an iPhone or iPad, by the Apple Push Notification service. The app can get one from these services each time it opens, on an iPhone or iPad even before you sign in. While you are signed in, we store it with your account identifier, your platform (iOS or Android), the app version, and the date the app last sent it, and use it only to send expense alerts to your device",
               "Crash reports that Apple or Google may provide to us through their developer consoles (we do not use a separate crash reporting SDK or advertising SDKs)",
               "Security and log information necessary to detect misuse, fraud, or service errors",
             ]}
@@ -403,6 +404,12 @@ function PrivacyPage() {
           <p>
             You may revoke device permissions through your device settings. If you do so, certain
             features may be limited or unavailable.
+          </p>
+          <p>
+            If you refuse notifications for the app, or turn them off, only in your device settings,
+            expense alerts are still sent to your device, which does not show them. To stop sending
+            them there, turn off notifications on your phone in the expense alert settings, in the
+            mobile app or the web app.
           </p>
         </SubSection>
 
@@ -537,6 +544,12 @@ function PrivacyPage() {
             that text and the email&apos;s subject, sender, and date.
           </p>
           <p>
+            <strong>Expense alerts:</strong> receipts found in your mailbox are checked like the
+            others. An alert about one of them that we send to your phone, by email, or through
+            Telegram says only what kind of alert it is, without the merchant, the amount, or the
+            date. You see the details only in ReceiptOne.
+          </p>
+          <p>
             <strong>Access keys:</strong> the keys that let us read your mailbox are stored
             encrypted on our servers and never reach your browser or phone.
           </p>
@@ -575,6 +588,7 @@ function PrivacyPage() {
             "To process receipt images and documents using OCR and AI-assisted tools",
             "To organize, classify, and summarize expenses and tax-related records",
             "To generate reports, exports, and user-requested outputs",
+            "To check your receipts for possible duplicates, missing amounts, price increases, and items left waiting, and to send you expense alerts about them in the Services, on your phone, by email, or through Telegram",
             "To sync data across devices and supported platforms",
             "To send your receipts to, and import records from, the bank, accounting, and investment services you choose to connect",
             "To copy your receipt files to the Google Drive or Dropbox folder you choose",
@@ -674,10 +688,10 @@ function PrivacyPage() {
           headers={["Provider", "Information received", "Purpose", "Where processed"]}
           rows={[
             [
-              "Google Cloud / Firebase (Google LLC): Authentication, Cloud Firestore, Cloud Storage, Cloud Functions, Remote Config, Performance Monitoring",
-              "Account details (name, email, sign-in identifiers), receipts and uploaded documents, expense, mileage, trip location, and home office records, support requests, app instance identifiers, app performance data, and service logs",
-              "Hosting, sign-in, database and file storage, server-side processing, app configuration, performance monitoring, and logging",
-              "United States — outside Canada. Cloud Firestore: nam5 multi-region (Iowa and South Carolina). Cloud Functions: us-central1 (Iowa). Cloud Storage: United States.",
+              "Google Cloud / Firebase (Google LLC): Authentication, Cloud Firestore, Cloud Storage, Cloud Functions, Cloud Messaging, Remote Config, Performance Monitoring",
+              "Account details (name, email, sign-in identifiers), receipts and uploaded documents, expense, mileage, trip location, and home office records, support requests, app instance identifiers, push tokens and the expense alerts sent to your phone (their text can name the merchant and the amounts), app performance data, and service logs",
+              "Hosting, sign-in, database and file storage, server-side processing, alerts on your phone, app configuration, performance monitoring, and logging",
+              "United States — outside Canada. Cloud Firestore: nam5 multi-region (Iowa and South Carolina). Cloud Functions: us-central1 (Iowa). Cloud Storage: United States. Cloud Messaging: Google's global infrastructure, which may be in other countries.",
             ],
             [
               "Google Vertex AI — Gemini (Google LLC)",
@@ -704,6 +718,12 @@ function PrivacyPage() {
               "Apple's and Google's own systems — may be outside Canada",
             ],
             [
+              "Apple Push Notification service (Apple Inc.) — only if you use the mobile app on an iPhone or iPad",
+              "The push token of your iPhone or iPad and the expense alerts sent to it: their text, which can name the merchant and the amounts, and the identifiers that open the alert in the app",
+              "Delivering expense alerts to your iPhone or iPad",
+              "Apple's own systems — may be outside Canada",
+            ],
+            [
               "RevenueCat, Inc.",
               "Your account identifier, app store transaction identifiers, plan, renewal and subscription status, and country",
               "Managing subscriptions and access to paid features",
@@ -717,14 +737,14 @@ function PrivacyPage() {
             ],
             [
               "Telegram (Telegram Messenger Inc.) — only if you connect the ReceiptOne bot",
-              "Your Telegram user and chat identifiers, the receipt photos, files and messages you send the bot, and our replies",
-              "Receiving receipts and support messages through Telegram",
+              "Your Telegram user and chat identifiers, the receipt photos, files and messages you send the bot, our replies, and the expense alerts we send you, whose text can name the merchant and the amounts",
+              "Receiving receipts and support messages, and sending expense alerts, through Telegram",
               "Telegram's data centres in several countries — outside Canada",
             ],
             [
               "Resend (Plus Five Five, Inc.)",
               "Your email address and name, message contents, and any report you choose to email",
-              "Sending service emails, such as trial and account notices, accountant invitations, support replies, and reports you choose to email",
+              "Sending service emails, such as trial and account notices, expense alerts, accountant invitations, support replies, and reports you choose to email",
               "United States — outside Canada",
             ],
             [
@@ -1000,6 +1020,18 @@ function PrivacyPage() {
               "Support communications",
               "Reasonable period to manage support history, disputes, and service quality",
             ],
+            [
+              "Push token of the mobile app",
+              "Until you sign out of the app on that device while it is online, or your account is deleted; otherwise, 270 days after you last opened the app",
+            ],
+            [
+              "Expense alerts",
+              "Up to 400 days for the alert; its notice in your ReceiptOne notifications stays until your account is deleted, even if you dismiss it. Both keep the merchant and the amount, and the alert also the date, even if you delete the receipt",
+            ],
+            [
+              "Price increases found in your recurring payments",
+              "Up to 800 days, or until your account is deleted",
+            ],
             ["AI assistant conversations", "Until your account is deleted"],
             [
               "Logs, security records, analytics, diagnostics",
@@ -1273,6 +1305,7 @@ function PrivacyPage() {
               "Disconnecting a mailbox or another service you connected (see Sections 2.8 and 5)",
               "Disabling optional device permissions",
               'Turning off "AI receipt reading" in the Settings of the mobile app, from version 1.0.3 (see Section 4)',
+              "Turning off expense alerts on your phone, by email, or through Telegram in the expense alert settings",
               "Deleting your account",
               "Contacting us directly",
             ]}
