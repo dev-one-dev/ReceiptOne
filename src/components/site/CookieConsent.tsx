@@ -147,8 +147,8 @@ export function CookieConsentBanner({ lang, us = false, onChoose, firstButtonRef
   );
 }
 
-/** The hero's first button; the sticky phone bar waits for the same one. */
-const HERO_BUTTON = "[data-hero-cta] a[href]";
+/** The hero's first button, as for the sticky phone bar; on the logbook template page, its downloads. */
+const HERO_BUTTON = "[data-hero-cta] a[href], [data-downloads]";
 
 /**
  * Whether the banner may show yet. Phones (below sm), outside /us, on a page
