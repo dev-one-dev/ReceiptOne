@@ -125,14 +125,22 @@ test("legal-fr: the precedence note is on both French pages and neither English 
 });
 
 test("legal-fr: French pages keep the English 'Last updated' dates", () => {
-  assert.match(text(pages["/privacy"].html), /Last updated: December 26, 2026/);
-  assert.match(text(pages["/fr/privacy"].html), /Dernière mise à jour : 26 décembre 2026/);
+  assert.match(text(pages["/privacy"].html), /Last updated: December 27, 2026/);
+  assert.match(text(pages["/fr/privacy"].html), /Dernière mise à jour : 27 décembre 2026/);
   assert.match(text(pages["/terms"].html), /Last updated: October 18, 2026/);
   assert.match(text(pages["/fr/terms"].html), /Dernière mise à jour : 18 octobre 2026/);
 });
 
 test("legal-fr: both privacy pages name the services a user can connect", () => {
-  const CONNECTED = ["Plaid", "QuickBooks", "Xero", "FreshBooks", "SnapTrade"];
+  const CONNECTED = [
+    "Plaid",
+    "QuickBooks",
+    "Xero",
+    "FreshBooks",
+    "SnapTrade",
+    "Google Drive",
+    "Dropbox",
+  ];
   for (const p of ["/privacy", "/fr/privacy"] as const) {
     // The summary is open on first render and names them.
     const t = text(pages[p].html);

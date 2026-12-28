@@ -77,7 +77,7 @@ const SECTIONS: PrivacySectionMeta[] = [
 const PRIVACY_SUMMARY: SummaryItem[] = [
   {
     title: "What we collect",
-    body: "Account info, receipts/expenses you upload, OCR-extracted data, bank statements you upload, records from the bank, accounting, or investment services you choose to connect, device location while you record a trip, device & usage diagnostics, and limited subscription metadata from Apple/Google.",
+    body: "Account info, receipts/expenses you upload, OCR-extracted data, bank statements you upload, records from the bank, accounting, or investment services you choose to connect, your name and email address in Google Drive or Dropbox if you connect one, device location while you record a trip, device & usage diagnostics, and limited subscription metadata from Apple/Google.",
   },
   {
     title: "Location",
@@ -93,7 +93,7 @@ const PRIVACY_SUMMARY: SummaryItem[] = [
   },
   {
     title: "Sharing",
-    body: "Limited to the service providers listed in Section 5 (hosting, AI processing, maps, subscriptions, email, messaging), most of them in the United States, the services you choose to connect (Plaid, QuickBooks, Xero, FreshBooks, SnapTrade), web addresses you add as webhooks, an accountant you invite, and legal/compliance disclosures when required.",
+    body: "Limited to the service providers listed in Section 5 (hosting, AI processing, maps, subscriptions, email, messaging), most of them in the United States, the services you choose to connect (Plaid, QuickBooks, Xero, FreshBooks, SnapTrade, Google Drive, Dropbox), web addresses you add as webhooks, an accountant you invite, and legal/compliance disclosures when required.",
   },
   {
     title: "Account deletion",
@@ -165,7 +165,7 @@ function PrivacyPage() {
       header={
         <>
           <p className="text-sm font-medium text-muted-foreground">
-            Last updated: December 26, 2026
+            Last updated: December 27, 2026
           </p>
           <h1 className="mt-3 font-display text-4xl font-semibold tracking-normal sm:text-5xl">
             ReceiptOne — Privacy Policy
@@ -259,6 +259,7 @@ function PrivacyPage() {
               "Bank or card statements you upload (PDF, CSV, OFX, QFX, or QBO files) and the transactions read from them",
               "Investment records for Canadian tax reporting, if you use that section: the transactions you enter or import from a file exported from your broker",
               "If you connect a bank account through Plaid, a brokerage account through SnapTrade, or your books in QuickBooks Online, Xero, or FreshBooks: the information we receive from that service, listed in Section 5",
+              "If you connect Google Drive or Dropbox: your name and email address there, and the folder you choose for copies of your receipt files (see Section 5)",
               "Home office information, such as square footage, allocation percentages, and related expense inputs",
               "Tax-related forms, reports, or documents that you upload or generate through the Services",
             ]}
@@ -522,6 +523,12 @@ function PrivacyPage() {
             linked file also shows that text and its sender.
           </p>
           <p>
+            <strong>Cloud sync:</strong> if you connect Google Drive or Dropbox, receipts found in
+            your mailbox are among those copied to your folder, once you save them (see &quot;Cloud
+            sync&quot; in Section 5). If a receipt was the text of an email, the copy also shows
+            that text and the email&apos;s subject, sender, and date.
+          </p>
+          <p>
             <strong>Access keys:</strong> the keys that let us read your mailbox are stored
             encrypted on our servers and never reach your browser or phone.
           </p>
@@ -562,6 +569,7 @@ function PrivacyPage() {
             "To generate reports, exports, and user-requested outputs",
             "To sync data across devices and supported platforms",
             "To send your receipts to, and import records from, the bank, accounting, and investment services you choose to connect",
+            "To copy your receipt files to the Google Drive or Dropbox folder you choose",
             "To send your receipt data to the web addresses you add as webhooks",
             "To communicate with you about service-related notices, support, updates, and security matters",
             "To detect, investigate, prevent, or respond to fraud, abuse, security incidents, or technical issues",
@@ -639,7 +647,7 @@ function PrivacyPage() {
             "Mapping and address lookup providers",
             "Subscription management providers and app store platforms",
             "Email, messaging, and customer communication providers",
-            'Bank, accounting, and investment services that you choose to connect to your account (see "Services you choose to connect" below)',
+            'Bank, accounting, investment, and cloud storage services that you choose to connect to your account (see "Services you choose to connect" below)',
             'Web addresses that you add as webhooks (see "Webhooks" below)',
             "An accountant or bookkeeper you invite to your account, for the data you choose to give them access to (you can revoke this access at any time)",
             "Professional advisors, auditors, insurers, and legal compliance providers where reasonably necessary",
@@ -774,9 +782,10 @@ function PrivacyPage() {
           ReceiptOne can exchange information with the services below. This happens only if you
           connect the service to your ReceiptOne account yourself, and it stops when you disconnect
           it. To connect, you sign in on the service&apos;s own page and approve the access there:
-          ReceiptOne does not see or store the password of your bank, your accounting software, or
-          your broker. Each of these services handles the information it holds under its own terms
-          and privacy policy. Connected mailboxes (Gmail and Outlook) are described in Section 2.8.
+          ReceiptOne does not see or store the password of your bank, your accounting software, your
+          broker, or your cloud storage. Each of these services handles the information it holds
+          under its own terms and privacy policy. Connected mailboxes (Gmail and Outlook) are
+          described in Section 2.8.
         </p>
         <DataTable
           headers={["Service", "Information sent and received", "Purpose", "Where processed"]}
@@ -811,6 +820,18 @@ function PrivacyPage() {
               "Importing your investment transactions to work out your adjusted cost base and capital gains for Schedule 3 of a Canadian tax return",
               "SnapTrade's own systems — may be outside Canada",
             ],
+            [
+              "Google Drive (Google LLC) — only if you connect your Google Drive",
+              "Sent: a copy of the file of each saved receipt that matches the settings you choose (business and personal receipts, unless you limit them), named with the receipt's date, merchant, amount, currency, and a short reference; the names of the folders ReceiptOne creates for the copies, such as those for a month or a category; and technical marks that only ReceiptOne can see, by which it recognizes its own copies. Received: the name, email address, and identifier of your Google account; the names and links of the folders ReceiptOne created or you chose for it; and the name, location, and link of each copy. The permission covers only the files and folders that ReceiptOne creates or that you choose for it, not the rest of your Google Drive.",
+              "Copying your receipt files to the Google Drive folder you choose",
+              "Google's own systems — may be outside Canada",
+            ],
+            [
+              "Dropbox (Dropbox, Inc.) — only if you connect your Dropbox",
+              "Sent: a copy of the file of each saved receipt that matches the settings you choose (business and personal receipts, unless you limit them), named with the receipt's date, merchant, amount, currency, and a short reference; and the names of the folders ReceiptOne creates for the copies, such as those for a month or a category. Received: the name, email address, and identifier of your Dropbox account, with other account details that Dropbox sends at the same time and we do not keep (such as country, language, and account type); while you choose a folder, the list of what is in each folder you open, files included, with their names, sizes, and dates (ReceiptOne shows you only the folders and does not keep the list); and the name, location, and link of the folder you chose and of each copy. Dropbox's permission covers your whole Dropbox: it lets ReceiptOne see the names and other details of your files and folders and add, change, move, or delete files, but not open what is in them. ReceiptOne uses it only to show you your folders and to keep its copies in the folder you choose.",
+              "Copying your receipt files to the Dropbox folder you choose",
+              "Dropbox's own systems — may be outside Canada",
+            ],
           ]}
         />
         <p>
@@ -827,9 +848,44 @@ function PrivacyPage() {
           also after your trial or subscription has ended. ReceiptOne then stops exchanging
           information with it, asks the service to end our access, and deletes the access keys it no
           longer needs. What you already sent to QuickBooks, Xero, or FreshBooks stays in your books
-          there until you delete it there. Bank and investment records already imported stay in your
-          ReceiptOne account until you delete them, and when you disconnect a bank or a broker you
-          can choose to delete what was imported from it.
+          there until you delete it there, and the copies in your Google Drive or Dropbox stay there
+          too. Bank and investment records already imported stay in your ReceiptOne account until
+          you delete them, and when you disconnect a bank or a broker you can choose to delete what
+          was imported from it.
+        </p>
+        <h3 className="font-display text-lg font-semibold text-foreground">
+          Cloud sync (Google Drive and Dropbox)
+        </h3>
+        <p>
+          Cloud sync copies your receipt files to a folder in your own Google Drive or Dropbox.
+          Nothing is copied until you choose the folder. After that, the receipts that match your
+          settings, those already saved and new ones, are copied automatically, into subfolders by
+          month or by category unless you choose to have no subfolders. When such a receipt changes,
+          ReceiptOne updates its copy: it replaces the file&apos;s contents if the receipt has a new
+          file and, unless you moved or renamed the copy yourself, renames it or moves it to the
+          right subfolder. You can pause copying or disconnect at any time.
+        </p>
+        <BulletList
+          items={[
+            "The copies are your files, in your own account. Anyone you share the folder with can open them. If a receipt was the text of an email, its copy shows that text and the email's subject, sender, and date. ReceiptOne does not delete the copies: they stay when you delete a receipt, change your settings, choose another folder, disconnect, or delete your ReceiptOne account, until you delete them in Google Drive or Dropbox.",
+            "What we keep while the service is connected: the name and email address that Google or Dropbox gives for your account, used only to show you which account is connected and, with Google, to suggest it when you reconnect; a code derived from the account's identifier, so that one Google or Dropbox account serves only one ReceiptOne account; the folder's name, location, link, and identifiers; your settings and the connection's status; a record of each copy (its name, location, link, identifiers, and status); and the encrypted access keys. All of it is deleted when you disconnect. If you only remove ReceiptOne's permission in your Google or Dropbox account, copying stops and the access keys are deleted the next time ReceiptOne tries to use them; the rest stays until you disconnect in ReceiptOne or delete your ReceiptOne account.",
+            "We do not open or import the other files in your Google Drive or Dropbox. What we receive from Google Drive or Dropbox is shared only with the providers that host ReceiptOne (Google Cloud / Firebase, where it is stored, and Vercel, both listed above), unless you agree or the law requires it. None of it is sold, used for advertising, or used to train AI models. ReceiptOne, not Google or Dropbox, is responsible for the privacy, security, and integrity of the information it receives from them.",
+          ]}
+        />
+        <p>
+          ReceiptOne&apos;s use and transfer to any other app of information received from Google
+          APIs, Google Drive included, will adhere to the{" "}
+          <a
+            className="underline underline-offset-4"
+            href="https://developers.google.com/terms/api-services-user-data-policy"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Google API Services User Data Policy
+          </a>
+          , including the Limited Use requirements. For this information, those requirements prevail
+          over anything broader in this Privacy Policy, such as the use of aggregated information
+          (Section 3) and corporate transactions (below).
         </p>
         <h3 className="font-display text-lg font-semibold text-foreground">Webhooks</h3>
         <p>
@@ -927,7 +983,7 @@ function PrivacyPage() {
               "Until you delete them or your account is deleted",
             ],
             [
-              "Connections to the services you choose to connect (Section 5) and their access keys",
+              "Connections to the services you choose to connect (Section 5), their access keys, and Cloud sync's records of its copies",
               "Until you disconnect the service or your account is deleted; a bank or brokerage connection is also closed 30 days after your trial or subscription ends",
             ],
             ["Webhooks and their signing keys", "Until you delete the webhook or your account"],
@@ -1123,7 +1179,7 @@ function PrivacyPage() {
               "Trips, routes, saved places, and vehicles",
               "Reports and the files generated for them, home office records, tax years, and GST/HST returns",
               "Your receipt email inbox, the emails received there, and the receipts waiting for review",
-              "Bank statements and bank transactions, investment records, and your connections to bank, accounting, investment, and mailbox services, with their access keys (what you already sent to QuickBooks, Xero, or FreshBooks stays in your books there)",
+              "Bank statements and bank transactions, investment records, and your connections to bank, accounting, investment, cloud storage, and mailbox services, with their access keys (what you already sent to QuickBooks, Xero, or FreshBooks stays in your books there, and the copies in your Google Drive or Dropbox stay there)",
               "Your webhooks, their signing keys, and their delivery log (what a web address has already received stays there)",
               "Support requests and their attachments, AI assistant conversations, notifications, and activity logs linked to your account",
               "Your subscription status records and the Telegram bot link, if any",
@@ -1206,6 +1262,7 @@ function PrivacyPage() {
           <BulletList
             items={[
               "Deleting specific content (receipts, expenses, documents)",
+              "Disconnecting a mailbox or another service you connected (see Sections 2.8 and 5)",
               "Disabling optional device permissions",
               'Turning off "AI receipt reading" in the Settings of the mobile app, from version 1.0.3 (see Section 4)',
               "Deleting your account",

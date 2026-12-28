@@ -80,7 +80,7 @@ const SECTIONS: PrivacySectionMeta[] = [
 const PRIVACY_SUMMARY: SummaryItem[] = [
   {
     title: "Ce que nous recueillons",
-    body: "Renseignements de compte, reçus et dépenses que vous téléversez, données extraites par ROC, relevés bancaires que vous téléversez, registres provenant des services bancaires, comptables ou de placement que vous choisissez de connecter, position de l’appareil pendant l’enregistrement d’un trajet, diagnostics d’appareil et d’utilisation, et métadonnées d’abonnement limitées provenant d’Apple et de Google.",
+    body: "Renseignements de compte, reçus et dépenses que vous téléversez, données extraites par ROC, relevés bancaires que vous téléversez, registres provenant des services bancaires, comptables ou de placement que vous choisissez de connecter, votre nom et votre adresse courriel dans Google Drive ou Dropbox si vous en connectez un,  position de l’appareil pendant l’enregistrement d’un trajet, diagnostics d’appareil et d’utilisation, et métadonnées d’abonnement limitées provenant d’Apple et de Google.",
   },
   {
     title: "Localisation",
@@ -96,7 +96,7 @@ const PRIVACY_SUMMARY: SummaryItem[] = [
   },
   {
     title: "Communication",
-    body: "Limitée aux fournisseurs de services énumérés à la section 5 (hébergement, traitement par l’IA, cartographie, abonnements, courriel, messagerie), situés pour la plupart aux États-Unis, aux services que vous choisissez de connecter (Plaid, QuickBooks, Xero, FreshBooks, SnapTrade), aux adresses Web que vous ajoutez comme webhooks, à un comptable que vous invitez, ainsi qu’aux communications exigées par la loi ou à des fins de conformité.",
+    body: "Limitée aux fournisseurs de services énumérés à la section 5 (hébergement, traitement par l’IA, cartographie, abonnements, courriel, messagerie), situés pour la plupart aux États-Unis, aux services que vous choisissez de connecter (Plaid, QuickBooks, Xero, FreshBooks, SnapTrade, Google Drive, Dropbox), aux adresses Web que vous ajoutez comme webhooks, à un comptable que vous invitez, ainsi qu’aux communications exigées par la loi ou à des fins de conformité.",
   },
   {
     title: "Suppression du compte",
@@ -169,7 +169,7 @@ function FrenchPrivacyPage() {
         <>
           <FrenchPrecedenceNote />
           <p className="text-sm font-medium text-muted-foreground">
-            Dernière mise à jour : 26 décembre 2026
+            Dernière mise à jour : 27 décembre 2026
           </p>
           <h1 className="mt-3 font-display text-4xl font-semibold tracking-normal sm:text-5xl">
             ReceiptOne — Politique de confidentialité
@@ -266,6 +266,7 @@ function FrenchPrivacyPage() {
               "Les relevés bancaires ou de carte que vous téléversez (fichiers PDF, CSV, OFX, QFX ou QBO) et les opérations qui en sont extraites",
               "Les registres de placement aux fins de l’impôt canadien, si vous utilisez cette section : les opérations que vous saisissez ou que vous importez à partir d’un fichier exporté de votre courtier",
               "Si vous connectez un compte bancaire par l’intermédiaire de Plaid, un compte de courtage par l’intermédiaire de SnapTrade, ou votre comptabilité QuickBooks en ligne, Xero ou FreshBooks : les renseignements que nous recevons de ce service, énumérés à la section 5",
+              "Si vous connectez Google Drive ou Dropbox : le nom et l’adresse courriel de votre compte auprès de ce service, et le dossier que vous choisissez pour les copies des fichiers de vos reçus (voir la section 5)",
               "Les renseignements sur le bureau à domicile, comme la superficie, les pourcentages de répartition et les données de dépenses connexes",
               "Les formulaires, rapports ou documents fiscaux que vous téléversez ou produisez au moyen des Services",
             ]}
@@ -556,6 +557,13 @@ function FrenchPrivacyPage() {
             son expéditeur.
           </p>
           <p>
+            <strong>Synchronisation infonuagique :</strong> si vous connectez Google Drive ou
+            Dropbox, les reçus trouvés dans votre compte de courriel font partie de ceux qui sont
+            copiés dans votre dossier, une fois que vous les avez enregistrés (voir «
+            Synchronisation infonuagique » à la section 5). Si un reçu était le texte d’un courriel,
+            la copie montre aussi ce texte ainsi que l’objet, l’expéditeur et la date du courriel.
+          </p>
+          <p>
             <strong>Clés d’accès :</strong> les clés qui nous permettent de lire votre compte de
             courriel sont conservées chiffrées sur nos serveurs et n’atteignent jamais votre
             navigateur ni votre téléphone.
@@ -599,6 +607,7 @@ function FrenchPrivacyPage() {
             "Produire des rapports, des exportations et les résultats que vous demandez",
             "Synchroniser les données entre les appareils et les plateformes prises en charge",
             "Envoyer vos reçus aux services bancaires, comptables et de placement que vous choisissez de connecter, et importer des registres à partir de ces services",
+            "Copier les fichiers de vos reçus dans le dossier Google Drive ou Dropbox que vous choisissez",
             "Envoyer les données de vos reçus aux adresses Web que vous ajoutez comme webhooks",
             "Communiquer avec vous au sujet des avis liés au service, du soutien, des mises à jour et des questions de sécurité",
             "Détecter, examiner et prévenir la fraude, les abus, les incidents de sécurité ou les problèmes techniques, ou y répondre",
@@ -678,7 +687,7 @@ function FrenchPrivacyPage() {
             "Fournisseurs de services de cartographie et de recherche d’adresses",
             "Fournisseurs de services de gestion des abonnements et plateformes de magasins d’applications",
             "Fournisseurs de services de courriel, de messagerie et de communication avec la clientèle",
-            "Services bancaires, comptables et de placement que vous choisissez de connecter à votre compte (voir « Services que vous choisissez de connecter » ci-dessous)",
+            "Services bancaires, comptables, de placement et de stockage infonuagique que vous choisissez de connecter à votre compte (voir « Services que vous choisissez de connecter » ci-dessous)",
             "Adresses Web que vous ajoutez comme webhooks (voir « Webhooks » ci-dessous)",
             "Un comptable ou un teneur de livres que vous invitez à accéder à votre compte, pour les données auxquelles vous choisissez de lui donner accès (vous pouvez révoquer cet accès en tout temps)",
             "Conseillers professionnels, vérificateurs, assureurs et fournisseurs de services de conformité juridique, lorsque cela est raisonnablement nécessaire",
@@ -816,10 +825,10 @@ function FrenchPrivacyPage() {
           uniquement si vous connectez vous-même le service à votre compte ReceiptOne, et cesse
           lorsque vous le déconnectez. Pour le connecter, vous ouvrez une session sur la page du
           service et y approuvez l’accès : ReceiptOne ne voit ni ne conserve le mot de passe de
-          votre banque, de votre logiciel comptable ou de votre courtier. Chacun de ces services
-          traite les renseignements qu’il détient selon ses propres conditions et sa propre
-          politique de confidentialité. Les comptes de courriel connectés (Gmail et Outlook) sont
-          décrits à la section 2.8.
+          votre banque, de votre logiciel comptable, de votre courtier ou de votre service de
+          stockage infonuagique. Chacun de ces services traite les renseignements qu’il détient
+          selon ses propres conditions et sa propre politique de confidentialité. Les comptes de
+          courriel connectés (Gmail et Outlook) sont décrits à la section 2.8.
         </p>
         <DataTable
           headers={["Service", "Renseignements envoyés et reçus", "Fin", "Lieu de traitement"]}
@@ -854,6 +863,18 @@ function FrenchPrivacyPage() {
               "Importation de vos opérations de placement afin de calculer votre prix de base rajusté et vos gains en capital pour l’annexe 3 d’une déclaration de revenus canadienne",
               "Systèmes de SnapTrade — possiblement à l’extérieur du Canada",
             ],
+            [
+              "Google Drive (Google LLC) — uniquement si vous connectez votre Google Drive",
+              "Nous envoyons : une copie du fichier de chaque reçu enregistré qui correspond à vos paramètres (les reçus d’entreprise et les reçus personnels, sauf si vous n’en choisissez qu’une partie); le nom de cette copie, qui comprend la date, le commerçant, le montant et la devise du reçu ainsi qu’une courte référence; le nom des dossiers que ReceiptOne crée pour les copies, comme ceux d’un mois ou d’une catégorie; et des repères techniques que seul ReceiptOne peut voir et qui lui permettent de reconnaître ses propres copies. Nous recevons : le nom, l’adresse courriel et l’identifiant de votre compte Google; le nom et le lien des dossiers que ReceiptOne a créés ou que vous avez choisis pour lui; et le nom, l’emplacement et le lien de chaque copie. L’autorisation vise uniquement les fichiers et les dossiers que ReceiptOne crée ou que vous choisissez pour lui, et non le reste de votre Google Drive.",
+              "Copie des fichiers de vos reçus dans le dossier Google Drive que vous choisissez",
+              "Systèmes de Google — possiblement à l’extérieur du Canada",
+            ],
+            [
+              "Dropbox (Dropbox, Inc.) — uniquement si vous connectez votre Dropbox",
+              "Nous envoyons : une copie du fichier de chaque reçu enregistré qui correspond à vos paramètres (les reçus d’entreprise et les reçus personnels, sauf si vous n’en choisissez qu’une partie); le nom de cette copie, qui comprend la date, le commerçant, le montant et la devise du reçu ainsi qu’une courte référence; et le nom des dossiers que ReceiptOne crée pour les copies, comme ceux d’un mois ou d’une catégorie. Nous recevons : le nom, l’adresse courriel et l’identifiant de votre compte Dropbox, avec d’autres renseignements de compte que Dropbox envoie en même temps et que nous ne conservons pas (comme le pays, la langue et le type de compte); pendant que vous choisissez un dossier, la liste de ce que contient chaque dossier que vous ouvrez, fichiers compris, avec leur nom, leur taille et leurs dates (ReceiptOne ne vous montre que les dossiers et ne conserve pas la liste); et le nom, l’emplacement et le lien du dossier choisi et de chaque copie. L’autorisation de Dropbox vise l’ensemble de votre Dropbox : elle permet à ReceiptOne de voir le nom et d’autres détails de vos fichiers et de vos dossiers et d’ajouter, de modifier, de déplacer ou de supprimer des fichiers, mais pas d’en ouvrir le contenu. ReceiptOne l’utilise uniquement pour vous montrer vos dossiers et pour garder ses copies dans le dossier que vous choisissez.",
+              "Copie des fichiers de vos reçus dans le dossier Dropbox que vous choisissez",
+              "Systèmes de Dropbox — possiblement à l’extérieur du Canada",
+            ],
           ]}
         />
         <p>
@@ -872,9 +893,47 @@ function FrenchPrivacyPage() {
           alors d’échanger des renseignements avec ce service, lui demande de mettre fin à notre
           accès et supprime les clés d’accès dont il n’a plus besoin. Ce que vous avez déjà envoyé à
           QuickBooks, à Xero ou à FreshBooks reste dans vos livres à cet endroit jusqu’à ce que vous
-          l’y supprimiez. Les registres bancaires et de placement déjà importés restent dans votre
+          l’y supprimiez, et les copies qui se trouvent dans votre Google Drive ou votre Dropbox y
+          restent aussi. Les registres bancaires et de placement déjà importés restent dans votre
           compte ReceiptOne jusqu’à ce que vous les supprimiez et, lorsque vous déconnectez une
           banque ou un courtier, vous pouvez choisir de supprimer ce qui en a été importé.
+        </p>
+        <h3 className="font-display text-lg font-semibold text-foreground">
+          Synchronisation infonuagique (Google Drive et Dropbox)
+        </h3>
+        <p>
+          La synchronisation infonuagique copie les fichiers de vos reçus dans un dossier de votre
+          propre Google Drive ou Dropbox. Rien n’est copié tant que vous n’avez pas choisi le
+          dossier. Ensuite, les reçus qui correspondent à vos paramètres, qu’ils soient déjà
+          enregistrés ou nouveaux, sont copiés automatiquement, dans des sous-dossiers par mois ou
+          par catégorie, sauf si vous choisissez de ne pas avoir de sous-dossiers. Lorsqu’un de ces
+          reçus change, ReceiptOne met sa copie à jour : il remplace le contenu du fichier si le
+          reçu a un nouveau fichier et, sauf si vous avez vous-même déplacé ou renommé la copie, il
+          la renomme ou la déplace dans le bon sous-dossier. Vous pouvez suspendre la copie ou
+          déconnecter le service en tout temps.
+        </p>
+        <BulletList
+          items={[
+            "Les copies sont vos fichiers, dans votre propre compte. Toute personne avec qui vous partagez le dossier peut les ouvrir. Si un reçu était le texte d’un courriel, sa copie montre ce texte ainsi que l’objet, l’expéditeur et la date du courriel. ReceiptOne ne supprime pas les copies : elles restent lorsque vous supprimez un reçu, modifiez vos paramètres, choisissez un autre dossier, déconnectez le service ou supprimez votre compte ReceiptOne, jusqu’à ce que vous les supprimiez dans Google Drive ou Dropbox.",
+            "Ce que nous conservons pendant que le service est connecté : le nom et l’adresse courriel que Google ou Dropbox donne pour votre compte, qui servent uniquement à vous montrer quel compte est connecté et, avec Google, à le proposer lorsque vous vous reconnectez; un code dérivé de l’identifiant du compte, pour qu’un compte Google ou Dropbox ne serve qu’à un seul compte ReceiptOne; le nom, l’emplacement, le lien et les identifiants du dossier; vos paramètres et l’état de la connexion; un registre des copies (le nom, l’emplacement, le lien, les identifiants et l’état de chacune); et les clés d’accès chiffrées. Tout cela est supprimé lorsque vous déconnectez le service. Si vous retirez seulement l’autorisation de ReceiptOne dans votre compte Google ou Dropbox, la copie cesse et les clés d’accès sont supprimées la prochaine fois que ReceiptOne tente de les utiliser; le reste est conservé jusqu’à ce que vous déconnectiez le service dans ReceiptOne ou supprimiez votre compte ReceiptOne.",
+            "Nous n’ouvrons ni n’importons les autres fichiers de votre Google Drive ou de votre Dropbox. Ce que nous recevons de Google Drive ou de Dropbox n’est communiqué qu’aux fournisseurs qui hébergent ReceiptOne (Google Cloud / Firebase, où ces renseignements sont conservés, et Vercel, tous deux indiqués ci-dessus), sauf si vous y consentez ou si la loi l’exige. Rien de cela n’est vendu, utilisé pour la publicité ou utilisé pour entraîner des modèles d’IA. C’est ReceiptOne, et non Google ou Dropbox, qui est responsable de la confidentialité, de la sécurité et de l’intégrité des renseignements qu’il reçoit de ces services.",
+          ]}
+        />
+        <p>
+          L’utilisation par ReceiptOne des informations reçues des API Google, y compris de Google
+          Drive, et leur transfert à toute autre application respectent la{" "}
+          <a
+            className="underline underline-offset-4"
+            href="https://developers.google.com/terms/api-services-user-data-policy"
+            target="_blank"
+            rel="noreferrer"
+          >
+            politique relative aux données utilisateur des services API Google
+          </a>
+          , y compris les exigences d’utilisation limitée. Pour ces informations, ces exigences
+          l’emportent sur toute disposition plus large de la présente politique de confidentialité,
+          comme l’utilisation de renseignements agrégés (section 3) et les opérations d’entreprise
+          (ci-dessous).
         </p>
         <h3 className="font-display text-lg font-semibold text-foreground">Webhooks</h3>
         <p>
@@ -978,7 +1037,7 @@ function FrenchPrivacyPage() {
               "Jusqu’à ce que vous les supprimiez ou que votre compte soit supprimé",
             ],
             [
-              "Connexions aux services que vous choisissez de connecter (section 5) et leurs clés d’accès",
+              "Connexions aux services que vous choisissez de connecter (section 5), leurs clés d’accès et le registre des copies de la synchronisation infonuagique",
               "Jusqu’à ce que vous déconnectiez le service ou que votre compte soit supprimé; une connexion bancaire ou de courtage est aussi fermée 30 jours après la fin de votre essai ou de votre abonnement",
             ],
             [
@@ -1195,7 +1254,7 @@ function FrenchPrivacyPage() {
               "Les trajets, les itinéraires, les lieux enregistrés et les véhicules",
               "Les rapports et les fichiers produits pour ceux-ci, les registres de bureau à domicile, les années d’imposition et les déclarations de TPS/TVH",
               "Votre boîte de réception de reçus par courriel, les courriels qui y ont été reçus et les reçus en attente de vérification",
-              "Les relevés et les opérations bancaires, les registres de placement et vos connexions aux services bancaires, comptables, de placement et de courriel, avec leurs clés d’accès (ce que vous avez déjà envoyé à QuickBooks, à Xero ou à FreshBooks reste dans vos livres à cet endroit)",
+              "Les relevés et les opérations bancaires, les registres de placement et vos connexions aux services bancaires, comptables, de placement, de stockage infonuagique et de courriel, avec leurs clés d’accès (ce que vous avez déjà envoyé à QuickBooks, à Xero ou à FreshBooks reste dans vos livres à cet endroit, et les copies qui se trouvent dans votre Google Drive ou votre Dropbox y restent)",
               "Vos webhooks, leurs clés de signature et leur journal de livraison (ce qu’une adresse Web a déjà reçu y reste)",
               "Les demandes de soutien et leurs pièces jointes, les conversations avec l’assistant IA, les notifications et les journaux d’activité liés à votre compte",
               "Les registres de l’état de votre abonnement et le lien avec le robot Telegram, s’il y a lieu",
@@ -1283,6 +1342,7 @@ function FrenchPrivacyPage() {
           <BulletList
             items={[
               "En supprimant un contenu précis (reçus, dépenses, documents)",
+              "En déconnectant un compte de courriel ou un autre service que vous avez connecté (voir les sections 2.8 et 5)",
               "En désactivant les autorisations facultatives de l’appareil",
               "En désactivant « Lecture des reçus par l’IA » dans les Paramètres de l’application mobile, à partir de la version 1.0.3 (voir la section 4)",
               "En supprimant votre compte",
