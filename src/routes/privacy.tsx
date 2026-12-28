@@ -1026,11 +1026,11 @@ function PrivacyPage() {
             ],
             [
               "Expense alerts",
-              "Up to 400 days for the alert; its notice in your ReceiptOne notifications stays until your account is deleted, even if you dismiss it. Both keep the merchant and the amount, and the alert also the date, even if you delete the receipt",
+              "Up to 400 days for the alert; its notice in your ReceiptOne notifications stays until your account is deleted, even if you dismiss it. When you delete a receipt the alert is about, the merchant, the amount, and the date are removed from the alert, and its notice is deleted",
             ],
             [
               "Price increases found in your recurring payments",
-              "Up to 800 days, or until your account is deleted",
+              "Up to 800 days, or until you delete a receipt that shows the increase or your account is deleted",
             ],
             ["AI assistant conversations", "Until your account is deleted"],
             [

@@ -117,19 +117,23 @@ test("privacy: retention says how long the push token and the alerts are kept", 
     FR,
     /"Jeton de notification de l’application mobile", "Jusqu’à ce que vous vous déconnectiez de l’application sur cet appareil pendant qu’il est en ligne ou que votre compte soit supprimé; sinon, 270 jours après la dernière ouverture de l’application"/,
   );
-  // `raise.ts`: ALERT_KEEP_DAYS and EVENT_KEEP_DAYS. A closed alert is not emptied, and its notice (`bell.ts`) has no TTL.
+  // `raise.ts`: ALERT_KEEP_DAYS and EVENT_KEEP_DAYS; the notice (`bell.ts`) has no TTL. A deleted receipt empties its
+  // alerts, open or closed, and takes the notice and the price increase with it (`receiptDeleted.ts`).
   assert.match(
     EN,
-    /"Expense alerts", "Up to 400 days for the alert; its notice .{0,80}stays until your account is deleted, .{0,140}even if you delete the receipt"/,
-  );
-  assert.match(EN, /"Price increases found in your recurring payments", "Up to 800 days, /);
-  assert.match(
-    FR,
-    /"Alertes de dépenses", "Jusqu’à 400 jours pour l’alerte; son avis .{0,90}jusqu’à ce que votre compte soit supprimé, .{0,160}même si vous supprimez le reçu"/,
+    /"Expense alerts", "Up to 400 days for the alert; its notice .{0,80}stays until your account is deleted, .{0,40}When you delete a receipt the alert is about, the merchant, the amount, and the date are removed from the alert, and its notice is deleted"/,
   );
   assert.match(
+    EN,
+    /"Price increases found in your recurring payments", "Up to 800 days, or until you delete a receipt that shows the increase or your account is deleted"/,
+  );
+  assert.match(
     FR,
-    /"Hausses de prix repérées dans vos paiements récurrents", "Jusqu’à 800 jours, /,
+    /"Alertes de dépenses", "Jusqu’à 400 jours pour l’alerte; son avis .{0,90}jusqu’à ce que votre compte soit supprimé, .{0,40}Lorsque vous supprimez un reçu visé par l’alerte, le commerçant, le montant et la date sont retirés de l’alerte, et son avis est supprimé"/,
+  );
+  assert.match(
+    FR,
+    /"Hausses de prix repérées dans vos paiements récurrents", "Jusqu’à 800 jours, ou jusqu’à ce que vous supprimiez un reçu qui montre la hausse ou que votre compte soit supprimé"/,
   );
 });
 

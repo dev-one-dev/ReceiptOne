@@ -1091,11 +1091,11 @@ function FrenchPrivacyPage() {
             ],
             [
               "Alertes de dépenses",
-              "Jusqu’à 400 jours pour l’alerte; son avis dans vos notifications ReceiptOne reste jusqu’à ce que votre compte soit supprimé, même si vous le fermez. Les deux conservent le commerçant et le montant, et l’alerte aussi la date, même si vous supprimez le reçu",
+              "Jusqu’à 400 jours pour l’alerte; son avis dans vos notifications ReceiptOne reste jusqu’à ce que votre compte soit supprimé, même si vous le fermez. Lorsque vous supprimez un reçu visé par l’alerte, le commerçant, le montant et la date sont retirés de l’alerte, et son avis est supprimé",
             ],
             [
               "Hausses de prix repérées dans vos paiements récurrents",
-              "Jusqu’à 800 jours, ou jusqu’à ce que votre compte soit supprimé",
+              "Jusqu’à 800 jours, ou jusqu’à ce que vous supprimiez un reçu qui montre la hausse ou que votre compte soit supprimé",
             ],
             ["Conversations avec l’assistant IA", "Jusqu’à ce que votre compte soit supprimé"],
             [
