@@ -339,10 +339,10 @@ function FrenchPrivacyPage() {
             items={[
               "Un témoin interne essentiel nommé « ro_consent », qui conserve votre choix relatif aux témoins (« granted » [accepté] ou « denied » [refusé]), et son complément « ro_consent_v », qui conserve la version de l’avis sur les témoins auquel vous avez répondu, tous deux pendant 12 mois, afin que nous ne vous le redemandions pas à chaque visite.",
               "Un témoin interne nommé « ro_attr », placé uniquement après que vous avez choisi « Tout accepter » dans notre bandeau sur les témoins, si vous êtes arrivé par un lien comportant des paramètres de campagne publicitaire (comme utm_source, utm_campaign ou des identifiants de clic comme gclid), qui conserve ces paramètres, la page sur laquelle vous êtes arrivé et l’heure pendant 90 jours, afin que nous sachions quelle campagne a amené un visiteur et puissions la créditer si vous vous inscrivez. Si vous refusez par la suite, nous supprimons ce témoin.",
-              "Des témoins de Google Analytics nommés « _ga » et « _ga_<ID> », placés uniquement après que vous avez accepté les témoins d’analyse. Google Analytics (Google LLC) reçoit votre adresse IP, des renseignements sur votre navigateur et votre appareil, les pages que vous consultez sur receipt-one.com et dans notre application Web, les boutons sur lesquels vous cliquez (comme les liens d’inscription ou vers les magasins d’applications) et le fait que vous vous inscrivez et de quelle façon, et nous l’utilisons pour mesurer les visites du site Web et de l’application Web. Si vous refusez par la suite, nous supprimons ces témoins et Google Analytics cesse la collecte.",
-              "Google reCAPTCHA v3, par l’intermédiaire de Firebase App Check, sur chaque page, pour protéger notre formulaire de contact et nos services contre les abus automatisés. reCAPTCHA recueille votre adresse IP, des renseignements sur votre navigateur et votre appareil ainsi que des signaux d’interaction, et peut placer des témoins de Google.",
-              "Google Fonts, qui reçoit votre adresse IP et des renseignements sur votre navigateur lorsque la page charge ses polices.",
-              "Un témoin interne et une entrée de stockage local nommés « ro_referral », placés uniquement lorsque vous ouvrez un lien de parrainage (receipt-one.com/r/...), qui conservent le code de parrainage pendant 30 jours afin que le parrainage soit crédité si vous vous inscrivez plus tard.",
+              "Des témoins de Google Analytics nommés « _ga » et « _ga_<ID> », placés uniquement après que vous avez accepté les témoins d’analyse. Google Analytics (Google LLC) reçoit votre adresse IP, des renseignements sur votre navigateur et votre appareil, les pages que vous consultez sur receipt-one.com et dans notre application Web, les boutons sur lesquels vous cliquez (comme les liens d’inscription ou vers les magasins d’applications) et le fait que vous vous inscrivez et de quelle façon, et nous l’utilisons pour mesurer les visites du site Web et de l’application Web. Ces témoins durent jusqu’à 2 ans; certains navigateurs réduisent cette durée. Si vous refusez par la suite, nous supprimons ces témoins et Google Analytics cesse la collecte.",
+              "Google reCAPTCHA v3, par l’intermédiaire de Firebase App Check, lorsque vous utilisez notre formulaire de contact, pour le protéger contre les abus automatisés. reCAPTCHA recueille votre adresse IP, des renseignements sur votre navigateur et votre appareil ainsi que des signaux d’interaction, et peut placer des témoins de Google.",
+              "Google Fonts, sur notre site Web et dans notre application Web. Les polices sont chargées à partir de Google avant tout choix relatif aux témoins. Google reçoit votre adresse IP et des renseignements sur votre navigateur, et aucun témoin n’est placé.",
+              "Un témoin interne nommé « ro_referral », placé uniquement lorsque vous ouvrez un lien de parrainage (receipt-one.com/r/...), quel que soit votre choix dans notre bandeau sur les témoins. Il conserve le code de parrainage pendant 30 jours et sert uniquement à créditer le parrainage si vous vous inscrivez.",
               "Le stockage local de votre navigateur, pour mémoriser vos préférences d’interface, comme les sections de nos pages juridiques que vous avez développées. Ces renseignements restent sur votre appareil.",
             ]}
           />
@@ -361,7 +361,8 @@ function FrenchPrivacyPage() {
             données et n’est pas conservée avec elles. PostHog ne place aucun témoin dans votre
             navigateur et conserve les données aux États-Unis. Pour retirer votre consentement,
             choisissez « Essentiels seulement » dans l’application Web, sous Paramètres, «
-            Paramètres des témoins », ou{" "}
+            Paramètres des témoins », au moyen du lien « Paramètres des témoins » de ses pages de
+            connexion et d’inscription, ou{" "}
             <button
               type="button"
               onClick={openConsentSettings}
@@ -370,6 +371,14 @@ function FrenchPrivacyPage() {
               ici
             </button>
             ; l’application Web cesse alors de transmettre des données à PostHog.
+          </p>
+          <p>
+            <strong>Dans notre application Web — stockage dans votre navigateur :</strong>{" "}
+            l’application Web conserve aussi dans votre navigateur votre langue (12 mois), votre
+            session, vos préférences d’affichage et une copie des données de votre compte, pour
+            pouvoir fonctionner hors ligne. Après que vous avez choisi « Tout accepter », elle
+            conserve la campagne et la première page que vous avez ouverte jusqu’à la fermeture de
+            l’onglet.
           </p>
         </SubSection>
 
@@ -775,7 +784,7 @@ function FrenchPrivacyPage() {
             [
               "Google reCAPTCHA par l’intermédiaire de Firebase App Check (Google LLC)",
               "Votre adresse IP, des renseignements sur votre navigateur et votre appareil, des signaux d’interaction et des témoins de Google",
-              "Protection de notre site Web, de notre formulaire de contact et de nos services contre les abus automatisés",
+              "Protection du formulaire de contact de notre site Web contre les abus automatisés",
               "États-Unis — à l’extérieur du Canada",
             ],
             [
@@ -793,7 +802,7 @@ function FrenchPrivacyPage() {
             [
               "Google Fonts (Google LLC)",
               "Votre adresse IP et des renseignements sur votre navigateur",
-              "Fourniture des polices utilisées par notre site Web",
+              "Fourniture des polices utilisées par notre site Web et notre application Web",
               "États-Unis — à l’extérieur du Canada",
             ],
             [

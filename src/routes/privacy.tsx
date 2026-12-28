@@ -328,10 +328,10 @@ function PrivacyPage() {
             items={[
               'An essential first-party cookie named "ro_consent", which stores your cookie choice ("granted" or "denied"), and its companion "ro_consent_v", which stores the version of the cookie notice you answered, both for 12 months so we don\'t ask again on every visit.',
               'A first-party cookie named "ro_attr", set only after you choose "Accept all" in our cookie banner, if you arrived from a link that carries ad campaign parameters (such as utm_source, utm_campaign, or click IDs like gclid), which stores those parameters, the page you landed on, and the time for 90 days, so we know which campaign brought a visitor and can credit it if you sign up. If you later decline, we remove this cookie.',
-              'Google Analytics cookies named "_ga" and "_ga_<ID>", set only after you accept analytics cookies. Google Analytics (Google LLC) receives your IP address, browser and device information, the pages you view on receipt-one.com and in our web app, the buttons you click (such as sign-up or app-store links), and whether and how you sign up, and we use it to measure visits to the website and the web app. If you later decline, we remove these cookies and Google Analytics stops collecting.',
-              "Google reCAPTCHA v3, through Firebase App Check, on every page to protect our contact form and services from automated abuse. reCAPTCHA collects your IP address, browser and device information, and interaction signals, and may set Google cookies.",
-              "Google Fonts, which receives your IP address and browser information when the page loads its fonts.",
-              'A first-party cookie and local storage entry named "ro_referral", set only when you open a referral link (receipt-one.com/r/...), which stores the referral code for 30 days so a referral is credited if you sign up later.',
+              'Google Analytics cookies named "_ga" and "_ga_<ID>", set only after you accept analytics cookies. Google Analytics (Google LLC) receives your IP address, browser and device information, the pages you view on receipt-one.com and in our web app, the buttons you click (such as sign-up or app-store links), and whether and how you sign up, and we use it to measure visits to the website and the web app. These cookies last up to 2 years; some browsers shorten this. If you later decline, we remove these cookies and Google Analytics stops collecting.',
+              "Google reCAPTCHA v3, through Firebase App Check, when you use our contact form, to protect it from automated abuse. reCAPTCHA collects your IP address, browser and device information, and interaction signals, and may set Google cookies.",
+              "Google Fonts, on our website and in our web app. The fonts load from Google before you make any cookie choice. Google receives your IP address and browser information, and no cookie is set.",
+              'A first-party cookie named "ro_referral", set only when you open a referral link (receipt-one.com/r/...), whatever you choose in our cookie banner. It stores the referral code for 30 days and is used only to credit the referral if you sign up.',
               "Local storage in your browser to remember interface preferences, such as which sections of our legal pages you expanded. This information stays on your device.",
             ]}
           />
@@ -348,7 +348,7 @@ function PrivacyPage() {
             to deliver the data and is not stored with it. PostHog sets no cookies in your browser
             and stores the data in the United States. To withdraw your consent, choose
             &quot;Essential only&quot; in the web app under Settings, &quot;Cookie settings&quot;,
-            or{" "}
+            with the &quot;Cookie settings&quot; link on its log-in and sign-up pages, or{" "}
             <button
               type="button"
               onClick={openConsentSettings}
@@ -357,6 +357,12 @@ function PrivacyPage() {
               here
             </button>
             ; the web app then stops sending data to PostHog.
+          </p>
+          <p>
+            <strong>In our web app — storage in your browser:</strong> the web app also stores your
+            language (12 months), your sign-in, your display preferences, and a copy of your account
+            data, so it can work offline, in your browser. After you choose &quot;Accept all&quot;,
+            it keeps the campaign and the first page you opened until you close the tab.
           </p>
         </SubSection>
 
@@ -734,7 +740,7 @@ function PrivacyPage() {
             [
               "Google reCAPTCHA via Firebase App Check (Google LLC)",
               "Your IP address, browser and device information, interaction signals, and Google cookies",
-              "Protecting our website, contact form, and services from automated abuse",
+              "Protecting our website's contact form from automated abuse",
               "United States — outside Canada",
             ],
             [
@@ -752,7 +758,7 @@ function PrivacyPage() {
             [
               "Google Fonts (Google LLC)",
               "Your IP address and browser information",
-              "Delivering the fonts our website uses",
+              "Delivering the fonts our website and web app use",
               "United States — outside Canada",
             ],
             [
