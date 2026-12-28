@@ -19,7 +19,9 @@
  * time if received by the next business day. No CRA public holiday ever falls
  * on Mar 15, Apr 30, Jun 15, Jul 31, Sep 15, Oct 31, Dec 15 or Jan 31 (they
  * are all fixed or weekday-anchored holidays on other dates), so only the
- * weekend shift is needed and there is no holiday list:
+ * weekend shift is needed and there is no holiday list. One shifted date can
+ * land on a holiday: a weekend Jul 31 moves to the first Monday of August, a
+ * CRA holiday outside Quebec. We keep that Monday, on time everywhere:
  * https://www.canada.ca/en/revenue-agency/services/tax/public-holidays.html
  *
  * All date math is on date-only "YYYY-MM-DD" values via UTC year/month/day,

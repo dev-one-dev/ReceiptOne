@@ -71,7 +71,9 @@ function NoBreak({ text }: { text: string }) {
 /**
  * Footer strip (/ca and /fr), on the same 4-column grid as the footer above:
  * one row per deadline type with its next date, computed by rule
- * (src/lib/tax-deadlines.ts), plus the undated T2 rule, with a source link. `now` is the server's clock from the route loader. The link to
+ * (src/lib/tax-deadlines.ts), plus the undated T2 rule, with a source link. The
+ * date shown is the last on-time day: a weekend date moves to the next Monday.
+ * `now` is the server's clock from the route loader. The link to
  * the full deadlines page is hidden on that page itself (either language).
  */
 export function TaxDeadlines({
@@ -120,10 +122,10 @@ export function TaxDeadlines({
             ) : (
               <>
                 <time
-                  dateTime={row.deadline.officialDate}
+                  dateTime={row.deadline.effectiveDate}
                   className="block font-mono text-label uppercase tracking-mono text-paper"
                 >
-                  <NoBreak text={formatDeadlineDate(row.deadline.officialDate, lang)} />
+                  <NoBreak text={formatDeadlineDate(row.deadline.effectiveDate, lang)} />
                 </time>
               </>
             )}
