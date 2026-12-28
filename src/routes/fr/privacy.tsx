@@ -376,9 +376,11 @@ function FrenchPrivacyPage() {
             <strong>Dans notre application Web — stockage dans votre navigateur :</strong>{" "}
             l’application Web conserve aussi dans votre navigateur votre langue (12 mois), votre
             session, vos préférences d’affichage et une copie des données de votre compte, pour
-            pouvoir fonctionner hors ligne. Après que vous avez choisi « Tout accepter », elle
-            conserve la campagne et la première page que vous avez ouverte jusqu’à la fermeture de
-            l’onglet.
+            pouvoir fonctionner hors ligne. Cette copie est supprimée lorsque vous vous déconnectez,
+            sauf les modifications qui ne sont pas encore enregistrées en ligne, qui peuvent rester
+            dans votre navigateur jusqu’à votre prochaine connexion. Après que vous avez choisi «
+            Tout accepter », elle conserve la campagne et la première page que vous avez ouverte
+            jusqu’à la fermeture de l’onglet.
           </p>
         </SubSection>
 

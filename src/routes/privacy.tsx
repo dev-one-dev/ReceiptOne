@@ -361,8 +361,10 @@ function PrivacyPage() {
           <p>
             <strong>In our web app — storage in your browser:</strong> the web app also stores your
             language (12 months), your sign-in, your display preferences, and a copy of your account
-            data, so it can work offline, in your browser. After you choose &quot;Accept all&quot;,
-            it keeps the campaign and the first page you opened until you close the tab.
+            data, so it can work offline, in your browser. That copy is deleted when you sign out,
+            except for any changes not yet saved online, which may stay in your browser until you
+            sign in again. After you choose &quot;Accept all&quot;, it keeps the campaign and the
+            first page you opened until you close the tab.
           </p>
         </SubSection>
 
