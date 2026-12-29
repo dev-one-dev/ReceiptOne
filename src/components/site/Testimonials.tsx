@@ -36,7 +36,7 @@ const FR_PERSONAS: Persona[] = [
     icon: Briefcase,
   },
   {
-    role: "Chauffeurs VTC et livreurs",
+    role: "Chauffeurs Uber et livreurs",
     description:
       "Activez le suivi des trajets et l'application enregistre vos kilomètres professionnels par GPS en arrière-plan. Photographiez vos reçus d'essence et d'entretien au fur et à mesure, et votre rapport T2125 remplit les kilomètres du Tableau A.",
     icon: Car,

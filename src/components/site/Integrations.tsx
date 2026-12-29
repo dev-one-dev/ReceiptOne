@@ -27,7 +27,7 @@ const COPY = {
     cards: [
       {
         title: "QuickBooks Online",
-        desc: "Each receipt becomes an expense with its photo, GST/HST goes on the right tax code, and your accounts and vendors come back into ReceiptOne.",
+        desc: "Each receipt becomes an expense or a bill with its photo, GST/HST goes on the right tax code, and your accounts and vendors come back into ReceiptOne.",
         page: {
           href: "/ca/integrations/quickbooks",
           label: "How the QuickBooks integration works",
@@ -57,7 +57,7 @@ const COPY = {
     cards: [
       {
         title: "QuickBooks Online",
-        desc: "Chaque reçu devient une dépense avec sa photo, la TPS/TVH va sous le bon code de taxe, et vos comptes et fournisseurs reviennent dans ReceiptOne.",
+        desc: "Chaque reçu devient une dépense ou une facture à payer avec sa photo, la TPS/TVH va sous le bon code de taxe, et vos comptes et fournisseurs reviennent dans ReceiptOne.",
         page: {
           href: "/fr/integrations/quickbooks",
           label: "Comment fonctionne l'intégration QuickBooks",

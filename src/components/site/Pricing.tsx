@@ -398,7 +398,7 @@ export function Pricing({ region = "ca" }: { region?: Region }) {
                   <span className="font-sans text-sm text-ink-80">
                     {f}
                     {/* The scan limit, right under "Unlimited receipt scanning". */}
-                    {i === 0 && region !== "us" && (
+                    {i === 0 && (
                       <span className="block text-label text-ink-60">
                         {SCAN_LIMIT[fr ? "fr" : "en"]}
                       </span>

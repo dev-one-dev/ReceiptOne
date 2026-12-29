@@ -69,7 +69,7 @@ export const CA_FEATURES = [
 
 /**
  * The server's scan caps per account, shown under "Unlimited receipt
- * scanning" on /ca and /fr. Portal functions/src/limits.ts: scanPerDay 300,
+ * scanning" on /ca, /fr and /us. Portal functions/src/limits.ts: scanPerDay 300,
  * scanPerHour 120, shared by the apps, the Telegram bot and e-mailed receipts.
  */
 export const SCAN_LIMIT = {

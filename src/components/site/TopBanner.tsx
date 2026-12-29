@@ -72,13 +72,13 @@ export function TopBanner({
       <div className="mx-auto w-full max-w-[1200px]">
         <div className="grid items-start gap-10 lg:grid-cols-2 lg:gap-12">
           {/* ── LEFT COLUMN ── */}
-          {/* xl:pb-12: from xl the CTA row is this column's last element and,
+          {/* pb-12 from lg (/us: xl): the CTA row is this column's last element and,
               where the column sets the hero's height (/ca, /fr), it sat on
               the hero's bottom edge. 48px under it; where the mascot is
               taller (/us) the hero does not grow. */}
           {/* max-sm:min-w-0 (/ca, /fr): on phones nothing can push it past the margins. */}
           <div
-            className={`flex flex-col items-center text-center lg:items-start lg:text-left xl:pb-12 ${region === "us" ? "" : "max-sm:min-w-0"}`}
+            className={`flex flex-col items-center text-center lg:items-start lg:text-left ${region === "us" ? "xl:pb-12" : "max-sm:min-w-0 lg:pb-12"}`}
           >
             {/* TODO(eyebrow): the hero has no label above the h1. Add
                 <p className="eyebrow"> with real copy -- deliberately not

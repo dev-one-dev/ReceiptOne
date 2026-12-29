@@ -357,7 +357,7 @@ export const faqItemsUS: QA[] = [
   },
   {
     q: "What's included in the paid plan?",
-    a: "Everything: unlimited receipt scanning, automatic sales tax extraction, mileage tracking, bulk upload, multi-device sync, and PDF and CSV exports.",
+    a: "Everything: unlimited receipt scanning (up to 300 scans a day, 120 an hour), automatic sales tax extraction, mileage tracking, bulk upload, multi-device sync, and PDF and CSV exports.",
   },
   {
     q: "Can I cancel anytime?",

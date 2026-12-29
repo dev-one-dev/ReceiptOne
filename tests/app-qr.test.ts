@@ -485,7 +485,7 @@ for (const [path, qrFrom, trial] of [
 // (drivers also 1024): QR bottom to hero bottom 48 on /ca, /fr, /ca/drivers;
 // /us 113-118, where the mascot column sets the height. Nothing below.
 for (const path of ["/ca", "/fr", "/us"] as const) {
-  test(`hero: ${path} 48px under the CTA row from xl only`, async () => {
+  test(`hero: ${path} 48px under the CTA row from ${path === "/us" ? "xl" : "lg"} only`, async () => {
     const hero = heroOf(await mod.render(path));
     // The section itself is untouched: no bottom padding at any width.
     const section = /^<section data-cta-location="hero" class="([^"]*)"/.exec(hero)![1];
@@ -493,15 +493,16 @@ for (const path of ["/ca", "/fr", "/us"] as const) {
       section,
       "relative w-full overflow-visible px-4 pt-20 sm:px-6 sm:pt-24 lg:px-8 lg:pt-28",
     );
-    // The left column (the one with the h1) pads its bottom from xl.
+    // The left column (the one with the h1) pads its bottom from lg (/us: xl).
+    const pad = path === "/us" ? "xl:pb-12" : "lg:pb-12";
     const col = /<div class="([^"]*)">(?:(?!<div class=)[\s\S])*?<h1/.exec(hero);
     assert.ok(col, "left column");
     const classes = col[1].split(/\s+/);
-    assert.ok(classes.includes("xl:pb-12"), "xl:pb-12");
+    assert.ok(classes.includes(pad), pad);
     assert.deepEqual(
       classes.filter((c) => /(^|:)p[by]-/.test(c)),
-      ["xl:pb-12"],
-      "no bottom padding below xl",
+      [pad],
+      "no other bottom padding",
     );
   });
 }

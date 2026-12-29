@@ -213,7 +213,7 @@ test("landing who it's for: names drivers and contractors, not only freelancers"
       for (const w of [
         "Pigistes",
         "travailleurs autonomes",
-        "Chauffeurs VTC et livreurs",
+        "Chauffeurs Uber et livreurs",
         "gens de métier",
       ])
         assert.ok(who.includes(w), `${p.path} mentions "${w}"`);
