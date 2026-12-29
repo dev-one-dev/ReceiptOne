@@ -120,7 +120,10 @@ test("fetch: success returns items plus the fetch time, no warning", async () =>
     now: () => new Date("2026-11-10T00:00:00.000Z"),
   });
   assert.ok(out);
-  assert.equal(out.items.length, 1);
+  // The fetched item, plus the entries this site adds (roadmap-editorial.ts).
+  const added = out.items.filter((i) => i.id.startsWith("landing-"));
+  assert.equal(out.items.length - added.length, 1);
+  assert.ok(added.some((i) => i.itemKey === "webAppNewLook"));
   assert.equal(out.fetchedAt, "2026-11-10T00:00:00.000Z");
   assert.equal(warnings.length, 0);
 });
@@ -239,15 +242,18 @@ test("pill: latest done item within 60 days shows on /ca (EN) and /fr (FR)", () 
       done_at: "2026-11-08T12:00:00.000Z",
     }),
   );
+  const hash = `update-${list[1].itemKey}`;
   assert.deepEqual(announcementFor(data(list), "ca"), {
     label: "New",
     title: "Automatic mileage tracking",
     href: "/roadmap",
+    hash,
   });
   assert.deepEqual(announcementFor(data(list), "fr"), {
     label: "Nouveau",
     title: "Suivi automatique du kilométrage",
     href: "/fr/roadmap",
+    hash,
   });
 });
 
@@ -323,4 +329,34 @@ test("page view: data renders both lists, empty data renders empty lists (not th
     ["Next"],
   );
   assert.deepEqual(roadmapView(data([]), "en"), { kind: "lists", shipped: [], comingNext: [] });
+});
+
+/* ------------------------------ Editorial --------------------------------- */
+
+test("editorial: Plaid moves to planned, the accounting trio is one entry, no duplicates", async () => {
+  const { applyRoadmapEditorial } = await import("../src/lib/roadmap-editorial.ts");
+  const dec4 = "2026-12-04T12:00:00.000Z";
+  const out = applyRoadmapEditorial(
+    items(
+      wire({ item_key: "plaid", done_at: dec4 }),
+      wire({ item_key: "quickbooks", done_at: dec4 }),
+      wire({ item_key: "xero", done_at: "2026-12-05T12:00:00.000Z" }),
+      wire({ item_key: "freshbooks", done_at: "2026-12-05T12:00:00.000Z" }),
+      wire({ item_key: "gstReturnWorksheet", title: "From the portal" }),
+    ),
+  );
+  const plaid = out.find((i) => i.itemKey === "plaid")!;
+  assert.equal(plaid.status, "planned");
+  assert.equal(plaid.doneAt, null);
+  const books = out.filter((i) => /QuickBooks|Xero|FreshBooks/.test(i.title));
+  assert.equal(books.length, 1);
+  assert.equal(books[0].doneAt, dec4);
+  assert.equal(new Set(out.map((i) => i.itemKey)).size, out.length, "unique keys");
+  // An entry the portal sends itself is not added a second time.
+  assert.equal(out.filter((i) => i.itemKey === "gstReturnWorksheet").length, 1);
+  // The new look is the latest entry, so the home pill announces it.
+  const pill = announcementFor(data(out, "2026-12-29T15:00:00.000Z"), "fr");
+  assert.equal(pill?.title, "L'application web fait peau neuve");
+  assert.equal(pill?.hash, "update-webAppNewLook");
+  assert.equal(pill?.href, "/fr/roadmap");
 });

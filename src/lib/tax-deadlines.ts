@@ -316,7 +316,7 @@ export function craDeadlineDetails(d: CraDeadline, lang: Lang): { what: string; 
       case "instalment":
         return {
           what: `Acompte provisionnel d'impôt du ${q} trimestre ${y}`,
-          who: "Si votre impôt net à payer dépasse 3 000 $ (1 800 $ au Québec) cette année et l'une des deux années précédentes",
+          who: "Si votre impôt net à payer dépasse 3 000\u00a0$ (1 800\u00a0$ au Québec) cette année et l'une des deux années précédentes",
         };
       case "balance":
         return {
@@ -331,17 +331,17 @@ export function craDeadlineDetails(d: CraDeadline, lang: Lang): { what: string; 
       case "gst-annual-payment":
         return {
           what: `Payer la TPS/TVH de ${y}`,
-          who: "Déclarants annuels de TPS/TVH : particuliers qui ont un revenu d'entreprise et un exercice se terminant le 31 décembre",
+          who: "Déclarants annuels de TPS/TVH\u00a0: particuliers qui ont un revenu d'entreprise et un exercice se terminant le 31 décembre",
         };
       case "gst-annual-return":
         return {
           what: `Produire la déclaration de TPS/TVH de ${y}`,
-          who: "Déclarants annuels de TPS/TVH : particuliers qui ont un revenu d'entreprise et un exercice se terminant le 31 décembre",
+          who: "Déclarants annuels de TPS/TVH\u00a0: particuliers qui ont un revenu d'entreprise et un exercice se terminant le 31 décembre",
         };
       case "gst-quarterly":
         return {
-          what: `TPS/TVH du ${q} trimestre ${y} : déclaration et paiement trimestriels, ou acompte provisionnel annuel`,
-          who: "Déclarants trimestriels (trimestres civils); déclarants annuels dont la taxe nette était de 3 000 $ ou plus (acompte)",
+          what: `TPS/TVH du ${q} trimestre ${y}\u00a0: déclaration et paiement trimestriels, ou acompte provisionnel annuel`,
+          who: "Déclarants trimestriels (trimestres civils); déclarants annuels dont la taxe nette était de 3 000\u00a0$ ou plus (acompte)",
         };
     }
   }

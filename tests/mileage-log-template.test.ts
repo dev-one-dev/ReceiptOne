@@ -272,7 +272,9 @@ test("mileage template page: both routes render with their h1 and downloads", ()
   ])
     assert.ok(en.includes(h), h);
   assert.ok(pages.en.html.includes('href="/ca"') && pages.en.html.includes('href="/ca/drivers"'));
-  assert.ok(pages.fr.html.includes('href="/fr"') && pages.fr.html.includes('href="/ca/drivers"'));
+  assert.ok(
+    pages.fr.html.includes('href="/fr"') && pages.fr.html.includes('href="/fr/chauffeurs"'),
+  );
 });
 
 test("mileage template page: FAQPage JSON-LD matches the visible FAQ exactly", () => {
@@ -402,9 +404,10 @@ test("mileage template: pair registered for hreflang and the sitemap", () => {
   const locales = readFileSync("src/lib/locales.ts", "utf8");
   assert.ok(locales.includes('"/ca/mileage-log-template": "/fr/modele-registre-kilometrage"'));
   const sitemap = readFileSync("public/sitemap.xml", "utf8");
+  const LASTMOD = { en: "2026-11-16", fr: "2026-12-29" };
   for (const lang of LANGS)
     assert.ok(
-      sitemap.includes(`<loc>${ORIGIN}${PATHS[lang]}</loc><lastmod>2026-11-16</lastmod>`),
+      sitemap.includes(`<loc>${ORIGIN}${PATHS[lang]}</loc><lastmod>${LASTMOD[lang]}</lastmod>`),
       `${PATHS[lang]} in sitemap`,
     );
 });

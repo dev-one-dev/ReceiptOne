@@ -95,7 +95,11 @@ function CanadaPage() {
       <Trust region="ca" />
       <Pricing region="ca" />
       <CanadaGuides />
-      <Faq firstGroup={accountFaqGroup} groups={[integrationsFaqGroup]} />
+      <Faq
+        itemsCategory="Receipts & Taxes"
+        firstGroup={accountFaqGroup}
+        groups={[integrationsFaqGroup]}
+      />
       <StickyMobileCta lang="en" />
       <Footer now={now} trademarks />
     </main>

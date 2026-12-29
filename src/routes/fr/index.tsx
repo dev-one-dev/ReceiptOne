@@ -97,6 +97,7 @@ function FrenchPage() {
       <Faq
         items={faqItemsFR}
         helpCenterPath="/fr/faq"
+        itemsCategory="Reçus et taxes"
         firstGroup={accountFaqGroup}
         groups={[integrationsFaqGroup]}
       />

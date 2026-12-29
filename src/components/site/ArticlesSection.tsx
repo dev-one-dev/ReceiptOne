@@ -8,6 +8,7 @@ import {
   type Article,
   articleDisplayTitle,
 } from "@/lib/articles";
+import { ArticleCardDate } from "@/components/site/ArticleCardDate";
 import { FormNames } from "@/components/site/FormNames";
 
 /* ----------------------------- Shared helpers ----------------------------- */
@@ -75,7 +76,11 @@ function FeaturedCard({ article, basePath }: { article: Article; basePath: strin
             {readingMinutes(article)} min read
           </span>
           <span>·</span>
-          <time dateTime={article.publishedAt}>{formatDate(article.publishedAt)}</time>
+          {basePath.startsWith("/us") ? (
+            <time dateTime={article.publishedAt}>{formatDate(article.publishedAt)}</time>
+          ) : (
+            <ArticleCardDate article={article} />
+          )}
         </div>
 
         {/* CTA */}
@@ -126,7 +131,11 @@ export function SmallCard({
             {readingMinutes(article)} min read
           </span>
           <span>·</span>
-          <time dateTime={article.publishedAt}>{formatDate(article.publishedAt)}</time>
+          {basePath.startsWith("/us") ? (
+            <time dateTime={article.publishedAt}>{formatDate(article.publishedAt)}</time>
+          ) : (
+            <ArticleCardDate article={article} />
+          )}
         </div>
       </div>
     </Link>

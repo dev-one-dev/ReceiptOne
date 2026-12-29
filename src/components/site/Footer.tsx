@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { Link, useLocation, useNavigate } from "@tanstack/react-router";
 import { Facebook, Linkedin } from "lucide-react";
 import logoMark from "@/assets/figma/logo-mark.svg";
@@ -65,6 +66,7 @@ function productLinks(region: "ca" | "us", lang: Lang): FooterLink[] {
       { label: "Tarifs", href: "#pricing" },
       { label: "Intégrations", href: "/fr/integrations" },
       { label: "Pour les comptables", href: "/fr/comptables" },
+      { label: "Pour les chauffeurs", href: "/fr/chauffeurs" },
       { label: "Nouveautés", href: "/fr/roadmap" },
       { label: "Articles", href: "/fr/articles" },
       { label: "Centre d'aide", href: "/fr/faq" },
@@ -162,6 +164,21 @@ function scrollToTop() {
 // the footer, and whether or not those sections exist on the current page.
 const scrollOffset = () =>
   typeof window !== "undefined" && window.matchMedia("(max-width: 1023px)").matches ? 88 : 104;
+
+/**
+ * The copyright year. The server renders the year of its own clock in Eastern
+ * time; the visitor's clock then corrects it, so a page cached before midnight
+ * on December 31 still changes to the new year by itself.
+ */
+function CurrentYear({ now }: { now?: string }) {
+  const [year, setYear] = useState(() =>
+    new Intl.DateTimeFormat("en-CA", { year: "numeric", timeZone: "America/Toronto" }).format(
+      now ? new Date(now) : new Date(),
+    ),
+  );
+  useEffect(() => setYear(String(new Date().getFullYear())), []);
+  return <span suppressHydrationWarning>{year}</span>;
+}
 
 export function Footer({ region = "ca", now, trademarks = false }: FooterProps) {
   const navigate = useNavigate();
@@ -352,7 +369,7 @@ export function Footer({ region = "ca", now, trademarks = false }: FooterProps) 
         {/* Bottom bar */}
         <div className="mt-4 flex flex-col items-center justify-between gap-2 border-t border-hairline-void pt-4 sm:flex-row">
           <p className="font-sans text-sm text-paper-60">
-            &copy; {new Date().getFullYear()} ReceiptOne. {t.rights}
+            &copy; <CurrentYear now={now} /> ReceiptOne. {t.rights}
           </p>
           <div className="flex items-center gap-4">
             {LEGAL_LINKS[lang].map(({ label, href, en }) => (

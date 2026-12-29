@@ -84,7 +84,7 @@ export const DRIVER_ARTICLES: Article[] = [
       "What Canadian rideshare and delivery drivers report on Form T2125, the GST/HST rule from your first fare, deductible driving costs and records to keep.",
     category: "Mileage & Auto",
     publishedAt: "2026-11-16",
-    updatedAt: "2026-11-16",
+    updatedAt: "2026-12-29",
     image: {
       path: "/articles/tax-deductions-rideshare-delivery-drivers-canada.webp",
       width: 1280,
@@ -112,7 +112,7 @@ export const DRIVER_ARTICLES: Article[] = [
       "If you drive for a rideshare or delivery app in Canada, you are usually self-employed and report your earnings, tips included, on Form T2125. Rideshare drivers must register for GST/HST from their first fare, while delivery-only drivers follow the $30,000 small supplier rule. You can deduct the fees the platform keeps and the business share of your vehicle and phone costs, backed by a kilometre logbook and receipts.",
     receiptOneHelps: {
       items: [
-        "Turn on trip tracking and the app records your trips by GPS in the background; tag each one business or personal, and log personal trips too so your totals are complete.",
+        "Turn on trip tracking and the app records your trips by GPS in the background; tag each one business or personal. Enter your vehicle's odometer readings to get your total kilometres.",
         "Photograph gas, car wash and repair receipts when you pay, upload an image or PDF, or forward an e-mail receipt to your own ReceiptOne address. Bulk upload a batch if you are catching up.",
         "Your T2125 report fills in the kilometres for Chart A: business kilometres, total kilometres and business-use percentage.",
         "If you are registered for GST/HST, the GST/HST returns worksheet fills in your input tax credits from your receipts; you enter your sales and the tax you collected, and ReceiptOne calculates the GST34 lines. It does not file anything with the CRA.",
@@ -252,6 +252,14 @@ export const DRIVER_ARTICLES: Article[] = [
       {
         type: "p",
         text: "The fees and service charges the platform keeps are a business expense. Your phone runs the app, so the business part of your plan and data is deductible too, but only that part: T4002 excludes the share of any expense that relates to personal use. Keep the monthly bills and note how you arrived at the business share.",
+      },
+      {
+        type: "p",
+        text: "Deducting meals at 80% is only for long-haul truck drivers on eligible trips, not for rideshare drivers.",
+        link: {
+          label: "See ReceiptOne for long-haul drivers.",
+          href: "/ca/drivers",
+        },
       },
       {
         type: "h3",

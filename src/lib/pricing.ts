@@ -64,16 +64,23 @@ export const CA_FEATURES = [
   "Home office expenses",
   "GST/HST return worksheet",
   "Tax deadline calendar",
-  "Sync with QuickBooks, Xero and FreshBooks",
+  "Send to QuickBooks, Xero and FreshBooks",
 ];
 
 /**
- * CA_FEATURES as the JSON-LD `featureList` words it: the last item keeps its
- * longer name there, so shortening it on the card left the schema unchanged.
+ * The server's scan caps per account, shown under "Unlimited receipt
+ * scanning" on /ca and /fr. Portal functions/src/limits.ts: scanPerDay 300,
+ * scanPerHour 120, shared by the apps, the Telegram bot and e-mailed receipts.
  */
+export const SCAN_LIMIT = {
+  en: "Up to 300 scans a day, 120 an hour",
+  fr: "Jusqu'à 300 par jour, 120 par heure",
+} as const;
+
+/** CA_FEATURES as the JSON-LD `featureList` words it: the first item with its limit. */
 export const CA_FEATURES_SCHEMA = [
-  ...CA_FEATURES.slice(0, -1),
-  "Accounting sync with QuickBooks, Xero and FreshBooks",
+  "Unlimited receipt scanning (up to 300 scans a day, 120 an hour)",
+  ...CA_FEATURES.slice(1),
 ];
 
 /** French copy of CA_FEATURES, item for item (the /fr pricing cards and schema). */
@@ -91,6 +98,12 @@ export const CA_FEATURES_FR = [
   "Feuille de travail de déclaration de TPS/TVH",
   "Calendrier des échéances fiscales",
   "Envoi vers QuickBooks, Xero et FreshBooks",
+];
+
+/** CA_FEATURES_FR for the JSON-LD on /fr, like CA_FEATURES_SCHEMA. */
+export const CA_FEATURES_SCHEMA_FR = [
+  "Numérisation de reçus illimitée (jusqu'à 300 par jour, 120 par heure)",
+  ...CA_FEATURES_FR.slice(1),
 ];
 
 export const US_FEATURES = [

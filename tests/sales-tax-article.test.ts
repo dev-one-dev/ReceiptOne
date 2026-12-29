@@ -14,7 +14,7 @@ import { loadArticleRenderer, pageText, type Rendered } from "./lib/render-artic
  * Specific to this one: sources only on official government domains, and a
  * rates table with one row for each of the 13 provinces and territories.
  * Placement: /articles Part 01, one link from track-gst-hst-business-expenses
- * and one from the /ca/tax-deadlines rules, sitemap entries dated 2026-11-16.
+ * and one from the /ca/tax-deadlines rules, sitemap entries dated 2026-12-29.
  */
 
 type Block =
@@ -73,12 +73,12 @@ function routeExists(path: string): boolean {
   return existsSync(`${base}.tsx`) || existsSync(resolve(base, "index.tsx"));
 }
 
-test("sales tax guide: CA-only GST / HST article dated 2026-11-16, year only in the SEO title", () => {
+test("sales tax guide: CA-only GST / HST article published 2026-11-16, year only in the SEO title", () => {
   assert.ok(a, "in ARTICLES");
   assert.equal(a.category, "GST / HST");
   assert.equal(a.regions, undefined, "defaults to CA only");
   assert.equal(a.publishedAt, "2026-11-16");
-  assert.equal(a.updatedAt, "2026-11-16");
+  assert.equal(a.updatedAt, "2026-12-29");
   assert.ok(!mod.US_ARTICLES.some((u) => u.slug === SLUG), "not a US article");
   assert.ok(page.matched, "renders");
   assert.equal(
@@ -114,24 +114,21 @@ test("sales tax guide: rates table has 13 rows, one per province and territory",
   assert.equal(tables.length, 1);
   const [table] = tables;
   assert.equal(table.rows.length, 13);
-  assert.deepEqual(
-    table.rows.map((r) => r[0]).sort(),
-    [
-      "Alberta",
-      "British Columbia",
-      "Manitoba",
-      "New Brunswick",
-      "Newfoundland and Labrador",
-      "Northwest Territories",
-      "Nova Scotia",
-      "Nunavut",
-      "Ontario",
-      "Prince Edward Island",
-      "Quebec",
-      "Saskatchewan",
-      "Yukon",
-    ],
-  );
+  assert.deepEqual(table.rows.map((r) => r[0]).sort(), [
+    "Alberta",
+    "British Columbia",
+    "Manitoba",
+    "New Brunswick",
+    "Newfoundland and Labrador",
+    "Northwest Territories",
+    "Nova Scotia",
+    "Nunavut",
+    "Ontario",
+    "Prince Edward Island",
+    "Quebec",
+    "Saskatchewan",
+    "Yukon",
+  ]);
   for (const row of table.rows) assert.equal(row.length, table.headers.length, row[0]);
   const rendered = /<table[\s\S]*?<\/table>/.exec(html)?.[0] ?? "";
   assert.equal((rendered.match(/<tr/g) ?? []).length, 14, "header row + 13 rows rendered");
@@ -194,8 +191,17 @@ test("sales tax guide: sources on official government sites only, with the discl
   for (const href of external) assert.match(href, OFFICIAL, href);
   // Each tax is sourced to the government that runs it.
   const hrefs = sources[0].links.map((l) => l.href);
-  for (const host of ["www.canada.ca", "gov.bc.ca", "saskatchewan.ca", "gov.mb.ca", "revenuquebec.ca"])
-    assert.ok(hrefs.some((h) => new URL(h).hostname.endsWith(host)), `cites ${host}`);
+  for (const host of [
+    "www.canada.ca",
+    "gov.bc.ca",
+    "saskatchewan.ca",
+    "gov.mb.ca",
+    "revenuquebec.ca",
+  ])
+    assert.ok(
+      hrefs.some((h) => new URL(h).hostname.endsWith(host)),
+      `cites ${host}`,
+    );
   // Rates as stated on the cited pages.
   assert.match(text, /14% HST, as of April 1, 2025/);
   assert.match(text, /9\.975% QST/);
@@ -266,24 +272,31 @@ test("sales tax guide: in /articles Part 01, linked once from the GST/HST guide 
   const gst = await mod.render("/articles/$slug", "/articles/track-gst-hst-business-expenses", {
     slug: "track-gst-hst-business-expenses",
   });
-  assert.equal(articleHtml(gst).split(`href="${PATH}"`).length - 1, 1, "one link from the GST/HST guide");
+  assert.equal(
+    articleHtml(gst).split(`href="${PATH}"`).length - 1,
+    1,
+    "one link from the GST/HST guide",
+  );
 
   // /ca/tax-deadlines needs its server loader, which this renderer does not
   // run, so read the copy: exactly one link, on an English rules card only.
   const copy = readFileSync("src/lib/tax-deadlines-page.ts", "utf8");
   assert.equal(copy.split(`slug: "${SLUG}"`).length - 1, 1, "one link in the page copy");
-  const fr = copy.slice(copy.indexOf('if (lang === "fr")'), copy.indexOf('eyebrow: "Tax deadlines"'));
+  const fr = copy.slice(
+    copy.indexOf('if (lang === "fr")'),
+    copy.indexOf('eyebrow: "Tax deadlines"'),
+  );
   assert.ok(!fr.includes(SLUG), "not on the French page (the article is English only)");
   const card = readFileSync("src/components/site/TaxDeadlinesPage.tsx", "utf8");
   assert.match(card, /<Link\s+to="\/articles\/\$slug"\s+params=\{\{ slug: block\.link\.slug \}\}/);
 });
 
-test("sales tax guide: sitemap lists it, /articles and the GST/HST guide at 2026-11-16", () => {
+test("sales tax guide: sitemap lists it, /articles and the GST/HST guide at 2026-12-29", () => {
   const xml = readFileSync("public/sitemap.xml", "utf8");
   for (const path of [PATH, "/articles", "/articles/track-gst-hst-business-expenses"])
     assert.match(
       xml,
-      new RegExp(`<loc>https://receipt-one\\.com${path}</loc><lastmod>2026-11-16</lastmod>`),
+      new RegExp(`<loc>https://receipt-one\\.com${path}</loc><lastmod>2026-12-29</lastmod>`),
       path,
     );
 });

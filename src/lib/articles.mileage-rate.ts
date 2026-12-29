@@ -92,8 +92,8 @@ export const MILEAGE_RATE_ARTICLES: Article[] = [
       "CRA mileage rate 2027: 77¢/km for the first 5,000 km, then 71¢, for employer allowances. Self-employed people claim actual vehicle costs instead.",
     category: "Mileage & Auto",
     publishedAt: "2026-12-19",
-    updatedAt: "2026-12-23",
-    updatedLabel: "Updated December 23, 2026",
+    updatedAt: "2026-12-29",
+    updatedLabel: "Updated December 29, 2026",
     image: {
       path: "/articles/cra-mileage-rate-canada.webp",
       width: 1280,
@@ -119,7 +119,7 @@ export const MILEAGE_RATE_ARTICLES: Article[] = [
     quickAnswer: `The CRA mileage rate for 2027 is ${P.first5000} per km for the first 5,000 km and ${P.after} after that in the provinces, and ${T.first5000} and ${T.after} in the territories. The Department of Finance announced it on December 22, 2026; it takes effect January 1, 2027. It caps tax-free employer allowances; self-employed people claim actual vehicle costs.`,
     receiptOneHelps: {
       items: [
-        "Turn on trip tracking and the app records your trips by GPS in the background; tag each one business or personal, and log personal trips too so your totals are complete.",
+        "Turn on trip tracking and the app records your trips by GPS in the background; tag each one business or personal. Enter your vehicle's odometer readings to get your total kilometres.",
         "Photograph gas, insurance and repair receipts when you pay, upload an image or PDF, or forward an e-mail receipt to your own ReceiptOne address.",
         "Your T2125 report fills in the kilometres for Chart A: business kilometres, total kilometres and business-use percentage.",
       ],

@@ -66,12 +66,12 @@ function routeExists(path: string): boolean {
   return existsSync(`${base}.tsx`) || existsSync(resolve(base, "index.tsx"));
 }
 
-test("driver guide: CA-only Mileage & Auto article dated 2026-11-16, year only in the SEO title", () => {
+test("driver guide: CA-only Mileage & Auto article published 2026-11-16, year only in the SEO title", () => {
   assert.ok(a, "in ARTICLES");
   assert.equal(a.category, "Mileage & Auto");
   assert.equal(a.regions, undefined, "defaults to CA only");
   assert.equal(a.publishedAt, "2026-11-16");
-  assert.equal(a.updatedAt, "2026-11-16");
+  assert.equal(a.updatedAt, "2026-12-29");
   assert.ok(!mod.US_ARTICLES.some((u) => u.slug === SLUG), "not a US article");
   assert.ok(page.matched, "renders");
   assert.equal(a.displayTitle, "Tax Deductions for Rideshare and Delivery Drivers in Canada");
@@ -235,21 +235,17 @@ test("driver guide: in /articles Part 04, linked from /ca/drivers and the mileag
   assert.equal(pillarLinks, 1, "one link from the mileage pillar body");
 
   // /ca/drivers needs its server loader, which this renderer does not run, so
-  // read the route source: exactly one typed Link to the article.
-  const drivers = readFileSync("src/routes/ca/drivers.tsx", "utf8");
-  assert.equal(drivers.split(`slug: "${SLUG}"`).length - 1, 1, "one link from /ca/drivers");
-  assert.match(
-    drivers,
-    new RegExp(`<Link\\s+to="/articles/\\$slug"\\s+params=\\{\\{ slug: "${SLUG}" \\}\\}`),
-  );
+  // read the page source: one link to the article per language.
+  const drivers = readFileSync("src/components/site/DriversPage.tsx", "utf8");
+  assert.equal(drivers.split(SLUG).length - 1, 2, "one link from /ca/drivers");
 });
 
-test("driver guide: sitemap lists it, /articles and /ca/drivers with lastmod 2026-11-16", () => {
+test("driver guide: sitemap lists it, /articles and /ca/drivers with lastmod 2026-12-29", () => {
   const xml = readFileSync("public/sitemap.xml", "utf8");
   for (const path of [PATH, "/articles", "/ca/drivers"])
     assert.match(
       xml,
-      new RegExp(`<loc>https://receipt-one\\.com${path}</loc><lastmod>2026-11-16</lastmod>`),
+      new RegExp(`<loc>https://receipt-one\\.com${path}</loc><lastmod>2026-12-29</lastmod>`),
       path,
     );
 });

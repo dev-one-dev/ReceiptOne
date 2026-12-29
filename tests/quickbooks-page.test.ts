@@ -10,7 +10,7 @@ import { build, type Plugin } from "esbuild";
  * render, carry the agreed title, H1 and meta description, emit the EN/FR
  * hreflang pair with x-default, WebPage + BreadcrumbList + FAQPage JSON-LD
  * (the WebPage about the SoftwareApplication of /ca or /fr by @id), are in
- * the sitemap with lastmod 2026-12-23, and are linked from the landing card,
+ * the sitemap with lastmod 2026-12-29, and are linked from the landing card,
  * the FAQ answer, the QuickBooks guide and the footer. /us gets none of it.
  */
 
@@ -284,12 +284,12 @@ test("qbo page: linked from the landing card, the footer, the FAQ answer and the
   assert.ok(articles.includes('href: "/ca/integrations/quickbooks"'), "QuickBooks guide links");
 });
 
-test("qbo page: both pages in the sitemap with lastmod 2026-12-23 and the hreflang pair", () => {
+test("qbo page: both pages in the sitemap with lastmod 2026-12-29 and the hreflang pair", () => {
   const xml = readFileSync("public/sitemap.xml", "utf8");
   for (const p of PAGES) {
     const entry = xml.match(new RegExp(`<url><loc>${ORIGIN}${p.path}</loc>[\\s\\S]*?</url>`))?.[0];
     assert.ok(entry, `${p.path} in sitemap`);
-    assert.ok(entry.includes("<lastmod>2026-12-23</lastmod>"), `${p.path} lastmod`);
+    assert.ok(entry.includes("<lastmod>2026-12-29</lastmod>"), `${p.path} lastmod`);
     for (const [lang, href] of [
       ["en-CA", "/ca/integrations/quickbooks"],
       ["fr-CA", "/fr/integrations/quickbooks"],

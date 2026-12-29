@@ -40,7 +40,8 @@ Invite your accountant directly to your ReceiptOne archive. They get read-only a
 ### Integrations
 - **Telegram** — send a receipt photo to the bot and it lands in your account
 - **Bulk upload** for catching up on a backlog of receipts
-- Coming soon: **QuickBooks** sync, **Plaid** bank connection, and **email forwarding** to your ReceiptOne inbox
+- Sends receipts to **QuickBooks**, **Xero** and **FreshBooks**; **email forwarding** to your own ReceiptOne address
+- Coming soon: **Plaid** bank connection
 
 ### Mobile + Web
 Real-time sync between the mobile app (iOS and Android) and the web dashboard. Start a report on your phone, review it on desktop.

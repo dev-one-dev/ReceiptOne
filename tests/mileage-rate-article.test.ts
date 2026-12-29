@@ -12,9 +12,9 @@ import { loadArticleRenderer, pageText, type Rendered } from "./lib/render-artic
  * internal links that resolve, canada.ca-only sources with the disclaimer, no
  * banned wording, its own image files and credit. Placement: /articles Part 04,
  * one link each from the mileage pillar and the drivers guide, sitemap entry
- * dated 2026-12-23.
+ * dated 2026-12-29.
  *
- * Updated 2026-12-23 with the 2027 rates announced on December 22, 2026; the
+ * Updated 2026-12-29 with the 2027 rates announced on December 22, 2026; the
  * test named "2027 RATES" pins them, with the 2026 rates for 2026 kilometres.
  */
 
@@ -75,7 +75,7 @@ test("mileage rate guide: CA-only Mileage & Auto article dated 2026-12-19, year 
   assert.equal(a.category, "Mileage & Auto");
   assert.equal(a.regions, undefined, "defaults to CA only");
   assert.equal(a.publishedAt, "2026-12-19");
-  assert.equal(a.updatedAt, "2026-12-23");
+  assert.equal(a.updatedAt, "2026-12-29");
   assert.ok(!mod.US_ARTICLES.some((u) => u.slug === SLUG), "not a US article");
   assert.ok(page.matched, "renders");
   assert.equal(a.title, "CRA Mileage Rate 2027: 77¢/km, Then 71¢ (Official)");
@@ -130,7 +130,7 @@ test("mileage rate guide: 2027 RATES (announced December 22, 2026), and 2026 rat
     /36 cents per kilometre for 2027 \(33 cents for employees/,
     /\$40,000 before tax for vehicles acquired on or after January 1, 2027, from \$39,000 in 2026/,
     /5,000 × \$0\.73 \+ 5,000 × \$0\.67 = \$7,000/,
-    /Updated December 23, 2026/,
+    /Updated December 29, 2026/,
   ])
     assert.match(text, re, String(re));
   assert.doesNotMatch(`${text} ${a.excerpt}`, /not (yet )?(been )?published|not yet out/i);
@@ -155,7 +155,7 @@ test("mileage rate guide: 2027 RATES (announced December 22, 2026), and 2026 rat
     .map((x) => JSON.parse(x.children))
     .find((x) => x["@type"] === "Article");
   assert.equal(art.datePublished, "2026-12-19");
-  assert.equal(art.dateModified, "2026-12-23");
+  assert.equal(art.dateModified, "2026-12-29");
 });
 
 test("mileage rate guide: 1,200-2,000 words", () => {
@@ -304,10 +304,10 @@ test("mileage rate guide: in /articles Part 04, linked once from the mileage pil
   }
 });
 
-test("mileage rate guide: sitemap lists it with lastmod 2026-12-23", () => {
+test("mileage rate guide: sitemap lists it with lastmod 2026-12-29", () => {
   const xml = readFileSync("public/sitemap.xml", "utf8");
   assert.match(
     xml,
-    new RegExp(`<loc>https://receipt-one\\.com${PATH}</loc><lastmod>2026-12-23</lastmod>`),
+    new RegExp(`<loc>https://receipt-one\\.com${PATH}</loc><lastmod>2026-12-29</lastmod>`),
   );
 });

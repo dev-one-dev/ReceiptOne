@@ -79,12 +79,14 @@ The goal is a compact, information-dense layout — not an airy marketing scroll
 ### Page hero (below fixed header)
 
 ```
-pt-24 pb-4          ← top clears the fixed header; minimal bottom air
+pt-27.5 pb-4 lg:pt-35   ← HERO_TOP in components/site/hero-top.ts
 ```
 
-Exception: the integration, accountants and integrations hub templates
-(`IntegrationPage`, `IntegrationsHubPage`) add `lg:pt-28`. From `lg` the fixed
-header is 92px tall, so `pt-24` left the breadcrumb 4px below it.
+The small label sits 32px below the fixed header on phones and 48px from `lg`
+(the header is 78px tall, 92px from `lg`). CA and FR inner pages take the class
+from `HERO_TOP`; do not write the padding by hand. The integration, accountants
+and integrations hub templates start with a breadcrumb and keep
+`pt-24 lg:pt-28`, as do article pages and /us.
 
 Breadcrumb below the eyebrow label: `mb-2`
 
@@ -193,7 +195,7 @@ The landing page uses **asymmetric padding** to visually group related sections 
 | Class | Use instead | Note |
 |---|---|---|
 | `py-16` / `py-20` / `py-24` | `py-6` / `py-8` / `py-10` | Landing hero only |
-| `pt-32` | `pt-24` | Header clearance is 24, not 32 |
+| `pt-32` | `HERO_TOP` | Header clearance comes from the constant |
 | `mb-10` | `mb-4` | Section header bottom gap |
 | `gap-5` / `gap-8` / `gap-12` | `gap-3` / `gap-4` / `gap-6` | Cards / nav cols / main grid |
 | `mt-5` / `mt-8` / `mt-16` | `mt-3` / `mt-4` / `mt-6` | Internal and footer margins |

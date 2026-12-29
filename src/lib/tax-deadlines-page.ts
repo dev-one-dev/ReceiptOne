@@ -31,7 +31,7 @@ export const TAX_DEADLINES_SEO: Record<Lang, { title: string; description: strin
   fr: {
     title: "Échéances fiscales des travailleurs autonomes au Canada",
     description:
-      "Toutes les échéances de l'ARC pour les travailleurs autonomes : acomptes provisionnels, solde du 30 avril, déclaration du 15 juin et TPS/TVH.",
+      "Toutes les échéances de l'ARC pour les travailleurs autonomes\u00a0: acomptes provisionnels, solde du 30 avril, déclaration du 15 juin et TPS/TVH.",
   },
 };
 
@@ -105,14 +105,14 @@ export const PROPOSED_MAY_15: Record<Lang, ProposedChange> = {
     heading: "La date limite d'impôt passera-t-elle au 15 mai?",
     text: "Le gouvernement fédéral propose une seule date, le 15 mai, pour que les particuliers produisent leur déclaration de revenus et paient leur solde. Cela comprend les travailleurs autonomes, qui paient actuellement au plus tard le 30 avril et produisent leur déclaration au plus tard le 15 juin. La mesure s'appliquerait à compter de l'année d'imposition 2027; la première échéance du 15 mai serait donc en 2028.",
     current:
-      "Rien ne change pour votre déclaration de 2026 : payez au plus tard le 30 avril 2027 et produisez-la au plus tard le 15 juin 2027 si vous êtes travailleur autonome.",
+      "Rien ne change pour votre déclaration de 2026\u00a0: payez au plus tard le 30 avril 2027 et produisez-la au plus tard le 15 juin 2027 si vous êtes travailleur autonome.",
     link: {
       label: "Lire le communiqué du ministère des Finances (22 décembre 2026)",
       url: "https://www.canada.ca/fr/ministere-finances/nouvelles/2026/12/le-gouvernement-consulte-la-population-canadienne-sur-les-mesures-fiscales-du-budget-de-2026.html",
     },
     faq: {
       q: "Y a-t-il une nouvelle date limite d'impôt le 15 mai au Canada?",
-      a: "Pas encore : le gouvernement fédéral propose le 15 mai comme date unique pour que les particuliers produisent leur déclaration de revenus et paient leur solde, à compter de l'année d'imposition 2027; la première échéance du 15 mai serait donc en 2028. Ce n'est pas encore une loi, et votre déclaration de 2026 garde les dates actuelles : payez au plus tard le 30 avril 2027 et produisez-la au plus tard le 15 juin 2027 si vous êtes travailleur autonome.",
+      a: "Pas encore\u00a0: le gouvernement fédéral propose le 15 mai comme date unique pour que les particuliers produisent leur déclaration de revenus et paient leur solde, à compter de l'année d'imposition 2027; la première échéance du 15 mai serait donc en 2028. Ce n'est pas encore une loi, et votre déclaration de 2026 garde les dates actuelles\u00a0: payez au plus tard le 30 avril 2027 et produisez-la au plus tard le 15 juin 2027 si vous êtes travailleur autonome.",
     },
   },
 };
@@ -157,12 +157,12 @@ export function taxDeadlinesCopy(lang: Lang, today: string): PageCopy {
 
   if (lang === "fr") {
     const weekendExample = shifted
-      ? ` Par exemple, le ${formatLongDate(shifted.officialDate, "fr", true)} tombe une fin de semaine : un paiement ou une déclaration est donc à temps jusqu'au ${formatLongDate(shifted.effectiveDate, "fr", true)}.`
+      ? ` Par exemple, le ${formatLongDate(shifted.officialDate, "fr", true)} tombe une fin de semaine\u00a0: un paiement ou une déclaration est donc à temps jusqu'au ${formatLongDate(shifted.effectiveDate, "fr", true)}.`
       : "";
     return {
       eyebrow: "Échéances fiscales",
       h1: "Les échéances fiscales des travailleurs autonomes au Canada",
-      lead: "Toutes les dates limites de l'ARC des 12 prochains mois : acomptes provisionnels, solde du 30 avril, déclaration du 15 juin et TPS/TVH. Les dates sont calculées à partir des règles de l'ARC et reportées au lundi lorsqu'elles tombent une fin de semaine.",
+      lead: "Toutes les dates limites de l'ARC des 12 prochains mois\u00a0: acomptes provisionnels, solde du 30 avril, déclaration du 15 juin et TPS/TVH. Les dates sont calculées à partir des règles de l'ARC et reportées au lundi lorsqu'elles tombent une fin de semaine.",
       proposed: PROPOSED_MAY_15.fr,
       next12: {
         eyebrow: "Calendrier",
@@ -178,27 +178,27 @@ export function taxDeadlinesCopy(lang: Lang, today: string): PageCopy {
           {
             h3: "Impôt sur le revenu",
             paragraphs: [
-              `Vous devez verser des acomptes provisionnels d'impôt si votre impôt net à payer dépasse 3 000 $ (1 800 $ au Québec) pour l'année en cours et pour l'une des deux années précédentes. Pour ${F}, ils sont dus le ${d(3, 15, F)}, le ${d(6, 15, F)}, le ${d(9, 15, F)} et le ${d(12, 15, F)}.`,
+              `Vous devez verser des acomptes provisionnels d'impôt si votre impôt net à payer dépasse 3 000\u00a0$ (1 800\u00a0$ au Québec) pour l'année en cours et pour l'une des deux années précédentes. Pour ${F}, ils sont dus le ${d(3, 15, F)}, le ${d(6, 15, F)}, le ${d(9, 15, F)} et le ${d(12, 15, F)}.`,
               `Le solde d'impôt de ${T} doit être payé au plus tard le ${d(4, 30, F)}.`,
-              `Si vous êtes travailleur autonome, votre déclaration T1 de ${T} doit être produite au plus tard le ${d(6, 15, F)}. Cette date vise la production de la déclaration : le solde reste dû le ${d(4, 30, F)}.`,
+              `Si vous êtes travailleur autonome, votre déclaration T1 de ${T} doit être produite au plus tard le ${d(6, 15, F)}. Cette date vise la production de la déclaration\u00a0: le solde reste dû le ${d(4, 30, F)}.`,
             ],
           },
           {
-            h3: "TPS/TVH : déclarants annuels",
+            h3: "TPS/TVH\u00a0: déclarants annuels",
             paragraphs: [
               `Si vous êtes un particulier qui a un revenu d'entreprise et un exercice se terminant le 31 décembre, et que vous produisez vos déclarations de TPS/TVH annuellement, votre paiement de ${T} est dû au plus tard le ${d(4, 30, F)} et votre déclaration, au plus tard le ${d(6, 15, F)}.`,
             ],
           },
           {
-            h3: "TPS/TVH : déclarants trimestriels et acomptes provisionnels",
+            h3: "TPS/TVH\u00a0: déclarants trimestriels et acomptes provisionnels",
             paragraphs: [
-              `Les déclarants trimestriels (trimestres civils) produisent leur déclaration et paient un mois après la fin de chaque trimestre. Pour ${F} : le ${d(4, 30, F)} (1er trimestre), le ${d(7, 31, F)} (2e trimestre), le ${d(10, 31, F)} (3e trimestre) et le ${d(1, 31, F + 1)} (4e trimestre).`,
-              "Les déclarants annuels dont la taxe nette était de 3 000 $ ou plus versent des acomptes provisionnels de TPS/TVH aux quatre mêmes dates.",
+              `Les déclarants trimestriels (trimestres civils) produisent leur déclaration et paient un mois après la fin de chaque trimestre. Pour ${F}\u00a0: le ${d(4, 30, F)} (1er trimestre), le ${d(7, 31, F)} (2e trimestre), le ${d(10, 31, F)} (3e trimestre) et le ${d(1, 31, F + 1)} (4e trimestre).`,
+              "Les déclarants annuels dont la taxe nette était de 3 000\u00a0$ ou plus versent des acomptes provisionnels de TPS/TVH aux quatre mêmes dates.",
               "L'ARC attribue par défaut la production annuelle lorsque vos fournitures taxables annuelles sont de 1,5 million de dollars ou moins; la production trimestrielle est une option que vous pouvez choisir.",
             ],
           },
           {
-            h3: "TPS/TVH : déclarants mensuels",
+            h3: "TPS/TVH\u00a0: déclarants mensuels",
             paragraphs: [
               "Les déclarants mensuels produisent leur déclaration et paient un mois après la fin de chaque mois.",
             ],
@@ -231,11 +231,11 @@ export function taxDeadlinesCopy(lang: Lang, today: string): PageCopy {
           },
           {
             q: "Quand dois-je payer la TPS/TVH si je produis une déclaration annuelle?",
-            a: `Si vous êtes un particulier qui a un revenu d'entreprise et un exercice se terminant le 31 décembre, votre paiement de TPS/TVH de ${T} est dû au plus tard le ${d(4, 30, F)} et votre déclaration, au plus tard le ${d(6, 15, F)}. Si votre taxe nette était de 3 000 $ ou plus, vous versez aussi des acomptes provisionnels de TPS/TVH le 30 avril, le 31 juillet, le 31 octobre et le 31 janvier.`,
+            a: `Si vous êtes un particulier qui a un revenu d'entreprise et un exercice se terminant le 31 décembre, votre paiement de TPS/TVH de ${T} est dû au plus tard le ${d(4, 30, F)} et votre déclaration, au plus tard le ${d(6, 15, F)}. Si votre taxe nette était de 3 000\u00a0$ ou plus, vous versez aussi des acomptes provisionnels de TPS/TVH le 30 avril, le 31 juillet, le 31 octobre et le 31 janvier.`,
           },
           {
             q: "Quand les déclarations trimestrielles de TPS/TVH sont-elles dues?",
-            a: "Un mois après la fin de chaque trimestre civil : le 30 avril, le 31 juillet, le 31 octobre et le 31 janvier de l'année suivante. Vous produisez la déclaration et payez à la même date.",
+            a: "Un mois après la fin de chaque trimestre civil\u00a0: le 30 avril, le 31 juillet, le 31 octobre et le 31 janvier de l'année suivante. Vous produisez la déclaration et payez à la même date.",
           },
           {
             q: "Que se passe-t-il si une date limite tombe une fin de semaine?",

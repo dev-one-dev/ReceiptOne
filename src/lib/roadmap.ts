@@ -11,6 +11,7 @@
  * (RoadmapApiItem) and listRoadmapItems.ts. The callable answers
  * `{ result: { items: RoadmapApiItem[] } }` (onCall envelope).
  */
+import { NEW_LOOK_KEY, NEW_LOOK_PILL, roadmapAnchor } from "./roadmap-editorial.ts";
 
 export type Lang = "en" | "fr";
 export type RoadmapStatus = "planned" | "in_progress" | "done";
@@ -202,7 +203,13 @@ export function isCanadaSpecific(region: string | null): boolean {
   return r === "ca" || r === "canada" || r.startsWith("ca-") || r.startsWith("canada");
 }
 
-export type Announcement = { label: string; title: string; href: "/roadmap" | "/fr/roadmap" };
+export type Announcement = {
+  label: string;
+  title: string;
+  href: "/roadmap" | "/fr/roadmap";
+  /** id of the entry's card on the roadmap page. */
+  hash: string;
+};
 
 /**
  * The hero pill for a home page, or null when nothing should render:
@@ -221,7 +228,8 @@ export function announcementFor(data: RoadmapData | null, page: HomePage): Annou
   const lang: Lang = page === "fr" ? "fr" : "en";
   return {
     label: lang === "fr" ? "Nouveau" : "New",
-    title: localized(item, lang).title,
+    title: item.itemKey === NEW_LOOK_KEY ? NEW_LOOK_PILL[lang] : localized(item, lang).title,
+    hash: roadmapAnchor(item.itemKey),
     href: lang === "fr" ? "/fr/roadmap" : "/roadmap",
   };
 }

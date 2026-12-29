@@ -1,47 +1,47 @@
 {
   "/articles/cra-receipt-rules-canada": {
-    "text": "80db8af0751fc7d91c693437253583594bd3ef0b8b05470f4e60d2093e69d558",
+    "text": "63b7cf8389117353f24845150d543f9f236f056940fb1771a746646cc7e2cd75",
     "head": "bb211cd99e381d7542a75f659f558401f4d1632cdfbfa1cca298488e8765463c"
   },
   "/articles/digital-receipts-canada-are-they-valid": {
-    "text": "65e38793ce41014aca0c5f14b4798d2671c556c94868e6382f45b0b3ab9836e9",
+    "text": "f82178ecb09cae92a4ee46b10c2fb89ffc5ed0d49086bf8ac4879989e1d1469e",
     "head": "e0ebea6ce959d6f324d7ad2991ab1e7989e15ad1f1330c6ff1b4ec9fb1b0141d"
   },
   "/articles/cra-audit-proof-expenses": {
-    "text": "91b6d2f815d234e2ba1be7c77278fb86c129dc7cc192aae1ffad9b2e08c19a94",
+    "text": "da6eaebba11423d7a88ff03e7cc06429ac467339bdd67916f1d8abbefd4822a1",
     "head": "3beec71933db233024504e3a0236e2b8f144e925a9f89347776f53255688cb87"
   },
   "/articles/expense-tracking-canada-freelancers": {
-    "text": "4211317857fcc3d53bf37af3f6ca7bb8eef021bc979df07c76e0d49bfd12ee72",
-    "head": "d6123884be3794d66acae966358bcba5efbbec0c034b2d3e3c46a889cc56d5d3"
+    "text": "4c6d59b5501116fe5fea510afdafedf2a8fa0a80d9a34cd4b3a1fa39046b8564",
+    "head": "aae1139bb3d9889572d8545c8237cae38e63fb23fb94bdaf7a8d48cbf1eb734a"
   },
   "/articles/track-gst-hst-business-expenses": {
-    "text": "81f4799d790d31f6b9bf44307315bc017d98a1980658a9b9d2e8cdea8d4d21a0",
-    "head": "7c2745f9f15b7244cad6ee184659f14340db7579166716ff601991f92b3016fc"
+    "text": "65ee7aa3b9511046cc82fa15695ea97a8cfa1fc05a1db7e514690800abb33358",
+    "head": "01e06ec8e16975752bc1440ffb7032186ed1dc5da70175b40c329a4f4c203bbd"
   },
   "/articles/mileage-deduction-canada-freelancers": {
-    "text": "78c7b3e8f3b7ccce9caae277a7acfd6296995aaa4340062510ce5f4ccce92549",
-    "head": "a2c771ac68a1842e04fa80ee57e102f027e3d9e6a734439dc0f094c76bf7f67c"
+    "text": "53fa9fa1818361e4b38d39f76dd5504d5a80021f3db48b08f9a2e84a3b976ce1",
+    "head": "5f2a8d79dcb509772e489437fb022783341062819a1de3422fd7308a3179c879"
   },
   "/articles/mileage-tracking-apps-canada": {
-    "text": "836a06135d64ca9b79c869904577a4dc8b4e88761c6c9586ebe1a24903877171",
+    "text": "14e82cb00cafdf8120571749b27704044bf8421edb483585af5d5b912e0c25ea",
     "head": "ec90b83b215147d02c2cba4ac0b3d2928e652035b1867a78892e615e31f31650"
   },
   "/articles/freelancer-taxes-canada-guide": {
-    "text": "343bcea975bf6e35a664b9c656162663f6db25d44c56d17396cab28ab09d2584",
-    "head": "c4377a085058267159b90bb29cc906c3eb29a1b97c65b0c8c0ab77206e0c712f"
+    "text": "133b60f7679eab78e13cf2705383e28088c89780c2cf6bef5ac3e3eb615a30ca",
+    "head": "4d3ec77f859033aeb9da2ee75e0e6f203a1fc3a7e9afffe1229b5dab62888604"
   },
   "/articles/self-employed-tax-deductions-canada": {
-    "text": "5c01819a4e493bb8e9e1af4151de486b49d2153ebd7dbca7029e3cc2c3155437",
-    "head": "27876b5ba6c5a8c0efeaba5550888ec1f639c5f0000fb88939069a555e11f2f5"
+    "text": "9332e89903957d0d587e84eaf1a56f17f18ca1b8113b63300a40f88fa2ce7133",
+    "head": "10099c077a6cf2fd34f541c8801b44ff475370d2f327c753e43b85340a84a252"
   },
   "/articles/home-office-deduction-canadian-freelancers": {
-    "text": "ad3e38d94fd717d92fb060f06387cae4e43d66ed4532fea181036da9a61b2bdd",
+    "text": "bfdd3ed9bc64b55cfb4cef7ea21863e6d1c38b62c8eefea0d02f016c26aaba40",
     "head": "83912c0deb0188d720cd69bb2a8f4e5bffbfef2068a476f9df15eb9882b8a9b5"
   },
   "/articles/t2125-form-guide-canada": {
-    "text": "8d3c1af9f76ad7069239e814bcb872ca43d5339af179b24c94ca86437f96a41c",
-    "head": "82e51b49d75d0137eb3232064b54a09777187a53d0245498ea96f85697e07d90"
+    "text": "2b6253da111b3a4829356125efc639b39f3040e7582fd88d4bb377fa27129ca5",
+    "head": "b538de4ec16a621acc050657a40a540770d71982c05c4e33299f35a6681a182b"
   },
   "/articles/receipt-scanner-apps-canada-comparison": {
     "text": "d43b07f2c3b349446aa4fb61a472d917a278dacfbace7f29a9e3702629727df6",
@@ -52,11 +52,11 @@
     "head": "a523fcbd70532d8d51a3a5283dfa7835a83161436bb2eeb8b220fbc9d81f002f"
   },
   "/articles/spreadsheet-vs-expense-app": {
-    "text": "656e0e00ac4321c9e58c8a8087d9216290fc2b21e5087055f76fc1425a022235",
+    "text": "53de882082b1936b556371b07b8a1f90e7b4aae4612bc0aec356f9c799912959",
     "head": "4c66f79338744e5c4383bf63b190100caed5ca75f93eda7ef889351df58f1795"
   },
   "/articles/cra-audit-guide-self-employed-canada": {
-    "text": "5a82c68dc5d2e1370808e3a0257f7e223a7dd7c5ffad5e9762eae8de653a1c14",
+    "text": "67e0f43a78906ccb29cca898a1709fe83f2709ab75c4aa7361bc563407da5bff",
     "head": "64448ec97d5c7c67b95d3f2c760a03855118111d4f08775297802c172c871aaf"
   }
 }

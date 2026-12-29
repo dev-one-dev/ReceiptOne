@@ -143,12 +143,12 @@ const find = (items: QA[], q: string) => {
 const categoryOf = (cats: Cat, q: string) =>
   cats.find((c) => c.items.some((x) => x.q === q))?.category;
 
-test("faq: first three items of each list are unchanged", () => {
+test("faq: first three items of each list", () => {
   const FIRST = {
     ca: [
       "How does receipt scanning work?",
       "Does ReceiptOne calculate my tax refund?",
-      'What does "Estimated refundable taxes" mean?',
+      "How much GST/HST can I claim back?",
     ],
     us: [
       "How does receipt scanning work?",
@@ -158,7 +158,7 @@ test("faq: first three items of each list are unchanged", () => {
     fr: [
       "Comment fonctionne la numérisation des reçus?",
       "ReceiptOne calcule-t-il mon remboursement d'impôt?",
-      "Que signifie « Taxes remboursables estimées »?",
+      "Combien de TPS/TVH puis-je récupérer?",
     ],
   };
   for (const [k, qs] of Object.entries(FIRST))
@@ -743,6 +743,13 @@ test("faq: account answers close the CA and FR lists: ids, length, wording, link
     ca: ["Pricing & Plans", "Data & Security", "Tax & CRA"],
     fr: ["Tarifs et forfaits", "Données et sécurité", "Impôts et ARC"],
   };
+  // These took in the facts of an older near-duplicate question (2026-12-29).
+  const MERGED = new Set([
+    "faq-cancel-subscription",
+    "faq-free-trial",
+    "faq-data-location",
+    "faq-export-delete-data",
+  ]);
   const CAT_OF = [0, 0, 0, 1, 1, 2, 2, 1];
   for (const k of ["ca", "fr"] as const) {
     const { items, cats } = LISTS[k];
@@ -754,7 +761,10 @@ test("faq: account answers close the CA and FR lists: ids, length, wording, link
     tail.forEach((it, i) => {
       assert.equal(categoryOf(cats, it.q), CATS[k][CAT_OF[i]], `${k} "${it.q}" category`);
       const words = it.a.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
-      assert.ok(words >= 40 && words <= 60, `${k} "${it.q}" has ${words} words`);
+      assert.ok(
+        words >= 40 && words <= (MERGED.has(it.id!) ? 140 : 60),
+        `${k} "${it.q}" has ${words} words`,
+      );
       assert.ok(!/—/.test(it.q + it.a), `${k} "${it.q}" em dash`);
       if (it.link)
         assert.ok(!/^(learn more|en savoir plus|click here)$/i.test(it.link.label), it.link.label);

@@ -1,7 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Clock } from "lucide-react";
 import { Header } from "@/components/site/Header";
+import { HERO_TOP } from "@/components/site/hero-top";
 import { Footer } from "@/components/site/Footer";
+import { ArticleCardDate } from "@/components/site/ArticleCardDate";
 import { CardImage, CategoryPill } from "@/components/site/ArticlesSection";
 import { ArticlesHub, PartJumpLinks } from "@/components/site/ArticlesHub";
 import { FrArticlesCta } from "@/components/site/FrArticlesCta";
@@ -9,7 +11,7 @@ import { PageContainer } from "@/components/site/PageContainer";
 import { getServerNow } from "@/lib/server-time.functions";
 import { pageSEO, breadcrumbJsonLd, regionHreflang, SITE_URL } from "@/lib/seo";
 import { articleDisplayTitle, readingMinutes, type Article } from "@/lib/articles";
-import { FR_ARTICLES, FR_ARTICLES_INDEX, formatFrArticleDate } from "@/lib/articles.fr";
+import { FR_ARTICLES, FR_ARTICLES_INDEX } from "@/lib/articles.fr";
 import { resolveFrArticleParts } from "@/lib/articles.fr-parts";
 
 /** Resolved once at module load: an article outside every part throws here. */
@@ -71,7 +73,7 @@ function FrCard({ article, eager }: { article: Article; eager: boolean }) {
             {readingMinutes(article)} min de lecture
           </span>
           <span>·</span>
-          <time dateTime={article.publishedAt}>{formatFrArticleDate(article.publishedAt)}</time>
+          <ArticleCardDate article={article} lang="fr" />
         </div>
       </div>
     </Link>
@@ -87,7 +89,7 @@ function FrArticlesIndexPage() {
     >
       <Header />
 
-      <section className="pt-24 pb-4">
+      <section className={`${HERO_TOP} pb-4`}>
         <PageContainer>
           <p className="eyebrow">{FR_ARTICLES_INDEX.eyebrow}</p>
           <h1 className="mt-3 text-ink">{FR_ARTICLES_INDEX.heading}</h1>

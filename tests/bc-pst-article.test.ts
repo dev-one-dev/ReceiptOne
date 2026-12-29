@@ -13,7 +13,7 @@ import { loadArticleRenderer, pageText, type Rendered } from "./lib/render-artic
  * wording, its own image files and credit. Specific to this one: sources only
  * on www2.gov.bc.ca and www.canada.ca, and the small seller criteria from
  * Bulletin PST 003. Placement: /articles Part 01, one link from the sales tax
- * by province guide, sitemap entries dated 2026-11-16.
+ * by province guide, sitemap entries dated 2026-12-29.
  */
 
 type Block =
@@ -71,18 +71,15 @@ function routeExists(path: string): boolean {
   return existsSync(`${base}.tsx`) || existsSync(resolve(base, "index.tsx"));
 }
 
-test("B.C. PST guide: CA-only GST / HST article dated 2026-11-16, year only in the SEO title", () => {
+test("B.C. PST guide: CA-only GST / HST article published 2026-11-16, year only in the SEO title", () => {
   assert.ok(a, "in ARTICLES");
   assert.equal(a.category, "GST / HST");
   assert.equal(a.regions, undefined, "defaults to CA only");
   assert.equal(a.publishedAt, "2026-11-16");
-  assert.equal(a.updatedAt, "2026-11-16");
+  assert.equal(a.updatedAt, "2026-12-29");
   assert.ok(!mod.US_ARTICLES.some((u) => u.slug === SLUG), "not a US article");
   assert.ok(page.matched, "renders");
-  assert.equal(
-    a.displayTitle,
-    "BC PST for the Self-Employed: When to Register and What to Charge",
-  );
+  assert.equal(a.displayTitle, "BC PST for the Self-Employed: When to Register and What to Charge");
   assert.equal(a.title, "BC PST for the Self-Employed: Register & Charge (2026 Guide)");
 });
 
@@ -118,7 +115,10 @@ test("B.C. PST guide: small seller criteria from Bulletin PST 003, rates and the
   ])
     assert.match(text, re, String(re));
   const sources = a.body.find((b) => b.type === "sources") as Extract<Block, { type: "sources" }>;
-  assert.ok(sources.links.some((l) => l.href.endsWith("/pst-003-small-sellers.pdf")), "cites PST 003");
+  assert.ok(
+    sources.links.some((l) => l.href.endsWith("/pst-003-small-sellers.pdf")),
+    "cites PST 003",
+  );
 });
 
 test("B.C. PST guide: How ReceiptOne helps box, 3-5 landing-site features, before the FAQ", () => {
@@ -247,16 +247,19 @@ test("B.C. PST guide: in /articles Part 01, linked once from the sales tax by pr
   );
   const provHtml = articleHtml(prov);
   assert.equal(provHtml.split(`href="${PATH}"`).length - 1, 1, "one link from the province guide");
-  const bc = provHtml.slice(provHtml.indexOf("British Columbia PST"), provHtml.indexOf("Saskatchewan PST"));
+  const bc = provHtml.slice(
+    provHtml.indexOf("British Columbia PST"),
+    provHtml.indexOf("Saskatchewan PST"),
+  );
   assert.ok(bc.includes(`href="${PATH}"`), "the link sits in the B.C. section");
 });
 
-test("B.C. PST guide: sitemap lists it, /articles and the province guide at 2026-11-16", () => {
+test("B.C. PST guide: sitemap lists it, /articles and the province guide at 2026-12-29", () => {
   const xml = readFileSync("public/sitemap.xml", "utf8");
   for (const path of [PATH, "/articles", "/articles/sales-tax-by-province-self-employed-canada"])
     assert.match(
       xml,
-      new RegExp(`<loc>https://receipt-one\\.com${path}</loc><lastmod>2026-11-16</lastmod>`),
+      new RegExp(`<loc>https://receipt-one\\.com${path}</loc><lastmod>2026-12-29</lastmod>`),
       path,
     );
 });

@@ -224,11 +224,11 @@ const FR: IntegrationCopy = {
       blocks: [
         {
           type: "p",
-          text: "Chaque reçu devient une dépense dans FreshBooks. Le montant est celui que vous avez payé, taxes comprises, dans la devise du reçu : FreshBooks accepte une devise sur chaque dépense, donc rien n'est converti. Le fournisseur est le nom du commerçant, et les notes de la dépense contiennent la catégorie du reçu et un lien vers le reçu dans ReceiptOne.",
+          text: "Chaque reçu devient une dépense dans FreshBooks. Le montant est celui que vous avez payé, taxes comprises, dans la devise du reçu\u00a0: FreshBooks accepte une devise sur chaque dépense, donc rien n'est converti. Le fournisseur est le nom du commerçant, et les notes de la dépense contiennent la catégorie du reçu et un lien vers le reçu dans ReceiptOne.",
         },
         {
           type: "p",
-          text: "La dépense est classée dans la catégorie FreshBooks associée à la catégorie du reçu, ou dans votre catégorie de dépenses par défaut. ReceiptOne ne peut pas créer de catégories dans FreshBooks : vous choisissez parmi celles que votre entreprise a déjà.",
+          text: "La dépense est classée dans la catégorie FreshBooks associée à la catégorie du reçu, ou dans votre catégorie de dépenses par défaut. ReceiptOne ne peut pas créer de catégories dans FreshBooks\u00a0: vous choisissez parmi celles que votre entreprise a déjà.",
         },
         {
           type: "p",
@@ -236,7 +236,7 @@ const FR: IntegrationCopy = {
         },
         {
           type: "p",
-          text: "La photo ou le PDF du reçu est joint à la dépense : la pièce justificative reste à côté dans FreshBooks. L'option Joindre le fichier du reçu est activée par défaut. Un fichier de plus de 9 Mo n'est pas joint : la dépense part quand même, et ReceiptOne indique que le fichier était trop lourd pour FreshBooks.",
+          text: "La photo ou le PDF du reçu est joint à la dépense\u00a0: la pièce justificative reste à côté dans FreshBooks. L'option Joindre le fichier du reçu est activée par défaut. Un fichier de plus de 9 Mo n'est pas joint\u00a0: la dépense part quand même, et ReceiptOne indique que le fichier était trop lourd pour FreshBooks.",
         },
       ],
     },
@@ -282,7 +282,7 @@ const FR: IntegrationCopy = {
         },
         {
           type: "p",
-          text: "L'envoi automatique des nouveaux reçus reste désactivé tant que vous ne l'activez pas. Une fois activé, les reçus ajoutés ou modifiés partent vers FreshBooks environ une fois l'heure. Les reçus antérieurs s'envoient à partir de la liste, et le paramètre Envoyer les reçus datés à partir du permet d'écarter les plus anciens. L'option Reçus d'entreprise seulement est activée par défaut : les reçus personnels ne sont pas envoyés, sauf si vous la désactivez.",
+          text: "L'envoi automatique des nouveaux reçus reste désactivé tant que vous ne l'activez pas. Une fois activé, les reçus ajoutés ou modifiés partent vers FreshBooks environ une fois l'heure. Les reçus antérieurs s'envoient à partir de la liste, et le paramètre Envoyer les reçus datés à partir du permet d'écarter les plus anciens. L'option Reçus d'entreprise seulement est activée par défaut\u00a0: les reçus personnels ne sont pas envoyés, sauf si vous la désactivez.",
         },
         {
           type: "p",
@@ -313,8 +313,8 @@ const FR: IntegrationCopy = {
         {
           type: "ul",
           items: [
-            "Votre rôle dans l'entreprise FreshBooks doit permettre d'ajouter des dépenses : connectez-vous comme propriétaire ou administrateur.",
-            "Reçus d'entreprise seulement par défaut : les reçus personnels ne sont pas envoyés, sauf si vous désactivez ce réglage.",
+            "Votre rôle dans l'entreprise FreshBooks doit permettre d'ajouter des dépenses\u00a0: connectez-vous comme propriétaire ou administrateur.",
+            "Reçus d'entreprise seulement par défaut\u00a0: les reçus personnels ne sont pas envoyés, sauf si vous désactivez ce réglage.",
             "Les remboursements ne peuvent pas encore être envoyés à FreshBooks, et un reçu doit avoir un montant et une date.",
             "Les dépenses vont dans des catégories que votre entreprise a déjà; ReceiptOne n'en crée pas.",
             "L'envoi nécessite un essai ou un abonnement ReceiptOne actif. Ce qui est déjà envoyé reste dans FreshBooks.",

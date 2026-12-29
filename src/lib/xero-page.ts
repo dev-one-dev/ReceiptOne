@@ -235,17 +235,17 @@ const FR: IntegrationCopy = {
         {
           type: "ul",
           items: [
-            "Dépense payée (Spend Money), le choix par défaut : le reçu est inscrit comme déjà payé, à partir du compte bancaire ou de carte de crédit choisi sous Payé à partir de. Quand la ligne correspondante arrive dans votre flux bancaire Xero, choisissez « Match » dans le rapprochement bancaire, et non « Create », pour que la dépense ne soit pas inscrite deux fois.",
-            "Facture à payer (Bill) : le reçu est inscrit comme une facture du fournisseur, à payer ou à marquer comme payée dans Xero. Les factures arrivent en brouillon par défaut, ou approuvées (en attente de paiement) si vous choisissez ce statut.",
+            "Dépense payée (Spend Money), le choix par défaut\u00a0: le reçu est inscrit comme déjà payé, à partir du compte bancaire ou de carte de crédit choisi sous Payé à partir de. Quand la ligne correspondante arrive dans votre flux bancaire Xero, choisissez «\u00a0Match\u00a0» dans le rapprochement bancaire, et non «\u00a0Create\u00a0», pour que la dépense ne soit pas inscrite deux fois.",
+            "Facture à payer (Bill)\u00a0: le reçu est inscrit comme une facture du fournisseur, à payer ou à marquer comme payée dans Xero. Les factures arrivent en brouillon par défaut, ou approuvées (en attente de paiement) si vous choisissez ce statut.",
           ],
         },
         {
           type: "p",
-          text: "Chaque transaction compte une ligne avec le montant payé, taxes comprises, sur le compte Xero associé à la catégorie du reçu, ou sur votre compte de dépenses par défaut. Le fournisseur est le nom du commerçant : ReceiptOne utilise le contact Xero qui porte exactement ce nom, ou le crée. La référence est le numéro du reçu dans ReceiptOne, et la transaction renvoie au reçu.",
+          text: "Chaque transaction compte une ligne avec le montant payé, taxes comprises, sur le compte Xero associé à la catégorie du reçu, ou sur votre compte de dépenses par défaut. Le fournisseur est le nom du commerçant\u00a0: ReceiptOne utilise le contact Xero qui porte exactement ce nom, ou le crée. La référence est le numéro du reçu dans ReceiptOne, et la transaction renvoie au reçu.",
         },
         {
           type: "p",
-          text: "La photo ou le PDF du reçu est joint à la transaction Xero : la pièce justificative reste à côté de l'écriture. L'option Joindre le fichier du reçu est activée par défaut. Un fichier de plus de 9 Mo n'est pas joint : la transaction part quand même, et ReceiptOne indique que le fichier était trop lourd pour Xero.",
+          text: "La photo ou le PDF du reçu est joint à la transaction Xero\u00a0: la pièce justificative reste à côté de l'écriture. L'option Joindre le fichier du reçu est activée par défaut. Un fichier de plus de 9 Mo n'est pas joint\u00a0: la transaction part quand même, et ReceiptOne indique que le fichier était trop lourd pour Xero.",
         },
       ],
     },
@@ -259,7 +259,7 @@ const FR: IntegrationCopy = {
         },
         {
           type: "p",
-          text: "Le montant de taxe du reçu est conservé. Quand votre taux appliqué au montant total donne la taxe du reçu, le reçu part en une seule ligne. Quand le reçu affiche moins de taxe, par exemple parce qu'une partie de l'achat n'était pas taxée, il part en deux lignes : une partie taxée à votre taux, dont la taxe égale celle du reçu, et le reste sans taxe. ReceiptOne indique qu'il a été envoyé en deux lignes pour que le montant de taxe corresponde au reçu.",
+          text: "Le montant de taxe du reçu est conservé. Quand votre taux appliqué au montant total donne la taxe du reçu, le reçu part en une seule ligne. Quand le reçu affiche moins de taxe, par exemple parce qu'une partie de l'achat n'était pas taxée, il part en deux lignes\u00a0: une partie taxée à votre taux, dont la taxe égale celle du reçu, et le reste sans taxe. ReceiptOne indique qu'il a été envoyé en deux lignes pour que le montant de taxe corresponde au reçu.",
         },
         {
           type: "p",
@@ -295,11 +295,11 @@ const FR: IntegrationCopy = {
         },
         {
           type: "p",
-          text: "L'envoi automatique des nouveaux reçus reste désactivé tant que vous ne l'activez pas. Une fois activé, les reçus ajoutés ou modifiés partent vers Xero environ une fois l'heure. Les reçus antérieurs s'envoient à partir de la liste, et le paramètre Envoyer les reçus datés à partir du permet d'écarter les plus anciens. L'option Reçus d'entreprise seulement est activée par défaut : les reçus personnels ne sont pas envoyés, sauf si vous la désactivez.",
+          text: "L'envoi automatique des nouveaux reçus reste désactivé tant que vous ne l'activez pas. Une fois activé, les reçus ajoutés ou modifiés partent vers Xero environ une fois l'heure. Les reçus antérieurs s'envoient à partir de la liste, et le paramètre Envoyer les reçus datés à partir du permet d'écarter les plus anciens. L'option Reçus d'entreprise seulement est activée par défaut\u00a0: les reçus personnels ne sont pas envoyés, sauf si vous la désactivez.",
         },
         {
           type: "p",
-          text: "Modifier un reçu déjà dans Xero met à jour la même transaction, jamais une copie. Xero ne permet pas de modifier une transaction rapprochée ou payée : ReceiptOne vous indique alors que la modification n'a pas pu être envoyée. Supprimer un reçu dans ReceiptOne ne le supprime pas dans Xero. Si vous vous déconnectez, les reçus cessent de partir et tout ce qui est déjà dans Xero y reste.",
+          text: "Modifier un reçu déjà dans Xero met à jour la même transaction, jamais une copie. Xero ne permet pas de modifier une transaction rapprochée ou payée\u00a0: ReceiptOne vous indique alors que la modification n'a pas pu être envoyée. Supprimer un reçu dans ReceiptOne ne le supprime pas dans Xero. Si vous vous déconnectez, les reçus cessent de partir et tout ce qui est déjà dans Xero y reste.",
         },
       ],
     },
@@ -327,7 +327,7 @@ const FR: IntegrationCopy = {
           type: "ul",
           items: [
             "Une seule organisation Xero à la fois. Pour envoyer à une autre, reconnectez-vous et choisissez-la.",
-            "Reçus d'entreprise seulement par défaut : les reçus personnels ne sont pas envoyés, sauf si vous désactivez ce réglage.",
+            "Reçus d'entreprise seulement par défaut\u00a0: les reçus personnels ne sont pas envoyés, sauf si vous désactivez ce réglage.",
             "Les remboursements ne peuvent pas encore être envoyés à Xero, et un reçu doit avoir un montant et une date.",
             "Un reçu daté dans une période verrouillée par votre organisation n'est pas accepté, et une transaction rapprochée ou payée ne peut plus être modifiée à partir de ReceiptOne.",
             "L'envoi nécessite un essai ou un abonnement ReceiptOne actif. Ce qui est déjà envoyé reste dans Xero.",
@@ -355,7 +355,7 @@ const FR: IntegrationCopy = {
       },
       {
         q: "J'utilise Hubdoc. Puis-je plutôt utiliser ReceiptOne pour mes reçus?",
-        a: "Oui. ReceiptOne envoie lui-même les reçus à Xero : il lit le reçu, conserve ses taxes et l'envoie en dépense payée ou en facture à payer, fichier joint. Si vous gardez aussi Hubdoc, envoyez chaque reçu à partir d'un seul des deux, pour qu'il ne soit pas inscrit deux fois dans Xero.",
+        a: "Oui. ReceiptOne envoie lui-même les reçus à Xero\u00a0: il lit le reçu, conserve ses taxes et l'envoie en dépense payée ou en facture à payer, fichier joint. Si vous gardez aussi Hubdoc, envoyez chaque reçu à partir d'un seul des deux, pour qu'il ne soit pas inscrit deux fois dans Xero.",
       },
       {
         q: "ReceiptOne importe-t-il mes transactions Xero?",

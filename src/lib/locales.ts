@@ -48,6 +48,8 @@ export const FRENCH_PAGES: Record<string, string> = {
   "/ca/tax-deadlines": "/fr/echeances-fiscales",
   // Free mileage log template: Canadian only (no /us copy) and its French twin.
   "/ca/mileage-log-template": "/fr/modele-registre-kilometrage",
+  // For drivers: Canadian only (no /us copy) and its French twin.
+  "/ca/drivers": "/fr/chauffeurs",
   // Integrations hub and one page per accounting integration.
   "/ca/integrations": "/fr/integrations",
   "/ca/integrations/quickbooks": "/fr/integrations/quickbooks",

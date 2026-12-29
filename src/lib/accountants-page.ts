@@ -111,7 +111,7 @@ Thank you!`,
     subject: "Vos reçus pour la saison des impôts",
     body: `Bonjour,
 
-Pour garder vos reçus en ordre en vue de votre déclaration, je vous invite à essayer ReceiptOne : ${SITE_URL}/fr
+Pour garder vos reçus en ordre en vue de votre déclaration, je vous invite à essayer ReceiptOne\u00a0: ${SITE_URL}/fr
 
 1. Photographiez, téléversez ou transférez vos reçus d'entreprise à mesure que vous les recevez.
 2. Enregistrez vos trajets d'affaires et, si vous travaillez à domicile, vos dépenses de logement.
@@ -366,15 +366,15 @@ const FR: IntegrationCopy = {
           type: "ul",
           items: [
             "Les rapports enregistrés de votre client, chacun avec le total payé, les dépenses d'entreprise, les taxes récupérables (CTI et RTI), le kilométrage d'affaires et les dépenses de bureau à domicile.",
-            "Les reçus de chaque rapport : date, commerçant, catégorie, type entreprise ou personnel, total et photo ou fichier.",
+            "Les reçus de chaque rapport\u00a0: date, commerçant, catégorie, type entreprise ou personnel, total et photo ou fichier.",
             "Le rapport en PDF ou en CSV, ou en ZIP avec les photos des reçus.",
-            "Une archive des reçus pour toute période de 24 mois au plus : un ZIP des photos et fichiers avec un index CSV, en dossiers par mois ou par catégorie.",
+            "Une archive des reçus pour toute période de 24 mois au plus\u00a0: un ZIP des photos et fichiers avec un index CSV, en dossiers par mois ou par catégorie.",
             "Tous vos clients sous une seule connexion. Cherchez dans la liste par nom ou par courriel et ouvrez le client voulu.",
           ],
         },
         {
           type: "p",
-          text: "L'accès est en lecture seule : vous ne pouvez rien modifier ni supprimer dans les dossiers d'un client. Il est gratuit, sans abonnement, et fonctionne dans l'application Web et l'application mobile ReceiptOne. Si vous suivez aussi vos propres reçus, le même compte passe de Mes reçus à Clients.",
+          text: "L'accès est en lecture seule\u00a0: vous ne pouvez rien modifier ni supprimer dans les dossiers d'un client. Il est gratuit, sans abonnement, et fonctionne dans l'application Web et l'application mobile ReceiptOne. Si vous suivez aussi vos propres reçus, le même compte passe de Mes reçus à Clients.",
         },
       ],
     },
@@ -385,14 +385,14 @@ const FR: IntegrationCopy = {
         {
           type: "ul",
           items: [
-            "Reçus : il photographie un reçu, téléverse une image ou un PDF, ou transfère un reçu reçu par courriel à sa propre adresse ReceiptOne. ReceiptOne lit le commerçant, la date, le total et les taxes de vente, et le client peut tout corriger.",
-            "Kilométrage : l'application mobile enregistre les trajets par GPS une fois le suivi activé, ou le client entre les adresses de départ et d'arrivée. Il indique si chaque trajet est professionnel ou personnel et saisit les relevés d'odomètre de l'année.",
-            "Bureau à domicile : il entre la superficie de l'espace de travail et les dépenses du logement, comme le loyer, les services publics et l'assurance.",
+            "Reçus\u00a0: il photographie un reçu, téléverse une image ou un PDF, ou transfère un reçu reçu par courriel à sa propre adresse ReceiptOne. ReceiptOne lit le commerçant, la date, le total et les taxes de vente, et le client peut tout corriger.",
+            "Kilométrage\u00a0: l'application mobile enregistre les trajets par GPS une fois le suivi activé, ou le client entre les adresses de départ et d'arrivée. Il indique si chaque trajet est professionnel ou personnel et saisit les relevés d'odomètre de l'année.",
+            "Bureau à domicile\u00a0: il entre la superficie de l'espace de travail et les dépenses du logement, comme le loyer, les services publics et l'assurance.",
           ],
         },
         {
           type: "p",
-          text: "Au moment des impôts, il vérifie le rapport fiscal annuel et l'enregistre dans l'historique des rapports. C'est à ce moment qu'il apparaît dans votre liste. Un rapport enregistré conserve ses chiffres : si le client ajoute des reçus par la suite, demandez-lui de le reconstruire ou de l'enregistrer de nouveau.",
+          text: "Au moment des impôts, il vérifie le rapport fiscal annuel et l'enregistre dans l'historique des rapports. C'est à ce moment qu'il apparaît dans votre liste. Un rapport enregistré conserve ses chiffres\u00a0: si le client ajoute des reçus par la suite, demandez-lui de le reconstruire ou de l'enregistrer de nouveau.",
         },
       ],
     },
@@ -407,15 +407,15 @@ const FR: IntegrationCopy = {
         {
           type: "ul",
           items: [
-            "Les dépenses de la partie 4 par ligne, avec les repas et frais de représentation à 50 % à la ligne 8523.",
-            "TPS/TVH et TVQ : si le client est inscrit et l'a indiqué dans Paramètres, les crédits de taxe sur les intrants (CTI) et les remboursements de la taxe sur les intrants (RTI) sont présentés à part et les dépenses en sont réduites. Sinon, la taxe reste dans la dépense.",
-            "Le Tableau A pour chaque véhicule : kilomètres d'affaires et kilomètres totaux, pourcentage d'utilisation professionnelle selon l'odomètre, frais du véhicule et montant de la ligne 9281.",
+            "Les dépenses de la partie 4 par ligne, avec les repas et frais de représentation à 50\u00a0% à la ligne 8523.",
+            "TPS/TVH et TVQ\u00a0: si le client est inscrit et l'a indiqué dans Paramètres, les crédits de taxe sur les intrants (CTI) et les remboursements de la taxe sur les intrants (RTI) sont présentés à part et les dépenses en sont réduites. Sinon, la taxe reste dans la dépense.",
+            "Le Tableau A pour chaque véhicule\u00a0: kilomètres d'affaires et kilomètres totaux, pourcentage d'utilisation professionnelle selon l'odomètre, frais du véhicule et montant de la ligne 9281.",
             "La partie 7, frais d'utilisation de la résidence aux fins de l'entreprise, pour la ligne 9945.",
           ],
         },
         {
           type: "p",
-          text: "La déduction pour amortissement (DPA) va à la ligne 9936. Le client peut saisir les montants, ou inscrire son équipement et ses véhicules à la page Immobilisations, qui estime la DPA par catégorie pour qu'il l'utilise dans l'année d'imposition. La récupération et la perte finale y sont affichées, mais ne sont pas reportées dans le rapport : vérifiez donc la DPA avant de produire la déclaration.",
+          text: "La déduction pour amortissement (DPA) va à la ligne 9936. Le client peut saisir les montants, ou inscrire son équipement et ses véhicules à la page Immobilisations, qui estime la DPA par catégorie pour qu'il l'utilise dans l'année d'imposition. La récupération et la perte finale y sont affichées, mais ne sont pas reportées dans le rapport\u00a0: vérifiez donc la DPA avant de produire la déclaration.",
           link: {
             href: "/fr/articles/deduction-pour-amortissement-travailleur-autonome",
             label: "Lire notre guide sur la déduction pour amortissement",
@@ -439,7 +439,7 @@ const FR: IntegrationCopy = {
           type: "ol",
           items: [
             "Votre client ouvre Mon comptable dans l'application Web ReceiptOne et choisit Inviter un comptable.",
-            "Il choisit ce que vous voyez : les photos de reçus ou non, les reçus d'entreprise seulement ou tous les reçus, à partir de quelle date et jusqu'à quand.",
+            "Il choisit ce que vous voyez\u00a0: les photos de reçus ou non, les reçus d'entreprise seulement ou tous les reçus, à partir de quelle date et jusqu'à quand.",
             "Il vous envoie le lien ou le code de 8 caractères. S'il a saisi votre adresse courriel, ReceiptOne vous envoie l'invitation par courriel.",
             "Vous ouvrez le lien et vous connectez, ou créez un compte gratuit. Vous voyez qui vous invite et ce qui est partagé.",
             "Acceptez l'invitation. Le client apparaît maintenant dans votre liste Clients.",
@@ -447,7 +447,7 @@ const FR: IntegrationCopy = {
         },
         {
           type: "p",
-          text: "Une invitation ne sert qu'une fois et expire après 14 jours. Elle doit venir du client : vous ne pouvez pas demander l'accès à partir de votre compte. Envoyez-lui donc le message ci-dessous pour commencer.",
+          text: "Une invitation ne sert qu'une fois et expire après 14 jours. Elle doit venir du client\u00a0: vous ne pouvez pas demander l'accès à partir de votre compte. Envoyez-lui donc le message ci-dessous pour commencer.",
         },
       ],
     },
@@ -458,9 +458,9 @@ const FR: IntegrationCopy = {
         {
           type: "ul",
           items: [
-            "Le client décide de ce qui est partagé. L'option Reçus d'entreprise seulement est activée par défaut : les reçus personnels restent masqués, sauf s'il la désactive.",
+            "Le client décide de ce qui est partagé. L'option Reçus d'entreprise seulement est activée par défaut\u00a0: les reçus personnels restent masqués, sauf s'il la désactive.",
             "Il peut modifier votre accès, fixer une date de fin ou le révoquer en tout temps. Vous ne voyez alors plus ses rapports ni ses reçus, et les liens de téléchargement que vous avez déjà cessent de fonctionner dans les 24 heures.",
-            "Il voit une liste d'activité : quand vous avez accepté, quels rapports vous avez consultés et ce que vous avez téléchargé.",
+            "Il voit une liste d'activité\u00a0: quand vous avez accepté, quels rapports vous avez consultés et ce que vous avez téléchargé.",
           ],
         },
       ],
@@ -513,7 +513,7 @@ const FR: IntegrationCopy = {
       },
       {
         q: "Combien ReceiptOne coûte-t-il à mon client?",
-        a: `C'est gratuit pendant ${TRIAL_DAYS} jours, sans carte de crédit. Ensuite, votre client s'abonne dans l'App Store ou Google Play : ${prix("week")} par semaine, ${prix("month")} par mois ou ${prix("year")} par année. Tous les forfaits offrent les mêmes fonctions.`,
+        a: `C'est gratuit pendant ${TRIAL_DAYS} jours, sans carte de crédit. Ensuite, votre client s'abonne dans l'App Store ou Google Play\u00a0: ${prix("week")} par semaine, ${prix("month")} par mois ou ${prix("year")} par année. Tous les forfaits offrent les mêmes fonctions.`,
       },
       {
         q: "Est-ce que je perds l'accès si l'abonnement de mon client prend fin?",

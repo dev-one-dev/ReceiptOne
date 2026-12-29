@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { Header } from "@/components/site/Header";
+import { HERO_TOP } from "@/components/site/hero-top";
 import { Footer } from "@/components/site/Footer";
 import { getServerNow } from "@/lib/server-time.functions";
 import { FaqAccordion, CATEGORIZED_FAQ, faqItems } from "@/components/site/Faq";
@@ -49,7 +50,7 @@ function FaqPage() {
       <Header />
 
       {/* Hero */}
-      <section className="pt-24 pb-4 text-center">
+      <section className={`${HERO_TOP} pb-4 text-center`}>
         <div className="mx-auto max-w-[760px] px-4 sm:px-6 lg:px-0">
           <p className="eyebrow">Help Center</p>
           <h1 className="mt-3 text-ink">Frequently asked questions</h1>

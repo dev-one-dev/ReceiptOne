@@ -157,7 +157,7 @@ export const FR_ARTICLES: FrArticle[] = [
       "Le formulaire T2125 de l'ARC ligne par ligne pour 2026 : revenus, coût des marchandises vendues, dépenses, frais de résidence, DPA et véhicules.",
     category: "Notions fiscales de base",
     publishedAt: "2026-11-16",
-    updatedAt: "2026-12-23",
+    updatedAt: "2026-12-29",
     image: {
       path: "/articles/t2125-form-guide-canada.webp",
       width: 1280,
@@ -298,7 +298,7 @@ export const FR_ARTICLES: FrArticle[] = [
       },
       {
         type: "callout",
-        text: "L'exportation de fin d'année de ReceiptOne vous fournit un PDF et un CSV de vos registres organisés : les dépenses regroupées par catégorie, les totaux de TPS/TVH par type et un sommaire du kilométrage. Vous ou votre comptable vous en servez pour remplir la partie 4. Elle ne couvre pas vos revenus, et ReceiptOne ne prépare ni ne produit le formulaire T2125.",
+        text: "L'exportation de fin d'année de ReceiptOne vous fournit un PDF et un CSV de vos registres organisés : les dépenses regroupées par catégorie, les totaux de TPS/TVH par type et un sommaire du kilométrage. Vous ou votre comptable vous en servez pour remplir la partie 4. Entrez votre revenu brut de l'année, et le rapport T2125 remplit aussi la ligne 8299. ReceiptOne ne suit pas vos ventes une à une et ne produit pas le formulaire T2125.",
       },
       { type: "h2", text: "Partie 5 : Revenu net, y compris la ligne 9945" },
       {
@@ -390,7 +390,7 @@ export const FR_ARTICLES: FrArticle[] = [
       {
         type: "faq",
         q: "Quand dois-je produire mon T2125 de 2026?",
-        a: "Il accompagne votre déclaration. Pour les déclarations de 2025, le T4002 fixe au 15 juin 2026 la date de production des travailleurs autonomes, et tout solde dû doit être payé au plus tard le 30 avril. Selon les mêmes règles, ces dates tombent le 30 avril et le 15 juin 2027 pour les déclarations de 2026, mais l'ARC n'avait pas encore publié son calendrier daté de 2026 au moment de la rédaction; vérifiez-les avant de produire votre déclaration.",
+        a: "Il accompagne votre déclaration. Pour les déclarations de 2025, le T4002 fixe au 15 juin 2026 la date de production des travailleurs autonomes, et tout solde dû doit être payé au plus tard le 30 avril. Pour les déclarations de 2026, les dates de l'ARC sont le 30 avril et le 15 juin 2027.",
       },
       {
         type: "faq",
@@ -450,7 +450,7 @@ export const FR_ARTICLES: FrArticle[] = [
       "Ce qu'un propriétaire unique peut déduire en 2026 : caractère raisonnable, partie entreprise, lignes du T2125, repas limités à 50 % et remboursements.",
     category: "Déductions fiscales",
     publishedAt: "2026-11-16",
-    updatedAt: "2026-11-16",
+    updatedAt: "2026-12-29",
     image: {
       path: "/articles/self-employed-tax-deductions-canada.webp",
       width: 1280,
@@ -723,7 +723,7 @@ export const FR_ARTICLES: FrArticle[] = [
       },
       {
         type: "callout",
-        text: "Dates limites pour les déclarations de 2026 : les travailleurs autonomes produisent leur déclaration au plus tard le 15 juin, et tout solde dû doit être payé au plus tard le 30 avril. Selon les mêmes règles, ces dates tombent le 30 avril et le 15 juin 2027 pour les déclarations de 2026, mais l'ARC n'avait pas encore publié son calendrier daté de 2026 au moment de la rédaction; vérifiez-les avant de produire votre déclaration.",
+        text: "Dates limites pour les déclarations de 2026 : les travailleurs autonomes produisent leur déclaration au plus tard le 15 juin, et tout solde dû doit être payé au plus tard le 30 avril. Pour les déclarations de 2026, les dates de l'ARC sont le 30 avril et le 15 juin 2027.",
       },
       { type: "h2", text: FR_FAQ_HEADING },
       {
@@ -1903,7 +1903,7 @@ export const FR_ARTICLES: FrArticle[] = [
       "Quand s'inscrire à la TPS/TVH, quel taux exiger, les CTI et les seuils des reçus, la TVP et la TVQ, la méthode rapide et les dates limites de 2026.",
     category: "TPS/TVH",
     publishedAt: "2026-11-16",
-    updatedAt: "2026-11-16",
+    updatedAt: "2026-12-29",
     image: {
       path: "/articles/track-gst-hst-business-expenses.webp",
       width: 1280,
@@ -2112,7 +2112,7 @@ export const FR_ARTICLES: FrArticle[] = [
         items: [
           "Les déclarants mensuels et trimestriels produisent leur déclaration et paient un mois après la fin de chaque période.",
           "La plupart des déclarants annuels produisent leur déclaration et paient trois mois après la fin de leur exercice.",
-          "Un propriétaire unique dont l'exercice se termine le 31 décembre et qui a un revenu d'entreprise pour l'année paie au plus tard le 30 avril et produit sa déclaration au plus tard le 15 juin. Selon les mêmes règles, les dates pour 2026 tombent le 30 avril et le 15 juin 2027, mais l'ARC n'avait pas encore publié son calendrier daté de 2026 au moment de la rédaction; vérifiez-les avant de produire votre déclaration.",
+          "Un propriétaire unique dont l'exercice se termine le 31 décembre et qui a un revenu d'entreprise pour l'année paie au plus tard le 30 avril et produit sa déclaration au plus tard le 15 juin. Pour 2026, les dates de l'ARC sont le 30 avril et le 15 juin 2027.",
           "Si votre taxe nette était de 3 000 $ ou plus à la fois pour l'exercice précédent et pour l'exercice en cours, un déclarant annuel verse des acomptes provisionnels trimestriels, chacun dû un mois après la fin d'un trimestre d'exercice.",
           "Produisez une déclaration pour chaque période, y compris une « déclaration nulle » lorsque vous n'avez rien à déclarer.",
           "Les déclarations visant des périodes se terminant en 2024 ou après doivent être produites par voie électronique, sauf par les organismes de bienfaisance et certaines institutions financières désignées particulières; une déclaration papier entraîne une pénalité.",
@@ -2241,7 +2241,7 @@ export const FR_ARTICLES: FrArticle[] = [
       "Déduire vos frais de véhicule en 2026 : registre de l'ARC, tableau A, plafonds d'intérêts et de location, DPA 10 et 10.1 et utilisation pour l'entreprise.",
     category: "Kilométrage et automobile",
     publishedAt: "2026-11-16",
-    updatedAt: "2026-12-23",
+    updatedAt: "2026-12-29",
     image: {
       path: "/articles/mileage-deduction-canada-freelancers.webp",
       width: 1280,
@@ -2501,17 +2501,24 @@ export const FR_ARTICLES: FrArticle[] = [
       },
       {
         type: "callout",
-        text: "ReceiptOne enregistre la date et la distance de l'itinéraire de chaque déplacement, soit par GPS dans l'application mobile, en arrière-plan, une fois le suivi des déplacements activé, soit en la calculant à partir des adresses de départ et d'arrivée que vous entrez, avec votre note sur le but. Marquez chaque déplacement comme professionnel ou personnel, et le rapport T2125 indique les kilomètres d'affaires divisés par tous les kilomètres que vous avez inscrits dans l'application. Il n'utilise pas les relevés de votre compteur kilométrique : ce pourcentage n'est donc exact que si vous inscrivez aussi vos déplacements personnels. Notez vous-même les relevés du compteur au début et à la fin de l'année.",
+        text: "ReceiptOne enregistre la date et la distance de l'itinéraire de chaque déplacement, soit par GPS dans l'application mobile, en arrière-plan, une fois le suivi des déplacements activé, soit en la calculant à partir des adresses de départ et d'arrivée que vous entrez, avec votre note sur le but. Marquez chaque déplacement comme professionnel ou personnel, et entrez les relevés d'odomètre de chaque véhicule au début et à la fin de l'année dans l'application Web, sous Kilométrage → Véhicules. Le rapport T2125 divise alors vos kilomètres d'affaires par le total des kilomètres tiré de ces relevés.",
       },
       { type: "h2", text: "Dates limites pour l'année d'imposition 2026" },
       {
         type: "p",
-        text: "Les travailleurs autonomes produisent leur déclaration au plus tard le 15 juin, mais tout solde dû doit être payé au plus tard le 30 avril. Pour les déclarations de 2025, ces dates étaient le 30 avril et le 15 juin 2026. Selon les mêmes règles, elles tombent le 30 avril et le 15 juin 2027 pour 2026, mais l'ARC n'avait pas encore publié son calendrier daté de 2026 au moment de la rédaction; vérifiez-les avant de produire votre déclaration.",
+        text: "Les travailleurs autonomes produisent leur déclaration au plus tard le 15 juin, mais tout solde dû doit être payé au plus tard le 30 avril. Pour les déclarations de 2026, les dates de l'ARC sont le 30 avril et le 15 juin 2027.",
+        link: {
+          label: "ARC : dates limites de 2027 pour les travailleurs indépendants",
+          href: "https://www.canada.ca/fr/services/impots/ressources-intention-des-petites-et-moyennes-entreprises/dates-limites-production-declarations-revenus-2026-entreprises-canadiennes-travailleurs-independants.html",
+        },
       },
       {
         type: "p",
         text: "Vous conduisez pour une application de covoiturage ou de livraison?",
-        link: enOnly("Découvrez comment ReceiptOne fonctionne pour les chauffeurs", "/ca/drivers"),
+        link: {
+          label: "Découvrez comment ReceiptOne fonctionne pour les chauffeurs",
+          href: "/fr/chauffeurs",
+        },
       },
       {
         type: "p",
@@ -2614,8 +2621,8 @@ export const FR_ARTICLES: FrArticle[] = [
       "Taux kilométrique ARC 2027 : 77 ¢/km jusqu'à 5 000 km, puis 71 ¢, pour les allocations d'employeur. Le travailleur autonome déduit ses frais réels.",
     category: "Kilométrage et automobile",
     publishedAt: "2026-12-19",
-    updatedAt: "2026-12-23",
-    updatedLabel: "Mis à jour le 23 décembre 2026",
+    updatedAt: "2026-12-29",
+    updatedLabel: "Mis à jour le 29 décembre 2026",
     image: {
       path: "/articles/cra-mileage-rate-canada.webp",
       width: 1280,
@@ -2641,7 +2648,7 @@ export const FR_ARTICLES: FrArticle[] = [
       "Le taux kilométrique ARC 2027 est de 77 cents par kilomètre pour les 5 000 premiers kilomètres, puis de 71 cents, dans les provinces (81 et 75 cents dans les territoires). Le ministère des Finances l'a annoncé le 22 décembre 2026; il entre en vigueur le 1er janvier 2027. Il plafonne les allocations non imposables versées par un employeur; le travailleur autonome déduit plutôt ses frais réels de véhicule.",
     receiptOneHelps: {
       items: [
-        "Activez le suivi des trajets et l'application enregistre vos trajets par GPS, en arrière-plan; indiquez si chacun est professionnel ou personnel, et inscrivez aussi vos trajets personnels pour que vos totaux soient complets.",
+        "Activez le suivi des trajets et l'application enregistre vos trajets par GPS, en arrière-plan; indiquez si chacun est professionnel ou personnel. Entrez les relevés d'odomètre de votre véhicule pour obtenir le total des kilomètres.",
         "Photographiez vos reçus d'essence, d'assurance et de réparation au moment de payer, téléversez une image ou un PDF, ou transférez un reçu envoyé par courriel à votre propre adresse ReceiptOne.",
         "Votre rapport T2125 remplit les kilomètres du tableau A : kilomètres parcourus pour l'entreprise, total des kilomètres et pourcentage d'utilisation pour l'entreprise.",
       ],
@@ -2888,7 +2895,7 @@ export const FR_ARTICLES: FrArticle[] = [
       "Taux de TPS, de TVH et de taxe de vente provinciale dans les 13 provinces et territoires : inscription, taxes récupérables et taux à exiger hors province.",
     category: "TPS/TVH",
     publishedAt: "2026-11-16",
-    updatedAt: "2026-11-16",
+    updatedAt: "2026-12-29",
     image: {
       path: "/articles/sales-tax-by-province-self-employed-canada.webp",
       width: 1280,
@@ -2911,7 +2918,7 @@ export const FR_ARTICLES: FrArticle[] = [
     receiptOneHelps: {
       items: [
         "Photographiez un reçu papier ou téléversez une photo ou un PDF : ReceiptOne lit le commerçant, la date, le total et les montants de TPS/TVH et de TVP, que vous vérifiez ensuite.",
-        "Taxes remboursables estimées tient un total courant de la TPS/TVH et, s'il y a lieu, de la TVQ de vos reçus, tandis que la TVP est signalée séparément comme non remboursable.",
+        "La tuile Récupération TPS/TVH tient un total courant de la TPS/TVH et, s'il y a lieu, de la TVQ de vos reçus, tandis que la TVP est signalée séparément comme non remboursable.",
         "Si vous êtes inscrit, la feuille de travail de déclaration de TPS/TVH remplit la ligne 106 à partir de vos reçus; vous entrez vos ventes et la taxe perçue, et elle ajoute les lignes de la TVQ lorsque la TVQ s'applique. Elle ne produit rien auprès de l'ARC ni de Revenu Québec.",
         "Le Calendrier fiscal affiche vos échéances de l'ARC pour les 12 prochains mois, selon la fréquence de production de vos déclarations de TPS/TVH et vos acomptes provisionnels.",
         "Exportez vos registres, ou une feuille de travail de déclaration terminée, en PDF ou en CSV pour votre comptable.",

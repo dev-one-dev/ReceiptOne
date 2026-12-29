@@ -27,6 +27,7 @@ export function AnnouncementPill({
   return (
     <Link
       to={announcement.href}
+      hash={announcement.hash}
       data-no-anim
       className={`group mb-4 inline-flex max-w-full items-center gap-2 rounded-pill border border-hairline bg-paper py-1 pl-1 pr-3 font-sans text-sm font-normal tracking-body text-ink hover:border-ink-20 focus-visible:rounded-pill! focus-visible:shadow-[0_0_0_2px_var(--color-paper),0_0_0_4px_var(--color-ink)]! ${narrow ? "max-[359px]:text-label" : ""}`}
     >

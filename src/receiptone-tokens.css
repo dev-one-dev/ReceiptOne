@@ -23,6 +23,7 @@
   --color-paper: #f5f4f0;
   --color-ember: #f97316;
   --color-ember-hover: #ea6c0a; /* already in use, 6× */
+  --color-peach: #fbe9db; /* panel behind the drivers hero mascot */
 
   /* Ember is unreadable as a letterform on paper: #f97316 on #f5f4f0 measures
      2.55:1, well under the 4.5:1 floor. This is the darkened ember for the rare

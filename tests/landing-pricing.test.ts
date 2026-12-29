@@ -158,12 +158,12 @@ test("landing footer: deadline strip shows date and label, no weekend-shift note
     assert.ok(!f.includes("on time until"), `${p.path} footer has no "on time until"`);
     assert.ok(!f.includes("à temps jusqu'au"), `${p.path} footer has no "à temps jusqu'au"`);
     if (!p.strip) continue;
-    // The shifted Jan 31, 2027 row still shows its official date and label.
+    // Jan 31, 2027 is a Sunday: the strip shows the Monday, with its label.
     if (p.lang === "fr") {
-      assert.ok(f.includes("31 janv. 2027"), `${p.path} official date`);
+      assert.ok(f.includes("1er févr. 2027"), `${p.path} shifted date`);
       assert.ok(f.includes("Déclarants trimestriels de TPS/TVH (4e trimestre 2026)"));
     } else {
-      assert.ok(f.includes("Jan 31, 2027"), `${p.path} official date`);
+      assert.ok(f.includes("Feb 1, 2027"), `${p.path} shifted date`);
       assert.ok(f.includes("GST/HST quarterly filers (Q4 2026)"));
     }
   }

@@ -129,7 +129,7 @@ export const TEMPLATE_LABELS: Record<Lang, TemplateLabels> = {
       "Pour chaque déplacement d'affaires, l'ARC demande la date, la destination, le but du déplacement et le nombre de kilomètres parcourus.",
       "Notez le kilométrage à l'odomètre au début et à la fin de l'exercice. Si vous changez de véhicule, notez la date et le kilométrage à l'achat, à la vente ou à l'échange.",
       "Tenez un registre distinct pour chaque véhicule que vous utilisez pour votre entreprise.",
-      "Renseignements généraux et non des conseils fiscaux. Source : canada.ca, Registres pour les véhicules à moteur.",
+      "Renseignements généraux et non des conseils fiscaux. Source\u00a0: canada.ca, Registres pour les véhicules à moteur.",
     ],
     footer: "Modèle gratuit de ReceiptOne · receipt-one.com/fr/modele-registre-kilometrage",
   },
@@ -144,7 +144,7 @@ export const MILEAGE_TEMPLATE_SEO: Record<Lang, { title: string; description: st
   fr: {
     title: "Registre de kilométrage gratuit pour l'ARC | ReceiptOne",
     description:
-      "Registre de kilométrage gratuit en Excel ou en PDF : les renseignements que l'ARC demande par déplacement, l'odomètre et l'utilisation pour l'entreprise.",
+      "Registre de kilométrage gratuit en Excel ou en PDF\u00a0: les renseignements que l'ARC demande par déplacement, l'odomètre et l'utilisation pour l'entreprise.",
   },
 };
 
@@ -194,7 +194,7 @@ export interface MileageTemplateCopy {
   app: {
     h2: string;
     body: string[];
-    links: { label: string; href: "/ca" | "/fr" | "/ca/drivers" }[];
+    links: { label: string; href: "/ca" | "/fr" | "/ca/drivers" | "/fr/chauffeurs" }[];
   };
   faq: { eyebrow: string; h2: string; items: { q: string; a: string }[] };
   disclaimer: string;
@@ -368,9 +368,9 @@ const FR: MileageTemplateCopy = {
       {
         h3: "Le registre simplifié",
         paragraphs: [
-          "Après avoir tenu un registre complet pendant un an, votre année de base, vous pouvez tenir un registre pour une période représentative de trois mois les années suivantes, à condition que le résultat reste à plus ou moins 10 % de celui de l'année de base. Vous devez aussi démontrer que l'année de base reflète toujours votre utilisation normale du véhicule.",
-          "Utilisation annuelle = (pourcentage de la période représentative ÷ pourcentage de l'année de base pour les mêmes mois) × pourcentage annuel de l'année de base. L'exemple de l'ARC : l'année de base donne 49 % pour l'année et 46 % d'avril à juin. Une période représentative d'avril à juin d'une année suivante donne 51 %, donc (51 % ÷ 46 %) × 49 % = 54 %. Ce résultat n'est ni inférieur à 39 % ni supérieur à 59 % : l'ARC accepterait 54 % en l'absence de preuve contraire.",
-          "Si le résultat varie de plus de 10 %, le registre de trois mois ne vaut que pour sa propre période, et l'ARC suggère d'établir une nouvelle année de base de 12 mois.",
+          "Après avoir tenu un registre complet pendant un an, votre année de base, vous pouvez tenir un registre pour une période représentative de trois mois les années suivantes, à condition que le résultat reste à plus ou moins 10\u00a0% de celui de l'année de base. Vous devez aussi démontrer que l'année de base reflète toujours votre utilisation normale du véhicule.",
+          "Utilisation annuelle = (pourcentage de la période représentative ÷ pourcentage de l'année de base pour les mêmes mois) × pourcentage annuel de l'année de base. L'exemple de l'ARC\u00a0: l'année de base donne 49\u00a0% pour l'année et 46\u00a0% d'avril à juin. Une période représentative d'avril à juin d'une année suivante donne 51\u00a0%, donc (51\u00a0% ÷ 46\u00a0%) × 49\u00a0% = 54\u00a0%. Ce résultat n'est ni inférieur à 39\u00a0% ni supérieur à 59\u00a0%\u00a0: l'ARC accepterait 54\u00a0% en l'absence de preuve contraire.",
+          "Si le résultat varie de plus de 10\u00a0%, le registre de trois mois ne vaut que pour sa propre période, et l'ARC suggère d'établir une nouvelle année de base de 12 mois.",
         ],
       },
       {
@@ -385,9 +385,9 @@ const FR: MileageTemplateCopy = {
     eyebrow: "Le calcul",
     h2: "Comment calculer votre pourcentage d'utilisation pour l'entreprise",
     steps: [
-      "Total des kilomètres : odomètre à la fin de l'exercice moins odomètre au début.",
-      "Kilomètres d'affaires : additionnez les kilomètres de chaque déplacement d'affaires du registre.",
-      "Pourcentage d'utilisation pour l'entreprise : kilomètres d'affaires ÷ total des kilomètres × 100.",
+      "Total des kilomètres\u00a0: odomètre à la fin de l'exercice moins odomètre au début.",
+      "Kilomètres d'affaires\u00a0: additionnez les kilomètres de chaque déplacement d'affaires du registre.",
+      "Pourcentage d'utilisation pour l'entreprise\u00a0: kilomètres d'affaires ÷ total des kilomètres × 100.",
       "Appliquez ce pourcentage à vos dépenses de véhicule. Les frais de stationnement d'affaires et l'assurance d'affaires supplémentaire sont déductibles en entier.",
     ],
     example: {
@@ -397,25 +397,25 @@ const FR: MileageTemplateCopy = {
         ["Odomètre à la fin de l'exercice", "71 000 km"],
         ["Total des kilomètres", "30 000 km"],
         ["Kilomètres d'affaires selon le registre", "27 000 km"],
-        ["Pourcentage d'utilisation pour l'entreprise", "27 000 ÷ 30 000 = 90 %"],
-        ["Dépenses de véhicule de l'année", "5 400 $"],
-        ["Partie pour l'entreprise", "90 % × 5 400 $ = 4 860 $"],
-        ["Plus stationnement d'affaires et assurance supplémentaire", "40 $ + 100 $"],
-        ["Dépenses relatives au véhicule à moteur déduites", "5 000 $"],
+        ["Pourcentage d'utilisation pour l'entreprise", "27 000 ÷ 30 000 = 90\u00a0%"],
+        ["Dépenses de véhicule de l'année", "5 400\u00a0$"],
+        ["Partie pour l'entreprise", "90\u00a0% × 5 400\u00a0$ = 4 860\u00a0$"],
+        ["Plus stationnement d'affaires et assurance supplémentaire", "40\u00a0$ + 100\u00a0$"],
+        ["Dépenses relatives au véhicule à moteur déduites", "5 000\u00a0$"],
       ],
       after:
-        "Les kilomètres et les montants viennent de l'exemple de l'ARC sur canada.ca; les relevés d'odomètre sont ajoutés pour illustrer. Dans le chiffrier, inscrivez les deux relevés d'odomètre dans la feuille Sommaire annuel et marquez chaque déplacement Oui ou Non : les totaux et le pourcentage se remplissent.",
+        "Les kilomètres et les montants viennent de l'exemple de l'ARC sur canada.ca; les relevés d'odomètre sont ajoutés pour illustrer. Dans le chiffrier, inscrivez les deux relevés d'odomètre dans la feuille Sommaire annuel et marquez chaque déplacement Oui ou Non\u00a0: les totaux et le pourcentage se remplissent.",
     },
   },
   app: {
     h2: "Vous préférez ne pas le remplir à la main?",
     body: [
-      "Activez le suivi des déplacements dans l'application ReceiptOne : elle enregistre vos trajets par GPS en arrière-plan. Marquez chaque déplacement comme professionnel ou personnel, et votre rapport de kilométrage liste chaque déplacement d'affaires avec sa date, ses adresses de départ et d'arrivée, son but et sa distance.",
-      "Inscrivez les relevés d'odomètre de chaque véhicule, et le rapport T2125 remplit les kilomètres du tableau A : kilomètres d'affaires, total des kilomètres et pourcentage d'utilisation pour l'entreprise.",
+      "Activez le suivi des déplacements dans l'application ReceiptOne\u00a0: elle enregistre vos trajets par GPS en arrière-plan. Marquez chaque déplacement comme professionnel ou personnel, et votre rapport de kilométrage liste chaque déplacement d'affaires avec sa date, ses adresses de départ et d'arrivée, son but et sa distance.",
+      "Inscrivez les relevés d'odomètre de chaque véhicule, et le rapport T2125 remplit les kilomètres du tableau A\u00a0: kilomètres d'affaires, total des kilomètres et pourcentage d'utilisation pour l'entreprise.",
     ],
     links: [
       { label: "Découvrir ReceiptOne", href: "/fr" },
-      { label: "ReceiptOne pour les chauffeurs (en anglais)", href: "/ca/drivers" },
+      { label: "ReceiptOne pour les chauffeurs", href: "/fr/chauffeurs" },
     ],
   },
   faq: {
@@ -424,15 +424,15 @@ const FR: MileageTemplateCopy = {
     items: [
       {
         q: "Que doit contenir un registre de kilométrage pour l'ARC?",
-        a: "Pour chaque déplacement d'affaires : la date, la destination, le but du déplacement et le nombre de kilomètres parcourus. Notez aussi le kilométrage à l'odomètre de chaque véhicule au début et à la fin de l'exercice, ainsi qu'à l'achat, à la vente ou à l'échange d'un véhicule.",
+        a: "Pour chaque déplacement d'affaires\u00a0: la date, la destination, le but du déplacement et le nombre de kilomètres parcourus. Notez aussi le kilométrage à l'odomètre de chaque véhicule au début et à la fin de l'exercice, ainsi qu'à l'achat, à la vente ou à l'échange d'un véhicule.",
       },
       {
         q: "Dois-je tenir un registre chaque année?",
-        a: "Pas un registre complet. Après une année complète de registre, votre année de base, vous pouvez tenir un registre pour une période représentative de trois mois les années suivantes, si le résultat reste à plus ou moins 10 % de l'année de base et que l'année de base reflète toujours votre utilisation normale du véhicule.",
+        a: "Pas un registre complet. Après une année complète de registre, votre année de base, vous pouvez tenir un registre pour une période représentative de trois mois les années suivantes, si le résultat reste à plus ou moins 10\u00a0% de l'année de base et que l'année de base reflète toujours votre utilisation normale du véhicule.",
       },
       {
         q: "Comment calculer mon pourcentage d'utilisation pour l'entreprise?",
-        a: "Divisez vos kilomètres d'affaires par le total des kilomètres parcourus pendant l'exercice, puis multipliez par 100. Le total correspond au relevé d'odomètre de la fin moins celui du début. Dans l'exemple de l'ARC, 27 000 kilomètres d'affaires sur 30 000 donnent 90 %.",
+        a: "Divisez vos kilomètres d'affaires par le total des kilomètres parcourus pendant l'exercice, puis multipliez par 100. Le total correspond au relevé d'odomètre de la fin moins celui du début. Dans l'exemple de l'ARC, 27 000 kilomètres d'affaires sur 30 000 donnent 90\u00a0%.",
       },
       {
         q: "Me faut-il un registre distinct pour chaque véhicule?",

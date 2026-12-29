@@ -2,6 +2,7 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowLeft, Clock } from "lucide-react";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
+import { ArticleCardDate } from "@/components/site/ArticleCardDate";
 import { CardImage, CategoryPill } from "@/components/site/ArticlesSection";
 import { ArticleBody } from "@/components/site/ArticleContent";
 import { PageContainer } from "@/components/site/PageContainer";
@@ -146,7 +147,7 @@ function RelatedCard({ article }: { article: FrArticle }) {
             {minutes(article)}
           </span>
           <span>·</span>
-          <time dateTime={article.publishedAt}>{formatFrArticleDate(article.publishedAt)}</time>
+          <ArticleCardDate article={article} lang="fr" />
         </div>
       </div>
     </Link>

@@ -1,4 +1,5 @@
 import { Header } from "@/components/site/Header";
+import { HERO_TOP } from "@/components/site/hero-top";
 import { Footer } from "@/components/site/Footer";
 import { appUrl } from "@/lib/external";
 import {
@@ -8,6 +9,7 @@ import {
   type RoadmapData,
   type RoadmapItem,
 } from "@/lib/roadmap";
+import { roadmapAnchor } from "@/lib/roadmap-editorial";
 
 const COPY = {
   en: {
@@ -19,7 +21,7 @@ const COPY = {
     next: "Coming next",
     inProgress: "In progress",
     planned: "Planned",
-    unavailable: "Our changelog is being updated — check back soon.",
+    unavailable: "Our changelog is being updated. Check back soon.",
     ideas: "Have an idea? Sign in to suggest it or vote →",
   },
   fr: {
@@ -32,7 +34,7 @@ const COPY = {
     next: "À venir",
     inProgress: "En cours",
     planned: "Prévu",
-    unavailable: "Notre journal des nouveautés est en cours de mise à jour — revenez bientôt.",
+    unavailable: "Notre journal des nouveautés est en cours de mise à jour. Revenez bientôt.",
     ideas: "Vous avez une idée? Connectez-vous pour la proposer ou voter →",
   },
 } as const;
@@ -68,7 +70,7 @@ function RegionTag({ region }: { region: string | null }) {
 function ShippedItem({ item, lang }: { item: RoadmapItem; lang: Lang }) {
   const { title, description } = localized(item, lang);
   return (
-    <li className={CARD}>
+    <li id={roadmapAnchor(item.itemKey)} className={`${CARD} scroll-mt-28`}>
       <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
         <p className="text-body font-medium text-ink">{title}</p>
         <RegionTag region={item.region} />
@@ -104,7 +106,7 @@ export function RoadmapPage({
       <Header />
 
       {/* Page hero */}
-      <section className="pt-24 pb-4">
+      <section className={`${HERO_TOP} pb-4`}>
         <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
           <p className="eyebrow">{t.eyebrow}</p>
           <h1 className="mt-2 text-ink">{t.h1}</h1>
@@ -160,7 +162,11 @@ export function RoadmapPage({
                     const { title, description } = localized(item, lang);
                     const active = item.status === "in_progress";
                     return (
-                      <li key={item.id} className={`${CARD} flex flex-col`}>
+                      <li
+                        key={item.id}
+                        id={roadmapAnchor(item.itemKey)}
+                        className={`${CARD} flex scroll-mt-28 flex-col`}
+                      >
                         <span
                           className={`self-start ${PILL} ${active ? "bg-ember text-ink" : "bg-ink-05 text-ink-60"}`}
                         >

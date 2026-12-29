@@ -34,13 +34,14 @@ const STALE = [
   /no bank sync/i,
   /Plaid|Wealthsimple/,
   /two-way sync|real-time/i,
+  /tracks expenses only|no income, and no GST|automatic sync|tax you collect is not tracked/i,
   /—/,
 ];
 
 for (const slug of ["quickbooks-vs-receiptone-canada", "receipt-scanner-apps-canada-comparison"]) {
   test(`accounting guides: ${slug} has no stale claims and a new date`, () => {
     const { article, text } = textOf(slug);
-    assert.equal(article.updatedAt, "2026-12-21");
+    assert.equal(article.updatedAt, "2026-12-29");
     // The sources callouts quote vendor pages with an em dash; check the rest.
     const own = text
       .split("\n")
@@ -48,7 +49,7 @@ for (const slug of ["quickbooks-vs-receiptone-canada", "receipt-scanner-apps-can
       .join("\n");
     for (const re of STALE) assert.ok(!re.test(own), `${slug} has no ${re}`);
     assert.match(own, /no live bank feed/);
-    assert.match(own, /QuickBooks Online, Xero or FreshBooks/);
+    assert.match(own, /QuickBooks Online[^.]*Xero[^.]*FreshBooks/);
   });
 }
 
@@ -56,7 +57,7 @@ test("accounting guides: QuickBooks guide describes the live integration", () =>
   const { text } = textOf("quickbooks-vs-receiptone-canada");
   for (const phrase of [
     "Integrations in the ReceiptOne web app",
-    "expense with the receipt image or PDF attached",
+    "as an expense or a bill, whichever you choose, with the receipt image or PDF attached",
     "Recoverable GST, HST and QST go on the matching QuickBooks tax code",
     "PST is booked as part of the cost",
     "Xero and FreshBooks are supported",

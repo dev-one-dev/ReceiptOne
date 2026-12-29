@@ -78,6 +78,10 @@ import { loadArticleRenderer, pageText, type Rendered } from "./lib/render-artic
  * On 2026-12-23 the text and head hashes of mileage-deduction-canada-freelancers,
  * mileage-tracking-apps-canada and t2125-form-guide-canada were retaken when each
  * gained the 2027 automobile rates and limits and a new dateModified.
+ * On 2026-12-29 all text hashes were retaken: the related cards show "Updated
+ * <date>", and the footer strip shows Feb 1, 2027 for the Sunday deadline (the
+ * test was already failing on that). Heads changed only where updatedAt moved
+ * with the article text (confirmed 2027 filing dates, income and odometer).
  */
 
 type Block =

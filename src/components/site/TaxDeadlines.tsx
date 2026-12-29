@@ -22,7 +22,7 @@ const COPY: Record<
   },
   fr: {
     title: "Prochaines échéances de l'ARC",
-    source: "Source : ",
+    source: "Source\u00a0: ",
     url: "https://www.canada.ca/fr/agence-revenu/services/paiements/paiements-arc/paiements-particuliers/impots-acomptes-provisionnels/dates-limites.html",
     newTab: "(s'ouvre dans un nouvel onglet)",
     all: "Toutes les échéances →",

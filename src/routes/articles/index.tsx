@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { Header } from "@/components/site/Header";
+import { HERO_TOP } from "@/components/site/hero-top";
 import { Footer } from "@/components/site/Footer";
 import { getServerNow } from "@/lib/server-time.functions";
 import { PageContainer } from "@/components/site/PageContainer";
@@ -83,7 +84,7 @@ function ArticlesIndexPage() {
       <Header />
 
       {/* Page hero */}
-      <section className="pt-24 pb-4">
+      <section className={`${HERO_TOP} pb-4`}>
         <PageContainer>
           <p className="eyebrow">Knowledge Base</p>
 
@@ -131,7 +132,7 @@ function CtaBanner() {
             to={"/ca" as any}
             className="inline-flex items-center gap-2 rounded-pill border border-hairline-void px-6 py-3 font-sans text-sm font-semibold text-paper transition-all duration-200 hover:border-paper-40 hover:bg-paper-05"
           >
-            Learn more
+            See how ReceiptOne works
           </Link>
         </div>
       </div>

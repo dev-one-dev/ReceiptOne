@@ -90,7 +90,7 @@ const accountingQAs: QA[] = [
   {
     id: ACCOUNTING_FAQ_IDS[0],
     q: "Does ReceiptOne work with QuickBooks Online, Xero or FreshBooks?",
-    a: "Yes. Connect your accounting software under Integrations in the ReceiptOne web app. Each receipt is sent with its image or PDF attached: to QuickBooks Online as an expense, to Xero as a Spend Money transaction or a bill, and to FreshBooks as an expense. By default, personal receipts aren't sent. Receipts go one way, from ReceiptOne to your accounting software. Connecting and sending need an active trial or subscription.",
+    a: "Yes. Connect your accounting software under Integrations in the ReceiptOne web app. Each receipt is sent with its image or PDF attached: to QuickBooks Online as an expense or a bill, to Xero as a Spend Money transaction or a bill, and to FreshBooks as an expense. By default, personal receipts aren't sent. Receipts go one way, from ReceiptOne to your accounting software. Connecting and sending need an active trial or subscription.",
     link: {
       to: "/ca/integrations/quickbooks",
       label: "How the QuickBooks Online integration works",
@@ -141,12 +141,12 @@ const accountQAs: QA[] = [
   {
     id: ACCOUNT_FAQ_IDS.cancel,
     q: "How do I cancel my ReceiptOne subscription?",
-    a: "Cancel it in the store that bills you: your App Store or Google Play subscription settings. Deleting your ReceiptOne account doesn't cancel it. You keep full access until the end of the period you've paid for. After that, receipt scanning stops, but you can still view and edit your records and download saved reports.",
+    a: "You can cancel anytime in the store that bills you: your App Store or Google Play subscription settings. There are no phone calls and no cancellation fees. Deleting your ReceiptOne account doesn't cancel the subscription. You keep full access until the end of the period you've paid for. After that, your account switches to limited mode: you can still view and edit your records, download saved reports and add receipts by hand, but scanning and other new records need an active subscription.",
   },
   {
     id: ACCOUNT_FAQ_IDS.trial,
-    q: "Is ReceiptOne free to try?",
-    a: `Yes, ReceiptOne is free for ${TRIAL_DAYS} days, and you don't need a credit card. The trial starts when you sign up, on the web or in the iPhone or Android app. To keep scanning receipts after that, subscribe through the App Store or Google Play: ${caPrice("week")} a week, ${caPrice("month")} a month or ${caPrice("year")} a year.`,
+    q: "Is ReceiptOne free to try, and how do I pay?",
+    a: `Yes. Every new account starts with a ${TRIAL_DAYS}-day free trial as soon as you sign up, on the web or in the iPhone or Android app. We don't ask for a credit card or any other payment details to start it. To keep scanning receipts after that, subscribe in the ReceiptOne app for iPhone or Android: ${caPrice("week")} a week, ${caPrice("month")} a month or ${caPrice("year")} a year. Subscriptions are sold through the App Store and Google Play, not on our website or in the web app, and you manage yours in your store account settings. If your trial or subscription ends, your account switches to limited mode: you can still view and edit your records and add receipts by hand, but scanning and other new records need an active subscription.`,
     link: { to: "/ca#pricing", label: "Compare ReceiptOne plans and prices" },
   },
   {
@@ -157,14 +157,14 @@ const accountQAs: QA[] = [
   },
   {
     id: ACCOUNT_FAQ_IDS.dataLocation,
-    q: "Is my receipt data stored in Canada?",
-    a: "No. ReceiptOne stores your data in the United States, on Google Cloud and Firebase: your account, receipt and mileage records in Iowa and South Carolina, your receipt images and PDFs in Cloud Storage. Our servers run in Iowa. Google's AI, which reads your receipts, may use other Google regions. You can download your reports and receipt files.",
+    q: "Where is my data stored? Is it in Canada?",
+    a: "Your data is not stored in Canada. It is stored and processed in the United States, on Google Cloud and Firebase: your account, receipt and mileage records in the nam5 multi-region (Iowa and South Carolina), your receipt images, PDFs and other files in Cloud Storage in the United States. Our servers run in us-central1 (Iowa). Google's AI, which reads your receipts, may use other Google regions, and some of our other service providers also process information outside Canada. Our Privacy Policy has the full list. You can download your reports and receipt files.",
     link: { to: "/privacy#section-6", label: "Data locations in our Privacy Policy" },
   },
   {
     id: ACCOUNT_FAQ_IDS.exportDelete,
     q: "How do I export my data or delete my ReceiptOne account?",
-    a: "To export, open Reports in the web app and download a report as a PDF, a CSV or a ZIP archive with your receipt files. To delete your account and its data, go to Settings → Account → Danger zone and choose Delete account. Deletion happens within 7 days and can't be undone, so export first.",
+    a: "To export, open Reports in the web app and download a report as a PDF, a CSV or a ZIP archive with your receipt files. To delete your account and its data, go to Settings → Account → Danger zone and choose Delete account. Your receipts, expenses and other records are deleted within 7 days, unless we have to keep some longer for legal, tax or security reasons. Deletion can't be undone, so export first. Some infrastructure providers may keep hashed or cached copies for a limited period, typically up to 30 days, to prevent fraud and for security, before those copies are removed too.",
     link: {
       to: "https://app.receipt-one.com/delete-account",
       label: "What is deleted and what is kept",
@@ -206,8 +206,8 @@ export const faqItems: QA[] = [
     a: "No, and we're upfront about that. ReceiptOne organizes your receipts, mileage, and home office expenses with the tax details the CRA asks for, such as GST/HST and PST, so your records are accurate and ready. Your actual refund depends on your full tax situation, which your accountant or tax software calculates.",
   },
   {
-    q: 'What does "Estimated refundable taxes" mean?',
-    a: "It's the running total of GST/HST and QST (where applicable) shown on your receipts: the input tax credits (ITCs) and input tax refunds (ITRs) a self-employed person or small business can typically claim back from the CRA and, for QST, Revenu Québec. It's a reference figure, not a guaranteed refund amount.",
+    q: "How much GST/HST can I claim back?",
+    a: "The GST/HST reclaim tile on your dashboard adds up the GST/HST you can claim on your business receipts. QST, where it applies, is shown on its own line. The tax counts only if you've said in Settings that you're registered. If you're not, the tile shows $0 and the tax stays in your expenses. It's a working figure, not a guaranteed refund.",
   },
   {
     q: "Why is PST marked as non-refundable?",
@@ -227,11 +227,7 @@ export const faqItems: QA[] = [
   },
   {
     q: "What's included in the paid plan?",
-    a: "Everything: unlimited receipt scanning, automatic GST/HST/PST extraction, mileage tracking, bulk upload, multi-device sync, and PDF and CSV exports.",
-  },
-  {
-    q: "Can I cancel anytime?",
-    a: "Yes. Your subscription is billed by the App Store or Google Play, so you cancel it in your App Store or Google Play subscription settings, with no phone calls and no cancellation fees. You keep full access until the end of the period you've paid for; after that your account switches to limited mode, so you can still view and edit your records and add receipts by hand, but scanning and other new records need an active subscription.",
+    a: "Every plan includes everything: unlimited receipt scanning (up to 300 scans a day and 120 an hour), bulk upload, forwarding of e-mail receipts, expense and mileage tracking, GST/HST/PST/QST tracking, CRA-ready expense reports in PDF and CSV, multi-device sync, in-app support, the iOS, Android and web apps, the Telegram bot for quick reports, home office expenses, the GST/HST return worksheet, the tax deadline calendar, and sending to QuickBooks, Xero and FreshBooks.",
   },
   {
     q: "Is ReceiptOne a tax filing service?",
@@ -253,7 +249,7 @@ export const faqItems: QA[] = [
   },
   {
     q: "How is the home office deduction calculated?",
-    a: "Based on the square footage of your workspace relative to your home's total finished square footage, applied to your home expenses — rent or mortgage interest, home insurance, utilities (heat, electricity, water), and maintenance — per the CRA's business-use-of-home rules.",
+    a: "Based on the square footage of your workspace relative to your home's total finished square footage, applied to your home expenses under the CRA's business-use-of-home rules: rent or mortgage interest, home insurance, utilities (heat, electricity, water) and maintenance. The deduction can't create or increase a business loss. ReceiptOne applies that limit once you enter your gross income for the year, and carries the rest forward. Until then the home office is counted in full, and the dashboard tells you so.",
     videos: [FAQ_VIDEOS["home-office"]],
   },
   {
@@ -266,16 +262,6 @@ export const faqItems: QA[] = [
   },
   { ...telegramQA, id: "faq-telegram" },
   {
-    q: "Where is my data stored?",
-    a: "Your data is stored and processed on Firebase and Google Cloud in the United States: the database in the nam5 multi-region (Iowa and South Carolina), receipt images and files in Cloud Storage in the United States, and server-side processing in us-central1 (Iowa). Some of our service providers also process information outside Canada — see our Privacy Policy for the full list.",
-    link: { to: "/privacy", label: "Read our Privacy Policy" },
-  },
-  {
-    q: "What happens to my data if I delete my account?",
-    a: "Your receipts, expenses, and other records are deleted when you delete your account, unless we're required to retain them longer for legal, tax, or security reasons. Some infrastructure providers may keep hashed or cached copies for a limited period (typically up to 30 days) for fraud-prevention and security purposes before those residual copies are removed.",
-    link: { to: "/privacy", label: "Read our Privacy Policy" },
-  },
-  {
     q: "How long do I need to keep my receipts?",
     a: "The CRA requires business records, including receipts and logbooks, to be kept for at least six years from the end of the last tax year they relate to.",
   },
@@ -284,8 +270,6 @@ export const faqItems: QA[] = [
     a: "From the ReceiptOne web app you can export a T2125 report, in PDF and CSV, laid out like CRA Form T2125, Statement of Business or Professional Activities: Part 1 identification, your expenses by Part 4 line, Part 7 business-use-of-home expenses, and Chart A, Motor vehicle expenses: business kilometres, total kilometres and business-use percentage. Chart A also lists the vehicle costs from your receipts, such as fuel, insurance and repairs, and works out the amount for line 9281 once you've entered the odometer readings. You can also export a mileage report, in PDF and CSV, listing your business trips in the year with their date, start and end addresses, purpose and distance. Both are working papers for you or your accountant; ReceiptOne does not file the form.",
     videos: [FAQ_VIDEOS.report],
   },
-  paymentQA,
-  // Appended after paymentQA so the first three (shown on /ca) stay the same.
   {
     q: "How does automatic trip tracking work?",
     a: "Turn on automatic trip tracking in the ReceiptOne mobile app, or in the web app under Settings → Trip tracking; the setting applies on your phone at the next sync. Your phone then records your drives in the background, and each trip arrives as To review. Mark trips business or personal on your phone or in the web app under Mileage → To review, one at a time or a whole day at once. Saved places and routes you've driven before suggest a status, and if Apply rules automatically is on, that suggestion is applied to trips you haven't reviewed yet. You can limit tracking to your work hours or pause it. Only business trips go into your mileage log and your T2125 Chart A business kilometres; personal trips aren't counted.",
@@ -298,6 +282,18 @@ export const faqItems: QA[] = [
   {
     q: "What can the AI assistant do?",
     a: "The assistant is a chat in the ReceiptOne web app, and you can also reach it in the Telegram bot. It explains how ReceiptOne works and answers questions about your own records: spending by period or category, recoverable GST/HST, top merchants, mileage and business-use percentage, and your T2125 total. The numbers come from your data, calculated by the app. It doesn't edit receipts and doesn't decide whether an expense is deductible. It replies in English or French.",
+  },
+  {
+    q: "Why doesn't my total include my car?",
+    a: "Vehicle costs count once you enter a start and an end odometer reading for the car, in the web app under Mileage → Vehicles. ReceiptOne then applies your business-use percentage. Until you add the December 31 reading it uses the latest one, so the amount can still change.",
+  },
+  {
+    q: "Can ReceiptOne match my bank statement to my receipts?",
+    a: "Yes. In the web app, open Bank reconciliation and upload a statement as PDF, CSV, OFX, QFX or QBO. ReceiptOne suggests the receipt for each payment and shows which payments have none. It doesn't connect to your bank: you choose the file.",
+  },
+  {
+    q: "Can I track equipment and depreciation?",
+    a: "Yes. List your equipment and vehicles on the Assets page. ReceiptOne estimates the capital cost allowance (CCA) by class for line 9936 of your T2125. Have your accountant check it before you file.",
   },
   // Appended so the first three stay the same; faq.fr.ts carries both too.
   {
@@ -452,10 +448,11 @@ export const CATEGORIZED_FAQ: { category: string; items: QA[] }[] = [
       faqItems[4],
       faqItems[5],
       faqItems[6],
-      faqItems[22],
+      faqItems[18],
+      faqItems[19],
+      faqItems[21],
       faqItems[23],
-      faqItems[24],
-      faqItems[28],
+      faqItems[27],
     ],
   },
   {
@@ -464,31 +461,32 @@ export const CATEGORIZED_FAQ: { category: string; items: QA[] }[] = [
       faqItems[1],
       faqItems[2],
       faqItems[3],
-      faqItems[9],
-      faqItems[18],
-      faqItems[19],
+      faqItems[8],
+      faqItems[15],
+      faqItems[16],
+      faqItems[22],
+      faqItems[24],
       faqItems[25],
       faqItems[26],
-      faqItems[27],
+      faqItems[36],
       faqItems[37],
-      faqItems[38],
     ],
   },
   {
     category: "Pricing & Plans",
-    items: [faqItems[7], faqItems[8], faqItems[20], faqItems[32], faqItems[33], faqItems[34]],
+    items: [faqItems[7], faqItems[32], faqItems[31], faqItems[33]],
   },
   {
     category: "Mileage & Home Office",
-    items: [faqItems[10], faqItems[21], faqItems[11], faqItems[12], faqItems[13]],
+    items: [faqItems[9], faqItems[20], faqItems[17], faqItems[10], faqItems[11], faqItems[12]],
   },
   {
     category: "Integrations",
-    items: [faqItems[29], faqItems[30], faqItems[31], faqItems[14], faqItems[15]],
+    items: [faqItems[28], faqItems[29], faqItems[30], faqItems[13], faqItems[14]],
   },
   {
     category: "Data & Security",
-    items: [faqItems[16], faqItems[17], faqItems[35], faqItems[36], faqItems[39]],
+    items: [faqItems[34], faqItems[35], faqItems[38]],
   },
 ];
 
@@ -812,12 +810,15 @@ export function Faq({
   items = faqItems,
   limit = FAQ_LANDING_LIMIT,
   helpCenterPath = "/faq",
+  itemsCategory,
   firstGroup,
   groups = [],
 }: {
   items?: QA[];
   limit?: number;
   helpCenterPath?: string;
+  /** Label above `items`, in the style of the groups (/ca and /fr). */
+  itemsCategory?: string;
   firstGroup?: FaqGroup;
   groups?: FaqGroup[];
 } = {}) {
@@ -840,13 +841,16 @@ export function Faq({
       {firstGroup && (
         <>
           <LabelledGroup group={firstGroup} />
-          {/* A plain rule: the questions below are not part of that group. */}
-          <div className="my-6 h-px bg-ink-10" aria-hidden />
+          <div className="mt-6" />
         </>
       )}
 
       {/* Accordion */}
-      <FaqAccordion items={displayed} showVideos={false} />
+      {itemsCategory ? (
+        <LabelledGroup group={{ category: itemsCategory, items: displayed }} />
+      ) : (
+        <FaqAccordion items={displayed} showVideos={false} />
+      )}
 
       {groups.map((g) => (
         <div key={g.category} className="mt-6">

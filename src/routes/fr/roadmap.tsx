@@ -19,7 +19,7 @@ export const Route = createFileRoute("/fr/roadmap")({
       path: "/fr/roadmap",
       title: "Feuille de route et nouveautés | ReceiptOne",
       description:
-        "Les nouveautés de ReceiptOne : chaque fonctionnalité livrée au cours de la dernière année, mois par mois, et ce que nous préparons ensuite.",
+        "Les nouveautés de ReceiptOne\u00a0: chaque fonctionnalité livrée au cours de la dernière année, mois par mois, et ce que nous préparons ensuite.",
       hreflang: regionHreflang("/roadmap"),
     });
     return {

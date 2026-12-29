@@ -10,7 +10,8 @@
  */
 import type { Article } from "@/lib/articles";
 
-const CRA = "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses";
+const CRA =
+  "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses";
 const BC = "https://www2.gov.bc.ca";
 const SK =
   "https://www.saskatchewan.ca/business/taxes-licensing-and-reporting/provincial-taxes-policies-and-bulletins/provincial-sales-tax";
@@ -101,7 +102,7 @@ export const SALES_TAX_ARTICLES: Article[] = [
       "GST, HST and provincial sales tax rates in all 13 provinces and territories, when to register, which taxes you can recover and what rate to charge clients.",
     category: "GST / HST",
     publishedAt: "2026-11-16",
-    updatedAt: "2026-11-16",
+    updatedAt: "2026-12-29",
     image: {
       path: "/articles/sales-tax-by-province-self-employed-canada.webp",
       width: 1280,
@@ -120,7 +121,7 @@ export const SALES_TAX_ARTICLES: Article[] = [
     receiptOneHelps: {
       items: [
         "Photograph a paper receipt or upload a photo or PDF, and ReceiptOne reads the merchant, date, total and the GST/HST and PST amounts for you to check.",
-        "Estimated refundable taxes keeps a running total of the GST/HST and, where it applies, the QST on your receipts, while PST is flagged separately as non-refundable.",
+        "The GST/HST reclaim tile keeps a running total of the GST/HST and, where it applies, the QST on your receipts, while PST is flagged separately as non-refundable.",
         "If you are registered, the GST/HST returns worksheet fills line 106 from your receipts; you enter your sales and the tax you collected, and it adds the QST lines when QST applies. It does not file anything with the CRA or Revenu Québec.",
         "The Tax calendar shows your CRA deadlines for the next 12 months, based on your GST/HST filing frequency and instalments.",
         "Export your records, or a finished return worksheet, as a PDF or CSV for your accountant.",

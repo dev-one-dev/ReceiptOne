@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Header } from "@/components/site/Header";
+import { HERO_TOP } from "@/components/site/hero-top";
 import { Footer } from "@/components/site/Footer";
 import { getServerNow } from "@/lib/server-time.functions";
 import { ContactForm } from "@/components/site/ContactForm";
@@ -41,7 +42,7 @@ function FrenchContactPage() {
       <Header />
 
       {/* Hero */}
-      <section className="pt-24 pb-4 text-center">
+      <section className={`${HERO_TOP} pb-4 text-center`}>
         <div className="mx-auto max-w-[760px] px-4 sm:px-6 lg:px-0">
           <p className="eyebrow">Nous joindre</p>
           <h1 className="mt-3 text-ink">Écrivez-nous</h1>

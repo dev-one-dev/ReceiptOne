@@ -126,7 +126,7 @@ const FR_FEATURES: Feature[] = [
     img: mileage640,
     srcSet: MILEAGE_SRCSET,
     illustration: true,
-    alt: "Carte du kilométrage de ReceiptOne avec un trajet GPS, 4 091,2 kilomètres professionnels et une utilisation professionnelle de 34,1 %",
+    alt: "Carte du kilométrage de ReceiptOne avec un trajet GPS, 4 091,2 kilomètres professionnels et une utilisation professionnelle de 34,1\u00a0%",
   },
   {
     label: "Bureau à domicile",
@@ -135,7 +135,7 @@ const FR_FEATURES: Feature[] = [
     img: homeOffice640,
     srcSet: HOME_OFFICE_SRCSET,
     illustration: true,
-    alt: "Calcul du bureau à domicile dans ReceiptOne avec une déduction de 4 320 $ CA à la ligne 9945 du T2125 et un pourcentage d'utilisation professionnelle de 14,12 %",
+    alt: "Calcul du bureau à domicile dans ReceiptOne avec une déduction de 4 320\u00a0$ CA à la ligne 9945 du T2125 et un pourcentage d'utilisation professionnelle de 14,12\u00a0%",
   },
 ];
 
@@ -221,6 +221,9 @@ export function InfoCards({ region = "ca" }: { region?: "ca" | "us" }) {
 
 /** The Canadian "Mileage" card, also shown on /ca/drivers. */
 export const CA_MILEAGE_FEATURE: Feature = CA_FEATURES.find((f) => f.label === "Mileage")!;
+
+/** Its French copy, on /fr/chauffeurs. */
+export const FR_MILEAGE_FEATURE: Feature = FR_FEATURES.find((f) => f.label === "Kilométrage")!;
 
 /** One feature card: eyebrow, h3 and copy beside a phone mockup. */
 export function FeatureCard({

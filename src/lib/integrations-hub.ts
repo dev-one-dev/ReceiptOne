@@ -212,7 +212,7 @@ const FR: HubCopy = {
     h2: "Ajoutez des reçus à partir de Telegram",
     card: {
       name: "Telegram",
-      text: "Envoyez la photo d'un reçu, une image ou un PDF au robot ReceiptOne : il lit le reçu, l'enregistre dans votre compte et vous répond avec le commerçant, le montant et la date.",
+      text: "Envoyez la photo d'un reçu, une image ou un PDF au robot ReceiptOne\u00a0: il lit le reçu, l'enregistre dans votre compte et vous répond avec le commerçant, le montant et la date.",
       facts: [
         "Connexion par code QR dans Intégrations",
         "Questions à l'assistant et rapport fiscal",
@@ -226,8 +226,8 @@ const FR: HubCopy = {
     eyebrow: "Fonctionnement",
     h2: "Comment fonctionne l'envoi",
     items: [
-      "Un seul sens : les reçus vont de ReceiptOne vers votre logiciel comptable. Vos transactions de ce logiciel ne sont pas importées dans ReceiptOne.",
-      "Vous-même ou automatiquement : envoyez vos reçus à partir de la liste quand vous voulez, ou activez l'envoi automatique, désactivé tant que vous ne l'activez pas.",
+      "Un seul sens\u00a0: les reçus vont de ReceiptOne vers votre logiciel comptable. Vos transactions de ce logiciel ne sont pas importées dans ReceiptOne.",
+      "Vous-même ou automatiquement\u00a0: envoyez vos reçus à partir de la liste quand vous voulez, ou activez l'envoi automatique, désactivé tant que vous ne l'activez pas.",
       "Reçus d'entreprise seulement par défaut. QuickBooks Online ne reçoit jamais de reçus personnels; pour Xero et FreshBooks, vous pouvez désactiver ce réglage.",
       "Modifier un reçu envoyé met à jour la même écriture. Supprimer un reçu dans ReceiptOne ne le retire pas de vos livres.",
       "La connexion et l'envoi nécessitent un essai ou un abonnement ReceiptOne actif. Ce qui est déjà envoyé reste dans vos livres.",

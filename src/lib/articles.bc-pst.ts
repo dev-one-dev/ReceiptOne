@@ -18,7 +18,8 @@ const BC = "https://www2.gov.bc.ca";
 const PST = `${BC}/gov/content/taxes/sales-taxes/pst`;
 const PUB = `${BC}/assets/gov/taxes/sales-taxes/publications`;
 const RPC = `${PST}/charge-collect/pst-real-property-contractors`;
-const CRA = "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses";
+const CRA =
+  "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses";
 
 const SRC = {
   pst: { label: "B.C. provincial sales tax (PST)", href: PST },
@@ -92,7 +93,7 @@ export const BC_PST_ARTICLES: Article[] = [
       "When a B.C. freelancer, contractor or driver must register for PST, the small seller test, taxable services, PST on business purchases and eTaxBC filing.",
     category: "GST / HST",
     publishedAt: "2026-11-16",
-    updatedAt: "2026-11-16",
+    updatedAt: "2026-12-29",
     image: {
       path: "/articles/bc-pst-self-employed.webp",
       width: 1280,
@@ -111,7 +112,7 @@ export const BC_PST_ARTICLES: Article[] = [
     receiptOneHelps: {
       items: [
         "Photograph a paper receipt or upload a photo or PDF, and ReceiptOne reads the merchant, date, total and the GST/HST and PST amounts for you to check.",
-        "Estimated refundable taxes keeps a running total of the GST/HST on your receipts, while PST is flagged separately as non-refundable.",
+        "The GST/HST reclaim tile keeps a running total of the GST/HST on your receipts, while PST is flagged separately as non-refundable.",
         "If you are registered for GST/HST, the GST/HST returns worksheet fills line 106 from your receipts; you enter your sales and the tax you collected. It does not file anything with the CRA.",
         "The Tax calendar shows your CRA deadlines for the next 12 months, based on your GST/HST filing frequency and instalments.",
         "Export your records as a PDF or CSV for your accountant.",
@@ -238,7 +239,7 @@ export const BC_PST_ARTICLES: Article[] = [
       },
       {
         type: "p",
-        text: "B.C.'s PST pages, last updated September 21, 2026, state: \"the expansion of PST to accounting, architectural, engineering, geoscience, non-residential real estate and security services is paused.\" Budget 2026 had set the expansion for October 1, 2026. B.C. adds that if you registered for a PST account, you should cancel it through eTaxBC or by phone.",
+        text: 'B.C.\'s PST pages, last updated September 21, 2026, state: "the expansion of PST to accounting, architectural, engineering, geoscience, non-residential real estate and security services is paused." Budget 2026 had set the expansion for October 1, 2026. B.C. adds that if you registered for a PST account, you should cancel it through eTaxBC or by phone.',
       },
       {
         type: "h2",
@@ -246,7 +247,7 @@ export const BC_PST_ARTICLES: Article[] = [
       },
       {
         type: "p",
-        text: "In the words of B.C.'s small business guide: \"Unlike the GST/HST, there are no PST input tax credits provided on goods purchased by a business.\" You are the end user of taxable goods you buy or lease for your business, so PST is payable unless an exemption applies, such as goods bought for resale.",
+        text: 'In the words of B.C.\'s small business guide: "Unlike the GST/HST, there are no PST input tax credits provided on goods purchased by a business." You are the end user of taxable goods you buy or lease for your business, so PST is payable unless an exemption applies, such as goods bought for resale.',
       },
       {
         type: "p",

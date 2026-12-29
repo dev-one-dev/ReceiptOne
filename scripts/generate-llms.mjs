@@ -15,13 +15,13 @@ const OUTPUT = "public/llms.txt";
 
 const { regions, appStore, playStore, trialDays, usArticlesIndexable, usSiteEnabled } =
   await loadTs(`
-  import { getPlans, getPlanFeatures, TRIAL_DAYS } from "@/lib/pricing";
+  import { CA_FEATURES_SCHEMA, getPlans, getPlanFeatures, TRIAL_DAYS } from "@/lib/pricing";
   import { US_ARTICLES_INDEX_INDEXABLE } from "@/lib/articles.us";
   import { US_SITE_ENABLED } from "@/lib/us-site";
   import { APP_STORE_URL, PLAY_STORE_URL } from "@/lib/stores";
   const region = (r) => ({
     plans: getPlans(r).map((p) => ({ name: p.name, price: p.currency + " " + p.price, period: p.period })),
-    features: getPlanFeatures(r),
+    features: r === "ca" ? CA_FEATURES_SCHEMA : getPlanFeatures(r),
   });
   export const regions = { ca: region("ca"), us: region("us") };
   export const appStore = APP_STORE_URL;

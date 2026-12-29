@@ -24,7 +24,7 @@ import { TRIAL_DAYS } from "@/lib/pricing";
  */
 
 /** Content date: WebPage dateModified and the sitemap lastmod. */
-export const QBO_UPDATED = "2026-12-23";
+export const QBO_UPDATED = "2026-12-29";
 
 export const QBO_PATHS: Record<Lang, string> = {
   en: "/ca/integrations/quickbooks",
@@ -34,11 +34,11 @@ export const QBO_PATHS: Record<Lang, string> = {
 export const QBO_SEO: Record<Lang, { title: string; description: string }> = {
   en: {
     title: "Receipt Scanner for QuickBooks Online, Canada | ReceiptOne",
-    description: `Scan a receipt and ReceiptOne books it in QuickBooks Online as an expense, photo attached, GST/HST/QST on the right tax code. ${TRIAL_DAYS} days free.`,
+    description: `Scan a receipt and ReceiptOne books it in QuickBooks Online as an expense or bill, photo attached, GST/HST/QST on the right tax code. ${TRIAL_DAYS} days free.`,
   },
   fr: {
     title: "Numériseur de reçus pour QuickBooks Online | ReceiptOne",
-    description: `Numérisez un reçu et ReceiptOne l'inscrit dans QuickBooks Online comme dépense, photo jointe, TPS/TVH/TVQ sous le bon code de taxe. ${TRIAL_DAYS} jours gratuits.`,
+    description: `Numérisez un reçu et ReceiptOne l'inscrit dans QuickBooks Online (dépense ou facture à payer), photo jointe, TPS/TVH/TVQ au bon code. ${TRIAL_DAYS} jours gratuits.`,
   },
 };
 
@@ -129,11 +129,11 @@ const EN: QboCopy = {
         },
         {
           type: "p",
-          text: "Automatic sync is off until you turn it on. Once it is on, new and changed receipts are sent within about 15 minutes. Receipts from before you turned it on are sent from the list.",
+          text: "Automatic sending is off until you turn it on. In the settings it is called Automatic sync. Once it is on, new and changed receipts are sent within about 15 minutes. Receipts from before you turned it on are sent from the list.",
         },
         {
           type: "p",
-          text: "Editing a receipt that is already in QuickBooks updates the same entry, never a second copy. Deleting a receipt in ReceiptOne does not delete it in QuickBooks: your books are not changed because a receipt was removed. If you disconnect, receipts stop going out and the expenses already in QuickBooks stay there.",
+          text: "Editing a receipt that is already in QuickBooks updates the same entry, never a second copy. Deleting a receipt in ReceiptOne does not delete it in QuickBooks: your books are not changed because a receipt was removed. If you disconnect, receipts stop going out and the expenses and bills already in QuickBooks stay there.",
         },
       ],
     },
@@ -148,7 +148,7 @@ const EN: QboCopy = {
             "Choose Connect to QuickBooks and sign in to your Intuit account.",
             "Pick the QuickBooks company and allow access. ReceiptOne then reads the company's accounts, tax codes and vendors.",
             "Choose the card payment account, the cash payment account if you want cash receipts sent, and the default expense account. Link categories to their own accounts if you like, and choose Expense or Bill.",
-            "Send your receipts from the list, or turn on automatic sync.",
+            "Send your receipts from the list, or turn on automatic sending.",
           ],
         },
       ],
@@ -183,7 +183,7 @@ const EN: QboCopy = {
       },
       {
         q: "Can receipts be sent to QuickBooks automatically?",
-        a: "Yes, once you turn on automatic sync; it is off until you do. New and changed receipts are then sent within about 15 minutes. Editing a sent receipt updates the same entry in QuickBooks; deleting a receipt in ReceiptOne does not delete it from your books.",
+        a: "Yes, once you turn on automatic sending; it is off until you do. New and changed receipts are then sent within about 15 minutes. Editing a sent receipt updates the same entry in QuickBooks; deleting a receipt in ReceiptOne does not delete it from your books.",
       },
       {
         q: "Does ReceiptOne import my QuickBooks transactions?",
@@ -238,14 +238,14 @@ const FR: QboCopy = {
         {
           type: "ul",
           items: [
-            "Dépense (par défaut) : une dépense payée à partir du compte de carte ou d'espèces que vous avez choisi.",
-            "Facture à payer : une facture au fournisseur du commerçant, inscrite au compte fournisseurs que vous choisissez. L'option « Marquer les factures à payer comme payées » est activée par défaut : chaque facture est payée aussitôt à partir du compte de carte ou d'espèces du reçu. Désactivée, les factures restent ouvertes dans les comptes fournisseurs. Un reçu sans fournisseur part comme dépense.",
-            "Écriture de journal pour les reçus avec taxe récupérable (désactivée par défaut) : un reçu avec TPS, TVH ou TVQ part en écriture de journal qui inscrit le crédit de taxe sur les intrants exact. Les autres reçus partent en dépense ou en facture à payer, selon votre choix.",
+            "Dépense (par défaut)\u00a0: une dépense payée à partir du compte de carte ou d'espèces que vous avez choisi.",
+            "Facture à payer\u00a0: une facture au fournisseur du commerçant, inscrite au compte fournisseurs que vous choisissez. L'option «\u00a0Marquer les factures à payer comme payées\u00a0» est activée par défaut\u00a0: chaque facture est payée aussitôt à partir du compte de carte ou d'espèces du reçu. Désactivée, les factures restent ouvertes dans les comptes fournisseurs. Un reçu sans fournisseur part comme dépense.",
+            "Écriture de journal pour les reçus avec taxe récupérable (désactivée par défaut)\u00a0: un reçu avec TPS, TVH ou TVQ part en écriture de journal qui inscrit le crédit de taxe sur les intrants exact. Les autres reçus partent en dépense ou en facture à payer, selon votre choix.",
           ],
         },
         {
           type: "p",
-          text: "Chaque document porte l'image ou le PDF du reçu en pièce jointe, pour que la preuve soit à côté de l'écriture dans vos livres. Vous choisissez une seule fois où les reçus sont comptabilisés : le compte d'où sont payés les paiements par carte, celui des paiements en espèces (facultatif; sans lui, un reçu payé comptant n'est pas envoyé) et un compte de dépenses par défaut. Chaque catégorie de reçu peut avoir son propre compte QuickBooks; une catégorie sans compte utilise le compte par défaut.",
+          text: "Chaque document porte l'image ou le PDF du reçu en pièce jointe, pour que la preuve soit à côté de l'écriture dans vos livres. Vous choisissez une seule fois où les reçus sont comptabilisés\u00a0: le compte d'où sont payés les paiements par carte, celui des paiements en espèces (facultatif; sans lui, un reçu payé comptant n'est pas envoyé) et un compte de dépenses par défaut. Chaque catégorie de reçu peut avoir son propre compte QuickBooks; une catégorie sans compte utilise le compte par défaut.",
         },
       ],
     },
@@ -255,7 +255,7 @@ const FR: QboCopy = {
       blocks: [
         {
           type: "p",
-          text: "Avec l'option « Inscrire les taxes de vente avec les codes de taxe QuickBooks » activée, ce qui est le réglage par défaut, la taxe récupérable d'un reçu va sous le code de taxe QuickBooks correspondant et paraît dans vos rapports de taxes. La taxe récupérable, c'est la TPS, la TVH et la TVQ. La TVP est comptée dans le coût, puisqu'elle ne se récupère pas comme crédit de taxe sur les intrants. Un reçu de la Colombie-Britannique avec TPS et TVP utilise le code de la TPS, la TVP étant comprise dans le montant de la dépense.",
+          text: "Avec l'option «\u00a0Inscrire les taxes de vente avec les codes de taxe QuickBooks\u00a0» activée, ce qui est le réglage par défaut, la taxe récupérable d'un reçu va sous le code de taxe QuickBooks correspondant et paraît dans vos rapports de taxes. La taxe récupérable, c'est la TPS, la TVH et la TVQ. La TVP est comptée dans le coût, puisqu'elle ne se récupère pas comme crédit de taxe sur les intrants. Un reçu de la Colombie-Britannique avec TPS et TVP utilise le code de la TPS, la TVP étant comprise dans le montant de la dépense.",
         },
         {
           type: "p",
@@ -274,14 +274,14 @@ const FR: QboCopy = {
         {
           type: "ul",
           items: [
-            "Comptes : votre plan comptable, pour les comptes de paiement, de dépenses et fournisseurs. Vous pouvez aussi ajouter des comptes de dépenses QuickBooks comme catégories ReceiptOne, chacune déjà liée à son compte.",
-            "Fournisseurs : importés à la connexion et quand vous actualisez les listes. Un commerçant est associé à un fournisseur par son nom, ou vous l'associez vous-même à un fournisseur existant.",
-            "Codes de taxe : lus à la connexion, quand vous actualisez les listes, puis chaque semaine.",
+            "Comptes\u00a0: votre plan comptable, pour les comptes de paiement, de dépenses et fournisseurs. Vous pouvez aussi ajouter des comptes de dépenses QuickBooks comme catégories ReceiptOne, chacune déjà liée à son compte.",
+            "Fournisseurs\u00a0: importés à la connexion et quand vous actualisez les listes. Un commerçant est associé à un fournisseur par son nom, ou vous l'associez vous-même à un fournisseur existant.",
+            "Codes de taxe\u00a0: lus à la connexion, quand vous actualisez les listes, puis chaque semaine.",
           ],
         },
         {
           type: "p",
-          text: "Quand un fournisseur ou un compte change dans QuickBooks, Intuit en avise ReceiptOne et les listes se mettent à jour d'elles-mêmes en 15 minutes environ. Vous pouvez aussi les actualiser en tout temps. Les transactions QuickBooks ne sont pas importées : vos dépenses, factures et opérations bancaires dans QuickBooks ne sont pas lues dans ReceiptOne.",
+          text: "Quand un fournisseur ou un compte change dans QuickBooks, Intuit en avise ReceiptOne et les listes se mettent à jour d'elles-mêmes en 15 minutes environ. Vous pouvez aussi les actualiser en tout temps. Les transactions QuickBooks ne sont pas importées\u00a0: vos dépenses, factures et opérations bancaires dans QuickBooks ne sont pas lues dans ReceiptOne.",
         },
       ],
     },
@@ -291,15 +291,15 @@ const FR: QboCopy = {
       blocks: [
         {
           type: "p",
-          text: "Une fois vos reçus numérisés, vous pouvez les envoyer à QuickBooks vous-même : choisissez-les dans la liste de la page de l'intégration, par année, ou ouvrez un reçu et choisissez Envoyer à QuickBooks. Chaque reçu affiche son état : Dans QuickBooks, Modifié depuis l'envoi, ou Non accepté avec la raison.",
+          text: "Une fois vos reçus numérisés, vous pouvez les envoyer à QuickBooks vous-même\u00a0: choisissez-les dans la liste de la page de l'intégration, par année, ou ouvrez un reçu et choisissez Envoyer à QuickBooks. Chaque reçu affiche son état\u00a0: Dans QuickBooks, Modifié depuis l'envoi, ou Non accepté avec la raison.",
         },
         {
           type: "p",
-          text: "La synchronisation automatique reste désactivée tant que vous ne l'activez pas. Une fois activée, les reçus nouveaux et modifiés sont envoyés en 15 minutes environ. Les reçus antérieurs s'envoient à partir de la liste.",
+          text: "L'envoi automatique reste désactivé tant que vous ne l'activez pas. Dans les paramètres, il s'appelle Synchronisation automatique. Une fois activé, les reçus nouveaux et modifiés sont envoyés en 15 minutes environ. Les reçus antérieurs s'envoient à partir de la liste.",
         },
         {
           type: "p",
-          text: "Modifier un reçu déjà dans QuickBooks met à jour la même écriture, jamais une deuxième copie. Supprimer un reçu dans ReceiptOne ne le supprime pas dans QuickBooks : vos livres ne changent pas parce qu'un reçu a été retiré. Si vous vous déconnectez, les reçus cessent de partir et les dépenses déjà dans QuickBooks y restent.",
+          text: "Modifier un reçu déjà dans QuickBooks met à jour la même écriture, jamais une deuxième copie. Supprimer un reçu dans ReceiptOne ne le supprime pas dans QuickBooks\u00a0: vos livres ne changent pas parce qu'un reçu a été retiré. Si vous vous déconnectez, les reçus cessent de partir et les dépenses déjà dans QuickBooks y restent.",
         },
       ],
     },
@@ -314,7 +314,7 @@ const FR: QboCopy = {
             "Choisissez Se connecter à QuickBooks et connectez-vous à votre compte Intuit.",
             "Choisissez l'entreprise QuickBooks et autorisez l'accès. ReceiptOne lit alors les comptes, les codes de taxe et les fournisseurs de l'entreprise.",
             "Choisissez le compte des paiements par carte, celui des paiements en espèces si vous voulez envoyer les reçus payés comptant, et le compte de dépenses par défaut. Liez au besoin des catégories à leur propre compte, puis choisissez Dépense ou Facture à payer.",
-            "Envoyez vos reçus à partir de la liste, ou activez la synchronisation automatique.",
+            "Envoyez vos reçus à partir de la liste, ou activez l'envoi automatique.",
           ],
         },
       ],
@@ -327,7 +327,7 @@ const FR: QboCopy = {
           type: "ul",
           items: [
             "La devise de base de l'entreprise QuickBooks doit être le CAD ou l'USD. Une entreprise dans une autre devise ne peut pas être connectée.",
-            "Reçus d'entreprise seulement : les reçus personnels ne sont jamais envoyés.",
+            "Reçus d'entreprise seulement\u00a0: les reçus personnels ne sont jamais envoyés.",
             "La connexion et l'envoi nécessitent un essai ou un abonnement ReceiptOne actif. La déconnexion fonctionne toujours.",
             "Un reçu daté dans une période fermée dans QuickBooks n'est pas accepté, et un fichier de reçu de plus de 20 Mo est envoyé sans sa pièce jointe.",
           ],
@@ -349,7 +349,7 @@ const FR: QboCopy = {
       },
       {
         q: "Les reçus peuvent-ils être envoyés automatiquement à QuickBooks?",
-        a: "Oui, une fois la synchronisation automatique activée; elle reste désactivée tant que vous ne l'activez pas. Les reçus nouveaux et modifiés partent alors en 15 minutes environ. Modifier un reçu envoyé met à jour la même écriture dans QuickBooks; supprimer un reçu dans ReceiptOne ne le supprime pas de vos livres.",
+        a: "Oui, une fois l'envoi automatique activé; il reste désactivé tant que vous ne l'activez pas. Les reçus nouveaux et modifiés partent alors en 15 minutes environ. Modifier un reçu envoyé met à jour la même écriture dans QuickBooks; supprimer un reçu dans ReceiptOne ne le supprime pas de vos livres.",
       },
       {
         q: "ReceiptOne importe-t-il mes transactions QuickBooks?",

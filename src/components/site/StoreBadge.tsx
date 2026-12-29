@@ -64,10 +64,10 @@ export function StoreBadge({
   // Starts with the visible badge text (WCAG 2.5.3), then names the app.
   const ariaLabel = isApple
     ? fr
-      ? "Télécharger dans l'App Store : ReceiptOne"
+      ? "Télécharger dans l'App Store\u00a0: ReceiptOne"
       : "Download on the App Store: ReceiptOne"
     : fr
-      ? "Disponible sur Google Play : ReceiptOne"
+      ? "Disponible sur Google Play\u00a0: ReceiptOne"
       : "Get it on Google Play: ReceiptOne";
   const transitionClass = variant === "dark" ? "transition-colors" : "transition-opacity";
 

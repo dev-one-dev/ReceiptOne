@@ -177,11 +177,25 @@ const UPDATED_2026_12_23 = new Set([
   "t2125-form-guide-canada",
   "capital-cost-allowance-self-employed-canada",
 ]);
+/** Confirmed 2027 CRA filing dates, and what the app now does (income, odometer readings). */
+const UPDATED_2026_12_29 = new Set([
+  "cra-mileage-rate-canada",
+  "mileage-deduction-canada-freelancers",
+  "t2125-form-guide-canada",
+  "self-employed-tax-deductions-canada",
+  "track-gst-hst-business-expenses",
+  "sales-tax-by-province-self-employed-canada",
+]);
 const frUpdated = (enSlug: string) =>
-  UPDATED_2026_12_23.has(enSlug) ? "2026-12-23" : frDate(enSlug);
+  UPDATED_2026_12_29.has(enSlug)
+    ? "2026-12-29"
+    : UPDATED_2026_12_23.has(enSlug)
+      ? "2026-12-23"
+      : frDate(enSlug);
 /** French pages that translate an English, non-article page (internal links must use them). */
 const FR_TWINS: Record<string, string> = {
   "/ca": "/fr",
+  "/ca/drivers": "/fr/chauffeurs",
   "/ca/tax-deadlines": "/fr/echeances-fiscales",
   "/ca/mileage-log-template": "/fr/modele-registre-kilometrage",
 };
@@ -742,7 +756,7 @@ test("fr articles: sitemap lists the French pages with today's lastmod and their
   const sitemap = readFileSync("public/sitemap.xml", "utf8");
   const entry = (path: string) =>
     sitemap.split("\n").find((l) => l.includes(`<loc>${ORIGIN}${path}</loc>`)) ?? "";
-  assert.ok(entry("/fr/articles").includes("<lastmod>2026-12-22</lastmod>"));
+  assert.ok(entry("/fr/articles").includes("<lastmod>2026-12-29</lastmod>"));
   for (const a of mod.FR_ARTICLES) {
     const fr = entry(`/fr/articles/${a.slug}`);
     const enLine = entry(`/articles/${a.enSlug}`);

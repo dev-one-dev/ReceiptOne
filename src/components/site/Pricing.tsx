@@ -18,6 +18,7 @@ import { ROUTES } from "@/lib/routes";
 import { cn } from "@/lib/utils";
 import {
   CA_FEATURES_FR,
+  SCAN_LIMIT,
   formatPrice,
   formatPriceFr,
   getPlanFeatures,
@@ -96,7 +97,8 @@ type MascotLayout = {
   fit: Record<Plan["id"], MascotFit>;
 };
 const MASCOT_LAYOUT: Record<"ca" | "fr" | "us", MascotLayout> = {
-  // Widest: "Sync with QuickBooks, Xero and FreshBooks", ends at 331px.
+  // Widest: "Send to QuickBooks, Xero and FreshBooks", ends under 331px (measured for
+  // the slightly longer "Sync with ...").
   ca: {
     textCut: 280,
     fit: {
@@ -385,7 +387,7 @@ export function Pricing({ region = "ca" }: { region?: Region }) {
                 of it: 502px of content - 284px, with 2px of slack. Below sm the
                 mascot sits above the divider, so the list uses the full width. */}
             <ul className="flex flex-col gap-2.5 sm:max-w-[calc(100%-286px)] md:max-w-[24rem]">
-              {features.map((f) => (
+              {features.map((f, i) => (
                 <li key={f} className="flex items-start gap-2.5">
                   <span
                     className="mt-0.5 flex size-4 shrink-0 items-center justify-center rounded-pill bg-ink-05"
@@ -393,7 +395,15 @@ export function Pricing({ region = "ca" }: { region?: Region }) {
                   >
                     <CheckIcon />
                   </span>
-                  <span className="font-sans text-sm text-ink-80">{f}</span>
+                  <span className="font-sans text-sm text-ink-80">
+                    {f}
+                    {/* The scan limit, right under "Unlimited receipt scanning". */}
+                    {i === 0 && region !== "us" && (
+                      <span className="block text-label text-ink-60">
+                        {SCAN_LIMIT[fr ? "fr" : "en"]}
+                      </span>
+                    )}
+                  </span>
                 </li>
               ))}
             </ul>

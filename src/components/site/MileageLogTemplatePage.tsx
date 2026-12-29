@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, Download } from "lucide-react";
 import { Header } from "@/components/site/Header";
+import { HERO_TOP } from "@/components/site/hero-top";
 import { Footer } from "@/components/site/Footer";
 import { CorrectionLine } from "@/components/site/CorrectionLine";
 import type { Lang } from "@/lib/locales";
@@ -42,7 +43,7 @@ export function MileageLogTemplatePage({ lang, now }: { lang: Lang; now: string 
       <Header />
 
       {/* Hero + downloads */}
-      <section className="w-full px-4 pt-24 pb-4 sm:px-6 lg:px-8">
+      <section className={`w-full px-4 ${HERO_TOP} pb-4 sm:px-6 lg:px-8`}>
         <div className="mx-auto w-full max-w-[1200px]">
           <div className="max-w-3xl">
             <p className="eyebrow">{t.eyebrow}</p>

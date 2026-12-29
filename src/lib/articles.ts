@@ -696,7 +696,7 @@ export const ARTICLES: Article[] = [
       "A year-round expense system for Canadian freelancers: capture receipts, sort them by T2125 line, reconcile monthly and build a year-end report.",
     category: "Expense Tracking",
     publishedAt: "2026-10-06",
-    updatedAt: "2026-10-06",
+    updatedAt: "2026-12-29",
     image: {
       path: "/articles/expense-tracking-canada-freelancers.webp",
       width: 1280,
@@ -850,7 +850,7 @@ export const ARTICLES: Article[] = [
       },
       {
         type: "p",
-        text: "The deadlines that follow: T4002 set April 30, 2026 for paying any 2025 balance and June 15, 2026 for filing a 2025 return with self-employment income. The same rules put them at April 30 and June 15, 2027 for 2026, but the CRA had not published its dated 2026 calendar when this was written, so confirm before you file. An annual GST/HST filer who is a sole proprietor with a December 31 year-end and business income for the year pays by April 30 and files by June 15.",
+        text: "The deadlines that follow: for 2026, the CRA sets April 30, 2027 for paying any balance and June 15, 2027 for filing a return with self-employment income. An annual GST/HST filer who is a sole proprietor with a December 31 year-end and business income for the year pays by April 30 and files by June 15.",
       },
       {
         type: "h2",
@@ -893,7 +893,7 @@ export const ARTICLES: Article[] = [
       },
       {
         type: "callout",
-        text: "ReceiptOne's year-end export gives you a PDF and a CSV of your organized records: expenses grouped by category, GST/HST totals by type, and a mileage summary. It covers the expense side of this guide, not your income or the GST/HST you collected. You or your accountant use it to fill in T2125; ReceiptOne does not prepare or file the form.",
+        text: "ReceiptOne's year-end export gives you a PDF and a CSV of your organized records: expenses grouped by category, GST/HST totals by type, and a mileage summary. If you enter your gross income for the year, the T2125 report fills in its income line too. The GST/HST you collected goes in the separate GST/HST return worksheet, where you enter it yourself. You or your accountant use the report to fill in T2125; ReceiptOne does not file the form.",
       },
       {
         type: "h2",
@@ -971,7 +971,7 @@ export const ARTICLES: Article[] = [
       "When to register for GST/HST, which rate to charge, input tax credits and receipt tiers, PST and QST, the quick method, and 2026 filing deadlines.",
     category: "GST / HST",
     publishedAt: "2026-10-06",
-    updatedAt: "2026-11-16",
+    updatedAt: "2026-12-29",
     image: {
       path: "/articles/track-gst-hst-business-expenses.webp",
       width: 1280,
@@ -1213,7 +1213,7 @@ export const ARTICLES: Article[] = [
         items: [
           "Monthly and quarterly filers file and pay one month after the end of each period.",
           "Most annual filers file and pay three months after their fiscal year-end.",
-          "A sole proprietor with a December 31 year-end and business income for the year pays by April 30 and files by June 15. The same rules put the 2026 dates at April 30 and June 15, 2027, but the CRA had not published its dated 2026 calendar when this was written, so confirm before you file.",
+          "A sole proprietor with a December 31 year-end and business income for the year pays by April 30 and files by June 15. For 2026, the CRA's dates are April 30 and June 15, 2027.",
           "If your net tax was $3,000 or more in both the previous and current fiscal year, an annual filer pays quarterly instalments, each due one month after the end of a fiscal quarter.",
           "File a return for every period, including a nil return when there is nothing to report.",
           "Returns for periods ending in 2024 and later must be filed electronically, except by charities and selected listed financial institutions; a paper return draws a penalty.",
@@ -1357,7 +1357,7 @@ export const ARTICLES: Article[] = [
       "How self-employed Canadians deduct vehicle costs for 2026: the CRA logbook, Chart A, interest and lease caps, CCA classes 10 and 10.1, and business use.",
     category: "Mileage & Auto",
     publishedAt: "2026-10-06",
-    updatedAt: "2026-12-23",
+    updatedAt: "2026-12-29",
     image: {
       path: "/articles/mileage-deduction-canada-freelancers.webp",
       width: 1280,
@@ -1654,7 +1654,7 @@ export const ARTICLES: Article[] = [
       },
       {
         type: "callout",
-        text: "ReceiptOne records each trip's date and route distance, either recorded by GPS in the mobile app, in the background, once trip tracking is on, or calculated from the start and end addresses you enter, with your note on the purpose. Tag each trip business or personal, and the T2125 report shows business kilometres divided by all the kilometres you've logged in the app. It does not use your odometer readings, so that percentage is only accurate if you log personal trips too. Keep your start- and end-of-year odometer readings yourself.",
+        text: "ReceiptOne records each trip's date and route distance, either recorded by GPS in the mobile app, in the background, once trip tracking is on, or calculated from the start and end addresses you enter, with your note on the purpose. Tag each trip business or personal, and enter each vehicle's start- and end-of-year odometer readings in the web app under Mileage → Vehicles. The T2125 report then divides your business kilometres by the total kilometres from those readings.",
       },
       {
         type: "h2",
@@ -1662,7 +1662,11 @@ export const ARTICLES: Article[] = [
       },
       {
         type: "p",
-        text: "Self-employed individuals file by June 15, but any balance owing is due by April 30. For 2025 returns those dates were April 30 and June 15, 2026. The same rules put them at April 30 and June 15, 2027 for 2026, but the CRA had not published its dated 2026 calendar when this was written, so confirm before you file.",
+        text: "Self-employed individuals file by June 15, but any balance owing is due by April 30. For 2026 returns, the CRA's dates are April 30 and June 15, 2027.",
+        link: {
+          label: "CRA: 2027 tax deadlines for the self-employed",
+          href: "https://www.canada.ca/en/services/taxes/resources-for-small-and-medium-businesses/2026-tax-deadlines-canadian-businesses-self-employed-individuals.html",
+        },
       },
       {
         type: "p",
@@ -2075,7 +2079,7 @@ export const ARTICLES: Article[] = [
       "How self-employed Canadians are taxed in 2026: registering, what T2125 is for, CPP rates and maximums, instalments and the filing and payment deadlines.",
     category: "Tax Fundamentals",
     publishedAt: "2026-05-10",
-    updatedAt: "2026-10-06",
+    updatedAt: "2026-12-29",
     image: {
       path: "/articles/freelancer-taxes-canada-guide.webp",
       width: 1280,
@@ -2237,7 +2241,11 @@ export const ARTICLES: Article[] = [
       },
       {
         type: "p",
-        text: "For 2025 returns, T4002 set April 30, 2026 for paying any balance and June 15, 2026 for filing a return with self-employment income. The same rules put them at April 30 and June 15, 2027 for 2026, but the CRA had not published its dated 2026 calendar when this was written, so confirm before you file.",
+        text: "For the 2026 tax year, the CRA sets April 30, 2027 for paying any balance and June 15, 2027 for filing a return with self-employment income.",
+        link: {
+          label: "CRA: 2027 tax deadlines for the self-employed",
+          href: "https://www.canada.ca/en/services/taxes/resources-for-small-and-medium-businesses/2026-tax-deadlines-canadian-businesses-self-employed-individuals.html",
+        },
       },
       {
         type: "table",
@@ -2245,8 +2253,8 @@ export const ARTICLES: Article[] = [
         headers: ["Date", "What is due"],
         rows: [
           ["March 15, June 15, September 15 and December 15, 2026", "Instalments, if you have to pay them"],
-          ["April 30, 2027 (confirm)", "Any balance owing for 2026"],
-          ["June 15, 2027 (confirm)", "Your 2026 return, with Form T2125 and Schedule 8"],
+          ["April 30, 2027", "Any balance owing for 2026"],
+          ["June 15, 2027", "Your 2026 return, with Form T2125 and Schedule 8"],
         ],
       },
       {
@@ -2280,7 +2288,7 @@ export const ARTICLES: Article[] = [
       {
         type: "faq",
         q: "Is June 15 the deadline to pay?",
-        a: "No. June 15 is the filing deadline for self-employed people; any balance owing is due by April 30. For 2026 returns the same rules put those dates at April 30 and June 15, 2027, but confirm them once the CRA publishes its 2026 calendar.",
+        a: "No. June 15 is the filing deadline for self-employed people; any balance owing is due by April 30. For 2026 returns, the CRA's dates are April 30 and June 15, 2027.",
       },
       {
         type: "sources",
@@ -2344,7 +2352,7 @@ export const ARTICLES: Article[] = [
       "What a sole proprietor can deduct in 2026: the reasonableness and business-part tests, T2125 expense lines, the 50% meals limit and client reimbursements.",
     category: "Tax Deductions",
     publishedAt: "2026-10-06",
-    updatedAt: "2026-10-06",
+    updatedAt: "2026-12-29",
     image: {
       path: "/articles/self-employed-tax-deductions-canada.webp",
       width: 1280,
@@ -2583,7 +2591,7 @@ export const ARTICLES: Article[] = [
       },
       {
         type: "callout",
-        text: "Deadlines for 2026 returns: self-employed individuals file by June 15, and any balance owing is due April 30. The same rules put them at April 30 and June 15, 2027 for 2026 returns, but the CRA had not published its dated 2026 calendar when this was written, so confirm before you file.",
+        text: "Deadlines for 2026 returns: self-employed individuals file by June 15, and any balance owing is due April 30. For 2026 returns, the CRA's dates are April 30 and June 15, 2027.",
       },
       {
         type: "h2",
@@ -2931,7 +2939,7 @@ export const ARTICLES: Article[] = [
       "A line-by-line guide to CRA Form T2125 for 2026: income, cost of goods sold, each expense line, business-use-of-home, CCA and the vehicle charts.",
     category: "Tax Fundamentals",
     publishedAt: "2026-10-05",
-    updatedAt: "2026-12-23",
+    updatedAt: "2026-12-29",
     image: {
       path: "/articles/t2125-form-guide-canada.webp",
       width: 1280,
@@ -3082,7 +3090,7 @@ export const ARTICLES: Article[] = [
       },
       {
         type: "callout",
-        text: "ReceiptOne's year-end export gives you a PDF and a CSV of your organized records: expenses grouped by category, GST/HST totals by type, and a mileage summary. You or your accountant use it to fill in Part 4. It does not cover your income, and ReceiptOne does not prepare or file T2125.",
+        text: "ReceiptOne's year-end export gives you a PDF and a CSV of your organized records: expenses grouped by category, GST/HST totals by type, and a mileage summary. You or your accountant use it to fill in Part 4. Enter your gross income for the year and the T2125 report fills in line 8299 too. It does not track individual sales, and ReceiptOne does not file T2125.",
       },
       {
         type: "h2",
@@ -3187,7 +3195,7 @@ export const ARTICLES: Article[] = [
       {
         type: "faq",
         q: "When is my 2026 T2125 due?",
-        a: "It goes in with your return. For 2025 returns, T4002 sets a June 15, 2026 filing date for self-employed people, with any balance owing due April 30. The same rules put them at April 30 and June 15, 2027 for 2026 returns, but the CRA had not published its dated 2026 calendar when this was written, so confirm before you file.",
+        a: "It goes in with your return. For 2025 returns, T4002 sets a June 15, 2026 filing date for self-employed people, with any balance owing due April 30. For 2026 returns, the CRA's dates are April 30 and June 15, 2027.",
       },
       {
         type: "faq",
@@ -3232,7 +3240,7 @@ export const ARTICLES: Article[] = [
       "Six receipt apps compared for self-employed Canadians in 2026: prices, free tiers, GST/HST/PST capture, mileage and CRA-ready exports.",
     category: "Tools & Apps",
     publishedAt: "2026-10-05",
-    updatedAt: "2026-12-21",
+    updatedAt: "2026-12-29",
     image: {
       path: "/articles/receipt-scanner-apps-canada-comparison.webp",
       width: 1280,
@@ -3327,7 +3335,7 @@ export const ARTICLES: Article[] = [
           ],
           [
             "ReceiptOne",
-            `${RECEIPTONE_CA_PRICES}; unlimited receipts`,
+            `${RECEIPTONE_CA_PRICES}; unlimited receipts (up to 300 scans a day)`,
             "No; 7-day free trial",
             "Yes: labels each tax line GST, HST, PST or QST; editable",
             "Automatic GPS tracking in the mobile app, in the background once trip tracking is on, or enter start and end addresses; distance calculated",
@@ -3418,7 +3426,7 @@ export const ARTICLES: Article[] = [
       },
       {
         type: "p",
-        text: "ReceiptOne reads the merchant, date, total and tax lines from a receipt photo or PDF, labels each tax line GST, HST, PST or QST, and splits the tax by your province's rates when a receipt shows only a total. You can correct anything it reads wrongly. Mileage, home office and receipts sit in one app, and exports come as PDF and CSV, including a T2125 report. It can also send receipts to QuickBooks Online, Xero or FreshBooks. Receipt scanning is unlimited on every plan.",
+        text: "ReceiptOne reads the merchant, date, total and tax lines from a receipt photo or PDF, labels each tax line GST, HST, PST or QST, and splits the tax by your province's rates when a receipt shows only a total. You can correct anything it reads wrongly. Mileage, home office and receipts sit in one app, and exports come as PDF and CSV, including a T2125 report. It can also send receipts to QuickBooks Online, Xero or FreshBooks. Receipt scanning is unlimited on every plan, up to 300 scans a day and 120 an hour.",
       },
       {
         type: "p",
@@ -3466,7 +3474,7 @@ export const ARTICLES: Article[] = [
       "QuickBooks Lite vs ReceiptOne for self-employed Canadians in 2026: prices in CAD, invoicing, bank sync, mileage, GST/HST/PST and exports.",
     category: "Tools & Apps",
     publishedAt: "2026-10-05",
-    updatedAt: "2026-12-21",
+    updatedAt: "2026-12-29",
     image: {
       path: "/articles/quickbooks-vs-receiptone-canada.webp",
       width: 1280,
@@ -3491,7 +3499,7 @@ export const ARTICLES: Article[] = [
     body: [
       {
         type: "p",
-        text: "The short answer: QuickBooks Lite is bookkeeping software. It sends invoices, pulls in your bank transactions, and tracks income and expenses together, so it suits a freelancer who bills clients and wants one set of books. ReceiptOne is a receipt and expense app. It captures receipts, separates the sales tax on each one, keeps a mileage log, and exports the totals, so it suits a sole proprietor whose main job at tax time is getting expenses in order for Form T2125 or for an accountant. They overlap on receipts and mileage, and they differ on almost everything else. They also work together: ReceiptOne can send your receipts to QuickBooks Online as expenses, so you can capture receipts in one and keep the books in the other.",
+        text: "The short answer: QuickBooks Lite is bookkeeping software. It sends invoices, pulls in your bank transactions, and tracks income and expenses together, so it suits a freelancer who bills clients and wants one set of books. ReceiptOne is a receipt and expense app. It captures receipts, separates the sales tax on each one, keeps a mileage log, and exports the totals, so it suits a sole proprietor whose main job at tax time is getting expenses in order for Form T2125 or for an accountant. They overlap on receipts and mileage, and they differ on almost everything else. They also work together: ReceiptOne can send your receipts to QuickBooks Online as expenses or bills, so you can capture receipts in one and keep the books in the other.",
       },
       {
         type: "p",
@@ -3527,12 +3535,12 @@ export const ARTICLES: Article[] = [
           [
             "What it does",
             "Bookkeeping for one person: income, expenses, invoices, bank transactions, reconciliation, balance sheet",
-            "Expense records only: receipts, sales tax per receipt, mileage, home office",
+            "Expense records: receipts, sales tax per receipt, mileage, home office, and an estimate of depreciation. You can also enter your gross income for the year",
           ],
           [
             "Users",
             "1 user, no accountant access",
-            "One account; you share exports with your accountant",
+            "One account, plus free read-only access for your accountant",
           ],
           [
             "Invoicing",
@@ -3547,7 +3555,7 @@ export const ARTICLES: Article[] = [
           [
             "Accounting software",
             "Is the accounting software",
-            "Sends receipts to QuickBooks Online, Xero or FreshBooks as expenses, with the receipt file attached",
+            "Sends receipts, with the file attached, to QuickBooks Online (expense or bill), Xero (Spend Money or bill) or FreshBooks (expense)",
           ],
           [
             "Mileage",
@@ -3557,12 +3565,12 @@ export const ARTICLES: Article[] = [
           [
             "Sales tax",
             "GST, HST and PST calculated and tracked on sales; tax centre",
-            "GST, HST, PST or QST labelled on each expense receipt and editable; tax you collect is not tracked",
+            "GST, HST, PST or QST labelled on each expense receipt and editable. A GST/HST return worksheet fills in input tax credits from your receipts; you enter your sales and the tax you collected",
           ],
           [
             "Receipts",
             "Photo upload, matched to bank transactions",
-            "Camera, photo or PDF upload, our Telegram bot, or e-mail forwarding to your own receipt address; unlimited",
+            "Camera, photo or PDF upload, our Telegram bot, or e-mail forwarding to your own receipt address; unlimited, up to 300 scans a day",
           ],
           [
             "Reports and exports",
@@ -3586,7 +3594,7 @@ export const ARTICLES: Article[] = [
       },
       {
         type: "p",
-        text: "Neither product files your return. QuickBooks' pages do not say it produces a T2125, and ReceiptOne's T2125 report is a summary of your expenses by category that you or your accountant copy into the form; it does not prepare or file it.",
+        text: "Neither product files your return. QuickBooks' pages do not say it produces a T2125, and ReceiptOne's T2125 report is laid out like the form, with your expenses by line and the gross income you enter. You or your accountant copy it into the form; ReceiptOne does not file it.",
       },
       {
         type: "h2",
@@ -3599,16 +3607,16 @@ export const ARTICLES: Article[] = [
       {
         type: "ul",
         items: [
-          "An accounting ledger. Lite gives you a preset chart of accounts, account reconciliation and a balance sheet. ReceiptOne has categories for expenses but no ledger, no reconciliation and no balance sheet.",
+          "An accounting ledger. Lite gives you a preset chart of accounts, account reconciliation and a balance sheet. ReceiptOne has categories for expenses but no ledger and no balance sheet. Its bank reconciliation only matches statement lines to receipts; it does not reconcile account balances.",
           "Invoicing. Lite sends unlimited invoices and estimates and lets clients pay by card or bank transfer. ReceiptOne does not invoice.",
           "Bank feeds. Lite connects up to two bank accounts, imports transactions and matches receipt photos to them. ReceiptOne has no live bank feed. You can upload a bank or card statement and it matches the lines to your receipts, which also shows the charges that have no receipt yet, but you upload each statement yourself.",
-          "Income tracking. Lite records what you earn alongside what you spend, so its profit and loss report shows your net business income. ReceiptOne tracks expenses only: no income, and no GST/HST you collect from clients.",
-          "Sales tax on what you sell. Lite calculates GST, HST and PST on your invoices and tracks it in a tax centre. If you are registered for GST/HST, you need a record of the tax you collect as well as the tax you paid, and ReceiptOne only covers the second half.",
+          "Income tracking. Lite records what you earn alongside what you spend, so its profit and loss report shows your net business income. ReceiptOne does not track income as it comes in: you enter one gross income figure for the year, and it uses it in the T2125 report and for the home office limit.",
+          "Sales tax on what you sell. Lite calculates GST, HST and PST on your invoices and tracks it in a tax centre. If you are registered for GST/HST, you need a record of the tax you collect as well as the tax you paid. ReceiptOne adds up the second half from your receipts. For the first, its GST/HST return worksheet has a place to enter your sales and the tax you collected, but it does not record them sale by sale.",
         ],
       },
       {
         type: "p",
-        text: "If you invoice clients, file GST/HST returns, or want your income and expenses to reconcile against your bank, those features are the reason to pick bookkeeping software. ReceiptOne does not replace it.",
+        text: "If you invoice clients, want each sale and its GST/HST recorded for you, or want your income and expenses to reconcile against your bank, those features are the reason to pick bookkeeping software. ReceiptOne does not replace it.",
       },
       {
         type: "h2",
@@ -3621,7 +3629,7 @@ export const ARTICLES: Article[] = [
       {
         type: "ul",
         items: [
-          "Receipt capture. Photograph a receipt or upload a photo or PDF, and ReceiptOne reads the merchant, date, total and tax lines. Scanning is unlimited on every plan. You do not need a bank connection for a receipt to be recorded.",
+          "Receipt capture. Photograph a receipt or upload a photo or PDF, and ReceiptOne reads the merchant, date, total and tax lines. Scanning is unlimited on every plan, up to 300 scans a day and 120 an hour. You do not need a bank connection for a receipt to be recorded.",
           "GST/HST/PST per receipt. Each tax line on a receipt is labelled GST, HST, PST or QST, and when a receipt shows only a total, ReceiptOne splits the tax using your province's rates. You can correct anything it reads wrongly. Lite's pages describe sales tax tracking but do not say whether it reads the tax lines from a receipt photo.",
           "Mileage logbook. Turn on trip tracking once and the mobile app records your trips by GPS in the background, or enter a trip's start and end addresses and ReceiptOne works out the distance. Either way it builds a log with dates, distances and purposes.",
           "Expense export. A PDF and a CSV of your expenses by category, plus mileage and home office, ready to hand to an accountant or to use when you fill T2125. There is no ledger to learn first.",
@@ -3629,7 +3637,7 @@ export const ARTICLES: Article[] = [
       },
       {
         type: "p",
-        text: "What ReceiptOne will not do: it has no live bank feed (you upload statements instead, and it matches them to your receipts), no income tracking, no invoicing, and no free plan, only a 7-day trial.",
+        text: "What ReceiptOne will not do: it has no live bank feed (you upload statements instead, and it matches them to your receipts), no sale-by-sale income tracking (only the year's gross income, which you enter), no invoicing, and no free plan, only a 7-day trial.",
       },
       {
         type: "h2",
@@ -3643,7 +3651,7 @@ export const ARTICLES: Article[] = [
         type: "ul",
         items: [
           "You invoice clients and want income, expenses and bank in one place: QuickBooks Lite. Remember Lite has no accountant access, so if someone else does your books, check whether you need a higher QuickBooks plan.",
-          "You are registered for GST/HST and file returns yourself: you need a record of the tax you collect. QuickBooks tracks it; ReceiptOne does not.",
+          "You are registered for GST/HST and file returns yourself: you need a record of the tax you collect. QuickBooks tracks it on each invoice. In ReceiptOne you enter your sales and the tax you collected in the GST/HST return worksheet, which fills in your input tax credits from your receipts. You file the return yourself either way.",
           "You mostly need receipts, sales tax on purchases and a mileage log for T2125 or for your accountant: ReceiptOne asks less of you and has no ledger to maintain.",
           "You drive a lot and want trips recorded for you: Lite says it tracks kilometres automatically, and ReceiptOne's mobile app records trips by GPS in the background once trip tracking is on.",
           "Your clients pay you through a platform that already gives you an income summary: an expense app may be all you are missing.",
@@ -3659,7 +3667,7 @@ export const ARTICLES: Article[] = [
       },
       {
         type: "p",
-        text: "Connect QuickBooks Online under Integrations in the ReceiptOne web app. Each receipt goes to QuickBooks as an expense with the receipt image or PDF attached. Recoverable GST, HST and QST go on the matching QuickBooks tax code, and PST is booked as part of the cost. Your QuickBooks expense accounts can become ReceiptOne categories, and merchants are matched to your QuickBooks vendors. Receipts marked personal are not sent. You send receipts yourself, or turn on automatic sync and new and changed receipts go out every 15 minutes. Editing a receipt updates the same expense in QuickBooks; deleting a receipt in ReceiptOne does not delete it from your books.",
+        text: "Connect QuickBooks Online under Integrations in the ReceiptOne web app. Each receipt goes to QuickBooks as an expense or a bill, whichever you choose, with the receipt image or PDF attached. Recoverable GST, HST and QST go on the matching QuickBooks tax code, and PST is booked as part of the cost. Your QuickBooks expense accounts can become ReceiptOne categories, and merchants are matched to your QuickBooks vendors. Receipts marked personal are not sent. You send receipts yourself, or turn on automatic sending and new and changed receipts go out every 15 minutes. Editing a receipt updates the same entry in QuickBooks; deleting a receipt in ReceiptOne does not delete it from your books.",
         link: {
           href: "/ca/integrations/quickbooks",
           label: "How the QuickBooks Online integration works, step by step",
@@ -4284,4 +4292,9 @@ export function articleJsonLd(article: Article, path = `/articles/${article.slug
     },
     keywords: article.tags.join(", "),
   };
+}
+
+/** True when an article was updated after the day it was published. */
+export function wasUpdated(article: Pick<Article, "publishedAt" | "updatedAt">): boolean {
+  return !!article.updatedAt && article.updatedAt > article.publishedAt;
 }

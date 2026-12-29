@@ -7,6 +7,7 @@
  * Only imported by roadmap.functions.ts (a createServerFn handler), so the
  * bundler keeps it out of the client build.
  */
+import { applyRoadmapEditorial } from "./roadmap-editorial.ts";
 import { parseRoadmapResponse, type RoadmapData } from "./roadmap.ts";
 
 export const ROADMAP_ENDPOINT =
@@ -54,7 +55,7 @@ export async function fetchRoadmap(options: FetchRoadmapOptions = {}): Promise<R
     }
     const items = parseRoadmapResponse(body);
     if (!items) return fail("schema mismatch");
-    return { items, fetchedAt: now().toISOString() };
+    return { items: applyRoadmapEditorial(items), fetchedAt: now().toISOString() };
   } catch (err) {
     const name = err instanceof Error ? err.name : "";
     return fail(

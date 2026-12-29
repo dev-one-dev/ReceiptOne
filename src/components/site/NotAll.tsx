@@ -3,6 +3,7 @@ import naBeaverPeace from "@/assets/figma/na-beaver-peace.webp";
 import naBeaverWheel from "@/assets/figma/na-beaver-wheel.webp";
 import naBeaverLaptop from "@/assets/figma/na-beaver-laptop.webp";
 import naBeaverPhoneFolders from "@/assets/figma/na-beaver-phone-folders.webp";
+import naBeaverCalculator from "@/assets/figma/na-beaver-calculator.webp";
 import naBeaverThinking from "@/assets/figma/na-beaver-thinking.webp";
 import usGraphic1 from "@/assets/figma/mileage-auto/US/Graphic-Small1.png";
 import usGraphic2 from "@/assets/figma/mileage-auto/US/Graphic-Small2.png";
@@ -11,8 +12,8 @@ import usGraphic4 from "@/assets/figma/mileage-auto/US/Graphic-Small4.png";
 import usGraphic6 from "@/assets/figma/mileage-auto/US/Graphic-Small6.png";
 
 /*
- * Five portal features beyond the InfoCards / HowItWorks / Pricing set. Each was
- * checked against the web portal on dev_main (2026-11-10):
+ * Six portal features (five on /us) beyond the InfoCards / HowItWorks / Pricing set. Each was
+ * checked against the web portal on dev_main (2026-11-10; Statement 2026-12-29):
  *   Telegram   functions/src/telegram (telegramWebhook.ts, taxReportChat.ts:
  *              /report sends the Annual Tax Report as a PDF or CSV file)
  *   Assistant  src/components/layout/AppLayout.tsx mounts AiAssistantWidget;
@@ -25,6 +26,8 @@ import usGraphic6 from "@/assets/figma/mileage-auto/US/Graphic-Small6.png";
  *   Reimburse  ReceiptEditFields.tsx (Reimbursable switch),
  *              ReceiptAdvancedFilters.tsx (filter), Receipts.tsx (exports the
  *              filtered list as PDF or CSV)
+ *   Statement  Bank reconciliation page (PDF, CSV, OFX, QFX, QBO; suggests a
+ *              receipt per payment, "Missing receipt" for the rest)
  */
 const CA_FEATURES = [
   {
@@ -57,6 +60,12 @@ const CA_FEATURES = [
     img: naBeaverPeace,
     alt: "Beaver giving a peace sign",
   },
+  {
+    title: "Find spending without a receipt",
+    desc: "Upload a bank or card statement as PDF, CSV, OFX, QFX or QBO. ReceiptOne finds the receipt for each payment and shows which ones are missing.",
+    img: naBeaverCalculator,
+    alt: "Beaver with a calculator",
+  },
 ] as const;
 
 const FR_FEATURES = [
@@ -68,7 +77,7 @@ const FR_FEATURES = [
   },
   {
     title: "Questionnez vos dépenses",
-    desc: "Demandez à l'assistant intégré, par exemple \u00ab\u00a0Combien ai-je dépensé en carburant cette année\u00a0?\u00a0\u00bb, et obtenez la réponse tirée de vos propres reçus.",
+    desc: "Demandez à l'assistant intégré, par exemple \u00ab\u00a0Combien ai-je dépensé en carburant cette année?\u00a0\u00bb, et obtenez la réponse tirée de vos propres reçus.",
     img: naBeaverThinking,
     alt: "Castor en pleine réflexion",
   },
@@ -89,6 +98,12 @@ const FR_FEATURES = [
     desc: "Marquez vos dépenses comme remboursables, filtrez-les et exportez un PDF ou un CSV soigné pour votre client ou votre employeur.",
     img: naBeaverPeace,
     alt: "Castor faisant le signe de la paix",
+  },
+  {
+    title: "Repérez les dépenses sans reçu",
+    desc: "Téléversez un relevé bancaire ou de carte en PDF, CSV, OFX, QFX ou QBO. ReceiptOne trouve le reçu de chaque paiement et montre ceux qui manquent.",
+    img: naBeaverCalculator,
+    alt: "Castor avec une calculatrice",
   },
 ] as const;
 
@@ -139,11 +154,12 @@ export function NotAll({ region = "ca" }: { region?: "ca" | "us" }) {
         </div>
 
         {/* Cards. A grid with auto-rows-fr so EVERY row takes the tallest
-            card's height -- the second row (two cards) is exactly as tall as
-            the first, which flex-wrap could not guarantee (each flex line
-            sizes itself). Columns are doubled (4 on sm, 6 on lg) with each
-            card spanning two, so the incomplete last row can still centre
-            itself: card 4 starts at column 2 on lg, card 5 at column 2 on sm. */}
+            card's height -- the second row is exactly as tall as the first,
+            which flex-wrap could not guarantee (each flex line sizes itself).
+            Columns are doubled (4 on sm, 6 on lg) with each card spanning two,
+            so /us's five cards can centre their incomplete last row: card 4
+            starts at column 2 on lg, card 5 at column 2 on sm. The six cards
+            of /ca and /fr fill 3 x 2 (2 x 3 on sm). */}
         {/* /ca and /fr on phones: one column, so each card takes its own
             height, with smaller mascots. */}
         <div
@@ -154,8 +170,8 @@ export function NotAll({ region = "ca" }: { region?: "ca" | "us" }) {
               key={f.title}
               className={[
                 "relative col-span-1 sm:col-span-2",
-                i === 3 && "lg:col-start-2",
-                i === 4 && "sm:col-start-2 lg:col-start-auto",
+                region === "us" && i === 3 && "lg:col-start-2",
+                region === "us" && i === 4 && "sm:col-start-2 lg:col-start-auto",
               ]
                 .filter(Boolean)
                 .join(" ")}
@@ -165,7 +181,7 @@ export function NotAll({ region = "ca" }: { region?: "ca" | "us" }) {
                   <h3 className="text-lead tracking-body text-ink">{f.title}</h3>
                   <p className="mt-3 text-sm text-ink-60">{f.desc}</p>
                 </div>
-                {/* Fixed-height mascot box, identical on all five cards; the
+                {/* Fixed-height mascot box, identical on every card; the
                     image fills it bottom-aligned so shorter artwork never
                     shortens the card. */}
                 <div
