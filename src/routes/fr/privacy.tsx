@@ -39,6 +39,7 @@ const SECTIONS: PrivacySectionMeta[] = [
         region: "us",
       },
       { id: "2.8", title: "2.8 Comptes de courriel connectés (Gmail et Outlook)" },
+      { id: "2.9", title: "2.9 Paiements par téléphone et montre (accès aux notifications)" },
     ],
   },
   { number: "3", title: "Comment nous utilisons les renseignements personnels" },
@@ -80,7 +81,7 @@ const SECTIONS: PrivacySectionMeta[] = [
 const PRIVACY_SUMMARY: SummaryItem[] = [
   {
     title: "Ce que nous recueillons",
-    body: "Renseignements de compte, reçus et dépenses que vous téléversez, données extraites par ROC, relevés bancaires que vous téléversez, registres provenant des services bancaires, comptables ou de placement que vous choisissez de connecter, votre nom et votre adresse courriel dans Google Drive ou Dropbox si vous en connectez un,  position de l’appareil pendant l’enregistrement d’un trajet, diagnostics d’appareil et d’utilisation, et métadonnées d’abonnement limitées provenant d’Apple et de Google.",
+    body: "Renseignements de compte, reçus et dépenses que vous téléversez, données extraites par ROC, relevés bancaires que vous téléversez, registres provenant des services bancaires, comptables ou de placement que vous choisissez de connecter, votre nom et votre adresse courriel dans Google Drive ou Dropbox si vous en connectez un, paiements par carte faits avec votre téléphone ou votre montre si vous activez cette fonction (sur Android, lus dans les notifications de vos applications de portefeuille), position de l’appareil pendant l’enregistrement d’un trajet, diagnostics d’appareil et d’utilisation, et métadonnées d’abonnement limitées provenant d’Apple et de Google.",
   },
   {
     title: "Localisation",
@@ -169,7 +170,7 @@ function FrenchPrivacyPage() {
         <>
           <FrenchPrecedenceNote />
           <p className="text-sm font-medium text-muted-foreground">
-            Dernière mise à jour : 27 décembre 2026
+            Dernière mise à jour : 28 décembre 2026
           </p>
           <h1 className="mt-3 font-display text-4xl font-semibold tracking-normal sm:text-5xl">
             ReceiptOne — Politique de confidentialité
@@ -267,6 +268,7 @@ function FrenchPrivacyPage() {
               "Les registres de placement aux fins de l’impôt canadien, si vous utilisez cette section : les opérations que vous saisissez ou que vous importez à partir d’un fichier exporté de votre courtier",
               "Si vous connectez un compte bancaire par l’intermédiaire de Plaid, un compte de courtage par l’intermédiaire de SnapTrade, ou votre comptabilité QuickBooks en ligne, Xero ou FreshBooks : les renseignements que nous recevons de ce service, énumérés à la section 5",
               "Si vous connectez Google Drive ou Dropbox : le nom et l’adresse courriel de votre compte auprès de ce service, et le dossier que vous choisissez pour les copies des fichiers de vos reçus (voir la section 5)",
+              "Si vous activez les paiements par téléphone et montre dans l’application mobile\u00a0: les détails des paiements par carte que vous faites avec votre téléphone ou votre montre, énumérés à la section 2.9",
               "Les renseignements sur le bureau à domicile, comme la superficie, les pourcentages de répartition et les données de dépenses connexes",
               "Les formulaires, rapports ou documents fiscaux que vous téléversez ou produisez au moyen des Services",
             ]}
@@ -284,7 +286,9 @@ function FrenchPrivacyPage() {
         <SubSection title="2.3 Renseignements de paiement">
           <p>
             ReceiptOne ne recueille ni ne conserve de numéros complets de cartes de paiement au
-            moyen de l’application mobile.
+            moyen de l’application mobile. Si vous activez les paiements par téléphone et montre,
+            l’application enregistre le nom de la carte et ses quatre derniers chiffres, tels que
+            votre application de portefeuille les affiche (voir la section 2.9).
           </p>
           <p>
             Les paiements des abonnements mobiles sont traités par des plateformes tierces comme
@@ -405,6 +409,11 @@ function FrenchPrivacyPage() {
                 "Oui",
               ],
               [
+                "Accès aux notifications (Android seulement, facultatif)",
+                "Repérer les paiements par carte dans les notifications de Google Wallet, des services Google Play et de Samsung Wallet, et les ajouter à votre file de vérification; les notifications des autres applications sont ignorées (voir la section 2.9)",
+                "Oui",
+              ],
+              [
                 "Localisation (pendant l’utilisation de l’application)",
                 "Enregistrer un trajet que vous lancez et rechercher les adresses des trajets (voir la section 2.6)",
                 "Oui",
@@ -512,7 +521,7 @@ function FrenchPrivacyPage() {
               ["Géolocalisation approximative", "Déduite de l’adresse IP"],
               [
                 "Renseignements personnels sensibles",
-                "Renseignements financiers ou liés aux dépenses contenus dans les reçus, les rapports, les documents téléversés et les registres bancaires ou de placement que vous téléversez ou importez; géolocalisation précise enregistrée pendant l’enregistrement d’un trajet que vous avez lancé; numéro d’assurance sociale (seulement si vous le saisissez)",
+                "Renseignements financiers ou liés aux dépenses contenus dans les reçus, les rapports, les documents téléversés, les paiements par carte ajoutés à partir de votre téléphone ou de votre montre et les registres bancaires ou de placement que vous téléversez ou importez; géolocalisation précise enregistrée pendant l’enregistrement d’un trajet que vous avez lancé; numéro d’assurance sociale (seulement si vous le saisissez)",
               ],
             ]}
           />
@@ -620,6 +629,117 @@ function FrenchPrivacyPage() {
             , y compris les exigences d’utilisation limitée.
           </p>
         </SubSection>
+
+        <SubSection title="2.9 Paiements par téléphone et montre (accès aux notifications)">
+          <p>
+            Cette fonction est facultative, et rien n’est recueilli tant que vous ne l’activez pas.
+            Si votre version de l’application mobile l’offre, l’application peut ajouter à votre
+            file de vérification («&nbsp;À vérifier&nbsp;») les paiements par carte que vous faites
+            avec votre téléphone ou votre montre. Vous y vérifiez chaque paiement, puis vous
+            l’enregistrez comme reçu ou le supprimez.
+          </p>
+          <p>
+            <strong>Sur Android — ce que nous lisons&nbsp;:</strong> l’application a besoin de
+            l’autorisation «&nbsp;Accès aux notifications&nbsp;» d’Android. Lorsque vous activez la
+            fonction dans l’application, celle-ci explique d’abord ce qu’elle lit et vous demande
+            d’accepter; vous autorisez ensuite l’accès dans les paramètres d’Android. La fonction
+            agit ensuite même lorsque l’application est fermée. Android donne cet accès pour les
+            notifications de toutes vos applications, mais ReceiptOne regarde de quelle application
+            vient une notification avant d’en lire le contenu. Il ne lit que celles de Google
+            Wallet, des services Google Play (qui peuvent aussi afficher des paiements Google
+            Wallet), de Samsung Wallet et du module Samsung Wallet pour les montres Galaxy. Il
+            ignore les notifications de toutes les autres applications, comme vos messages et vos
+            courriels, sans lire, conserver ni transmettre leur contenu. L’autorisation d’Android
+            vaut pour l’application sur ce téléphone; elle s’applique donc aussi à tout autre compte
+            ReceiptOne qui s’y connecte, tant qu’elle n’est pas retirée.
+          </p>
+          <p>
+            <strong>Quelles notifications sont conservées&nbsp;:</strong> parmi celles de ces quatre
+            applications, ReceiptOne ne conserve une notification que si son texte contient un
+            nombre écrit comme un montant avec des cents (par exemple, 12,50) et ne ressemble pas à
+            un remboursement ou à une récompense. Une autre notification de ces applications qui
+            contient un tel nombre, et pas seulement un paiement par carte, peut donc aussi être
+            enregistrée; vous pouvez la supprimer dans votre file de vérification. Chaque fois
+            qu’Android connecte l’application à vos notifications, l’application vérifie aussi
+            celles de ces quatre applications qui datent des 30 dernières minutes et qui sont encore
+            affichées sur votre téléphone.
+          </p>
+          <p>
+            <strong>Sur un iPhone&nbsp;:</strong> ReceiptOne ne lit pas vos notifications et n’a
+            accès ni à Apple Pay ni à l’app Portefeuille d’Apple (Apple Wallet). L’application vous
+            montre comment créer une automatisation dans l’app Raccourcis d’Apple. Si vous la créez,
+            elle transmet à ReceiptOne le commerçant, le montant et le nom de la carte pour les
+            paiements faits avec les cartes que vous choisissez.
+          </p>
+          <p>
+            <strong>Ce que nous enregistrons pour chaque paiement&nbsp;:</strong>
+          </p>
+          <BulletList
+            items={[
+              "Le nom du commerçant, le montant, la devise, ainsi que la date et l’heure du paiement",
+              "Le nom de la carte et ses quatre derniers chiffres, tels que votre application de portefeuille les affiche (par exemple, «\u00a0Visa ••1234\u00a0»), et le portefeuille utilisé (Google Wallet, Samsung Wallet ou Apple Wallet)",
+              "Sur Android, le titre et le texte de la notification",
+              "Des identifiants techniques, pour qu’un même paiement ne soit pas ajouté deux fois",
+            ]}
+          />
+          <p>
+            Au moyen de cette fonction, nous ne demandons ni le numéro complet de votre carte, ni sa
+            date d’expiration ou son code de sécurité, ni votre NIP, ni vos identifiants de
+            connexion bancaires, et les notifications de portefeuille ne les montrent normalement
+            pas. Nous ne lisons pas l’historique des paiements conservé dans votre application de
+            portefeuille. Si vous autorisez les notifications, l’application en affiche une pour
+            chaque paiement qu’elle ajoute, avec les détails du paiement.
+          </p>
+          <p>
+            <strong>Pourquoi nous recueillons ces renseignements&nbsp;:</strong> pour préparer un
+            reçu à partir du paiement, et pour rapprocher celui-ci d’une numérisation, d’un courriel
+            ou d’un reçu enregistré qui montre le même montant, la même devise et le même jour, afin
+            qu’un achat ne soit pas compté deux fois. Le texte de la notification est conservé avec
+            le paiement pendant que celui-ci attend votre vérification. Nous ne vendons pas ces
+            renseignements et ne les utilisons pas à des fins publicitaires.
+          </p>
+          <p>
+            <strong>Qui reçoit ces renseignements&nbsp;:</strong> pendant qu’un paiement attend dans
+            votre file de vérification, il est conservé auprès de Google Cloud / Firebase, qui
+            héberge ReceiptOne (voir la section 5), et n’est pas envoyé à des services d’IA. Si vous
+            avez ajouté un webhook qui signale ce qui arrive dans votre file de vérification, il
+            envoie à votre adresse Web le commerçant, le montant, la devise et la date du paiement,
+            avec les autres renseignements énumérés sous «&nbsp;Webhooks&nbsp;» à la section 5
+            (comme le moment de l’ajout et l’adresse courriel de votre compte), mais ni le nom ni
+            les quatre derniers chiffres de la carte, ni le nom du portefeuille, ni le texte de la
+            notification. Une fois que vous l’avez enregistré, le paiement est un reçu comme les
+            autres, et les sections 4 et 5 s’y appliquent.
+          </p>
+          <p>
+            <strong>Durée de conservation&nbsp;:</strong> les renseignements restent sur votre
+            téléphone jusqu’à ce que l’application puisse les ajouter à votre compte; sur un iPhone,
+            ils peuvent entre-temps être inclus dans la sauvegarde du téléphone. Si votre essai ou
+            votre abonnement a pris fin, l’application continue de garder les nouveaux paiements sur
+            votre téléphone (au plus les 200 plus récents) et les ajoute si votre accès est rétabli,
+            jusqu’à ce que vous désactiviez la fonction. Le paiement reste ensuite dans votre file
+            de vérification, sans limite de temps, jusqu’à ce que vous l’enregistriez ou le
+            supprimiez, qu’il soit rapproché d’une numérisation ou d’un courriel qui montre le même
+            montant, la même devise et le même jour, ou que votre compte soit supprimé. Lorsque vous
+            l’enregistrez, le reçu garde le commerçant, le montant, la devise, la date,
+            «&nbsp;Carte&nbsp;» comme mode de paiement et un identifiant technique formé à partir
+            des détails du paiement; le nom et les quatre derniers chiffres de la carte, l’heure
+            exacte, le nom du portefeuille et le texte de la notification sont supprimés. Ce qu’un
+            webhook a envoyé reste 30 jours dans son journal de livraison (section 7). L’application
+            garde aussi sur votre téléphone des identifiants techniques des paiements récents, sans
+            leurs détails, pour ne pas ajouter le même paiement de nouveau.
+          </p>
+          <p>
+            <strong>Comment désactiver la fonction et supprimer ces renseignements&nbsp;:</strong>{" "}
+            sur Android, ouvrez Profil → Paiements par téléphone et montre → Désactiver dans
+            l’application, ce qui ouvre les paramètres d’Android, et désactivez-y l’accès de
+            ReceiptOne aux notifications. Sur un iPhone, désactivez ou supprimez l’automatisation
+            dans l’app Raccourcis. Les nouveaux paiements ne sont alors plus recueillis; ceux qui se
+            trouvent déjà sur votre téléphone ou dans votre file de vérification restent dans la
+            file jusqu’à ce que vous les enregistriez ou les supprimiez. La suppression de votre
+            compte les supprime aussi (section 8.5), et la désinstallation de l’application de votre
+            téléphone supprime les paiements qui y attendent encore.
+          </p>
+        </SubSection>
       </Section>
 
       <Section number="3" title="Comment nous utilisons les renseignements personnels">
@@ -631,6 +751,7 @@ function FrenchPrivacyPage() {
             "Traiter les images de reçus et les documents au moyen de la ROC et d’outils assistés par l’IA",
             "Organiser, classer et résumer les dépenses et les registres fiscaux",
             "Produire des rapports, des exportations et les résultats que vous demandez",
+            "Ajouter à votre file de vérification les paiements par carte que vous faites avec votre téléphone ou votre montre, si vous activez cette fonction (voir la section 2.9)",
             "Vérifier vos reçus pour y repérer les doublons possibles, les montants manquants, les hausses de prix et les éléments en attente, et vous envoyer des alertes de dépenses à leur sujet dans les Services, sur votre téléphone, par courriel ou par Telegram",
             "Synchroniser les données entre les appareils et les plateformes prises en charge",
             "Envoyer vos reçus aux services bancaires, comptables et de placement que vous choisissez de connecter, et importer des registres à partir de ces services",
@@ -735,7 +856,7 @@ function FrenchPrivacyPage() {
           rows={[
             [
               "Google Cloud / Firebase (Google LLC) : Authentication, Cloud Firestore, Cloud Storage, Cloud Functions, Cloud Messaging, Remote Config, Performance Monitoring",
-              "Renseignements de compte (nom, courriel, identifiants de connexion), reçus et documents téléversés, registres de dépenses, de kilométrage, de localisation des trajets et de bureau à domicile, demandes de soutien, identifiants d’instance de l’application, jetons de notification et alertes de dépenses envoyées à votre téléphone (leur texte peut nommer le commerçant et les montants), données de rendement de l’application et journaux de service",
+              "Renseignements de compte (nom, courriel, identifiants de connexion), reçus et documents téléversés, registres de dépenses, de kilométrage, de localisation des trajets et de bureau à domicile, paiements par carte ajoutés à partir de votre téléphone ou de votre montre (voir la section 2.9), demandes de soutien, identifiants d’instance de l’application, jetons de notification et alertes de dépenses envoyées à votre téléphone (leur texte peut nommer le commerçant et les montants), données de rendement de l’application et journaux de service",
               "Hébergement, connexion, stockage de la base de données et des fichiers, traitement côté serveur, alertes sur votre téléphone, configuration de l’application, surveillance du rendement et journalisation",
               "États-Unis — à l’extérieur du Canada. Cloud Firestore : multirégion nam5 (Iowa et Caroline du Sud). Cloud Functions : us-central1 (Iowa). Cloud Storage : États-Unis. Cloud Messaging : infrastructure mondiale de Google, possiblement dans d’autres pays.",
             ],
@@ -840,7 +961,12 @@ function FrenchPrivacyPage() {
         <p>
           Apple (App Store) et Google (Google Play) traitent les paiements des abonnements mobiles
           selon leurs propres conditions et politiques de confidentialité, comme il est décrit à la
-          section 2.3. Nous ne voyons jamais les renseignements de votre carte.
+          section 2.3. Apple et Google ne nous communiquent pas les renseignements de la carte avec
+          laquelle vous payez votre abonnement.
+        </p>
+        <p>
+          Le nom d’un commerçant encore inconnu de ReceiptOne est ajouté à une liste de commerçants
+          commune à tous les comptes ReceiptOne, sans votre nom, votre compte ni aucun montant.
         </p>
         <p>
           Nous demandons à tous les fournisseurs de services de traiter les renseignements
@@ -979,7 +1105,7 @@ function FrenchPrivacyPage() {
         </p>
         <BulletList
           items={[
-            "Ce qui est envoyé, pour les événements que vous choisissez : lorsqu’un document arrive dans votre file de vérification et lorsqu’un reçu est enregistré, modifié, envoyé à votre logiciel comptable ou supprimé : son commerçant, sa date, ses montants, ses taxes, sa devise, sa catégorie, son étiquette (entreprise ou personnel), son mode de paiement, son numéro de document, votre note, son statut, la façon dont il a été ajouté et à quel moment, ainsi que ses identifiants et ses liens dans ReceiptOne et dans votre logiciel comptable; et votre identifiant de compte ReceiptOne et votre adresse courriel. Cela comprend les documents trouvés dans un compte de courriel connecté : l’envoi indique alors qu’ils viennent d’un compte de courriel et, tant qu’ils attendent dans votre file de vérification, donne la date du courriel.",
+            "Ce qui est envoyé, pour les événements que vous choisissez : lorsqu’un document ou un paiement par carte arrive dans votre file de vérification et lorsqu’un reçu est enregistré, modifié, envoyé à votre logiciel comptable ou supprimé : son commerçant, sa date, ses montants, ses taxes, sa devise, sa catégorie, son étiquette (entreprise ou personnel), son mode de paiement, son numéro de document, votre note, son statut, la façon dont il a été ajouté et à quel moment, ainsi que ses identifiants et ses liens dans ReceiptOne et dans votre logiciel comptable; et votre identifiant de compte ReceiptOne et votre adresse courriel. Cela comprend les documents trouvés dans un compte de courriel connecté : l’envoi indique alors qu’ils viennent d’un compte de courriel et, tant qu’ils attendent dans votre file de vérification, donne la date du courriel. Cela comprend aussi les paiements par carte ajoutés à partir de votre téléphone ou de votre montre (section 2.9), mais ni le nom ni les quatre derniers chiffres de la carte, ni le nom du portefeuille, ni le texte de la notification.",
             "Ce qui est envoyé seulement si vous l’activez pour le webhook : un lien vers le fichier du reçu, valable 1 heure (si le reçu était le texte d’un courriel, le fichier montre ce texte et son expéditeur); et, pour les reçus trouvés dans un compte de courriel connecté, l’adresse de l’expéditeur, l’identifiant du message et l’adresse de votre compte de courriel.",
             "Ce que nous conservons : l’adresse, vos choix pour celle-ci, une clé chiffrée qui signe chaque requête et un journal de ce qui a été envoyé et de la réponse de l’adresse. Une entrée du journal est supprimée après 30 jours, ou lorsque vous supprimez le webhook. Nous conservons aussi des compteurs, soit le nombre de vos webhooks activés et le nombre de requêtes envoyées le dernier jour d’utilisation, jusqu’à la suppression de votre compte.",
           ]}
@@ -1060,6 +1186,10 @@ function FrenchPrivacyPage() {
             [
               "Reçus, dépenses, kilométrage, rapports, documents téléversés",
               "Jusqu’à ce que vous les supprimiez, que vous en demandiez la suppression ou que le compte soit supprimé (sauf si la loi exige une conservation plus longue)",
+            ],
+            [
+              "Paiements par carte faits avec votre téléphone ou votre montre, en attente dans votre file de vérification (section 2.9)",
+              "Jusqu’à ce que vous les enregistriez ou les supprimiez, qu’ils soient rapprochés d’une numérisation ou d’un courriel qui montre le même montant, la même devise et le même jour, ou que votre compte soit supprimé; un paiement que vous enregistrez est conservé comme vos autres reçus",
             ],
             [
               "Données de localisation des trajets",
@@ -1298,7 +1428,7 @@ function FrenchPrivacyPage() {
               "Les reçus et les dépenses, avec leurs photos, leurs PDF et les autres fichiers téléversés",
               "Les trajets, les itinéraires, les lieux enregistrés et les véhicules",
               "Les rapports et les fichiers produits pour ceux-ci, les registres de bureau à domicile, les années d’imposition et les déclarations de TPS/TVH",
-              "Votre boîte de réception de reçus par courriel, les courriels qui y ont été reçus et les reçus en attente de vérification",
+              "Votre boîte de réception de reçus par courriel, les courriels qui y ont été reçus ainsi que les reçus et les paiements par carte en attente de vérification",
               "Les relevés et les opérations bancaires, les registres de placement et vos connexions aux services bancaires, comptables, de placement, de stockage infonuagique et de courriel, avec leurs clés d’accès (ce que vous avez déjà envoyé à QuickBooks, à Xero ou à FreshBooks reste dans vos livres à cet endroit, et les copies qui se trouvent dans votre Google Drive ou votre Dropbox y restent)",
               "Vos webhooks, leurs clés de signature et leur journal de livraison (ce qu’une adresse Web a déjà reçu y reste)",
               "Les demandes de soutien et leurs pièces jointes, les conversations avec l’assistant IA, les notifications et les journaux d’activité liés à votre compte",
@@ -1362,7 +1492,8 @@ function FrenchPrivacyPage() {
             Lorsque la loi applicable l’exige (y compris la CPRA pour les renseignements personnels
             sensibles), nous obtenons votre <strong>consentement exprès</strong> avant de
             recueillir, d’utiliser ou de communiquer les données financières ou liées aux dépenses
-            contenues dans les reçus, les rapports et les documents téléversés.
+            contenues dans les reçus, les rapports et les documents téléversés, et dans les
+            paiements par carte ajoutés à partir de votre téléphone ou de votre montre.
           </p>
           <p>
             <strong>Comment le consentement exprès est obtenu :</strong> Le consentement exprès est
@@ -1371,7 +1502,8 @@ function FrenchPrivacyPage() {
           <BulletList
             items={[
               "Cochez une case indiquant votre accord lors de la création du compte, OU",
-              "Accomplissez un geste positif (comme cliquer sur « J’accepte » ou « Accepter ») avant d’utiliser les fonctions de numérisation des reçus ou de suivi des dépenses",
+              "Accomplissez un geste positif (comme cliquer sur « J’accepte » ou « Accepter ») avant d’utiliser les fonctions de numérisation des reçus ou de suivi des dépenses, OU",
+              "Touchez «\u00a0Accepter\u00a0» à l’écran que l’application Android affiche avant d’ouvrir les paramètres d’accès aux notifications, ou créez l’automatisation dans l’app Raccourcis d’Apple sur un iPhone (voir la section 2.9)",
             ]}
           />
           <p>
@@ -1389,6 +1521,7 @@ function FrenchPrivacyPage() {
               "En supprimant un contenu précis (reçus, dépenses, documents)",
               "En déconnectant un compte de courriel ou un autre service que vous avez connecté (voir les sections 2.8 et 5)",
               "En désactivant les autorisations facultatives de l’appareil",
+              "En désactivant l’accès de ReceiptOne aux notifications sur Android, ou en désactivant l’automatisation dans l’app Raccourcis d’Apple sur un iPhone (voir la section 2.9)",
               "En désactivant « Lecture des reçus par l’IA » dans les Paramètres de l’application mobile, à partir de la version 1.0.3 (voir la section 4)",
               "En désactivant les alertes de dépenses sur votre téléphone, par courriel ou par Telegram dans les réglages des alertes de dépenses",
               "En supprimant votre compte",

@@ -37,6 +37,7 @@ const SECTIONS: PrivacySectionMeta[] = [
         region: "us",
       },
       { id: "2.8", title: "2.8 Connected Mailboxes (Gmail and Outlook)" },
+      { id: "2.9", title: "2.9 Phone and Watch Payments (Notification Access)" },
     ],
   },
   { number: "3", title: "How We Use Personal Information" },
@@ -77,7 +78,7 @@ const SECTIONS: PrivacySectionMeta[] = [
 const PRIVACY_SUMMARY: SummaryItem[] = [
   {
     title: "What we collect",
-    body: "Account info, receipts/expenses you upload, OCR-extracted data, bank statements you upload, records from the bank, accounting, or investment services you choose to connect, your name and email address in Google Drive or Dropbox if you connect one, device location while you record a trip, device & usage diagnostics, and limited subscription metadata from Apple/Google.",
+    body: "Account info, receipts/expenses you upload, OCR-extracted data, bank statements you upload, records from the bank, accounting, or investment services you choose to connect, your name and email address in Google Drive or Dropbox if you connect one, card payments made with your phone or watch if you turn that on (on Android, read from the notifications of your wallet apps), device location while you record a trip, device & usage diagnostics, and limited subscription metadata from Apple/Google.",
   },
   {
     title: "Location",
@@ -165,7 +166,7 @@ function PrivacyPage() {
       header={
         <>
           <p className="text-sm font-medium text-muted-foreground">
-            Last updated: December 27, 2026
+            Last updated: December 28, 2026
           </p>
           <h1 className="mt-3 font-display text-4xl font-semibold tracking-normal sm:text-5xl">
             ReceiptOne — Privacy Policy
@@ -260,6 +261,7 @@ function PrivacyPage() {
               "Investment records for Canadian tax reporting, if you use that section: the transactions you enter or import from a file exported from your broker",
               "If you connect a bank account through Plaid, a brokerage account through SnapTrade, or your books in QuickBooks Online, Xero, or FreshBooks: the information we receive from that service, listed in Section 5",
               "If you connect Google Drive or Dropbox: your name and email address there, and the folder you choose for copies of your receipt files (see Section 5)",
+              "If you turn on phone and watch payments in the mobile app: the details of the card payments you make with your phone or watch, listed in Section 2.9",
               "Home office information, such as square footage, allocation percentages, and related expense inputs",
               "Tax-related forms, reports, or documents that you upload or generate through the Services",
             ]}
@@ -276,7 +278,8 @@ function PrivacyPage() {
         <SubSection title="2.3 Payment Information">
           <p>
             ReceiptOne does not collect or store full payment card numbers through the mobile
-            application.
+            application. If you turn on phone and watch payments, the app saves the card&apos;s name
+            and last four digits as your wallet app shows them (see Section 2.9).
           </p>
           <p>
             Payments for mobile subscriptions are processed by third-party platforms such as Apple
@@ -385,6 +388,11 @@ function PrivacyPage() {
                 "Yes",
               ],
               [
+                "Notification access (Android only, optional)",
+                "Find the card payments in the notifications of Google Wallet, Google Play services, and Samsung Wallet, and add them to your review queue; notifications of other apps are ignored (see Section 2.9)",
+                "Yes",
+              ],
+              [
                 "Location (while using the app)",
                 "Record a trip you start and look up trip addresses (see Section 2.6)",
                 "Yes",
@@ -477,7 +485,7 @@ function PrivacyPage() {
               ["Approximate geolocation", "Derived from IP address"],
               [
                 "Sensitive personal information",
-                "Financial or expense-related information contained in receipts, reports, uploaded documents, and bank or investment records you upload or import; precise geolocation recorded while a trip you started is recording; Social Insurance Number (only if you enter it)",
+                "Financial or expense-related information contained in receipts, reports, uploaded documents, card payments added from your phone or watch, and bank or investment records you upload or import; precise geolocation recorded while a trip you started is recording; Social Insurance Number (only if you enter it)",
               ],
             ]}
           />
@@ -577,6 +585,103 @@ function PrivacyPage() {
             , including the Limited Use requirements.
           </p>
         </SubSection>
+
+        <SubSection title="2.9 Phone and Watch Payments (Notification Access)">
+          <p>
+            This feature is optional, and nothing is collected until you turn it on. If your version
+            of the mobile app has it, the app can add the card payments you make with your phone or
+            watch to your review queue (&quot;To review&quot;). There you check each payment, then
+            save it as a receipt or delete it.
+          </p>
+          <p>
+            <strong>On Android — what we read:</strong> the app needs Android&apos;s
+            &quot;Notification access&quot; permission. When you turn the feature on in the app, the
+            app first explains what it reads and asks you to accept; you then allow the access in
+            the Android settings. The app then works also when it is closed. Android gives this
+            access for the notifications of all your apps, but ReceiptOne looks at which app a
+            notification comes from before it reads its content. It reads only those of Google
+            Wallet, Google Play services (which can also show Google Wallet payments), Samsung
+            Wallet, and the Samsung Wallet plug-in for Galaxy watches. It ignores the notifications
+            of all other apps, such as your messages and email, without reading, storing, or sending
+            their content. The Android permission applies to the app on that phone, so it also
+            covers any other ReceiptOne account that signs in there, until it is turned off.
+          </p>
+          <p>
+            <strong>Which notifications are kept:</strong> from these four apps, ReceiptOne keeps a
+            notification only if its text contains a number written like an amount with cents (such
+            as 12.50) and does not look like a refund or a reward. Another notification from these
+            apps that contains such a number, not only a card payment, can therefore be saved too;
+            you can delete it in your review queue. Each time Android connects the app to your
+            notifications, the app also checks those of these four apps that are from the last 30
+            minutes and still showing on your phone.
+          </p>
+          <p>
+            <strong>On an iPhone:</strong> ReceiptOne does not read your notifications and has no
+            access to Apple Pay or Apple Wallet. The app shows you how to create an automation in
+            Apple&apos;s Shortcuts app. If you create it, it passes to ReceiptOne the merchant, the
+            amount, and the card&apos;s name for payments made with the cards you choose.
+          </p>
+          <p>
+            <strong>What we save for each payment:</strong>
+          </p>
+          <BulletList
+            items={[
+              "The merchant's name, the amount, the currency, and the date and time of the payment",
+              'The card\'s name and last four digits, as your wallet app shows them (for example, "Visa ••1234"), and which wallet it was (Google Wallet, Samsung Wallet, or Apple Wallet)',
+              "On Android, the title and text of the notification",
+              "Technical identifiers, so that the same payment is not added twice",
+            ]}
+          />
+          <p>
+            Through this feature we do not ask for your full card number, its expiry date or
+            security code, your PIN, or your bank sign-in details, and wallet notifications do not
+            normally show them. We do not read the payment history kept in your wallet app. If you
+            allow notifications, the app shows one for each payment it adds, with the payment&apos;s
+            details.
+          </p>
+          <p>
+            <strong>Why we collect it:</strong> to prepare a receipt from the payment, and to match
+            it with a scan, an email, or a saved receipt that shows the same amount, currency, and
+            day, so that a purchase is not counted twice. The notification&apos;s text is kept with
+            the payment while it waits for your review. We do not sell this information or use it
+            for advertising.
+          </p>
+          <p>
+            <strong>Who receives it:</strong> while a payment waits in your review queue, it is
+            stored with Google Cloud / Firebase, which hosts ReceiptOne (see Section 5), and is not
+            sent to AI services. If you added a webhook that reports what arrives in your review
+            queue, it sends to your web address the payment&apos;s merchant, amount, currency, and
+            date, with the other details listed under &quot;Webhooks&quot; in Section 5 (such as
+            when it was added and your account&apos;s email address), but not the card&apos;s name
+            or last four digits, the name of the wallet, or the notification&apos;s text. Once you
+            save the payment, it is a receipt like any other, and Sections 4 and 5 apply to it.
+          </p>
+          <p>
+            <strong>How long we keep it:</strong> the details stay on your phone until the app can
+            add them to your account; on an iPhone, they can meanwhile be included in the
+            phone&apos;s own backup. If your trial or subscription has ended, the app goes on
+            keeping new payments on your phone (at most the 200 most recent) and adds them if your
+            access returns, until you turn the feature off. The payment then stays in your review
+            queue, with no time limit, until you save it or delete it, it is matched with a scan or
+            an email that shows the same amount, currency, and day, or your account is deleted. When
+            you save it, the receipt keeps the merchant, the amount, the currency, the date,
+            &quot;Card&quot; as the payment method, and a technical identifier made from the
+            payment&apos;s details; the card&apos;s name and last four digits, the exact time, the
+            name of the wallet, and the notification&apos;s text are deleted. What a webhook has
+            sent stays in its delivery log for 30 days (Section 7). The app also keeps technical
+            identifiers of recent payments on your phone, without their details, so that it does not
+            add the same payment again.
+          </p>
+          <p>
+            <strong>How to turn it off and delete it:</strong> on Android, open Profile → Phone
+            &amp; watch payments → Turn off in the app, which opens the Android settings, and remove
+            ReceiptOne&apos;s notification access there. On an iPhone, turn off or delete the
+            automation in the Shortcuts app. New payments are then no longer collected; those
+            already on your phone or in your review queue stay in the queue until you save or delete
+            them. Deleting your account deletes them too (Section 8.5), and removing the app from
+            your phone removes any payments still waiting on it.
+          </p>
+        </SubSection>
       </Section>
 
       <Section number="3" title="How We Use Personal Information">
@@ -588,6 +693,7 @@ function PrivacyPage() {
             "To process receipt images and documents using OCR and AI-assisted tools",
             "To organize, classify, and summarize expenses and tax-related records",
             "To generate reports, exports, and user-requested outputs",
+            "To add the card payments you make with your phone or watch to your review queue, if you turn this on (see Section 2.9)",
             "To check your receipts for possible duplicates, missing amounts, price increases, and items left waiting, and to send you expense alerts about them in the Services, on your phone, by email, or through Telegram",
             "To sync data across devices and supported platforms",
             "To send your receipts to, and import records from, the bank, accounting, and investment services you choose to connect",
@@ -689,7 +795,7 @@ function PrivacyPage() {
           rows={[
             [
               "Google Cloud / Firebase (Google LLC): Authentication, Cloud Firestore, Cloud Storage, Cloud Functions, Cloud Messaging, Remote Config, Performance Monitoring",
-              "Account details (name, email, sign-in identifiers), receipts and uploaded documents, expense, mileage, trip location, and home office records, support requests, app instance identifiers, push tokens and the expense alerts sent to your phone (their text can name the merchant and the amounts), app performance data, and service logs",
+              "Account details (name, email, sign-in identifiers), receipts and uploaded documents, expense, mileage, trip location, and home office records, card payments added from your phone or watch (see Section 2.9), support requests, app instance identifiers, push tokens and the expense alerts sent to your phone (their text can name the merchant and the amounts), app performance data, and service logs",
               "Hosting, sign-in, database and file storage, server-side processing, alerts on your phone, app configuration, performance monitoring, and logging",
               "United States — outside Canada. Cloud Firestore: nam5 multi-region (Iowa and South Carolina). Cloud Functions: us-central1 (Iowa). Cloud Storage: United States. Cloud Messaging: Google's global infrastructure, which may be in other countries.",
             ],
@@ -793,8 +899,12 @@ function PrivacyPage() {
         />
         <p>
           Apple (App Store) and Google (Google Play) process payments for mobile subscriptions under
-          their own terms and privacy policies, as described in Section 2.3. We never see your card
-          details.
+          their own terms and privacy policies, as described in Section 2.3. Apple and Google do not
+          give us the details of the card you use to pay for your subscription.
+        </p>
+        <p>
+          The name of a merchant that is new to ReceiptOne is added to a merchant list shared by all
+          ReceiptOne accounts, without your name, your account, or any amount.
         </p>
         <p>
           We instruct all service providers to process personal information on our behalf and for
@@ -925,7 +1035,7 @@ function PrivacyPage() {
         </p>
         <BulletList
           items={[
-            "What is sent, for the events you choose: when a document arrives in your review queue, and when a receipt is saved, changed, sent to your accounting software, or deleted: its merchant, date, amounts, taxes, currency, category, business or personal tag, payment method, document number, your note, status, how and when it was added, and its identifiers and links in ReceiptOne and in your accounting software; and your ReceiptOne account identifier and email address. This includes documents found in a connected mailbox: what is sent then says that they came from a mailbox and, while they wait in your review queue, gives the date of the email.",
+            "What is sent, for the events you choose: when a document or a card payment arrives in your review queue, and when a receipt is saved, changed, sent to your accounting software, or deleted: its merchant, date, amounts, taxes, currency, category, business or personal tag, payment method, document number, your note, status, how and when it was added, and its identifiers and links in ReceiptOne and in your accounting software; and your ReceiptOne account identifier and email address. This includes documents found in a connected mailbox: what is sent then says that they came from a mailbox and, while they wait in your review queue, gives the date of the email. It also includes the card payments added from your phone or watch (Section 2.9), but not the card's name or last four digits, the name of the wallet, or the notification's text.",
             "Sent only if you turn it on for the webhook: a link to the receipt's file that works for 1 hour (if the receipt was the text of an email, the file shows that text and its sender); and, for receipts found in a connected mailbox, the sender's address, the message's identifier, and your mailbox's address.",
             "What we keep: the address, your choices for it, an encrypted key that signs each request, and a log of what was sent and how the address answered. A log entry is deleted after 30 days, or when you delete the webhook. We also keep counters, how many of your webhooks are on and how many requests were sent on the last day of use, until you delete your account.",
           ]}
@@ -1001,6 +1111,10 @@ function PrivacyPage() {
             [
               "Receipts, expenses, mileage, reports, uploaded documents",
               "Until you delete them, request deletion, or account is deleted (unless longer retention required by law)",
+            ],
+            [
+              "Card payments from your phone or watch waiting in your review queue (Section 2.9)",
+              "Until you save or delete them, they are matched with a scan or an email that shows the same amount, currency, and day, or your account is deleted; a payment you save is kept like your other receipts",
             ],
             [
               "Trip location data",
@@ -1218,7 +1332,7 @@ function PrivacyPage() {
               "Receipts and expenses, with their photos, PDFs, and other uploaded files",
               "Trips, routes, saved places, and vehicles",
               "Reports and the files generated for them, home office records, tax years, and GST/HST returns",
-              "Your receipt email inbox, the emails received there, and the receipts waiting for review",
+              "Your receipt email inbox, the emails received there, and the receipts and card payments waiting for review",
               "Bank statements and bank transactions, investment records, and your connections to bank, accounting, investment, cloud storage, and mailbox services, with their access keys (what you already sent to QuickBooks, Xero, or FreshBooks stays in your books there, and the copies in your Google Drive or Dropbox stay there)",
               "Your webhooks, their signing keys, and their delivery log (what a web address has already received stays there)",
               "Support requests and their attachments, AI assistant conversations, notifications, and activity logs linked to your account",
@@ -1278,7 +1392,8 @@ function PrivacyPage() {
             <strong>For sensitive personal information (all users):</strong> Where required by
             applicable law (including CPRA for sensitive personal information), we obtain{" "}
             <strong>express consent</strong> before collecting, using, or disclosing financial or
-            expense-related data contained in receipts, reports, and uploaded documents.
+            expense-related data contained in receipts, reports, and uploaded documents, and in card
+            payments added from your phone or watch.
           </p>
           <p>
             <strong>How express consent is obtained:</strong> Express consent is obtained when you:
@@ -1286,7 +1401,8 @@ function PrivacyPage() {
           <BulletList
             items={[
               "Check a box indicating your agreement during account creation, OR",
-              'Take an affirmative action (such as clicking "I Agree" or "Accept") before using receipt scanning or expense tracking features',
+              'Take an affirmative action (such as clicking "I Agree" or "Accept") before using receipt scanning or expense tracking features, OR',
+              'Tap "Accept" on the screen that the Android app shows before it opens the notification access settings, or create the automation in Apple\'s Shortcuts app on an iPhone (see Section 2.9)',
             ]}
           />
           <p>
@@ -1304,6 +1420,7 @@ function PrivacyPage() {
               "Deleting specific content (receipts, expenses, documents)",
               "Disconnecting a mailbox or another service you connected (see Sections 2.8 and 5)",
               "Disabling optional device permissions",
+              "Turning off notification access for ReceiptOne on Android, or the automation in Apple's Shortcuts app on an iPhone (see Section 2.9)",
               'Turning off "AI receipt reading" in the Settings of the mobile app, from version 1.0.3 (see Section 4)',
               "Turning off expense alerts on your phone, by email, or through Telegram in the expense alert settings",
               "Deleting your account",
