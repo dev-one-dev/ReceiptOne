@@ -3,7 +3,7 @@ import naBeaverPeace from "@/assets/figma/na-beaver-peace.webp";
 import naBeaverWheel from "@/assets/figma/na-beaver-wheel.webp";
 import naBeaverLaptop from "@/assets/figma/na-beaver-laptop.webp";
 import naBeaverPhoneFolders from "@/assets/figma/na-beaver-phone-folders.webp";
-import naBeaverCalculator from "@/assets/figma/na-beaver-calculator.webp";
+import naBeaverCalculator from "@/assets/figma/na-beaver-calculator-v2.webp";
 import naBeaverThinking from "@/assets/figma/na-beaver-thinking.webp";
 import usGraphic1 from "@/assets/figma/mileage-auto/US/Graphic-Small1.png";
 import usGraphic2 from "@/assets/figma/mileage-auto/US/Graphic-Small2.png";
@@ -187,16 +187,33 @@ export function NotAll({ region = "ca" }: { region?: "ca" | "us" }) {
                 <div
                   className={`mt-auto flex ${region === "us" ? "h-48" : "h-32"} items-end justify-center px-6 pt-2 sm:h-52`}
                 >
-                  <img
-                    src={f.img}
-                    alt={f.alt}
-                    // Intrinsic size: CA beavers are 1024x535, US art 912x840.
-                    width={region === "us" ? 912 : 1024}
-                    height={region === "us" ? 840 : 535}
-                    className="h-full w-auto max-w-full object-contain object-bottom transition-transform duration-300 group-hover:scale-[1.04]"
-                    loading="lazy"
-                    draggable={false}
-                  />
+                  {f.img === naBeaverCalculator ? (
+                    // Cropped to the beaver (715x862), unlike the others, which
+                    // stand in a 1024x535 canvas and fill about 95% of its
+                    // height. The same canvas here gives the same head size.
+                    <div className="relative aspect-[1024/535] max-h-full w-full">
+                      <img
+                        src={f.img}
+                        alt={f.alt}
+                        width={715}
+                        height={862}
+                        className="absolute inset-x-0 bottom-0 mx-auto h-[95%] w-auto transition-transform duration-300 group-hover:scale-[1.04]"
+                        loading="lazy"
+                        draggable={false}
+                      />
+                    </div>
+                  ) : (
+                    <img
+                      src={f.img}
+                      alt={f.alt}
+                      // Intrinsic size: CA beavers are 1024x535, US art 912x840.
+                      width={region === "us" ? 912 : 1024}
+                      height={region === "us" ? 840 : 535}
+                      className="h-full w-auto max-w-full object-contain object-bottom transition-transform duration-300 group-hover:scale-[1.04]"
+                      loading="lazy"
+                      draggable={false}
+                    />
+                  )}
                 </div>
               </div>
             </div>
