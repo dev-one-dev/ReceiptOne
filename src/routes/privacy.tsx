@@ -166,7 +166,7 @@ function PrivacyPage() {
       header={
         <>
           <p className="text-sm font-medium text-muted-foreground">
-            Last updated: December 28, 2026
+            Last updated: December 31, 2026
           </p>
           <h1 className="mt-3 font-display text-4xl font-semibold tracking-normal sm:text-5xl">
             ReceiptOne — Privacy Policy
@@ -813,7 +813,7 @@ function PrivacyPage() {
             ],
             [
               "Google Maps Platform (Google LLC)",
-              "Addresses and place searches you enter, trip start and end points and the route shown on a trip's map, your IP address",
+              "Addresses and place searches you enter, trip start and end points and the route shown on a trip's map, your IP address. The Google Maps component in the mobile app may also collect diagnostics, performance and usage data of the map, and a device identifier.",
               "Address search and autocomplete, converting trip coordinates into addresses, maps of your trips, and route and distance calculation for mileage trips",
               "United States and other Google locations — outside Canada",
             ],
@@ -831,7 +831,7 @@ function PrivacyPage() {
             ],
             [
               "RevenueCat, Inc.",
-              "Your account identifier, app store transaction identifiers, plan, renewal and subscription status, and country",
+              "Your account identifier, app store transaction identifiers, plan, renewal and subscription status, and country. The RevenueCat component in the mobile app also sends the device brand and model, the version of the operating system and of the app, the device's language settings, and an identifier of the app's installation on the device (on an iPhone or iPad, also identifierForVendor).",
               "Managing subscriptions and access to paid features",
               "United States — outside Canada",
             ],

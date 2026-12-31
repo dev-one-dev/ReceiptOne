@@ -1,5 +1,9 @@
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
-import { Check, Link2, Printer, Sparkles } from "lucide-react";
+import { Link } from "@tanstack/react-router";
+import { Check, Link2, ListTree, Printer, Sparkles } from "lucide-react";
+import logoMark from "@/assets/figma/logo-mark.svg";
+import logoWordmark from "@/assets/figma/logo-wordmark.svg";
+import { openIdsFromSaved, serializeLegalState } from "@/components/site/legal/saved-state";
 import type { Lang } from "@/lib/locales";
 
 export type Region = "all" | "us" | "ca";
@@ -30,13 +34,21 @@ export const isRegion = (v: unknown): v is Region => v === "all" || v === "us" |
 /**
  * Persisted UI state for /terms and /privacy (and /fr/terms, /fr/privacy). Region lives in the URL so
  * shareable links (e.g. ?region=us#section-18) reproduce the exact view.
- * Open Part/Section ids live in localStorage so they survive refresh without
- * polluting the URL.
+ * The ids of the parts and sections the reader closed live in localStorage so
+ * they survive refresh without polluting the URL.
+ *
+ * Every part and section starts open, so the page the server sends holds the
+ * whole text and every anchor: readable without JavaScript, by crawlers, and
+ * through a deep link such as #section-2-6. What a reader then collapses is
+ * applied after the first render, from localStorage.
+ *
+ * `allPartIds` and `allSectionIds` must be the same arrays on every render
+ * (memoized by the caller): a new array makes the saved state be read again.
  */
-export function useLegalUIState(storageKey: string, allPartIds: string[]) {
+export function useLegalUIState(storageKey: string, allPartIds: string[], allSectionIds: string[]) {
   const [region, setRegion] = useState<Region>("all");
   const [openParts, setOpenParts] = useState<Set<string>>(() => new Set(allPartIds));
-  const [openSections, setOpenSections] = useState<Set<string>>(() => new Set());
+  const [openSections, setOpenSections] = useState<Set<string>>(() => new Set(allSectionIds));
   const [hydrated, setHydrated] = useState(false);
 
   // Hydrate from URL + localStorage on mount.
@@ -47,17 +59,17 @@ export function useLegalUIState(storageKey: string, allPartIds: string[]) {
     if (isRegion(r)) setRegion(r);
 
     try {
-      const raw = window.localStorage.getItem(storageKey);
-      if (raw) {
-        const parsed = JSON.parse(raw) as { parts?: string[]; sections?: string[] };
-        if (Array.isArray(parsed.parts)) setOpenParts(new Set(parsed.parts));
-        if (Array.isArray(parsed.sections)) setOpenSections(new Set(parsed.sections));
-      }
+      const open = openIdsFromSaved(window.localStorage.getItem(storageKey), {
+        parts: allPartIds,
+        sections: allSectionIds,
+      });
+      setOpenParts(new Set(open.parts));
+      setOpenSections(new Set(open.sections));
     } catch {
-      /* ignore corrupted state */
+      /* storage blocked (private mode) — keep the defaults */
     }
     setHydrated(true);
-  }, [storageKey]);
+  }, [storageKey, allPartIds, allSectionIds]);
 
   // Persist to localStorage.
   useEffect(() => {
@@ -65,12 +77,15 @@ export function useLegalUIState(storageKey: string, allPartIds: string[]) {
     try {
       window.localStorage.setItem(
         storageKey,
-        JSON.stringify({ parts: [...openParts], sections: [...openSections] }),
+        serializeLegalState(
+          { parts: allPartIds, sections: allSectionIds },
+          { parts: openParts, sections: openSections },
+        ),
       );
     } catch {
       /* quota / private mode — ignore */
     }
-  }, [openParts, openSections, hydrated, storageKey]);
+  }, [openParts, openSections, hydrated, storageKey, allPartIds, allSectionIds]);
 
   // Sync region to URL without scrolling.
   useEffect(() => {
@@ -105,6 +120,117 @@ export function useLegalUIState(storageKey: string, allPartIds: string[]) {
     togglePart,
     hydrated,
   };
+}
+
+/* --------------------------------- Top bar --------------------------------- */
+
+/** Each document's page in either language. */
+const DOCUMENT_PATHS = {
+  privacy: { en: "/privacy", fr: "/fr/privacy" },
+  terms: { en: "/terms", fr: "/fr/terms" },
+} as const;
+
+export type LegalDocumentKey = keyof typeof DOCUMENT_PATHS;
+
+/** A link to /fr is not "the current page" on /fr/privacy: only an exact match is. */
+const EXACT = { exact: true } as const;
+
+const BAR_PILL =
+  "items-center gap-2 rounded-full border border-border bg-card py-2 text-sm font-medium whitespace-nowrap transition-colors hover:bg-accent hover:text-accent-foreground";
+
+/**
+ * Sticky bar of the legal pages: logo, the same document in the other
+ * language, table of contents (until the sidebar shows it), and the way back
+ * to the site. Most readers come from the mobile app, so nothing here is
+ * hidden on a phone: below `sm` the bar has two rows, logo and language on the
+ * first, contents and "Back to site" on the second.
+ */
+export function LegalTopBar({
+  lang,
+  doc,
+  title,
+  home,
+  labels,
+  onOpenToc,
+}: {
+  lang: Lang;
+  /** Which of the two documents this page is. */
+  doc: LegalDocumentKey;
+  /** Shown beside the logo on wide screens. */
+  title: string;
+  home: "/ca" | "/fr";
+  labels: { openToc: string; contents: string; backToSite: string };
+  onOpenToc: () => void;
+}) {
+  return (
+    <div className="sticky top-0 z-30 border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80 print:hidden">
+      <div className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2 gap-y-2 px-4 py-3 sm:flex sm:px-6 sm:py-4 lg:px-8">
+        <div className="flex items-center gap-3 sm:mr-auto">
+          <Link to={home} activeOptions={EXACT} className="flex items-center gap-2">
+            <img src={logoMark} alt="" aria-hidden className="block size-10" />
+            <img src={logoWordmark} alt="ReceiptOne" className="block h-6 w-auto" />
+          </Link>
+          <p className="hidden text-sm text-muted-foreground lg:block">{title}</p>
+        </div>
+        <LanguageLinks lang={lang} doc={doc} />
+        <button
+          type="button"
+          onClick={onOpenToc}
+          className={`inline-flex max-w-full min-w-0 justify-self-start px-3 lg:hidden ${BAR_PILL}`}
+          aria-label={labels.openToc}
+        >
+          <ListTree className="size-4 shrink-0" />
+          <span className="truncate">{labels.contents}</span>
+        </button>
+        <Link
+          to={home}
+          activeOptions={EXACT}
+          className={`inline-flex justify-self-end px-4 ${BAR_PILL}`}
+        >
+          {labels.backToSite}
+        </Link>
+      </div>
+    </div>
+  );
+}
+
+/** EN / FR: the same document in the other language. The current one is marked. */
+function LanguageLinks({ lang, doc }: { lang: Lang; doc: LegalDocumentKey }) {
+  const paths = DOCUMENT_PATHS[doc];
+  const linkClass = (current: boolean) =>
+    `rounded-full px-2.5 py-1 transition-colors ${
+      current
+        ? "bg-foreground text-background"
+        : "text-muted-foreground hover:bg-accent hover:text-accent-foreground"
+    }`;
+  return (
+    <div
+      role="group"
+      aria-label={lang === "fr" ? "Langue" : "Language"}
+      className="inline-flex items-center gap-1 justify-self-end rounded-full border border-border bg-card p-1 text-sm font-medium"
+    >
+      <Link
+        to={paths.en}
+        hrefLang="en-CA"
+        lang="en"
+        aria-label="EN, English"
+        aria-current={lang === "en" ? "page" : undefined}
+        className={linkClass(lang === "en")}
+      >
+        EN
+      </Link>
+      <Link
+        to={paths.fr}
+        hrefLang="fr-CA"
+        lang="fr"
+        aria-label="FR, Français"
+        aria-current={lang === "fr" ? "page" : undefined}
+        className={linkClass(lang === "fr")}
+      >
+        FR
+      </Link>
+    </div>
+  );
 }
 
 /* ------------------------------ Region switcher ---------------------------- */

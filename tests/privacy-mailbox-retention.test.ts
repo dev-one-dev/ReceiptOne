@@ -22,7 +22,7 @@ import { readFileSync } from "node:fs";
  *   - a disconnect deletes neither the log entries nor the "seen before"
  *     records (`mailbox/connection.ts` purgeConnection).
  *
- * Section 2 is collapsed on first render, so the source files are read.
+ * The subsection is read from the source files.
  */
 
 /** The source of subsection 2.8, on one line. */

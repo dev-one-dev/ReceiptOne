@@ -9,12 +9,11 @@ export const Route = createFileRoute("/terms")({
     const seo = pageSEO({
       path: "/terms",
       hreflang: regionHreflang("/terms"),
-      title: "Terms of Service | ReceiptOne",
-      description:
-        "Read the ReceiptOne Terms of Service for users in the United States and Canada.",
-      ogTitle: "Terms of Service | ReceiptOne",
+      title: "Terms of Use | ReceiptOne",
+      description: "Read the ReceiptOne Terms of Use for users in the United States and Canada.",
+      ogTitle: "Terms of Use | ReceiptOne",
       ogDescription:
-        "Legally binding Terms of Service governing access to ReceiptOne, including billing, dispute resolution, and contact information.",
+        "Legally binding Terms of Use governing access to ReceiptOne, including billing, dispute resolution, and contact information.",
     });
     return {
       meta: seo.meta,
@@ -25,7 +24,7 @@ export const Route = createFileRoute("/terms")({
           children: JSON.stringify(
             breadcrumbJsonLd([
               { name: "Home", path: "/ca" },
-              { name: "Terms of Service", path: "/terms" },
+              { name: "Terms of Use", path: "/terms" },
             ]),
           ),
         },

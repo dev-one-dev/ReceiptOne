@@ -1,11 +1,10 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { Link } from "@tanstack/react-router";
-import { ChevronDown, ChevronsDownUp, ChevronsUpDown, ListTree, X } from "lucide-react";
-import logoMark from "@/assets/figma/logo-mark.svg";
-import logoWordmark from "@/assets/figma/logo-wordmark.svg";
+import { ChevronDown, ChevronsDownUp, ChevronsUpDown, X } from "lucide-react";
+import { ANCHOR_OFFSET, settleOnAnchor } from "@/components/site/legal/anchors";
 import {
   AnchorButton,
   LegalSummary,
+  LegalTopBar,
   PrintButton,
   REGION_TAG_LABELS,
   RegionSwitcher,
@@ -112,6 +111,10 @@ export function TermsDocument({
 }) {
   const t = CHROME[lang];
   const allPartIds = useMemo(() => parts.map((p) => p.id), [parts]);
+  const allSectionIds = useMemo(
+    () => parts.flatMap((p) => p.sections.map((s) => sectionId(s))),
+    [parts],
+  );
   const {
     region,
     setRegion,
@@ -121,14 +124,9 @@ export function TermsDocument({
     setOpenSections,
     toggleSection,
     togglePart,
-  } = useLegalUIState(storageKey, allPartIds);
+  } = useLegalUIState(storageKey, allPartIds, allSectionIds);
   const [tocOpen, setTocOpen] = useState(false);
   const printRestoreRef = useRef<{ parts: Set<string>; sections: Set<string> } | null>(null);
-
-  const allSectionIds = useMemo(
-    () => parts.flatMap((p) => p.sections.map((s) => sectionId(s))),
-    [parts],
-  );
 
   const expandAll = () => {
     setOpenSections(new Set(allSectionIds));
@@ -162,7 +160,7 @@ export function TermsDocument({
     }
   };
 
-  const scrollToId = (id: string) => {
+  const scrollToId = (id: string, behavior: ScrollBehavior = "smooth") => {
     // Open the section + its part before scrolling.
     setOpenSections((prev) => {
       const next = new Set(prev);
@@ -179,7 +177,7 @@ export function TermsDocument({
     }
     requestAnimationFrame(() => {
       const el = document.getElementById(id);
-      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      if (el) el.scrollIntoView({ behavior, block: "start" });
     });
     setTocOpen(false);
   };
@@ -188,40 +186,22 @@ export function TermsDocument({
   useEffect(() => {
     if (typeof window === "undefined") return;
     const hash = window.location.hash.replace("#", "");
-    if (hash) scrollToId(hash);
+    if (!hash) return;
+    scrollToId(hash, "instant");
+    return settleOnAnchor(hash);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   return (
-    <main className="min-h-screen bg-background text-foreground">
-      <div className="sticky top-0 z-30 border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-4 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-3">
-            <Link to={t.home} className="flex items-center gap-2">
-              <img src={logoMark} alt="" aria-hidden className="block size-10" />
-              <img src={logoWordmark} alt="ReceiptOne" className="block h-6 w-auto" />
-            </Link>
-            <p className="hidden text-sm text-muted-foreground sm:block">{t.docTitle}</p>
-          </div>
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => setTocOpen(true)}
-              className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-2 text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground lg:hidden"
-              aria-label={t.openToc}
-            >
-              <ListTree className="size-4" />
-              {t.contents}
-            </button>
-            <Link
-              to={t.home}
-              className="hidden rounded-full border border-border bg-card px-4 py-2 text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground sm:inline-block"
-            >
-              {t.backToSite}
-            </Link>
-          </div>
-        </div>
-      </div>
+    <main data-legal-document className="min-h-screen bg-background text-foreground">
+      <LegalTopBar
+        lang={lang}
+        doc="terms"
+        title={t.docTitle}
+        home={t.home}
+        labels={t}
+        onOpenToc={() => setTocOpen(true)}
+      />
 
       <article className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
         <header className="border-b border-border pb-8">
@@ -402,7 +382,10 @@ function PartBlock({
   const headingRef = useRef<HTMLDivElement>(null);
 
   return (
-    <section id={part.id} className="rounded-2xl border border-border bg-card/50 scroll-mt-24">
+    <section
+      id={part.id}
+      className={`rounded-2xl border border-border bg-card/50 ${ANCHOR_OFFSET}`}
+    >
       <button
         type="button"
         onClick={onToggle}
@@ -471,7 +454,7 @@ function SectionAccordion({
   return (
     <div
       id={id}
-      className="group/section overflow-hidden rounded-xl border border-border bg-background scroll-mt-24"
+      className={`group/section overflow-hidden rounded-xl border border-border bg-background ${ANCHOR_OFFSET}`}
     >
       <div className="flex items-center gap-2 pr-3">
         <button

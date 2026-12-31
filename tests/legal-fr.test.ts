@@ -21,6 +21,7 @@ const FR_NOTE =
 /* ------------------------------ SSR harness ------------------------------- */
 
 type Rendered = { status: string; notFound: boolean; html: string };
+type Head = { meta: Record<string, string>[]; scripts: { children: string }[] };
 
 const OUT = resolve("node_modules/.cache/legal-fr-test/render.mjs");
 mkdirSync(resolve("node_modules/.cache/legal-fr-test"), { recursive: true });
@@ -56,7 +57,7 @@ await build({
           html,
         };
       }
-      export const fileRoutes = Object.keys(ROUTES);
+      export const head = (path) => ROUTES[path].options.head({});
     `,
     resolveDir: process.cwd(),
     loader: "tsx",
@@ -71,8 +72,9 @@ await build({
   outfile: OUT,
   logLevel: "silent",
 });
-const { render } = (await import(pathToFileURL(OUT).href)) as {
+const { render, head } = (await import(pathToFileURL(OUT).href)) as {
   render: (path: string) => Promise<Rendered>;
+  head: (path: string) => Head;
 };
 
 const pages = {
@@ -90,6 +92,15 @@ const subsections = (html: string) =>
 const partIds = (html: string) => [...html.matchAll(/id="(part-[a-z])"/g)].map((m) => m[1]);
 const hrefs = (html: string) => [...html.matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
 const text = (html: string) => html.replace(/<[^>]+>/g, "").replace(/&#x27;|&#39;/g, "'");
+/** Every <a> of a page: where it leads, its language, its classes and its text. */
+const anchors = (html: string) =>
+  [...html.matchAll(/<a\b([^>]*)>(.*?)<\/a>/gs)].map((m) => ({
+    href: /\bhref="([^"]*)"/.exec(m[1])?.[1] ?? "",
+    hrefLang: /\bhreflang="([^"]*)"/i.exec(m[1])?.[1],
+    classes: (/\bclass="([^"]*)"/.exec(m[1])?.[1] ?? "").split(/\s+/),
+    current: /\baria-current="page"/.test(m[1]),
+    text: text(m[2]).trim(),
+  }));
 
 /* --------------------------------- Render --------------------------------- */
 
@@ -106,7 +117,110 @@ test("legal-fr: /fr/privacy has the same sections and subsections as /privacy", 
   const fr = topLevelSections(pages["/fr/privacy"].html);
   assert.equal(en.length, 13);
   assert.deepEqual(fr, en);
-  assert.deepEqual(subsections(pages["/fr/privacy"].html), subsections(pages["/privacy"].html));
+  const enSubs = subsections(pages["/privacy"].html);
+  assert.equal(enSubs.length, 17, "every subsection is in the first render");
+  assert.deepEqual(subsections(pages["/fr/privacy"].html), enSubs);
+});
+
+/**
+ * The page a reader, a crawler or a store reviewer gets before any script runs:
+ * every section is open, so the whole text and the subsection anchors
+ * (#section-2-6 background location, #section-8-5 account deletion) are there.
+ */
+test("legal: the first render has every section open, with its text and deep-link anchors", () => {
+  for (const [path, page] of Object.entries(pages)) {
+    assert.ok(!page.html.includes('aria-expanded="false"'), `${path} has a collapsed section`);
+    const sections = topLevelSections(page.html);
+    assert.ok(sections.length > 0);
+    for (const id of sections)
+      assert.ok(page.html.includes(`id="${id}-panel"`), `${path}: ${id} is rendered with its text`);
+  }
+  for (const p of ["/privacy", "/fr/privacy"] as const) {
+    const { html } = pages[p];
+    for (const id of ["section-2-6", "section-8-5"])
+      assert.ok(html.includes(`id="${id}"`), `${p} has the anchor #${id}`);
+    for (const name of ["Gemini", "Firebase Cloud Messaging", "Mailgun"])
+      assert.ok(text(html).includes(name), `${p} names ${name} in its text`);
+  }
+});
+
+/**
+ * A link to an anchor must land on it. The site scrolls smoothly, and on pages
+ * this long the web fonts arrive mid-scroll and move the target (measured:
+ * /privacy#section-8-5 ended more than a screen away). So on the legal pages
+ * the jump is instant, and the anchors clear the two-row phone bar.
+ */
+test("legal: a link to an anchor lands at once, clear of the top bar", () => {
+  const css = readFileSync("src/styles.css", "utf8");
+  assert.match(css, /html:has\(\[data-legal-document\]\)\s*\{\s*scroll-behavior:\s*auto;/);
+  for (const [path, page] of Object.entries(pages)) {
+    assert.match(
+      page.html,
+      /<main[^>]*\bdata-legal-document\b/,
+      `${path} is marked as a legal page`,
+    );
+    const anchored = [
+      ...page.html.matchAll(/<(?:section|div)\b[^>]*\bid="(?:section-[^"]+|part-[a-z])"[^>]*>/g),
+    ]
+      .map((m) => m[0])
+      .filter((tag) => !/id="[^"]*-panel"/.test(tag));
+    assert.ok(anchored.length > 0);
+    for (const tag of anchored)
+      assert.match(
+        tag,
+        /class="[^"]*\bscroll-mt-32 sm:scroll-mt-24\b/,
+        `${path}: ${tag.slice(0, 60)}`,
+      );
+  }
+});
+
+/**
+ * Section 5, table of service providers: what the two components bundled in the
+ * mobile app send on their own. RevenueCat: the request headers of purchases-ios
+ * (X-Apple-Device-Identifier, X-Platform-Device, X-Platform-Version,
+ * X-Client-Version, X-Preferred-Locales) and of purchases-android (the same
+ * plus X-Platform-Brand, without the Apple identifier). On both systems the
+ * app starts the component with no user, so until sign-in the component's user
+ * is a random id it makes itself ($RCAnonymousID: in IdentityManager): the
+ * installation identifier is therefore not stated for iPhone and iPad alone.
+ * Google Maps: what the iOS SDK's privacy manifest declares, not observed
+ * traffic, hence "may collect".
+ */
+test("privacy: the RevenueCat and Google Maps rows name what their app components send", () => {
+  const en = text(pages["/privacy"].html);
+  const fr = text(pages["/fr/privacy"].html);
+  assert.ok(
+    en.includes(
+      "The RevenueCat component in the mobile app also sends the device brand and model, the version of the operating system and of the app, the device's language settings, and an identifier of the app's installation on the device (on an iPhone or iPad, also identifierForVendor).",
+    ),
+  );
+  assert.ok(
+    fr.includes(
+      "Le composant RevenueCat de l’application mobile envoie aussi la marque et le modèle de l’appareil, la version du système d’exploitation et celle de l’application, les paramètres de langue de l’appareil, et un identifiant de l’installation de l’application sur l’appareil (sur un iPhone ou un iPad, aussi identifierForVendor).",
+    ),
+  );
+  assert.ok(
+    en.includes(
+      "The Google Maps component in the mobile app may also collect diagnostics, performance and usage data of the map, and a device identifier.",
+    ),
+  );
+  assert.ok(
+    fr.includes(
+      "Le composant Google Maps de l’application mobile peut aussi recueillir des diagnostics, des données de rendement et d’utilisation de la carte, et un identifiant de l’appareil.",
+    ),
+  );
+  // The statement about crash reporting stays as it was.
+  assert.ok(en.includes("we do not use a separate crash reporting SDK or advertising SDKs"));
+});
+
+test("legal: the page title of /terms and /fr/terms matches the heading (Terms of Use)", () => {
+  const en = head("/terms");
+  const fr = head("/fr/terms");
+  assert.equal(en.meta.find((m) => "title" in m)?.title, "Terms of Use | ReceiptOne");
+  assert.equal(fr.meta.find((m) => "title" in m)?.title, "Conditions d’utilisation | ReceiptOne");
+  assert.ok(!JSON.stringify(en).includes("Terms of Service"), "/terms head has no other name");
+  assert.match(text(pages["/terms"].html), /ReceiptOne — Terms of Use/);
+  assert.match(text(pages["/fr/terms"].html), /ReceiptOne — Conditions d’utilisation/);
 });
 
 test("legal-fr: /fr/terms has the same parts and sections as /terms", () => {
@@ -125,8 +239,8 @@ test("legal-fr: the precedence note is on both French pages and neither English 
 });
 
 test("legal-fr: French pages keep the English 'Last updated' dates", () => {
-  assert.match(text(pages["/privacy"].html), /Last updated: December 28, 2026/);
-  assert.match(text(pages["/fr/privacy"].html), /Dernière mise à jour : 28 décembre 2026/);
+  assert.match(text(pages["/privacy"].html), /Last updated: December 31, 2026/);
+  assert.match(text(pages["/fr/privacy"].html), /Dernière mise à jour : 31 décembre 2026/);
   assert.match(text(pages["/terms"].html), /Last updated: October 18, 2026/);
   assert.match(text(pages["/fr/terms"].html), /Dernière mise à jour : 18 octobre 2026/);
 });
@@ -142,11 +256,11 @@ test("legal-fr: both privacy pages name the services a user can connect", () => 
     "Dropbox",
   ];
   for (const p of ["/privacy", "/fr/privacy"] as const) {
-    // The summary is open on first render and names them.
+    // The summary and the tables of Section 5 name them.
     const t = text(pages[p].html);
     for (const name of CONNECTED) assert.ok(t.includes(name), `${p} summary names ${name}`);
   }
-  // Section 5 is collapsed on first render; its tables live in the source.
+  // One table row per service, read from the source.
   const en = readFileSync("src/routes/privacy.tsx", "utf8");
   const fr = readFileSync("src/routes/fr/privacy.tsx", "utf8");
   const tableRow = (src: string, name: string) =>
@@ -165,9 +279,11 @@ test("legal-fr: French pages keep the operator name and address verbatim", () =>
     const t = text(pages[p].html);
     assert.ok(t.includes("Flutter Horizon"), `${p} names Flutter Horizon`);
   }
-  // The address appears in the collapsed sections, so check the source.
-  for (const f of ["src/routes/fr/privacy.tsx", "src/routes/fr/terms.tsx"])
-    assert.ok(readFileSync(f, "utf8").includes("6555 Bonsor Ave, Burnaby, BC V5H 3E9, Canada"));
+  for (const p of ["/fr/privacy", "/fr/terms"] as const)
+    assert.ok(
+      text(pages[p].html).includes("6555 Bonsor Ave, Burnaby, BC V5H 3E9, Canada"),
+      `${p} gives the address`,
+    );
 });
 
 /* ---------------------------------- Links --------------------------------- */
@@ -191,22 +307,72 @@ test("legal-fr: both routes are in the generated route tree", () => {
 
 test("legal-fr: every internal link on the French legal pages resolves to a French route", () => {
   for (const p of ["/fr/privacy", "/fr/terms"] as const) {
-    const internal = hrefs(pages[p].html).filter((h) => h.startsWith("/"));
+    // The one link to English is the language switch, marked as such.
+    const internal = anchors(pages[p].html).filter(
+      (a) => a.href.startsWith("/") && a.hrefLang !== "en-CA",
+    );
     assert.ok(internal.length > 0);
-    for (const h of internal) {
-      const path = h.split(/[?#]/)[0];
-      assert.ok(hasRoute(path), `${p} links to ${h}, which is not a route`);
-      assert.ok(path === "/fr" || path.startsWith("/fr/"), `${p} links to English page ${h}`);
+    for (const { href } of internal) {
+      const path = href.split(/[?#]/)[0];
+      assert.ok(hasRoute(path), `${p} links to ${href}, which is not a route`);
+      assert.ok(path === "/fr" || path.startsWith("/fr/"), `${p} links to English page ${href}`);
+    }
+  }
+});
+
+/**
+ * App users open these pages on a phone, in the app's language or not. The top
+ * bar links each document to its twin in the other language and back to the
+ * site, and neither link is hidden below a breakpoint.
+ */
+test("legal: the top bar switches between English and French and leads back to the site, on phones too", () => {
+  const PAIRS = [
+    ["/privacy", "/fr/privacy"],
+    ["/terms", "/fr/terms"],
+  ] as const;
+  const shownOnPhones = (classes: string[]) =>
+    !classes.includes("hidden") && !classes.some((c) => c.startsWith("max-sm:hidden"));
+  for (const [en, fr] of PAIRS) {
+    for (const page of [en, fr]) {
+      const all = anchors(pages[page].html);
+      const toEnglish = all.filter((a) => a.hrefLang === "en-CA");
+      const toFrench = all.filter((a) => a.hrefLang === "fr-CA");
+      assert.deepEqual(
+        toEnglish.map((a) => `${a.text} ${a.href}`),
+        [`EN ${en}`],
+        page,
+      );
+      assert.deepEqual(
+        toFrench.map((a) => `${a.text} ${a.href}`),
+        [`FR ${fr}`],
+        page,
+      );
+      for (const a of [...toEnglish, ...toFrench])
+        assert.ok(shownOnPhones(a.classes), `${page}: the ${a.text} link is hidden on phones`);
+
+      const home = page === en ? "/ca" : "/fr";
+      const label = page === en ? "Back to site" : "Retour au site";
+      const back = all.filter((a) => a.text === label);
+      assert.equal(back.length, 1, `${page} has one "${label}" link`);
+      assert.equal(back[0].href, home);
+      assert.ok(shownOnPhones(back[0].classes), `${page}: "${label}" is hidden on phones`);
+
+      // Only the language being read is "the current page", not the way home.
+      assert.deepEqual(
+        all.filter((a) => a.current).map((a) => a.href),
+        [page],
+        `${page}: links marked as the current page`,
+      );
     }
   }
 });
 
 test("legal-fr: /fr/terms links to /fr/privacy (not the English policy)", () => {
   const links = hrefs(pages["/fr/terms"].html);
-  // Section 25 is collapsed on first render; the link lives in the source.
   const src = readFileSync("src/routes/fr/terms.tsx", "utf8");
   assert.ok(src.includes('to="/fr/privacy"'));
   assert.ok(!src.includes('to="/privacy"'));
+  assert.ok(links.includes("/fr/privacy"), "Section 25 links to the French policy");
   assert.ok(!links.includes("/privacy"));
 });
 

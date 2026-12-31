@@ -1,5 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { loadTs } from "../scripts/lib/load-ts.mjs";
 
 /**
@@ -7,13 +8,15 @@ import { loadTs } from "../scripts/lib/load-ts.mjs";
  * (302, it depends on the visitor), every other redirect stays permanent (301).
  */
 
-const { middleware, appUrl, US_SITE_ENABLED } = (await loadTs(`
-  import middleware from "./middleware";
+const { middleware, matcher, appUrl, US_SITE_ENABLED } = (await loadTs(`
+  import middleware, { config } from "./middleware";
   export { appUrl } from "@/lib/external";
   export { US_SITE_ENABLED } from "@/lib/us-site";
   export { middleware };
+  export const matcher = config.matcher;
 `)) as {
   middleware: (r: Request) => Response;
+  matcher: string[];
   appUrl: (p: string) => string;
   US_SITE_ENABLED: boolean;
 };
@@ -78,5 +81,26 @@ test("middleware: the other redirects stay 301", () => {
   }
   for (const path of ["/dashboard", "/dashboard/reports"]) {
     assert.equal(middleware(new Request(`${ORIGIN}${path}`)).status, 301, path);
+  }
+});
+
+/**
+ * receipt-one.com/accountants is printed in the readme of the ZIP archives sent
+ * to accountants (mobile and portal exports, English and French lines alike).
+ * It was never a page; it leads to the accountants page.
+ */
+test("middleware: /accountants, the link printed in accountant archives, is a 301 to /ca/accountants", () => {
+  assert.ok(matcher.includes("/accountants"), "the middleware runs on /accountants");
+  const routeTree = readFileSync("src/routeTree.gen.ts", "utf8");
+  assert.ok(routeTree.includes("'/ca/accountants': typeof"), "/ca/accountants is a page");
+  assert.ok(!routeTree.includes("'/accountants': typeof"), "/accountants is not a page");
+  for (const [path, to] of [
+    ["/accountants", "/ca/accountants"],
+    ["/accountants/", "/ca/accountants"],
+    ["/accountants?utm_source=zip", "/ca/accountants?utm_source=zip"],
+  ]) {
+    const res = middleware(new Request(`${ORIGIN}${path}`));
+    assert.equal(res.status, 301, path);
+    assert.equal(res.headers.get("location"), `${ORIGIN}${to}`, path);
   }
 });

@@ -7,6 +7,17 @@ html {
   scroll-behavior: smooth;
 }
 
+/*
+ * /terms and /privacy: a link to an anchor (e.g. /privacy#section-2-6) lands at
+ * once. These pages are tens of screens long, and the web fonts, arriving in
+ * the middle of an animated scroll, re-wrap the text above the target and leave
+ * the reader a screen or more away from it. The table of contents still
+ * scrolls smoothly: it asks for that itself.
+ */
+html:has([data-legal-document]) {
+  scroll-behavior: auto;
+}
+
 @custom-variant dark (&:is(.dark *));
 
 /*

@@ -170,7 +170,7 @@ function FrenchPrivacyPage() {
         <>
           <FrenchPrecedenceNote />
           <p className="text-sm font-medium text-muted-foreground">
-            Dernière mise à jour : 28 décembre 2026
+            Dernière mise à jour : 31 décembre 2026
           </p>
           <h1 className="mt-3 font-display text-4xl font-semibold tracking-normal sm:text-5xl">
             ReceiptOne — Politique de confidentialité
@@ -874,7 +874,7 @@ function FrenchPrivacyPage() {
             ],
             [
               "Google Maps Platform (Google LLC)",
-              "Adresses et recherches de lieux que vous saisissez, points de départ et d’arrivée des trajets et itinéraire affiché sur la carte d’un trajet, votre adresse IP",
+              "Adresses et recherches de lieux que vous saisissez, points de départ et d’arrivée des trajets et itinéraire affiché sur la carte d’un trajet, votre adresse IP. Le composant Google Maps de l’application mobile peut aussi recueillir des diagnostics, des données de rendement et d’utilisation de la carte, et un identifiant de l’appareil.",
               "Recherche et saisie semi-automatique d’adresses, conversion des coordonnées des trajets en adresses, cartes de vos trajets, et calcul des itinéraires et des distances pour les trajets",
               "États-Unis et autres emplacements de Google — à l’extérieur du Canada",
             ],
@@ -892,7 +892,7 @@ function FrenchPrivacyPage() {
             ],
             [
               "RevenueCat, Inc.",
-              "Votre identifiant de compte, les identifiants d’opération des magasins d’applications, le forfait, l’état du renouvellement et de l’abonnement, et le pays",
+              "Votre identifiant de compte, les identifiants d’opération des magasins d’applications, le forfait, l’état du renouvellement et de l’abonnement, et le pays. Le composant RevenueCat de l’application mobile envoie aussi la marque et le modèle de l’appareil, la version du système d’exploitation et celle de l’application, les paramètres de langue de l’appareil, et un identifiant de l’installation de l’application sur l’appareil (sur un iPhone ou un iPad, aussi identifierForVendor).",
               "Gestion des abonnements et de l’accès aux fonctions payantes",
               "États-Unis — à l’extérieur du Canada",
             ],

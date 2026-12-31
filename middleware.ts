@@ -14,6 +14,7 @@ export const config = {
     "/helpdesk/:path*",
     "/us/faq",
     "/us/contact",
+    "/accountants",
     "/articles/how-long-keep-receipts-canada",
     "/articles/cra-receipt-rules-canadian-freelancer",
     "/articles/cra-acceptable-receipt-requirements",
@@ -79,6 +80,15 @@ const MERGED_ARTICLES: Record<string, string> = {
     "/us/articles/self-employed-tax-deductions-us",
 };
 
+/**
+ * Addresses printed where they cannot be corrected: old path -> the page.
+ * receipt-one.com/accountants is in the readme of every ZIP archive sent to an
+ * accountant (mobile and portal exports) and was never a page of its own.
+ */
+const PRINTED_LINKS: Record<string, string> = {
+  "/accountants": "/ca/accountants",
+};
+
 /** While the US site is on hold, its help pages send visitors to the shared ones. */
 const US_ON_HOLD: Record<string, string> = {
   "/us/faq": "/faq",
@@ -109,10 +119,11 @@ export default function middleware(request: Request): Response | undefined {
     return Response.redirect(appUrl("/support"), 301);
   }
   // A retired article's content now lives in another guide; send links and
-  // indexed URLs there permanently instead of to the not-found page.
-  const mergedInto = MERGED_ARTICLES[pathname];
-  if (mergedInto) {
-    url.pathname = mergedInto;
+  // indexed URLs there permanently instead of to the not-found page. The same
+  // goes for an address printed in a file we can no longer change.
+  const movedTo = MERGED_ARTICLES[pathname] ?? PRINTED_LINKS[pathname.replace(/\/$/, "")];
+  if (movedTo) {
+    url.pathname = movedTo;
     return Response.redirect(url.toString(), 301);
   }
 
